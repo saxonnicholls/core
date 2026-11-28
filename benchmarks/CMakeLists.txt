@@ -155,6 +155,7 @@ snicholls_core_add_benchmark(snell_benchmark stochastic/snell_benchmark.cpp)
 if(NOT WIN32)
     snicholls_core_add_benchmark(utc_benchmark time/utc_benchmark.cpp)
 endif()
+snicholls_core_add_benchmark(tracking_generated_benchmark tracking/generated_benchmark.cpp)
 snicholls_core_add_benchmark(tracking_kalman_benchmark tracking/kalman_benchmark.cpp)
 
 # The BPE benchmark reads the committed tokenizer fixture

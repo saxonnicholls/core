@@ -447,6 +447,7 @@ add_executable(snicholls_core_tests
     tracking/discrete_test.cpp
     tracking/fusion_test.cpp
     tracking/gaussian_test.cpp
+    tracking/generated_test.cpp
     tracking/kalman_test.cpp
     tracking/measurement_test.cpp
     tracking/mixture_test.cpp

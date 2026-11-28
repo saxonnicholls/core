@@ -58,6 +58,15 @@ symbolic expressions, with exact derivatives from the same code; and the first i
   `sphere_to_cart_jacobian` (closed form) and the first-order covariance transforms `polar_to_cart_covariance`,
   `cart_to_polar_covariance`, `sphere_to_cart_covariance`, `cart_to_sphere_covariance` (through `linalg::sandwich`),
   checked against `math::jacobian` and central differences.
+- `tracking/generated.hpp`: `generated<Model>` and `generate_jacobians(model)`, a model whose Jacobian is generated
+  from its formula by dual numbers (a drop-in for `predict` and `update`); `measurement_jacobian`,
+  `transition_jacobian`; the concepts `generic_measurement_model` and `generic_transition_model`. A model of the
+  caller's needs only its formula. A benchmark against the hand-written Jacobians.
+- Every tracking model has its formula once, generic in the number: `h<U>(x)` on the measurement models
+  (`linear_gaussian`, `bearing`, `bearing_range`, `elevation_bearing`, `elevation_bearing_range`,
+  `bearing_range_rate`), `f<U>(x, dt)` on the transition models (`constant_nth_derivative` and its aliases,
+  `nth_derivative_decay` (Singer, Ornstein-Uhlenbeck), `singer_approximate`, `known_turn_rate`, `constant_turn`,
+  `combined`); `measure` and `apply` call them, bit for bit as before.
 - `metric::mahalanobis::metric_tensor()`: the `linalg::spd` its distance is the norm of. A benchmark of the dual
   gradient of `metric::euclidean` against the hand-written one.
 

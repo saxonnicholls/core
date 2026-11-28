@@ -14,6 +14,7 @@
 
 #include <snicholls/core/geometry/coordinates.hpp>
 #include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/math/autodiff.hpp>
 
 #include <array>
 #include <cmath>
@@ -115,6 +116,13 @@ int main()
                     eo.jacobian(overhead)(1, 0) == 0,
                 "the pole: elevation pi/2, bearing 0");
     ok &= check(doppler.jacobian({{1, 0, 1, 0, 1, 0}})(1, 0) == 0 && doppler.measure({{1, 0, 1, 0, 1, 0}})[2] == 0, "range rate at zero range is zero");
+
+    // h: every model's formula, generic in the number; measure is h in double, and h in dual gives the Jacobian
+    ok &= check(radar.h(target) == radar.measure(target) && gps.h(target) == gps.measure(target) && passive.h(target) == passive.measure(target) &&
+                    eo.h(aircraft) == eo.measure(aircraft) && radar3.h(aircraft) == radar3.measure(aircraft) && doppler.h(aircraft) == doppler.measure(aircraft),
+                "h(x) is measure(x), to the bit");
+    const auto jauto = snicholls::math::jacobian([&](const auto& s) { return radar3.h(s); }, aircraft);
+    ok &= check(la::norm(jauto - radar3.jacobian(aircraft)) < 1e-14, "math::jacobian of h is the hand-written Jacobian");
 
     std::printf(ok ? "measurement demo: ok\n" : "measurement demo: FAILED\n");
     return ok ? 0 : 1;

@@ -444,6 +444,7 @@
 #include <snicholls/core/tracking/discrete.hpp>
 #include <snicholls/core/tracking/fusion.hpp>
 #include <snicholls/core/tracking/gaussian.hpp>
+#include <snicholls/core/tracking/generated.hpp>
 #include <snicholls/core/tracking/kalman.hpp>
 #include <snicholls/core/tracking/measurement.hpp>
 #include <snicholls/core/tracking/mixture.hpp>
