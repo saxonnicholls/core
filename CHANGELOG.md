@@ -3,6 +3,59 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.29.0 - unreleased
+
+Formulae templated on the number: one definition runs in `double`, `float`, `long double`, forward-mode duals and
+symbolic expressions, with exact derivatives from the same code; and the first instruments' arithmetic on it.
+
+### Added
+
+- `math/scalar.hpp`: the `math::scalar` and `math::formula_value` concepts, `scalar_traits<T>`, and the customisation
+  points in `math::op`: the functions (`abs sqrt cbrt exp expm1 log log1p pow sin cos tan asin acos atan atan2 sinh
+  cosh tanh asinh acosh atanh hypot erf erfc normal_cdf normal_pdf`), each dispatching by ranked overloads to the
+  traits, then the type's own function by ADL, then the `math::` kernel (bit-identical for `double`); the comparisons
+  (`less` ... `equal`) and connectives (`both`, `either`, `negate`); `select`, `max`, `min`, `positive_part`;
+  `lit<V>(like)` and the named constants. It includes only `math/constexpr_math.hpp` and three standard headers
+  (about 8,900 preprocessed lines). A test-only stand-in of an expression library's shape
+  (`tests/math/support/expr_standin.hpp`) checks every closed-form formula symbolically.
+- `math/dual.hpp`: `math::dual<T, N>` (trivially copyable, `(N + 1) * sizeof(T)`, a `linalg::scalar`, so
+  `fixed_matrix` takes it), every `op::` function with its chain rule, `variable`, `constant`, `value_of`,
+  `dual_or_value`, `derivative`, and `solve_tangent` (a root's derivatives by the implicit-function theorem); about
+  19,800 preprocessed lines.
+- `math/autodiff.hpp`: the vector drivers over `fixed_vector`: `seed`, `gradient`, `jacobian`, `linearise`,
+  `hessian` (nested duals), `jacobian_fd`, `gradient_fd`. A benchmark against the same forward-mode arithmetic by
+  hand and against a hand-written Jacobian.
+- `finance/option_kind.hpp`: `option_kind` and `exercise_style`, moved out of `option_pricing.hpp` (same names, same
+  namespace) so the closed forms need not include the lattice.
+- `finance/black76.hpp`: `black76`, `displaced_black76`, `black76_digital`, `caplet`, `swaption_black`,
+  `black76_greeks`, `black76_implied_vol` (plain, and dual through `solve_tangent`), `implied_vol_errc`.
+- `finance/bachelier.hpp`: `bachelier`, `bachelier_greeks`, `bachelier_implied_vol` (safeguarded Newton).
+- `finance/compounding.hpp`: `compounding`, `discount_factor`, `zero_rate` (the convention as a template argument or
+  a run-time value), `convert_rate`, `forward_rate`.
+- `finance/bond.hpp`: `timed_flow`, `flow_times` (any dated flows, such as `cash_flow`, timed by a day count; the header
+  does not include money), `price`, `yield` (plain and
+  dual), `macaulay_duration`, `modified_duration`, `convexity`, `dv01`, `accrued_interest`, `clean_price`,
+  `dirty_price`, `price_on_curve`, `z_spread`, `bond_errc`.
+- `finance/swap.hpp`: `accrual_period`, `annuity`, `fixed_leg_pv`, `float_leg_pv`, `par_swap_rate` (one curve, and
+  projection and discount separate), `swap_pv`, `fx_forward`, `xccy_leg_pv`, `xccy_resetting_leg_pv`,
+  `xccy_par_basis`.
+- `finance/variance_swap.hpp`: `realized_variance`, `fair_variance_strike` (the DDKZ strip), `variance_swap_value`,
+  `vega_to_variance_notional`, `volatility_swap_strike` (Brockhaus-Long).
+- `scripts/generate_pricing_fixtures.py` and `tests/fixtures/finance/{black76,bachelier,bond,swap,variance_swap}.txt`:
+  QuantLib 1.44 as the oracle (CTest `generated.pricing_fixtures_up_to_date`, skipped without QuantLib). Every greek
+  is checked three ways: closed form, dual and central differences (`tests/support/greeks_three_ways.hpp`).
+
+### Changed
+
+- `finance/option_pricing.hpp`: `vanilla_option`, `black_scholes`, `black_scholes_greeks` and `binomial` take any
+  `math::scalar` (a dual option gives its price's derivatives), through `math::op`; a flat closed form
+  `black_scholes<kind>(s, k, t, r, q, vol)` beside the struct form, which calls it. Every `double` result is unchanged
+  to the bit, at compile time and at run time (the benchmark's fairness check).
+- `linalg::scalar` is `math::scalar` plus `std::numeric_limits`, `math_limits` and `std::regular`; `fixed.hpp` and
+  `types.hpp` call `math::op`, so `fixed_matrix<dual<T, N>, R, C>` factorises.
+- `finance::greeks<T>` takes any `math::scalar`.
+- `stochastic::lattice_envelope` initialises its sum as `T(0)`, so a dual lattice compiles.
+
 ## 0.28.0 - 2026-11-27
 
 The version the family pins: 0.27.0 with the elementary algorithms usable at compile time from C++17, an MSVC build

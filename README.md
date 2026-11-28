@@ -92,6 +92,9 @@ types and compiled examples. For whole programs, see [`showcase/`](showcase/).
 
 - **Maths:** `constexpr` elementary and special functions (gamma, erf, Lambert W, Bessel, the normal quantile) in any
   floating-point type, root finding (Brent, safeguarded Newton), and complex numbers usable at compile time.
+- **Formulae and derivatives:** formulae written once over `math::op` run in `double`, `float`, forward-mode duals
+  (exact gradients, Jacobians and Hessians at compile time) and symbolic values; Black-76, Bachelier, bonds, swap
+  legs and variance swaps priced from the caller's curves, with every greek checked against QuantLib.
 - **Linear algebra:** an interface resolved at compile time (BLAS operations, LU, Cholesky, LDLT, QR, least squares,
   the symmetric eigenproblem, SVD, batched solves with a status per system) over `md_span` views, a
   standard-library reference backend, and a conformance suite for backends in other libraries. On top of it:
