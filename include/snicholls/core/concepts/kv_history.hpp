@@ -5,8 +5,8 @@
 //  Copyright 2010-2026 Saxon Herschel Nicholls
 //
 //  Per-key versions and history of a key-value store: what an audit trail, an optimistic update by version and a
-//  "what did we know at sequence N" query need (eigen-gold's VersionedPostgresStore, crtp KV_PLAN "versioned KV").
-//  Drafted by crtp for core 0.29.
+//  "what did we know at sequence N" query need (a versioned PostgreSQL store, crtp's "versioned KV"). Drafted by crtp
+//  for core 0.29.
 //
 
 /// \file
@@ -25,46 +25,68 @@
 /// - `s.compare_and_swap_version(key, expected_version, desired) -> result<bool, kv_errc>`: sets the key to `desired`
 ///   (or erases it, for `std::nullopt`) only when its version is exactly `expected_version` (`0`: never written).
 ///
+/// `kv_version_of`, `kv_history_of` (a visitor returning `void` or `bool`), `kv_get_as_of` (a copy) and
+/// `kv_compare_and_swap_version` take any one-byte sequence as the key.
+///
 /// Use it for audit history, optimistic concurrency by version (a client that read version 7 writes only if it is
 /// still 7), and point-in-time reads. Value CAS stays `kv_cas` (`concepts/kv_cas.hpp`): it compares bytes, this
-/// compares versions, which also detects an ABA change (A, then B, then A again).
+/// compares versions, which also detects an ABA change (A, then B, then A again). Do not use it as a cache or a
+/// changefeed: the history is per key, and nothing here lists the keys that changed since a sequence.
 ///
-/// \snippet concepts/kv_history_demo.cpp history
+/// **Relationships.** A capability of a `kv_writable` store (`concepts/key_value_store.hpp`), as `kv_cas` and
+/// `kv_health` are: the concept names only its four operations, and the history is of that store's writes (the kit
+/// requires both). The virtual twin is `kv_history_interface` (`interfaces/kv_history.hpp`), which models this concept,
+/// and `kv_history_adapter` puts any model behind it; the reference is `reference_kv_history_store`
+/// (`interfaces/kv_history_reference.hpp`); the kit is `run_kv_history_conformance`
+/// (`interfaces/kv_history_conformance.hpp`). \see kv_cas, key_value_store. Group: \ref core.
 ///
-/// **Relationships.** Requires `kv_writable` (`concepts/key_value_store.hpp`): the history is of that store's writes.
-/// The virtual twin is `kv_history_interface` (`interfaces/kv_history.hpp`), with adapters both ways; the reference
-/// is `reference_kv_history_store` (`interfaces/kv_history_reference.hpp`); the kit is `run_kv_history_conformance`
-/// (`interfaces/kv_history_conformance.hpp`). Group: \ref core.
-///
-/// **Implementations / variants.** In core, `reference_kv_history_store` (keeps every revision). Above core: crtp's SQL
-/// store (a revisions table written in the same transaction as the value), RocksDB (a revision column family).
+/// **Implementations / variants.** In core, `reference_kv_history_store` (keeps every revision unless asked to prune).
+/// Above core: crtp's SQL store (a revisions table written in the same transaction as the value), RocksDB (a revision
+/// column family).
 ///
 /// **Guarantees.** Every implementation promises, and the kit checks:
-/// - **One revision per change:** each `put`, successful `insert`, `erase` of a present key, swap and batch write that
-///   changes a key adds exactly one revision, with version = previous + 1. Calls that change nothing (an erase of an
-///   absent key, a refused insert or swap, a failed batch) add none. `erase_range` tombstones each key it removes.
-/// - **Sequence:** a revision's `sequence` is the store's `sequence()` after its call; the writes of one `apply` share
-///   one sequence, and `read_as_of` at that sequence sees the last of them.
+/// - **One revision per change:** each `put` (the same value again included), successful `insert`, `erase` of a
+///   present key, swap and batch write that changes a key adds exactly one revision, with version = previous + 1.
+///   Calls that change nothing add none and do not move the sequence: an erase of an absent key, a refused insert or
+///   swap, an `erase_range` that matches nothing, a failed batch.
+/// - **Sequence:** a revision's `sequence` is the store's `sequence()` after the call that made it; the writes of one
+///   `apply` (and the tombstones of one `erase_range`) share one sequence, and `read_as_of` at that sequence sees the
+///   last of them.
+/// - **Tombstones:** an erase is a revision with `erased` set and an empty value; the key keeps the tombstone's
+///   version, and re-creating the key continues from it. Versions never go back and are never reused. Version `0`
+///   means "never written", so `compare_and_swap_version(key, 0, v)` creates a key never written and refuses an erased
+///   one.
+/// - **Version CAS:** `compare_and_swap_version` swaps only when the key's version is exactly `expected_version`;
+///   otherwise it answers `false` and changes nothing. From absent to absent (`desired` is `std::nullopt` and the key is
+///   absent or a tombstone at `expected_version`) it answers `true` and changes nothing: no revision, no new sequence.
+///   It compares versions, not bytes, so it refuses after A, B, A again (ABA).
+/// - **Point in time:** `read_as_of(key, n, fn)` for a sequence the store has not reached yet is
+///   `kv_errc::invalid_argument`; for one older than the backend retains it is `kv_errc::not_retained`; never a wrong
+///   value.
 /// - **Atomicity:** a revision is written with its value, all or nothing, and `compare_and_swap_version` is atomic with
 ///   respect to every other write of the store.
-/// - **Versions never go back:** a tombstone keeps the key's version; re-creating the key continues from it.
-/// - **Retention:** the reference keeps every revision. A backend may prune revisions superseded before a sequence it
-///   documents; `version_of` is unaffected, `history` visits what is retained, and `read_as_of` a pruned moment is
-///   `kv_errc::invalid_argument`, never a wrong value.
+/// - **Retention:** a backend may prune revisions superseded before a sequence it documents; `version_of` is
+///   unaffected, `history` visits what is retained, and `read_as_of` a pruned moment is `kv_errc::not_retained`.
 /// - As for the store: no backend exception crosses; visitors see bytes valid only during the call and must not call
-///   back into the store; their exceptions propagate unchanged.
+///   back into the store; their exceptions propagate unchanged. Thread safety is the implementation's.
 ///
-/// **Errors.** The store's `kv_errc`; a version mismatch is `false`, not an error.
+/// **Errors.** The store's `kv_errc`; `invalid_argument` and `not_retained` from `read_as_of` as above. A version
+/// mismatch is `false`, not an error.
 ///
-/// **Performance.** Not benchmarked: one map lookup per revision in the reference.
+/// **Examples.** An optimistic update by version, the audit trail of one key and a point-in-time read:
+/// \snippet concepts/kv_history_demo.cpp history
+///
+/// **Performance.** Not benchmarked: the contract costs nothing on the static path; the reference is one map lookup
+/// and a binary search of the key's revisions per call.
 ///
 /// **Tests and demos.** `tests/concepts/kv_history_test.cpp`, `demos/concepts/kv_history_demo.cpp`; the kit through
 /// both forms in `tests/interfaces/kv_history_test.cpp`.
 ///
-/// **Dependencies.** `<concepts>`, `<cstddef>`, `<cstdint>`, `<optional>`, `concepts/key_value_store.hpp`.
+/// **Dependencies.** `<concepts>`, `<cstddef>`, `<cstdint>`, `<optional>`, `<string>`, `<type_traits>`, `<utility>`,
+/// `concepts/key_value_store.hpp`.
 ///
-/// **Known issues.** No pruning operation in the contract (retention is a backend policy); no range history (history of
-/// a prefix) yet.
+/// **Known issues and gotchas.** No pruning operation in the contract (retention is a backend policy); no range
+/// history (the history of a prefix) yet. `kv_revision::value` is a view: copy it out inside the visitor.
 ///
 /// **Status.** New in 0.29.0. Experimental until two real implementations pass the kit.
 
@@ -77,6 +99,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <string>
+#include <type_traits>
+#include <utility>
 
 namespace snicholls {
 
@@ -93,11 +118,13 @@ namespace snicholls {
     /// \ingroup core
     using kv_history_visitor = function_ref<bool(const kv_revision&)>;
 
-    /// \brief A store with per-key versions and history (see the file's description).
+    /// \brief A store with per-key versions and history: `version_of`, `history`, `read_as_of` and
+    /// `compare_and_swap_version` (see the file's description). A capability of a `kv_writable` store, named alone as
+    /// `kv_cas` is.
     /// \ingroup core
     /// \tparam S the store type.
     template <typename S>
-    concept kv_history = kv_writable<S> &&
+    concept kv_history =
         requires(const S& s, S& m, kv_bytes key, std::uint64_t n, kv_read_visitor rv, kv_history_visitor hv,
                  std::optional<kv_bytes> desired) {
             { s.version_of(key) } -> std::same_as<result<std::uint64_t, kv_errc>>;
@@ -113,6 +140,7 @@ namespace snicholls {
     /// \param store the store.
     /// \param key the key.
     /// \return the version, or the error.
+    /// Complexity: one `version_of` call.
     template <kv_history S, kv_byte_source K>
     result<std::uint64_t, kv_errc> kv_version_of(const S& store, const K& key)
     {
@@ -150,7 +178,8 @@ namespace snicholls {
     /// \param store the store.
     /// \param key the key.
     /// \param sequence a value the store's `sequence()` has had.
-    /// \return the value, `std::nullopt`, or the error.
+    /// \return the value, `std::nullopt` (absent then), or the error (`invalid_argument`: not reached yet;
+    /// `not_retained`: pruned).
     /// \throws std::bad_alloc when the copy cannot be made.
     template <kv_history S, kv_byte_source K>
     result<std::optional<std::string>, kv_errc> kv_get_as_of(const S& store, const K& key, std::uint64_t sequence)

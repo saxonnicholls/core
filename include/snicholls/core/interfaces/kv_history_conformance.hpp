@@ -9,56 +9,73 @@
 //
 
 /// \file
-/// \brief The conformance kit of `kv_history`: `run_kv_history_conformance(make)`.
+/// \brief The conformance kit of `kv_history`: `run_kv_history_conformance(make)` and `(make, prune)`.
 /// \ingroup core
 ///
 /// **Overview.** One kit for every implementation of `kv_history` (`concepts/kv_history.hpp`), in either form.
 /// `run_kv_history_conformance(make)` calls `make()` once per check for a fresh, empty store (a model by value, or a
 /// pointer-like handle), runs the check, and records every failed expectation with the check's name, in the same
 /// `kv_conformance_report` as `run_kv_conformance`. The model must also be `kv_writable`: the kit writes through the
-/// store and reads the history back.
+/// store and reads the history back. A store that also models `kv_cas` has its value swaps checked as revisions too.
+/// A backend with a retention policy passes `prune(store, sequence)`, which asks it to drop what is superseded before
+/// `sequence`, and the kit adds the check that a pruned moment is `kv_errc::not_retained`.
 ///
-/// \snippet interfaces/kv_history_conformance_demo.cpp kit
+/// The checks, by name, each tied to a guarantee of the concept:
+/// - one revision per change, version = previous + 1: `a_new_key_has_version_zero`, `each_change_adds_one_revision`,
+///   `history_visitor_can_stop`, `history_is_per_key`;
+/// - no revision (and no new sequence) for a call that changes nothing: `calls_that_change_nothing_add_no_revision`,
+///   `a_failed_batch_adds_no_revision`;
+/// - a revision's sequence is the store's after the call, and an `apply` shares one: `revisions_carry_the_store_sequence`,
+///   `a_batch_shares_one_sequence`, `erase_range_tombstones_each_key`;
+/// - an erase is a tombstone keeping the version, re-creation continues, version 0 is "never written":
+///   `erase_leaves_a_tombstone_and_versions_continue`, `version_cas_swaps_only_on_the_expected_version`;
+/// - version CAS from absent to absent at a matching version is `true` and changes nothing:
+///   `version_cas_absent_to_absent_changes_nothing`;
+/// - version CAS detects ABA: `version_cas_detects_aba`;
+/// - point in time: `read_as_of_sees_the_past`, `read_as_of_a_sequence_not_reached_is_invalid_argument`, and with
+///   `prune`, `a_pruned_moment_is_not_retained`.
 ///
-/// The checks, by name: `a_new_key_has_version_zero`, `each_change_adds_one_revision`,
-/// `calls_that_change_nothing_add_no_revision`, `erase_leaves_a_tombstone_and_versions_continue`,
-/// `revisions_carry_the_store_sequence`, `a_batch_shares_one_sequence`, `a_failed_batch_adds_no_revision`,
-/// `erase_range_tombstones_each_key`, `read_as_of_sees_the_past`, `version_cas_swaps_only_on_the_expected_version`,
-/// `version_cas_detects_aba`, `history_visitor_can_stop`, `history_is_per_key`.
+/// **Relationships.** Drives `kv_history` implementations; run on `reference_kv_history_store` directly and through
+/// `kv_history_interface` by `tests/interfaces/kv_history_test.cpp` and `tests/interfaces/kv_history_conformance_test.cpp`.
+/// Uses `kv_conformance_report` and the runner of `run_kv_conformance` (`interfaces/key_value_store_conformance.hpp`);
+/// run that kit and `check_kv_cas` (`interfaces/kv_cas.hpp`) beside this one for the whole contract. Group: \ref core.
 ///
-/// **Relationships.** Drives `kv_history` implementations; run on `reference_kv_history_store` in both forms by
-/// `tests/interfaces/kv_history_test.cpp`. Uses `kv_conformance_report` (`interfaces/key_value_store_conformance.hpp`).
-/// Group: \ref core.
-///
-/// **Implementations / variants.** One kit for both forms. A backend that prunes runs it with pruning off.
+/// **Implementations / variants.** One kit for both forms; with or without `prune`.
 ///
 /// **Guarantees.** A check never lets an exception out (recorded as `no exception crosses the interface`). Not
-/// thread-safe; contention is the implementation's to prove.
+/// thread-safe; contention is the implementation's to prove. Each check uses its own fresh store.
 ///
 /// **Errors.** Failures are data, never thrown.
 ///
+/// **Examples.** The kit on the reference, with its pruning hook:
+/// \snippet interfaces/kv_history_conformance_demo.cpp kit
+///
 /// **Performance.** Not benchmarked: a test kit.
 ///
-/// **Tests and demos.** `tests/interfaces/kv_history_conformance_test.cpp` (the kit catches broken stores).
+/// **Tests and demos.** `tests/interfaces/kv_history_conformance_test.cpp` (the kit catches broken stores),
+/// `demos/interfaces/kv_history_conformance_demo.cpp`.
 ///
-/// **Dependencies.** `<cstdint>`, `<optional>`, `<string>`, `<vector>`, `concepts/kv_history.hpp`,
-/// `interfaces/key_value_store_conformance.hpp`.
+/// **Dependencies.** `<cstddef>`, `<cstdint>`, `<optional>`, `<string>`, `<string_view>`, `<type_traits>`, `<vector>`,
+/// `concepts/kv_cas.hpp`, `concepts/kv_history.hpp`, `interfaces/key_value_store_conformance.hpp`.
 ///
-/// **Known issues.** The kit assumes history is retained for the duration of a check.
+/// **Known issues and gotchas.** Without `prune`, the kit assumes history is retained for the duration of a check: a
+/// backend that prunes on its own runs it with pruning off, and passes `prune` to prove `not_retained`.
 ///
-/// **Status.** New in 0.29.0. Experimental.
+/// **Status.** New in 0.29.0. Experimental until two real implementations pass the kit.
 
 #ifndef snicholls_core_interfaces_kv_history_conformance_hpp
 #define snicholls_core_interfaces_kv_history_conformance_hpp
 
+#include <snicholls/core/concepts/kv_cas.hpp>
 #include <snicholls/core/concepts/kv_history.hpp>
 #include <snicholls/core/interfaces/key_value_store_conformance.hpp>
 
-#include <array>
+#include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <string>
-#include <utility>
+#include <string_view>
+#include <type_traits>
 #include <vector>
 
 namespace snicholls {
@@ -91,13 +108,17 @@ namespace snicholls {
         }
     }
 
-    /// \brief Runs every check of the history capability, each on a fresh store from `make()`.
+    /// \brief Runs every check of the history capability, each on a fresh store from `make()`; with `prune`, also the
+    /// check that a pruned moment is `kv_errc::not_retained`.
     /// \ingroup core
-    /// \tparam Make callable with no arguments, returning a store that models `kv_history`, or a handle to one.
+    /// \tparam Make callable with no arguments, returning a store that models `kv_history` and `kv_writable`, or a
+    /// handle to one.
+    /// \tparam Prune `std::nullptr_t` (no retention check), or callable as `prune(store&, std::uint64_t sequence)`.
     /// \param make makes a fresh, empty store.
-    /// \return the report.
-    template <typename Make>
-    kv_conformance_report run_kv_history_conformance(Make&& make)
+    /// \param prune asks the store to drop the revisions superseded before `sequence`, as its retention policy would.
+    /// \return the report: 15 checks, 16 with `prune`.
+    template <typename Make, typename Prune = std::nullptr_t>
+    kv_conformance_report run_kv_history_conformance(Make&& make, Prune&& prune = nullptr)
     {
         using detail::kv_b;
         using detail::kv_is;
@@ -125,15 +146,25 @@ namespace snicholls {
             expect(kv_revisions(s, "k") == std::vector<rev>{{1, s1, false, "1"}, {2, s2, false, "2"}, {3, s3, false, "2"}},
                    "history lists each revision in version order, with its value and sequence");
             expect(kv_is(kv_insert(s, "j", "x"), true) && kv_ver(s, "j") == 1, "a successful insert is version 1");
+            expect(kv_is(s.compare_and_swap_version(kv_b("j"), 1, kv_b("y")), true) && kv_ver(s, "j") == 2,
+                   "a version swap is a revision");
+            if constexpr (kv_cas<std::remove_cvref_t<decltype(s)>>)
+                expect(kv_is(s.compare_and_swap(kv_b("j"), kv_b("y"), kv_b("z")), true) && kv_ver(s, "j") == 3,
+                       "a value swap is a revision");
         });
 
         run("calls_that_change_nothing_add_no_revision", [](auto& s, const auto& expect) {
             static_cast<void>(kv_put(s, "k", "1"));
+            const auto before = kv_seq(s);
             static_cast<void>(kv_insert(s, "k", "2"));
             static_cast<void>(kv_erase(s, "missing"));
             static_cast<void>(s.compare_and_swap_version(kv_b("k"), 7, kv_b("x")));
+            static_cast<void>(s.erase_range(kv_range::prefixed(kv_b("nothing/"))));
+            if constexpr (kv_cas<std::remove_cvref_t<decltype(s)>>)
+                static_cast<void>(s.compare_and_swap(kv_b("k"), kv_b("not-1"), kv_b("x")));
             expect(kv_ver(s, "k") == 1 && kv_revisions(s, "k").size() == 1, "a refused insert or swap adds none");
-            expect(kv_ver(s, "missing") == 0, "an erase of an absent key adds none");
+            expect(kv_ver(s, "missing") == 0 && kv_revisions(s, "missing").empty(), "an erase of an absent key adds none");
+            expect(kv_seq(s) == before, "and none of them moves the sequence");
         });
 
         run("erase_leaves_a_tombstone_and_versions_continue", [](auto& s, const auto& expect) {
@@ -175,7 +206,7 @@ namespace snicholls {
             kv_write_batch batch;
             batch.put("a", "1").insert("present", "2");
             expect(s.apply(batch).is_err(), "a batch whose insert finds its key fails");
-            expect(kv_ver(s, "a") == 0 && kv_ver(s, "present") == 1, "and adds no revision");
+            expect(kv_ver(s, "a") == 0 && kv_ver(s, "present") == 1 && kv_revisions(s, "a").empty(), "and adds no revision");
         });
 
         run("erase_range_tombstones_each_key", [](auto& s, const auto& expect) {
@@ -235,6 +266,19 @@ namespace snicholls {
                    "absent to absent at version 0 succeeds and changes nothing");
         });
 
+        run("version_cas_absent_to_absent_changes_nothing", [](auto& s, const auto& expect) {
+            const auto s0 = kv_seq(s);
+            expect(kv_is(s.compare_and_swap_version(kv_b("never"), 0, std::nullopt), true), "absent to absent at version 0 is true");
+            expect(kv_seq(s) == s0 && kv_ver(s, "never") == 0 && kv_revisions(s, "never").empty(),
+                   "and adds no revision and no sequence");
+            static_cast<void>(kv_put(s, "k", "1"));
+            static_cast<void>(kv_erase(s, "k"));
+            const auto s1 = kv_seq(s);
+            expect(kv_is(s.compare_and_swap_version(kv_b("k"), 2, std::nullopt), true), "erasing a tombstone at its version is true");
+            expect(kv_seq(s) == s1 && kv_ver(s, "k") == 2 && kv_revisions(s, "k").size() == 2, "and changes nothing");
+            expect(kv_is(s.compare_and_swap_version(kv_b("k"), 1, std::nullopt), false), "at another version it is refused");
+        });
+
         run("version_cas_detects_aba", [](auto& s, const auto& expect) {
             static_cast<void>(kv_put(s, "k", "A"));
             const auto seen = kv_ver(s, "k");
@@ -242,6 +286,16 @@ namespace snicholls {
             static_cast<void>(kv_put(s, "k", "A"));
             expect(kv_is(s.compare_and_swap_version(kv_b("k"), seen, kv_b("C")), false) && kv_value(s, "k") == "A",
                    "the value is A again, but the version moved on: refused");
+        });
+
+        run("read_as_of_a_sequence_not_reached_is_invalid_argument", [](auto& s, const auto& expect) {
+            static_cast<void>(kv_put(s, "k", "1"));
+            const auto now = kv_seq(s);
+            const auto future = kv_get_as_of(s, "k", now + 1);
+            expect(future.is_err() && future.unwrap_err_unchecked() == kv_errc::invalid_argument,
+                   "a sequence the store has not reached is invalid_argument");
+            expect(kv_value(s, "k") == "1" && kv_seq(s) == now, "and changes nothing");
+            expect(kv_get_as_of(s, "k", now).is_ok(), "the current sequence answers");
         });
 
         run("history_visitor_can_stop", [](auto& s, const auto& expect) {
@@ -259,6 +313,30 @@ namespace snicholls {
             expect(kv_revisions(s, "a").size() == 1 && kv_revisions(s, "ab").size() == 2, "a key's history is only its own");
         });
 
+        if constexpr (!std::is_null_pointer_v<std::remove_cvref_t<Prune>>) {
+            run("a_pruned_moment_is_not_retained", [&prune](auto& s, const auto& expect) {
+                static_cast<void>(kv_put(s, "k", "1"));
+                const auto s1 = kv_seq(s);
+                static_cast<void>(kv_put(s, "k", "2"));
+                const auto s2 = kv_seq(s);
+                static_cast<void>(kv_put(s, "k", "3"));
+                const auto s3 = kv_seq(s);
+                prune(s, s3);
+                const auto old = kv_get_as_of(s, "k", s1);
+                expect(old.is_err() && old.unwrap_err_unchecked() == kv_errc::not_retained,
+                       "a moment older than the store retains is not_retained, never a wrong value");
+                const auto older = kv_get_as_of(s, "k", s2);
+                expect(older.is_err() && older.unwrap_err_unchecked() == kv_errc::not_retained, "for every pruned moment");
+                const auto kept = kv_get_as_of(s, "k", s3);
+                expect(kept.is_ok() && *kept == "3", "the retained moment still answers");
+                expect(kv_ver(s, "k") == 3 && kv_value(s, "k") == "3", "version_of and the value are unaffected");
+                const auto h = kv_revisions(s, "k");
+                expect(!h.empty() && h.back().version == 3 && h.front().version >= 1, "history visits what is retained");
+                const auto future = kv_get_as_of(s, "k", s3 + 1);
+                expect(future.is_err() && future.unwrap_err_unchecked() == kv_errc::invalid_argument,
+                       "a sequence not reached is still invalid_argument");
+            });
+        }
         return report;
     }
 }

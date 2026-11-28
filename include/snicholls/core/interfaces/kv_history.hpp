@@ -11,36 +11,47 @@
 /// \brief The version and history capability, virtual form: `kv_history_interface` and `kv_history_adapter`.
 /// \ingroup core
 ///
-/// **Overview.** `kv_history_interface` is the four history operations of `kv_history` (`concepts/kv_history.hpp`) as
-/// pure virtuals, for code that chooses the store at run time. Like `kv_cas_interface` it is a capability on its own:
-/// a component that needs both the store and its history takes a `key_value_store_interface&` and a
-/// `kv_history_interface&` to the same object (one adapter of each over one model). `kv_history_adapter<S>` puts any
-/// model behind it, owned (`S`) or referred to (`S&`), translating an exception into `kv_errc` as the store adapters
-/// do; the interface itself models the read side of the concept's operations.
+/// **Overview.** `kv_history_interface` is the four operations of `kv_history` (`concepts/kv_history.hpp`) as pure
+/// virtuals, for code that chooses the store at run time; it models the concept. Like `kv_cas_interface` it is a
+/// capability on its own: a component that needs both the store and its history takes a
+/// `key_value_store_interface&` and a `kv_history_interface&` to the same object (one adapter of each over one model).
+/// `kv_history_adapter<S>` puts any model behind it, owned (`S`) or referred to (`S&`), translating an exception into
+/// `kv_errc` as the store adapters do. Use the concept in templates; this form only where the store is chosen at run
+/// time.
 ///
+/// **Relationships.** The concept `kv_history` (`concepts/kv_history.hpp`) and this interface are twins, with adapters
+/// both ways: `kv_history_adapter<S>` takes any model to the interface, and the interface itself models the concept,
+/// so generic code (the kit included) takes either. The store side is `key_value_store_interface`
+/// (`interfaces/key_value_store.hpp`); the reference is `reference_kv_history_store`
+/// (`interfaces/kv_history_reference.hpp`), the kit `run_kv_history_conformance`
+/// (`interfaces/kv_history_conformance.hpp`). \see kv_cas_interface. Group: \ref core.
+///
+/// **Implementations / variants.** `kv_history_adapter<S>` over any model, owning or referring.
+///
+/// **Guarantees.** Each call is one virtual call to the model, with the model's guarantees (`concepts/kv_history.hpp`).
+/// No exception crosses the adapter but the caller's visitor's, unchanged: the model's `std::bad_alloc` becomes
+/// `kv_errc::out_of_memory`, anything else `kv_errc::backend`. Thread safety is the model's. A referring adapter must
+/// not outlive its model.
+///
+/// **Errors.** As the model's (`read_as_of`: `invalid_argument` for a sequence not reached, `not_retained` for a pruned
+/// one), plus the translated exceptions above.
+///
+/// **Examples.** An optimistic update through the virtual interface:
 /// \snippet interfaces/kv_history_demo.cpp virtual
 ///
-/// **Relationships.** `concepts/kv_history.hpp`, `interfaces/key_value_store.hpp`; the reference is
-/// `reference_kv_history_store` (`interfaces/kv_history_reference.hpp`), the kit `run_kv_history_conformance`
-/// (`interfaces/kv_history_conformance.hpp`). Group: \ref core.
+/// **Performance.** One virtual call over the model's cost; not benchmarked.
 ///
-/// **Implementations / variants.** `kv_history_adapter<S>` over any model.
-///
-/// **Guarantees.** One virtual call; no exception crosses the adapter but the caller's visitor's (unchanged).
-///
-/// **Errors.** As the model's.
-///
-/// **Performance.** One virtual call; not benchmarked.
-///
-/// **Tests and demos.** `tests/interfaces/kv_history_test.cpp` (the kit through both forms),
-/// `demos/interfaces/kv_history_demo.cpp`.
+/// **Tests and demos.** `tests/interfaces/kv_history_test.cpp` (the kit through the virtual form, exception
+/// translation), `demos/interfaces/kv_history_demo.cpp`.
 ///
 /// **Dependencies.** `<cstddef>`, `<cstdint>`, `<optional>`, `<type_traits>`, `<utility>`, `concepts/kv_history.hpp`,
 /// `interfaces/key_value_store.hpp`.
 ///
-/// **Known issues.** None.
+/// **Known issues and gotchas.** The interface carries only the history; writes go through the store's own interface,
+/// so take both references to one object. An owning adapter needs a movable model: `reference_kv_history_store` is not
+/// (its snapshots refer to it), so adapt it by reference.
 ///
-/// **Status.** New in 0.29.0. Experimental.
+/// **Status.** New in 0.29.0. Experimental until two real implementations pass the kit.
 
 #ifndef snicholls_core_interfaces_kv_history_hpp
 #define snicholls_core_interfaces_kv_history_hpp
@@ -56,7 +67,7 @@
 
 namespace snicholls {
 
-    /// \brief A store's versions and history, behind a virtual interface.
+    /// \brief A store's versions and history, behind a virtual interface. Models `kv_history`.
     /// \ingroup core
     class kv_history_interface {
     public:
@@ -78,7 +89,8 @@ namespace snicholls {
         /// \param key the key.
         /// \param sequence a value the store's sequence has had.
         /// \param fn the visitor.
-        /// \return whether the key was present then, or the error (`invalid_argument` for a pruned moment).
+        /// \return whether the key was present then, or the error (`invalid_argument`: a sequence not reached yet;
+        /// `not_retained`: older than the backend retains).
         virtual result<bool, kv_errc> read_as_of(kv_bytes key, std::uint64_t sequence, kv_read_visitor fn) const = 0;
 
         /// \brief Sets (or, for `std::nullopt`, erases) `key` only when its version is exactly `expected_version`.
@@ -88,7 +100,18 @@ namespace snicholls {
         /// \return whether it swapped, or the error.
         virtual result<bool, kv_errc> compare_and_swap_version(kv_bytes key, std::uint64_t expected_version,
                                                                std::optional<kv_bytes> desired) = 0;
+
+    protected:
+        /// \brief Constructs the base.
+        kv_history_interface() = default;
+        /// \brief Copies the base (there is nothing to copy).
+        kv_history_interface(const kv_history_interface&) = default;
+        /// \brief Assigns the base (there is nothing to assign).
+        /// \return `*this`.
+        kv_history_interface& operator=(const kv_history_interface&) = default;
     };
+
+    static_assert(kv_history<kv_history_interface>, "snicholls::kv_history_interface must model snicholls::kv_history");
 
     /// \brief Any model of `kv_history` behind `kv_history_interface`: owned (`S`) or referred to (`S&`).
     /// \ingroup core
