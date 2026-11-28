@@ -5,6 +5,22 @@ A version is released when its tag is on a commit where every blocking CI leg is
 
 ## 0.29.0 - unreleased
 
+### Added
+
+- **`kv_history`**, per-key versions and history of a key-value store, drafted by crtp: `concepts/kv_history.hpp`
+  (`kv_history<S>`, `kv_revision`, `kv_version_of`, `kv_history_of`, `kv_get_as_of`, `kv_compare_and_swap_version`),
+  its virtual twin `kv_history_interface` and `kv_history_adapter` (`interfaces/kv_history.hpp`), the reference
+  `reference_kv_history_store` (`interfaces/kv_history_reference.hpp`, every revision kept; `prune_before` as a test
+  hook for a retention policy) and the kit `run_kv_history_conformance(make[, prune])`
+  (`interfaces/kv_history_conformance.hpp`, 15 checks, 16 with `prune`). Every change is one revision at
+  version = previous + 1, none for a call that changes nothing; a revision carries the store's sequence after its
+  call, one per `apply`; an erase is a tombstone keeping the version, and re-creation continues it (version 0: never
+  written); `compare_and_swap_version` compares versions, so it detects ABA, and from absent to absent at a matching
+  version is `true` and changes nothing; `read_as_of` a sequence not reached is `invalid_argument`. For audit trails,
+  optimistic updates by version and point-in-time reads. Experimental until two real implementations pass the kit.
+- `kv_errc::not_retained`, appended to the enumeration: the version or sequence asked for is older than the backend
+  retains (`kv_history`'s `read_as_of` of a pruned moment). The earlier values keep their numbers.
+
 ### Changed
 
 - **`key_value_store`, `kv_cas` and `kv_health` are stable**: two real implementations pass their kits (crtp's SQL
