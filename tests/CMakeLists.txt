@@ -104,9 +104,12 @@ add_executable(snicholls_core_tests
     detail/unicode_tables_test.cpp
     detail/wide_mul_test.cpp
     finance/attribution_test.cpp
+    finance/bachelier_test.cpp
+    finance/black76_test.cpp
     finance/business_day_test.cpp
     finance/cash_flow_test.cpp
     finance/cash_ladder_test.cpp
+    finance/compounding_test.cpp
     finance/day_count_test.cpp
     finance/money_ratio_test.cpp
     finance/option_kind_test.cpp
@@ -563,6 +566,11 @@ set_tests_properties(generated.time_fixtures_up_to_date PROPERTIES LABELS bounda
 add_test(NAME generated.finance_fixtures_up_to_date
     COMMAND Python3::Interpreter ${PROJECT_SOURCE_DIR}/scripts/generate_finance_fixtures.py --check)
 set_tests_properties(generated.finance_fixtures_up_to_date PROPERTIES LABELS boundary)
+# The pricing oracle fixtures (tests/fixtures/finance/black76.txt, bachelier.txt, bond.txt, swap.txt,
+# variance_swap.txt) must be what scripts/generate_pricing_fixtures.py computes with QuantLib; skipped without QuantLib 1.44.
+add_test(NAME generated.pricing_fixtures_up_to_date
+    COMMAND Python3::Interpreter ${PROJECT_SOURCE_DIR}/scripts/generate_pricing_fixtures.py --check)
+set_tests_properties(generated.pricing_fixtures_up_to_date PROPERTIES LABELS boundary)
 # The check-digit oracle fixture (tests/fixtures/ids/check_digits.txt) must be what
 # scripts/generate_check_digit_fixtures.py computes with python-stdnum; skipped when python-stdnum 2.2 is not installed.
 add_test(NAME generated.check_digit_fixtures_up_to_date

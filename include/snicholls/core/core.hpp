@@ -118,9 +118,12 @@
 #include <snicholls/core/detail/forward_like.hpp>   // internals with no public header: here so the single include holds them
 #include <snicholls/core/detail/pp_for_each.hpp>
 #include <snicholls/core/finance/attribution.hpp>
+#include <snicholls/core/finance/bachelier.hpp>
+#include <snicholls/core/finance/black76.hpp>
 #include <snicholls/core/finance/business_day.hpp>
 #include <snicholls/core/finance/cash_flow.hpp>
 #include <snicholls/core/finance/cash_ladder.hpp>
+#include <snicholls/core/finance/compounding.hpp>
 #include <snicholls/core/finance/day_count.hpp>
 #include <snicholls/core/finance/money_ratio.hpp>
 #include <snicholls/core/finance/option_kind.hpp>
