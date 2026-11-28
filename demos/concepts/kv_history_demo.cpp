@@ -10,8 +10,11 @@
 
 #include <snicholls/core/interfaces/kv_history_reference.hpp>
 
+#include <cstddef>
+#include <cstdint>
 #include <cstdio>
 #include <string>
+#include <string_view>
 
 using namespace snicholls;
 
@@ -19,7 +22,7 @@ namespace {
 int failures = 0;
 void check(bool ok, const char* what)
 {
-    std::printf("  %s  %s\n", ok ? "ok  " : "FAIL", what);
+    std::printf("  [%s] %s\n", ok ? "ok" : "FAIL", what);
     if (!ok)
         ++failures;
 }
@@ -27,6 +30,7 @@ void check(bool ok, const char* what)
 
 int main()
 {
+    std::printf("snicholls-core concepts/kv_history.hpp demo\n");
     //! [history]
     reference_kv_history_store store;
     static_cast<void>(kv_put(store, "account/7", R"({"status":"pending"})"));

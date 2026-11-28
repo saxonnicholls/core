@@ -53,6 +53,7 @@ add_executable(snicholls_core_tests
     concepts/kv_backup_test.cpp
     concepts/kv_cas_test.cpp
     concepts/kv_health_test.cpp
+    concepts/kv_history_test.cpp
     concepts/loop_clock_test.cpp
     concepts/message_sender_test.cpp
     concepts/named_test.cpp
@@ -215,6 +216,9 @@ add_executable(snicholls_core_tests
     interfaces/kv_backup_test.cpp
     interfaces/kv_cas_test.cpp
     interfaces/kv_health_test.cpp
+    interfaces/kv_history_conformance_test.cpp
+    interfaces/kv_history_reference_test.cpp
+    interfaces/kv_history_test.cpp
     interfaces/loop_clock_conformance_test.cpp
     interfaces/loop_clock_reference_test.cpp
     interfaces/loop_clock_test.cpp

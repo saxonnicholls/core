@@ -79,6 +79,7 @@
 #include <snicholls/core/concepts/kv_backup.hpp>
 #include <snicholls/core/concepts/kv_cas.hpp>
 #include <snicholls/core/concepts/kv_health.hpp>
+#include <snicholls/core/concepts/kv_history.hpp>
 #include <snicholls/core/concepts/loop_clock.hpp>
 #include <snicholls/core/concepts/message_sender.hpp>
 #include <snicholls/core/concepts/named.hpp>
@@ -213,6 +214,9 @@
 #include <snicholls/core/interfaces/kv_backup.hpp>
 #include <snicholls/core/interfaces/kv_cas.hpp>
 #include <snicholls/core/interfaces/kv_health.hpp>
+#include <snicholls/core/interfaces/kv_history.hpp>
+#include <snicholls/core/interfaces/kv_history_conformance.hpp>
+#include <snicholls/core/interfaces/kv_history_reference.hpp>
 #include <snicholls/core/interfaces/loop_clock.hpp>
 #include <snicholls/core/interfaces/loop_clock_conformance.hpp>
 #include <snicholls/core/interfaces/loop_clock_reference.hpp>
