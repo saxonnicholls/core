@@ -119,14 +119,21 @@
 #include <snicholls/core/detail/forward_like.hpp>   // internals with no public header: here so the single include holds them
 #include <snicholls/core/detail/pp_for_each.hpp>
 #include <snicholls/core/finance/attribution.hpp>
+#include <snicholls/core/finance/bachelier.hpp>
+#include <snicholls/core/finance/black76.hpp>
+#include <snicholls/core/finance/bond.hpp>
 #include <snicholls/core/finance/business_day.hpp>
 #include <snicholls/core/finance/cash_flow.hpp>
 #include <snicholls/core/finance/cash_ladder.hpp>
+#include <snicholls/core/finance/compounding.hpp>
 #include <snicholls/core/finance/day_count.hpp>
 #include <snicholls/core/finance/money_ratio.hpp>
+#include <snicholls/core/finance/option_kind.hpp>
 #include <snicholls/core/finance/option_pricing.hpp>
 #include <snicholls/core/finance/ratio.hpp>
 #include <snicholls/core/finance/returns.hpp>
+#include <snicholls/core/finance/swap.hpp>
+#include <snicholls/core/finance/variance_swap.hpp>
 #include <snicholls/core/finance/year_fraction.hpp>
 #include <snicholls/core/fsm/diagram.hpp>
 #include <snicholls/core/fsm/lifecycle.hpp>
@@ -279,8 +286,11 @@
 #include <snicholls/core/linalg/randomized_svd.hpp>
 #include <snicholls/core/linalg/reference.hpp>
 #include <snicholls/core/linalg/types.hpp>
+#include <snicholls/core/math/autodiff.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
+#include <snicholls/core/math/dual.hpp>
 #include <snicholls/core/math/roots.hpp>
+#include <snicholls/core/math/scalar.hpp>
 #include <snicholls/core/math/special.hpp>
 #include <snicholls/core/meta/assignable.hpp>
 #include <snicholls/core/meta/attributes.hpp>

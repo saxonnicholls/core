@@ -105,14 +105,21 @@ add_executable(snicholls_core_tests
     detail/unicode_tables_test.cpp
     detail/wide_mul_test.cpp
     finance/attribution_test.cpp
+    finance/bachelier_test.cpp
+    finance/black76_test.cpp
+    finance/bond_test.cpp
     finance/business_day_test.cpp
     finance/cash_flow_test.cpp
     finance/cash_ladder_test.cpp
+    finance/compounding_test.cpp
     finance/day_count_test.cpp
     finance/money_ratio_test.cpp
+    finance/option_kind_test.cpp
     finance/option_pricing_test.cpp
     finance/ratio_test.cpp
     finance/returns_test.cpp
+    finance/swap_test.cpp
+    finance/variance_swap_test.cpp
     finance/year_fraction_test.cpp
     fsm/diagram_test.cpp
     fsm/lifecycle_test.cpp
@@ -281,8 +288,11 @@ add_executable(snicholls_core_tests
     linalg/randomized_svd_test.cpp
     linalg/reference_test.cpp
     linalg/types_test.cpp
+    math/autodiff_test.cpp
     math/constexpr_math_test.cpp
+    math/dual_test.cpp
     math/roots_test.cpp
+    math/scalar_test.cpp
     math/special_test.cpp
     meta/assignable_test.cpp
     meta/attributes_test.cpp
@@ -563,6 +573,11 @@ set_tests_properties(generated.time_fixtures_up_to_date PROPERTIES LABELS bounda
 add_test(NAME generated.finance_fixtures_up_to_date
     COMMAND Python3::Interpreter ${PROJECT_SOURCE_DIR}/scripts/generate_finance_fixtures.py --check)
 set_tests_properties(generated.finance_fixtures_up_to_date PROPERTIES LABELS boundary)
+# The pricing oracle fixtures (tests/fixtures/finance/black76.txt, bachelier.txt, bond.txt, swap.txt,
+# variance_swap.txt) must be what scripts/generate_pricing_fixtures.py computes with QuantLib; skipped without QuantLib 1.44.
+add_test(NAME generated.pricing_fixtures_up_to_date
+    COMMAND Python3::Interpreter ${PROJECT_SOURCE_DIR}/scripts/generate_pricing_fixtures.py --check)
+set_tests_properties(generated.pricing_fixtures_up_to_date PROPERTIES LABELS boundary)
 # The check-digit oracle fixture (tests/fixtures/ids/check_digits.txt) must be what
 # scripts/generate_check_digit_fixtures.py computes with python-stdnum; skipped when python-stdnum 2.2 is not installed.
 add_test(NAME generated.check_digit_fixtures_up_to_date

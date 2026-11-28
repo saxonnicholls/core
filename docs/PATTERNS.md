@@ -341,6 +341,29 @@ factor.
 
 ---
 
+## One formula for every number: `math::op`, duals and the symbolic tier
+
+**Problem.** A formula written for `double` has to be written again to get its derivatives, again for `float` on a
+device, and once more for a symbolic library; hand-written greeks and Jacobians drift from the price they describe.
+
+**Pieces.** A formula is a template that calls `math::op::exp`, `op::log`, ..., writes constants as `op::lit<V>(x)`
+and branches as `op::select` (`math/scalar.hpp`). For `double` it is the `math::` kernels to the bit; with
+`math::dual<T, N>` (`math/dual.hpp`) the same call returns exact derivatives, and `math::gradient`, `jacobian`,
+`linearise` and `hessian` seed and read them. A root found in `T` gets its derivatives from `math::solve_tangent`,
+never by differentiating the iterations. Closed forms (tier A: `black76`, `bachelier`, the flat `black_scholes`,
+`discount_factor`) also compile for a symbolic value through `scalar_traits`; anything over run-time data or a solver
+(tier B: bonds, swaps, implied volatilities) takes closed scalars only.
+
+\snippet math/scalar_demo.cpp formula
+
+\snippet math/autodiff_demo.cpp gradient
+
+\snippet math/dual_demo.cpp solve_tangent
+
+\snippet finance/black76_demo.cpp implied
+
+---
+
 ## Functional programming, at compile time
 
 `functional/` (namespace `snicholls::fn`) brings the vocabulary of Haskell, OCaml and Rust to C++20, every piece

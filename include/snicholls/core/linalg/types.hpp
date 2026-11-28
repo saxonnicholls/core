@@ -30,7 +30,7 @@
 /// **Tests and demos.** `tests/linalg/types_test.cpp`, `demos/linalg/types_demo.cpp`.
 ///
 /// **Dependencies.** `<array>`, `<concepts>`, `<cstddef>`, `<cstdint>`, `<limits>`, `<span>`, `<type_traits>`,
-/// `<utility>`, `containers/md_array.hpp`, `math/constexpr_math.hpp`.
+/// `<utility>`, `containers/md_array.hpp`, `math/constexpr_math.hpp`, `math/scalar.hpp`.
 ///
 /// **Known issues.** Tolerances are relative to `std::numeric_limits<T>::epsilon()`, and the kernels' `abs`, `sqrt`
 /// and `log` are `snicholls::math`'s; a number type of the caller's (a half-precision or quantised type) takes part
@@ -43,6 +43,7 @@
 
 #include <snicholls/core/containers/md_array.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
+#include <snicholls/core/math/scalar.hpp>
 
 #include <array>
 #include <concepts>
@@ -60,11 +61,15 @@ namespace snicholls::linalg {
     using containers::layout_stride;
     using containers::md_span;
 
-    /// \brief A number the operations accept: `std::numeric_limits` and `math::math_limits` specialised, not an integer (`float`, `double`; later half and quantised types).
+    /// \brief A number the operations accept: a `math::scalar` with `std::numeric_limits` and `math::math_limits` specialised (`float`, `double`, `math::dual<T, N>`; later half and quantised types).
+    ///
+    /// `math::scalar` is the one owner of "a number"; this adds what the factorisations read (`epsilon`, the
+    /// limits) and `std::regular`.
     /// \ingroup core
     /// \tparam T The type.
     template <typename T>
-    concept scalar = std::numeric_limits<T>::is_specialized && !std::numeric_limits<T>::is_integer && math::math_number<T> && std::regular<T>;
+    concept scalar = math::scalar<T> && std::numeric_limits<T>::is_specialized && !std::numeric_limits<T>::is_integer && math::math_number<T> &&
+                     std::regular<T>;
 
     /// \brief A matrix: a rank-2 view, strided by default (every layout converts to it).
     /// \ingroup core
@@ -172,7 +177,7 @@ namespace snicholls::linalg {
 
         /// \brief The determinant itself, which may overflow to infinity or underflow to zero.
         /// \return `sign * exp(log_abs)`.
-        [[nodiscard]] constexpr T value() const noexcept(detail::nothrow_scalar<T>) { return static_cast<T>(sign) * static_cast<T>(math::exp(log_abs)); }
+        [[nodiscard]] constexpr T value() const noexcept(detail::nothrow_scalar<T>) { return static_cast<T>(sign) * static_cast<T>(math::op::exp(log_abs)); }
     };
 
     /// \brief The tolerance below which a pivot counts as zero: `epsilon * n * scale`, the usual rank tolerance.
@@ -214,7 +219,7 @@ namespace snicholls::linalg {
     template <scalar T>
     [[nodiscard]] constexpr T ldlt_growth_limit(std::size_t n) noexcept(detail::nothrow_scalar<T>)
     {
-        return static_cast<T>(n) / static_cast<T>(math::sqrt(math::sqrt(std::numeric_limits<T>::epsilon())));
+        return static_cast<T>(n) / static_cast<T>(math::op::sqrt(math::op::sqrt(std::numeric_limits<T>::epsilon())));
     }
 
     /// \brief The transpose of a row-major matrix: the same storage read column-major, `std::linalg::transposed`.
