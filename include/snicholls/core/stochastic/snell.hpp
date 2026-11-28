@@ -259,7 +259,7 @@ namespace snicholls::stochastic {
         for (std::size_t t = Steps + 1; t-- > 0;) {
             if (t < Steps) {
                 const auto node = [&](std::size_t j) {   // in place: node j reads j .. j + width, none yet overwritten but j
-                    T expected = 0;
+                    T expected(0);
                     for (std::size_t k = 0; k < Branches; ++k)
                         expected += stencil[k] * row[j + k];
                     const T continuation = discount * expected, stop = static_cast<T>(std::invoke(g, t, j));

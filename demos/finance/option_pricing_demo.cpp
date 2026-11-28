@@ -11,6 +11,7 @@
 
 #include <snicholls/core/finance/option_pricing.hpp>
 
+#include <snicholls/core/math/dual.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
 
 #include <cstddef>
@@ -61,6 +62,16 @@ int main()
         std::printf("  step %zu %.2f", t, american.boundary[t]);
     std::printf("  step 99 %.2f\n", american.boundary[99]);
     ok &= math::abs(american.delta - put_risk.delta) < 0.1 && european.boundary[99] == 0;
+
+    //! [flat]
+    // The flat form: each input its own type, the kind in the type. With a dual spot and volatility, one call gives the
+    // price, delta and vega exactly; the struct form gives the same double to the bit.
+    const auto s = math::variable<0, 2>(100.0), vol = math::variable<1, 2>(0.25);
+    const auto priced = finance::black_scholes<finance::option_kind::call>(s, 105.0, 0.25, 0.04, 0.02, vol);
+    static_assert(finance::black_scholes<finance::option_kind::call>(100.0, 105.0, 0.25, 0.04, 0.02, 0.25) == premium);
+    //! [flat]
+    std::printf("  flat form with duals: %.4f, delta %.4f, vega %.3f\n", priced.v, priced.d[0], priced.d[1]);
+    ok &= math::near(priced.v, premium, 1e-13) && math::near(priced.d[0], risk.delta, 1e-12) && math::near(priced.d[1], risk.vega, 1e-12);   // run time against the compiler's kernels
 
     std::printf(ok ? "option pricing demo: ok\n" : "option pricing demo: FAILED\n");
     return ok ? 0 : 1;

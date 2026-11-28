@@ -12,7 +12,11 @@
 
 #include <snicholls/core/finance/option_pricing.hpp>
 
+#include <snicholls/core/math/dual.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
+
+#include "../math/support/expr_standin.hpp"
+#include "../support/greeks_three_ways.hpp"
 
 #include <gtest/gtest.h>
 
@@ -155,6 +159,71 @@ TEST(OptionPricingTypes, FloatAndLongDoubleAgreeWithDouble)
                 4.488458534725914, 1e-4);
     EXPECT_EQ(f.intrinsic(30), 10.0f);
     EXPECT_EQ(hull_call.intrinsic(30), 0.0);
+}
+
+// ---- Since 0.29.0: the flat form, generic numbers, greeks three ways, the symbolic stand-in ---------------------------
+// The struct form calls the flat one: the same double to the bit, at compile time and at run time
+static_assert(finance::black_scholes(hull_call) == finance::black_scholes<option_kind::call>(42.0, 40.0, 0.5, 0.10, 0.0, 0.20));
+static_assert(finance::black_scholes(index_call) == finance::black_scholes<option_kind::call>(930.0, 900.0, 2.0 / 12, 0.08, 0.03, 0.20));
+static_assert(m::scalar<m::dual<double, 2>> && std::is_same_v<decltype(finance::black_scholes(finance::vanilla_option<m::dual<double, 1>>{})), m::dual<double, 1>>);
+
+TEST(OptionPricingFlat, TheFlatFormIsTheStructFormToTheBitAtRunTime)
+{
+    volatile double bump = 0;
+    for (option o : {hull_call, hull_put, index_call, twenty_weeks, atm_put}) {
+        o.spot += bump;
+        const double flat = o.kind == option_kind::call ? finance::black_scholes<option_kind::call>(o.spot, o.strike, o.expiry, o.rate, o.yield, o.vol)
+                                                        : finance::black_scholes<option_kind::put>(o.spot, o.strike, o.expiry, o.rate, o.yield, o.vol);
+        EXPECT_EQ(finance::black_scholes(o), flat);
+    }
+}
+
+TEST(OptionPricingGreeks, EveryGreekIsTheDerivativeThreeWays)
+{
+    for (const option& o : {twenty_weeks, index_call, hull_put, atm_put}) {
+        const auto check = [&]<option_kind Kind>() {
+            const auto price = [&](const auto& s, const auto& vol, const auto& t, const auto& r) {
+                return finance::black_scholes<Kind>(s, o.strike, t, r, o.yield, vol);
+            };
+            option same = o;
+            same.kind = Kind;
+            snicholls::test::expect_greeks_three_ways(price, o.spot, o.vol, o.expiry, o.rate, finance::black_scholes_greeks(same), "black_scholes", 1e-11);
+        };
+        check.template operator()<option_kind::call>();
+        check.template operator()<option_kind::put>();
+    }
+}
+
+TEST(OptionPricingDual, TheTreeAndTheStructFormTakeDuals)
+{
+    // vega of the CRR tree by one dual pass, against the closed form's for a long European tree
+    using d1 = m::dual<double, 1>;
+    finance::vanilla_option<d1> o{.kind = option_kind::put, .spot = d1(100.0), .strike = d1(100.0), .expiry = d1(1.0), .rate = d1(0.05), .vol = m::variable<0, 1>(0.2)};
+    const auto tree = finance::binomial<400>(o, exercise_style::european);
+    EXPECT_NEAR(tree.value.d[0], finance::black_scholes_greeks(atm_put).vega, 0.05);
+    EXPECT_NEAR(finance::black_scholes(o).d[0], finance::black_scholes_greeks(atm_put).vega, 1e-12);
+    // the greeks of a dual option are the greeks' own sensitivities: d delta / d spot is gamma
+    finance::vanilla_option<d1> s{.kind = option_kind::call, .spot = m::variable<0, 1>(49.0), .strike = d1(50.0), .expiry = d1(0.3846), .rate = d1(0.05), .vol = d1(0.2)};
+    EXPECT_NEAR(finance::black_scholes_greeks(s).delta.d[0], hull_greeks.gamma, 1e-13);
+}
+
+TEST(OptionPricingSymbolic, TheFlatFormEvaluatesAsDoubleDoes)
+{
+    standin::env e;
+    e['s'] = 42;
+    e['k'] = 40;
+    e['t'] = 0.5;
+    e['r'] = 0.1;
+    e['q'] = 0.01;
+    e['v'] = 0.2;
+    const standin::sym<'s'> s;
+    const standin::sym<'k'> k;
+    const standin::sym<'t'> t;
+    const standin::sym<'r'> r;
+    const standin::sym<'q'> q;
+    const standin::sym<'v'> v;
+    EXPECT_NEAR(standin::eval(finance::black_scholes<option_kind::call>(s, k, t, r, q, v), e), finance::black_scholes<option_kind::call>(42.0, 40.0, 0.5, 0.1, 0.01, 0.2), 1e-13);
+    EXPECT_NEAR(standin::eval(finance::black_scholes<option_kind::put>(s, k, t, r, q, v), e), finance::black_scholes<option_kind::put>(42.0, 40.0, 0.5, 0.1, 0.01, 0.2), 1e-13);
 }
 
 } // namespace
