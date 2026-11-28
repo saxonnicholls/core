@@ -14,6 +14,9 @@
 ///
 /// - `static constexpr std::size_t dim`, and `value_type`;
 /// - `apply(x, dt)`: the predicted state;
+/// - `f<U>(x, dt)`: the same formula, written once, generic in the state's number (`dt` stays T): `apply` is `f` in
+///   T, and `f` in `math::dual` is what `tracking/generated.hpp` differentiates (`combined` has it when every model
+///   does);
 /// - `jacobian(x, dt)`: `∂apply/∂x` (the matrix `F(dt)` itself for a linear model);
 /// - `covariance(dt)`: the process noise `Q(dt)`.
 ///
@@ -59,18 +62,20 @@
 ///
 /// **Tests and demos.** `tests/tracking/transition_test.cpp`, `demos/tracking/transition_demo.cpp`.
 ///
-/// **Dependencies.** `<array>`, `<concepts>`, `<cstddef>`, `<tuple>`, `<type_traits>`, `<utility>`, `linalg/fixed.hpp`, `math/constexpr_math.hpp`.
+/// **Dependencies.** `<array>`, `<concepts>`, `<cstddef>`, `<tuple>`, `<type_traits>`, `<utility>`, `linalg/fixed.hpp`, `math/constexpr_math.hpp`,
+/// `math/scalar.hpp`.
 ///
 /// **Known issues.** Stone Soup integrates `nth_derivative_decay`'s noise with QUADPACK; the two agree to about 1e-12
 /// relative.
 ///
-/// **Status.** Experimental, new in 0.19.0.
+/// **Status.** Experimental, new in 0.19.0; the generic `f` in 0.29.0.
 
 #ifndef snicholls_core_tracking_transition_hpp
 #define snicholls_core_tracking_transition_hpp
 
 #include <snicholls/core/linalg/fixed.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
+#include <snicholls/core/math/scalar.hpp>
 
 #include <array>
 #include <concepts>
@@ -187,16 +192,16 @@ namespace snicholls::tracking {
         struct turn_terms {
             T s, c, sw, cw;  // sin a, cos a, sin a / w, (1 - cos a) / w
         };
-        template <typename T>
-        constexpr turn_terms<T> turn(T w, T dt) noexcept(linalg::detail::nothrow_scalar<T>)
+        template <typename U, typename T>
+        constexpr turn_terms<U> turn(U w, T dt) noexcept(linalg::detail::nothrow_scalar<U>)
         {
-            const T a = w * dt;
-            const T s = static_cast<T>(math::sin(a)), c = static_cast<T>(math::cos(a));
-            if (abs(a) < T(0.5)) {
+            const U a = w * dt;
+            const U s = static_cast<U>(math::op::sin(a)), c = static_cast<U>(math::op::cos(a));
+            if (abs(a) < U(0.5)) {
                 const auto r = turn_series_at(a);
                 return {s, c, dt * r.f, dt * r.g};
             }
-            return {s, c, s / w, (T(1) - c) / w};
+            return {s, c, s / w, (U(1) - c) / w};
         }
     } // namespace detail::transition
 
@@ -222,7 +227,14 @@ namespace snicholls::tracking {
         /// \brief `F(dt) x`. \param x The state. \param dt The step. \return The predicted state.
         [[nodiscard]] constexpr linalg::fixed_vector<T, dim> apply(const linalg::fixed_vector<T, dim>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<T>)
         {
-            return matrix(dt) * x;
+            return f(x, dt);
+        }
+        /// \brief `f(x, dt)` generic in the number, which `apply` calls with T: a state of duals gives the Jacobian.
+        /// \tparam U The state's number type. \param x The state. \param dt The step. \return The predicted state.
+        template <linalg::scalar U>
+        [[nodiscard]] constexpr linalg::fixed_vector<U, dim> f(const linalg::fixed_vector<U, dim>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<U>)
+        {
+            return linalg::element_cast<U>(matrix(dt)) * x;
         }
         /// \brief `F(dt)`. \param x The state (unused: the model is linear). \param dt The step. \return `F(dt)`.
         [[nodiscard]] constexpr linalg::fixed_matrix<T, dim, dim> jacobian(const linalg::fixed_vector<T, dim>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<T>)
@@ -291,7 +303,14 @@ namespace snicholls::tracking {
         /// \brief `F(dt) x`. \param x The state. \param dt The step. \return The predicted state.
         [[nodiscard]] constexpr linalg::fixed_vector<T, dim> apply(const linalg::fixed_vector<T, dim>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<T>)
         {
-            return matrix(dt) * x;
+            return f(x, dt);
+        }
+        /// \brief `f(x, dt)` generic in the number, which `apply` calls with T: a state of duals gives the Jacobian.
+        /// \tparam U The state's number type. \param x The state. \param dt The step. \return The predicted state.
+        template <linalg::scalar U>
+        [[nodiscard]] constexpr linalg::fixed_vector<U, dim> f(const linalg::fixed_vector<U, dim>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<U>)
+        {
+            return linalg::element_cast<U>(matrix(dt)) * x;
         }
         /// \brief `F(dt)`. \param x The state (unused). \param dt The step. \return `F(dt)`.
         [[nodiscard]] constexpr linalg::fixed_matrix<T, dim, dim> jacobian(const linalg::fixed_vector<T, dim>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<T>)
@@ -348,7 +367,14 @@ namespace snicholls::tracking {
         /// \brief `F(dt)`, Singer's. \param dt The step. \return The transition matrix.
         [[nodiscard]] constexpr linalg::fixed_matrix<T, 3, 3> matrix(T dt) const noexcept(linalg::detail::nothrow_scalar<T>) { return singer<T>{q, k}.matrix(dt); }
         /// \brief `F(dt) x`. \param x The state. \param dt The step. \return The predicted state.
-        [[nodiscard]] constexpr linalg::fixed_vector<T, 3> apply(const linalg::fixed_vector<T, 3>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<T>) { return matrix(dt) * x; }
+        [[nodiscard]] constexpr linalg::fixed_vector<T, 3> apply(const linalg::fixed_vector<T, 3>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<T>) { return f(x, dt); }
+        /// \brief `f(x, dt)` generic in the number, which `apply` calls with T: a state of duals gives the Jacobian.
+        /// \tparam U The state's number type. \param x The state. \param dt The step. \return The predicted state.
+        template <linalg::scalar U>
+        [[nodiscard]] constexpr linalg::fixed_vector<U, 3> f(const linalg::fixed_vector<U, 3>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<U>)
+        {
+            return linalg::element_cast<U>(matrix(dt)) * x;
+        }
         /// \brief `F(dt)`. \param x The state (unused). \param dt The step. \return `F(dt)`.
         [[nodiscard]] constexpr linalg::fixed_matrix<T, 3, 3> jacobian(const linalg::fixed_vector<T, 3>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<T>)
         {
@@ -377,7 +403,14 @@ namespace snicholls::tracking {
             return {{T(1), t.sw, T(0), -t.cw, T(0), t.c, T(0), -t.s, T(0), t.cw, T(1), t.sw, T(0), t.s, T(0), t.c}};
         }
         /// \brief `F(dt) x`. \param x The state. \param dt The step. \return The predicted state.
-        [[nodiscard]] constexpr linalg::fixed_vector<T, 4> apply(const linalg::fixed_vector<T, 4>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<T>) { return matrix(dt) * x; }
+        [[nodiscard]] constexpr linalg::fixed_vector<T, 4> apply(const linalg::fixed_vector<T, 4>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<T>) { return f(x, dt); }
+        /// \brief `f(x, dt)` generic in the number, which `apply` calls with T: a state of duals gives the Jacobian.
+        /// \tparam U The state's number type. \param x The state. \param dt The step. \return The predicted state.
+        template <linalg::scalar U>
+        [[nodiscard]] constexpr linalg::fixed_vector<U, 4> f(const linalg::fixed_vector<U, 4>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<U>)
+        {
+            return linalg::element_cast<U>(matrix(dt)) * x;
+        }
         /// \brief `F(dt)`. \param x The state (unused). \param dt The step. \return `F(dt)`.
         [[nodiscard]] constexpr linalg::fixed_matrix<T, 4, 4> jacobian(const linalg::fixed_vector<T, 4>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<T>)
         {
@@ -404,6 +437,13 @@ namespace snicholls::tracking {
 
         /// \brief The state after `dt`. \param x `(x, ẋ, y, ẏ, ω)`. \param dt The step, seconds. \return The predicted state.
         [[nodiscard]] constexpr linalg::fixed_vector<T, 5> apply(const linalg::fixed_vector<T, 5>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<T>)
+        {
+            return f(x, dt);
+        }
+        /// \brief `f(x, dt)` generic in the number, which `apply` calls with T: a state of duals gives the Jacobian.
+        /// \tparam U The state's number type. \param x The state. \param dt The step. \return The predicted state.
+        template <linalg::scalar U>
+        [[nodiscard]] constexpr linalg::fixed_vector<U, 5> f(const linalg::fixed_vector<U, 5>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<U>)
         {
             const auto t = detail::transition::turn(x[4], dt);
             return {{x[0] + t.sw * x[1] - t.cw * x[3], x[1] * t.c - x[3] * t.s, t.cw * x[1] + x[2] + t.sw * x[3], x[1] * t.s + x[3] * t.c, x[4]}};
@@ -492,6 +532,20 @@ namespace snicholls::tracking {
             each([&](auto i, const auto& m) {
                 using Mi = std::remove_cvref_t<decltype(m)>;
                 linalg::set_block<offset[i], 0>(y, m.apply(linalg::block<offset[i], 0, Mi::dim, 1>(x), dt));
+            });
+            return y;
+        }
+        /// \brief `f(x, dt)` generic in the number, when every model has one: each model's `f` on its block.
+        /// \tparam U The state's number type. \param x The state. \param dt The step. \return The predicted state.
+        template <linalg::scalar U>
+        [[nodiscard]] constexpr linalg::fixed_vector<U, dim> f(const linalg::fixed_vector<U, dim>& x, T dt) const
+            requires requires(const M& m, const linalg::fixed_vector<U, M::dim>& xm, T t) { m.f(xm, t); } &&
+                     (requires(const Ms& m, const linalg::fixed_vector<U, Ms::dim>& xm, T t) { m.f(xm, t); } && ...)
+        {
+            linalg::fixed_vector<U, dim> y{};
+            each([&](auto i, const auto& m) {
+                using Mi = std::remove_cvref_t<decltype(m)>;
+                linalg::set_block<offset[i], 0>(y, m.f(linalg::block<offset[i], 0, Mi::dim, 1>(x), dt));
             });
             return y;
         }

@@ -39,6 +39,7 @@
 #include <snicholls/core/constexpr_for.hpp>
 #include <snicholls/core/constexpr_map.hpp>
 #include <snicholls/core/country.hpp>
+#include <snicholls/core/debounce.hpp>
 #include <snicholls/core/decimal.hpp>
 #include <snicholls/core/display.hpp>
 #include <snicholls/core/endian.hpp>
@@ -58,6 +59,7 @@
 #include <snicholls/core/uint256.hpp>
 #include <snicholls/core/uuid.hpp>
 #include <snicholls/core/version.hpp>
+#include <snicholls/core/waterfall.hpp>
 #include <snicholls/core/zip.hpp>
 #include <snicholls/core/chain/chains.hpp>
 #include <snicholls/core/combinatorics/assignment.hpp>
@@ -79,6 +81,7 @@
 #include <snicholls/core/concepts/kv_backup.hpp>
 #include <snicholls/core/concepts/kv_cas.hpp>
 #include <snicholls/core/concepts/kv_health.hpp>
+#include <snicholls/core/concepts/kv_history.hpp>
 #include <snicholls/core/concepts/loop_clock.hpp>
 #include <snicholls/core/concepts/message_sender.hpp>
 #include <snicholls/core/concepts/named.hpp>
@@ -118,16 +121,24 @@
 #include <snicholls/core/detail/forward_like.hpp>   // internals with no public header: here so the single include holds them
 #include <snicholls/core/detail/pp_for_each.hpp>
 #include <snicholls/core/finance/attribution.hpp>
+#include <snicholls/core/finance/bachelier.hpp>
+#include <snicholls/core/finance/black76.hpp>
+#include <snicholls/core/finance/bond.hpp>
 #include <snicholls/core/finance/business_day.hpp>
 #include <snicholls/core/finance/cash_flow.hpp>
 #include <snicholls/core/finance/cash_ladder.hpp>
+#include <snicholls/core/finance/compounding.hpp>
 #include <snicholls/core/finance/day_count.hpp>
 #include <snicholls/core/finance/money_ratio.hpp>
+#include <snicholls/core/finance/option_kind.hpp>
 #include <snicholls/core/finance/option_pricing.hpp>
 #include <snicholls/core/finance/ratio.hpp>
 #include <snicholls/core/finance/returns.hpp>
+#include <snicholls/core/finance/swap.hpp>
+#include <snicholls/core/finance/variance_swap.hpp>
 #include <snicholls/core/finance/year_fraction.hpp>
 #include <snicholls/core/fsm/diagram.hpp>
+#include <snicholls/core/fsm/guards.hpp>
 #include <snicholls/core/fsm/lifecycle.hpp>
 #include <snicholls/core/fsm/persist.hpp>
 #include <snicholls/core/fsm/securities.hpp>
@@ -147,6 +158,7 @@
 #include <snicholls/core/functional/rewrite.hpp>
 #include <snicholls/core/functional/rust.hpp>
 #include <snicholls/core/functional/rust_iter.hpp>
+#include <snicholls/core/functional/sets.hpp>
 #include <snicholls/core/functional/state.hpp>
 #include <snicholls/core/functional/tabulate.hpp>
 #include <snicholls/core/functional/typeclasses.hpp>
@@ -213,6 +225,9 @@
 #include <snicholls/core/interfaces/kv_backup.hpp>
 #include <snicholls/core/interfaces/kv_cas.hpp>
 #include <snicholls/core/interfaces/kv_health.hpp>
+#include <snicholls/core/interfaces/kv_history.hpp>
+#include <snicholls/core/interfaces/kv_history_conformance.hpp>
+#include <snicholls/core/interfaces/kv_history_reference.hpp>
 #include <snicholls/core/interfaces/loop_clock.hpp>
 #include <snicholls/core/interfaces/loop_clock_conformance.hpp>
 #include <snicholls/core/interfaces/loop_clock_reference.hpp>
@@ -271,12 +286,16 @@
 #include <snicholls/core/linalg/backend.hpp>
 #include <snicholls/core/linalg/batched.hpp>
 #include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/linalg/inner_product.hpp>
 #include <snicholls/core/linalg/krylov.hpp>
 #include <snicholls/core/linalg/randomized_svd.hpp>
 #include <snicholls/core/linalg/reference.hpp>
 #include <snicholls/core/linalg/types.hpp>
+#include <snicholls/core/math/autodiff.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
+#include <snicholls/core/math/dual.hpp>
 #include <snicholls/core/math/roots.hpp>
+#include <snicholls/core/math/scalar.hpp>
 #include <snicholls/core/math/special.hpp>
 #include <snicholls/core/meta/assignable.hpp>
 #include <snicholls/core/meta/attributes.hpp>
@@ -418,6 +437,15 @@
 #include <snicholls/core/stats/uniform_int.hpp>
 #include <snicholls/core/stochastic/martingale.hpp>
 #include <snicholls/core/stochastic/snell.hpp>
+#include <snicholls/core/strings/ascii.hpp>
+#include <snicholls/core/strings/case.hpp>
+#include <snicholls/core/strings/checked.hpp>
+#include <snicholls/core/strings/escape.hpp>
+#include <snicholls/core/strings/inplace.hpp>
+#include <snicholls/core/strings/pad.hpp>
+#include <snicholls/core/strings/text.hpp>
+#include <snicholls/core/strings/trim.hpp>
+#include <snicholls/core/strings/utf8.hpp>
 #include <snicholls/core/time/business_days.hpp>
 #include <snicholls/core/time/civil.hpp>
 #include <snicholls/core/time/names.hpp>
@@ -433,6 +461,7 @@
 #include <snicholls/core/tracking/discrete.hpp>
 #include <snicholls/core/tracking/fusion.hpp>
 #include <snicholls/core/tracking/gaussian.hpp>
+#include <snicholls/core/tracking/generated.hpp>
 #include <snicholls/core/tracking/kalman.hpp>
 #include <snicholls/core/tracking/measurement.hpp>
 #include <snicholls/core/tracking/mixture.hpp>

@@ -341,6 +341,52 @@ factor.
 
 ---
 
+## One formula for every number: `math::op`, duals and the symbolic tier
+
+**Problem.** A formula written for `double` has to be written again to get its derivatives, again for `float` on a
+device, and once more for a symbolic library; hand-written greeks and Jacobians drift from the price they describe.
+
+**Pieces.** A formula is a template that calls `math::op::exp`, `op::log`, ..., writes constants as `op::lit<V>(x)`
+and branches as `op::select` (`math/scalar.hpp`). For `double` it is the `math::` kernels to the bit; with
+`math::dual<T, N>` (`math/dual.hpp`) the same call returns exact derivatives, and `math::gradient`, `jacobian`,
+`linearise` and `hessian` seed and read them. A root found in `T` gets its derivatives from `math::solve_tangent`,
+never by differentiating the iterations. Closed forms (tier A: `black76`, `bachelier`, the flat `black_scholes`,
+`discount_factor`) also compile for a symbolic value through `scalar_traits`; anything over run-time data or a solver
+(tier B: bonds, swaps, implied volatilities) takes closed scalars only.
+
+\snippet math/scalar_demo.cpp formula
+
+\snippet math/autodiff_demo.cpp gradient
+
+\snippet math/dual_demo.cpp solve_tangent
+
+\snippet finance/black76_demo.cpp implied
+
+---
+
+## Jacobians from the model, metrics that differentiate
+
+**Problem.** A filter's Jacobian, an optimiser's gradient and a distance's derivative are typed in by hand next to
+the formula they describe, and drift from it.
+
+**Pieces.** A tracking model writes its formula once, generic in the number (`h(x)`, `f(x, dt)`);
+`tracking::generated<Model>` takes its Jacobian from that formula by dual numbers and drops into `predict` and
+`update`. Inner products are types by their metric tensor (`linalg/inner_product.hpp`: `euclidean`, `weighted`,
+`spd`, `minkowski_eta`, `metric_field`), and every `metric/` distance computes in its points' number type, so
+`math::gradient` of a distance is one pass; optimise the squared forms, which have no kink. The coordinate
+conversions have closed-form Jacobians and covariance transforms beside them, checked against the dual ones. An
+objective without a gradient goes to `optim::lbfgs_minimize` as it is.
+
+\snippet tracking/generated_demo.cpp generated
+
+\snippet linalg/inner_product_demo.cpp inner_product
+
+\snippet geometry/coordinates_demo.cpp jacobians
+
+\snippet optim/lbfgs_demo.cpp gradient_free
+
+---
+
 ## Functional programming, at compile time
 
 `functional/` (namespace `snicholls::fn`) brings the vocabulary of Haskell, OCaml and Rust to C++20, every piece
@@ -612,6 +658,83 @@ Orderings come from `index_permutations` / `for_each_permutation`, never a hand-
 `backoff_policy` with `backoff_delay` / `next_attempt`: the caller owns the clock, the randomness and the sleep.
 
 \snippet backoff_demo.cpp schedule
+
+---
+
+## Preferences tried in order: a waterfall
+
+"Try the first preference; if it fails, the next; if all fail, do this": `wf::waterfall` (`waterfall.hpp`). Each
+`tier` has a guard (`.when`, fsm's `&&`, `||`, `!`, a reason for every refusal), caps (`.cap`, the tightest named in
+the outcome), a cost (`.cost`, for `order_by(cost, then_written_order)` and an exact `blended(cost)`), an action
+(`.take`) and its decorators (`.min_fill`, `.retry` with a `backoff_policy`, `.undo`); a tier can be a waterfall. The
+need spills down past partial fills and failures and is re-planned at each step; `until(...)` says when to stop and
+`otherwise(...)` what to do when the tiers run out. One definition gives `plan` (no action called, `constexpr` for a
+ladder fixed in code) and `run`. Never a hand-written loop of `if (tier_a_ok) ... else if (tier_b_ok) ...` with its
+own bookkeeping of what was taken.
+
+\snippet waterfall_demo.cpp ladder
+
+**Reading an outcome.** `status` first: `ok()` says whether the policy accepted it (complete, an accepted partial, or
+a fallback). Then the steps, in the order tried, one line each when printed (`acout{} << out`): `taken` and
+`partial` say what the tier gave of what it was asked and which cap bound (`binding_cap`; `cap_index` 0 when the
+need itself did); `refused` and `empty` give the guard's reason or the cap that was zero; `failed` holds the
+action's error and its attempts; `undo` says what `all_or_nothing` did; `not_reached` tiers were never asked.
+`from("name")` (a tier or a nested group), `excluded()` and the exact `blended(cost)` are the sums;
+`shortfall_reason()` is the one sentence a log wants.
+
+**A ladder from configuration.** The same tiers, type-erased as `any_tier`, in an order read at run time; a nested
+waterfall stays one entry:
+
+\snippet waterfall_demo.cpp configured
+
+The guards are fsm's algebra, also usable alone (`fsm/guards.hpp`):
+
+\snippet fsm/guards_demo.cpp algebra
+
+---
+
+## Debouncing and throttling
+
+`debouncer<Duration>` and `throttler<Duration>` (`debounce.hpp`) are lodash's `debounce` and `throttle` with the
+timers taken out: `call(now)` for an event, `should_fire(now)` when polled, `deadline()` for how long to sleep. The
+same contract as backoff: the caller owns the clock and the sleep.
+
+\snippet debounce_demo.cpp throttle
+
+---
+
+## Text: one writer, three outputs
+
+A transformation of text in `strings/` (`snake_case`, `pad_start`, `escape_html`, ...) is written once, as a writer of
+characters, and taken out as a `std::string` at run time, an `inplace_string<N>` with no allocation
+(`strings::into<N>`, `strings/inplace.hpp`), or a `fixed_string` of exactly the right length made by the compiler
+(`strings/text.hpp`). Comparisons ignoring case are
+`strings::iequals` / `icompare`, ASCII and locale-free. Coming from lodash, \ref lodash maps every function.
+
+\snippet strings/text_demo.cpp text
+
+---
+
+## Escaping and encoding
+
+Text placed inside another language is escaped for the place it goes, and the place is a type
+(`strings/escape.hpp`). The formats that require UTF-8 check it first (`strings/utf8.hpp`) and refuse invalid text
+with its offset; nothing is passed through or replaced.
+
+| context | function | standard |
+|---|---|---|
+| HTML element text | `escape<html_text>` (`escape_html`), `unescape<html_text>` | HTML |
+| HTML attribute, quoted | `escape<html_attribute>`, `unescape<html_attribute>` | HTML |
+| XML character data | `escape<xml_text>` | XML 1.0, 2.2 and 2.4 |
+| XML attribute, quoted | `escape<xml_attribute>` | XML 1.0, 3.3.3 |
+| JSON string body | `escape<json_string>`, `unescape<json_string>` | RFC 8259, 7 |
+| URL component | `escape<url_component>`, `unescape<url_component>` | RFC 3986, 2.1 and 2.3 |
+| CSV field | `escape<csv_field>`, `unescape<csv_field>` | RFC 4180, 2 |
+| SQL identifier | `quote_identifier(id, open, close)` | SQL (`"a""b"`) |
+| SQL value | none: a bound parameter (`sql_param`); connections are UTF-8 (`utf8mb4`) | |
+| UTF-8 | `validate_utf8`, `decode_utf8`, `for_each_code_point`, `encode_utf8_to` | Unicode, Table 3-7 |
+
+\snippet strings/escape_demo.cpp escape
 
 ---
 

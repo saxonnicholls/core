@@ -40,9 +40,13 @@
 ///
 /// **Tests and demos.** `tests/metric/angular_test.cpp`, `demos/metric/angular_demo.cpp`.
 ///
-/// **Dependencies.** `<cstddef>`, `math/constexpr_math.hpp`, `metric/concepts.hpp`.
+/// **Dependencies.** `<cstddef>`, `math/constexpr_math.hpp`, `math/scalar.hpp`, `metric/concepts.hpp`.
 ///
-/// **Known issues.** None known.
+/// **Known issues.** `dot` is the Euclidean inner product, `linalg::inner(linalg::euclidean{}, a, b)` on any point
+/// type (the same arithmetic, so the same bits on `fixed_vector`s); other inner products are `linalg/inner_product.hpp`'s.
+/// Differentiable with points of `math::dual`, except: `norm` at zero, `angular` at `a ∥ b` (the root at 0),
+/// `angle` at 0 and π (`acos`' derivative is infinite), and every cosine where it is clamped to ±1 (zero derivative
+/// past the clamp). `cosine_distance` is smooth away from zero vectors: prefer it for optimisation.
 ///
 /// **Status.** Experimental, new in 0.20.0.
 
@@ -50,6 +54,7 @@
 #define snicholls_core_metric_angular_hpp
 
 #include <snicholls/core/math/constexpr_math.hpp>
+#include <snicholls/core/math/scalar.hpp>
 #include <snicholls/core/metric/concepts.hpp>
 
 #include <cstddef>
@@ -84,7 +89,7 @@ namespace snicholls::metric {
     template <point A>
     [[nodiscard]] constexpr distance_t<A> norm(const A& a) noexcept(noexcept(coordinate(a, 0)))
     {
-        return static_cast<distance_t<A>>(math::sqrt(squared_norm(a)));
+        return static_cast<distance_t<A>>(math::op::sqrt(squared_norm(a)));
     }
 
     /// \brief The cosine of the angle between two vectors, `a·b / (|a| |b|)`, clamped to `[-1, 1]`.
@@ -106,7 +111,7 @@ namespace snicholls::metric {
         }
         if (!(aa > T(0)) || !(bb > T(0)))
             return T(0);
-        const T c = ab / static_cast<T>(math::sqrt(aa * bb));
+        const T c = ab / static_cast<T>(math::op::sqrt(aa * bb));
         return c > T(1) ? T(1) : c < T(-1) ? T(-1) : c;
     }
 
@@ -141,7 +146,7 @@ namespace snicholls::metric {
         template <typename T>
         [[nodiscard]] constexpr T expand(T r) const noexcept
         {
-            return static_cast<T>(math::sqrt(r > T(0) ? r : T(0)));
+            return static_cast<T>(math::op::sqrt(r > T(0) ? r : T(0)));
         }
         /// \brief The reduced value of a distance. \tparam T The number type. \param d The distance. \return `d²`.
         template <typename T>
@@ -169,7 +174,7 @@ namespace snicholls::metric {
             requires compatible_points<A, B>
         [[nodiscard]] constexpr distance_t<A, B> operator()(const A& a, const B& b) const noexcept(noexcept(coordinate(a, 0)) && noexcept(coordinate(b, 0)))
         {
-            return static_cast<distance_t<A, B>>(math::acos(cosine_similarity(a, b)));
+            return static_cast<distance_t<A, B>>(math::op::acos(cosine_similarity(a, b)));
         }
     };
 

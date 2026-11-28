@@ -41,6 +41,13 @@
 ///
 /// \snippet metric/concepts_demo.cpp concepts
 ///
+/// **Differentiable distances.** A point's coordinates may be a number class such as `math::dual` (a
+/// `std::array<math::dual<double, N>, D>`, a `fixed_vector` of duals): `distance_t` is then that class, the metrics
+/// compute in it through `math::op`, and `math::gradient` of `m(x, y)` with respect to `x` is one pass. The results
+/// for `double` and `float` coordinates are unchanged to the bit. Where a metric has a kink its derivative is one-sided
+/// (each metric's header says where); for optimisation prefer the squared forms (`squared_euclidean`,
+/// `linalg::squared_distance`), which are smooth everywhere.
+///
 /// **Relationships.** `metric/minkowski.hpp`, `metric/angular.hpp`, `metric/binary.hpp`, `metric/geodesic.hpp`,
 /// `metric/statistical.hpp`, `metric/string.hpp` (the metrics), `metric/sets.hpp` (metrics between sets of points),
 /// `containers/kd_tree.hpp` and `containers/ann_forest.hpp` (structures that search with them), `linalg/fixed.hpp`.
@@ -57,7 +64,7 @@
 /// **Tests and demos.** `tests/metric/concepts_test.cpp`, `demos/metric/concepts_demo.cpp`.
 ///
 /// **Dependencies.** `<array>`, `<concepts>`, `<cstddef>`, `<span>`, `<type_traits>`, `<utility>`,
-/// `linalg/fixed.hpp`.
+/// `linalg/fixed.hpp`, `math/scalar.hpp`.
 ///
 /// **Known issues.** `std::vector<bool>` is not a point (its `operator[]` returns a proxy); pack bits into words and
 /// use `metric/binary.hpp`.
@@ -68,6 +75,7 @@
 #define snicholls_core_metric_concepts_hpp
 
 #include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/math/scalar.hpp>
 
 #include <array>
 #include <concepts>
@@ -79,11 +87,16 @@
 namespace snicholls::metric {
 
     namespace detail {
+        // A coordinate that is a number class of its own (math::dual): a closed scalar that is not arithmetic.
+        template <typename T>
+        concept class_scalar = std::is_class_v<T> && math::scalar<T>;
+
         template <typename P>
         concept sized_indexable = requires(const P& p, std::size_t i) {
             { p.size() } -> std::convertible_to<std::size_t>;
             p[i];
-        } && std::is_arithmetic_v<std::remove_cvref_t<decltype(std::declval<const P&>()[std::size_t{}])>>
+        } && (std::is_arithmetic_v<std::remove_cvref_t<decltype(std::declval<const P&>()[std::size_t{}])>>
+              || class_scalar<std::remove_cvref_t<decltype(std::declval<const P&>()[std::size_t{}])>>)
           // a bool read by value is a packed-bit proxy (libstdc++'s const std::vector<bool>::operator[]): not a point
           && (!std::is_same_v<std::remove_cvref_t<decltype(std::declval<const P&>()[std::size_t{}])>, bool>
               || std::is_reference_v<decltype(std::declval<const P&>()[std::size_t{}])>);
@@ -186,14 +199,38 @@ namespace snicholls::metric {
     template <point P>
     inline constexpr std::size_t extent_v = point_traits<std::remove_cvref_t<P>>::extent;
 
-    /// \brief The type distances between `P` and `Q` are computed in: their common floating type, or `double` when
-    /// either has integer coordinates.
+    /// \cond SNICHOLLS_DETAIL
+    namespace detail {
+        template <typename A, typename B>
+        struct distance_type {
+            using type = double;
+        };
+        template <typename A, typename B>
+            requires(std::is_floating_point_v<A> && std::is_floating_point_v<B>)
+        struct distance_type<A, B> {
+            using type = std::common_type_t<A, B>;
+        };
+        template <typename A, typename B>
+            requires class_scalar<A>
+        struct distance_type<A, B> {
+            using type = A;
+        };
+        template <typename A, typename B>
+            requires(!class_scalar<A> && class_scalar<B>)
+        struct distance_type<A, B> {
+            using type = B;
+        };
+    } // namespace detail
+    /// \endcond
+
+    /// \brief The type distances between `P` and `Q` are computed in: their common floating type, `double` when
+    /// either has integer coordinates, or the number class of either's coordinates (`math::dual`, so that a distance
+    /// differentiates).
     /// \ingroup core
     /// \tparam P A `point`.
     /// \tparam Q A `point`.
     template <point P, point Q = P>
-    using distance_t = std::conditional_t<std::is_floating_point_v<value_t<P>> && std::is_floating_point_v<value_t<Q>>,
-                                          std::common_type_t<value_t<P>, value_t<Q>>, double>;
+    using distance_t = typename detail::distance_type<value_t<P>, value_t<Q>>::type;
 
     /// \brief A point's dimension. \tparam P A `point`. \param p The point. \return Its dimension.
     /// \ingroup core
@@ -220,13 +257,15 @@ namespace snicholls::metric {
     template <typename P, typename Q>
     concept compatible_points = point<P> && point<Q> && (extent_v<P> == std::dynamic_extent || extent_v<Q> == std::dynamic_extent || extent_v<P> == extent_v<Q>);
 
-    /// \brief A distance between an `A` and a `B`: `m(a, b)` returns an arithmetic value.
+    /// \brief A distance between an `A` and a `B`: `m(a, b)` returns an arithmetic value, or a closed scalar (a dual).
     /// \ingroup core
     /// \tparam M The metric.
     /// \tparam A The first argument's type.
     /// \tparam B The second's.
     template <typename M, typename A, typename B = A>
-    concept distance_for = std::invocable<const M&, const A&, const B&> && std::is_arithmetic_v<std::remove_cvref_t<std::invoke_result_t<const M&, const A&, const B&>>>;
+    concept distance_for = std::invocable<const M&, const A&, const B&> &&
+                           (std::is_arithmetic_v<std::remove_cvref_t<std::invoke_result_t<const M&, const A&, const B&>>> ||
+                            detail::class_scalar<std::remove_cvref_t<std::invoke_result_t<const M&, const A&, const B&>>>);
 
     /// \brief A metric with a cheaper monotone form: `m.reduced(a, b)` (such as the squared Euclidean distance),
     /// `m.expand(r)` back to the distance and `m.contract(d)` from it.

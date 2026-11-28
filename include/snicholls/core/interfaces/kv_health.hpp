@@ -39,7 +39,7 @@
 ///
 /// **Known issues.** None known.
 ///
-/// **Status.** New in 0.22.0. Experimental.
+/// **Status.** New in 0.22.0. Stable since 0.29.0: two real implementations (an SQL store on SQLite and on PostgreSQL) pass the kit.
 
 #ifndef snicholls_core_interfaces_kv_health_hpp
 #define snicholls_core_interfaces_kv_health_hpp

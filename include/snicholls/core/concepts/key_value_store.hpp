@@ -54,7 +54,9 @@
 ///   that fails (an `insert` whose key is present, a storage failure) changes nothing, the sequence included.
 /// - **Sequence:** `sequence()` never decreases, never moves on a read or on a call that changed nothing, and
 ///   increases with every call that changed the store.
-/// - **Snapshot:** reads of a snapshot see the state at the moment it was taken, whatever is written later.
+/// - **Snapshot:** reads of a snapshot see the state at the moment it was taken, whatever is written later. A held
+///   snapshot can block schema changes on its table (PostgreSQL REPEATABLE READ holds off `DROP TABLE`): keep
+///   snapshots short.
 /// - **Exceptions:** no exception of the backend crosses the contract: failures are `kv_errc` values. The only
 ///   exceptions a call lets out are the caller's own visitor's, unchanged, and the store stays usable after one.
 /// - **Lifetime:** bytes passed to a visitor are valid only during the call; a visitor must not call back into the
@@ -63,7 +65,7 @@
 ///   forces an allocation: reads and scans hand out views to a visitor.
 ///
 /// **Errors.** `kv_errc`: `unavailable`, `io`, `corrupt`, `read_only`, `conflict`, `limit`, `invalid_argument`,
-/// `out_of_memory`, `backend`. Nothing here throws, except `kv_write_batch`, which may throw `std::bad_alloc`
+/// `out_of_memory`, `backend`, and `not_retained` (only from `kv_history`'s point-in-time reads). Nothing here throws, except `kv_write_batch`, which may throw `std::bad_alloc`
 /// while it is being built.
 ///
 /// **Examples.** \snippet concepts/key_value_store_demo.cpp scan
@@ -82,7 +84,7 @@
 /// consumers before it moved into core; the name's meaning never changes, and a new definition gets a new name.
 /// Thread safety is a property of each implementation: the reference is not synchronised.
 ///
-/// **Status.** New in 0.22.0; `kv_encoded_key` in 0.27.0. Experimental until two real implementations pass the kit.
+/// **Status.** New in 0.22.0; `kv_encoded_key` in 0.27.0. Stable since 0.29.0: two real implementations (an SQL store on SQLite and on PostgreSQL) pass the kit.
 
 #ifndef snicholls_core_concepts_key_value_store_hpp
 #define snicholls_core_concepts_key_value_store_hpp
@@ -123,7 +125,8 @@ namespace snicholls {
         limit,             ///< a key, value or batch the backend cannot represent (size, encoding)
         invalid_argument,  ///< an argument the operation rejects (a checkpoint destination that exists)
         out_of_memory,     ///< the backend could not allocate
-        backend            ///< any other failure the backend reported, translated (a third-party exception)
+        backend,           ///< any other failure the backend reported, translated (a third-party exception)
+        not_retained       ///< the version or sequence asked for is older than the backend retains (`kv_history`)
     };
 
     /// \brief A key that encodes itself (crtp's `encoded_key`, 0.27.0): not a byte sequence, but `k.key_bytes()` is a

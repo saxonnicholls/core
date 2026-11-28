@@ -36,7 +36,7 @@
 ///
 /// **Known issues.** The kit writes and erases the keys `kit/cas/*`.
 ///
-/// **Status.** New in 0.27.0. Experimental.
+/// **Status.** New in 0.27.0. Stable since 0.29.0: two real implementations (an SQL store on SQLite and on PostgreSQL) pass the kit.
 
 #ifndef snicholls_core_interfaces_kv_cas_hpp
 #define snicholls_core_interfaces_kv_cas_hpp
@@ -45,7 +45,9 @@
 #include <snicholls/core/interfaces/key_value_store.hpp>
 
 #include <array>
+#include <concepts>
 #include <cstddef>
+#include <cstdint>
 #include <optional>
 #include <string_view>
 #include <type_traits>
@@ -113,6 +115,26 @@ namespace snicholls {
     template <typename S>
     kv_cas_adapter(S) -> kv_cas_adapter<S>;
 
+    namespace detail {
+        // Absent to absent: the swap holds and changes nothing, so a store that keeps a sequence must not move it.
+        template <typename S>
+        [[nodiscard]] bool kv_cas_absent_to_absent_keeps_sequence(S& store, kv_bytes key)
+        {
+            const auto held = store.compare_and_swap(key, std::nullopt, std::nullopt);
+            return held && *held;
+        }
+
+        template <typename S>
+            requires requires(S& s) { { s.sequence() } -> std::same_as<result<std::uint64_t, kv_errc>>; }
+        [[nodiscard]] bool kv_cas_absent_to_absent_keeps_sequence(S& store, kv_bytes key)
+        {
+            const auto before = store.sequence();
+            const auto held = store.compare_and_swap(key, std::nullopt, std::nullopt);
+            const auto after = store.sequence();
+            return held && *held && before && after && *before == *after;
+        }
+    } // namespace detail
+
     /// \brief The `kv_cas` kit: drives `store` (also `kv_readable`, to read back) through the contract.
     /// \ingroup core
     /// \param store The store; the keys `kit/cas/*` are written and erased.
@@ -131,6 +153,8 @@ namespace snicholls {
         static_cast<void>(store.compare_and_swap(key, value() ? std::optional<kv_bytes>(bytes(*value())) : std::nullopt, std::nullopt));
         if (value())
             return "check_kv_cas: the kit's key could not be cleared";
+        if (!detail::kv_cas_absent_to_absent_keeps_sequence(store, key))
+            return "kv_cas: absent to absent holds and changes nothing, so the sequence does not move";
         const auto created = store.compare_and_swap(key, std::nullopt, bytes("owner-a"));
         if (!created || !*created || value() != "owner-a")
             return "kv_cas: expected-absent on an absent key swaps";

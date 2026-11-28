@@ -617,6 +617,7 @@ namespace snicholls {
             const statement& s = **found;
             if (params.size() != s.params)
                 return sql_fail(sql_errc::misuse, "the wrong number of parameters");
+            SNICHOLLS_TRY_VOID(sql_check_text(params));   // text is UTF-8, refused before it is stored
             switch (s.kind) {
             case verb::begin: SNICHOLLS_TRY_VOID(begin()); return ok(std::size_t{0});
             case verb::commit: SNICHOLLS_TRY_VOID(commit()); return ok(std::size_t{0});

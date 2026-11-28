@@ -21,7 +21,16 @@ using namespace snicholls;
 
 namespace {
 
-enum class defect { rollback_keeps, batch_not_atomic, never_lost };
+enum class defect { rollback_keeps, batch_not_atomic, never_lost, utf8mb3 };
+
+// MySQL's `utf8` (utf8mb3): a four-byte character is refused ("Incorrect string value")
+bool has_four_byte_text(std::span<const sql_param> p)
+{
+    for (const sql_param& x : p)
+        if (kind_of(x) == sql_kind::text && std::get<4>(x).find('\xF0') != std::string_view::npos)
+            return true;
+    return false;
+}
 
 template <defect D>
 struct broken_connection {
@@ -29,7 +38,12 @@ struct broken_connection {
     bool open = true;
     const sqlite_dialect& dialect() const noexcept { return inner.dialect(); }
     sql_result<void> prepare(std::string_view s) { return inner.prepare(s); }
-    sql_result<std::size_t> execute(std::string_view s, std::span<const sql_param> p) { return inner.execute(s, p); }
+    sql_result<std::size_t> execute(std::string_view s, std::span<const sql_param> p)
+    {
+        if (D == defect::utf8mb3 && has_four_byte_text(p))
+            return sql_fail(sql_errc::out_of_range, "incorrect string value");
+        return inner.execute(s, p);
+    }
     sql_result<std::size_t> query(std::string_view s, std::span<const sql_param> p, sql_row_visitor v) { return inner.query(s, p, v); }
     sql_result<std::size_t> execute_batch(std::string_view s, std::size_t w, std::size_t rows, sql_row_filler fill)
     {
@@ -73,6 +87,10 @@ TEST(SqlConnectionConformance, BrokenConnectionsAreCaught)
     const auto c = run_sql_connection_conformance<broken_probe<defect::never_lost>>();
     EXPECT_TRUE(c.failed("a lost connection is connection_lost")) << test::describe(c);
     EXPECT_EQ(c.failures.size(), 2u) << test::describe(c);
+    const auto d = run_sql_connection_conformance<broken_probe<defect::utf8mb3>>();
+    EXPECT_TRUE(d.failed("text is UTF-8: four bytes round-trip, invalid text is refused")) << test::describe(d);
+    for (const auto& f : d.failures)   // only that check fails: the rest of the contract holds
+        EXPECT_EQ(f.check, "text is UTF-8: four bytes round-trip, invalid text is refused") << test::describe(d);
 }
 
 } // namespace

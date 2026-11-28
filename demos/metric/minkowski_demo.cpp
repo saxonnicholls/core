@@ -13,6 +13,7 @@
 #include <snicholls/core/metric/minkowski.hpp>
 
 #include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/math/autodiff.hpp>
 #include <snicholls/core/metric/concepts.hpp>
 
 #include <array>
@@ -86,6 +87,18 @@ int main()
     // squared: 0, 1, 2 on a line gives d(0, 2) = 4 > d(0, 1) + d(1, 2) = 2
     const std::array<double, 1> p0{0}, p1{1}, p2{2};
     check(sq(p0, p2) > sq(p0, p1) + sq(p1, p2), "its triangle inequality fails: 4 > 1 + 1", sq(p0, p2));
+
+    std::puts("Differentiable");
+    //! [gradient]
+    // the same metric over points of dual numbers: d euclidean(x, y) / dx in one pass, the unit vector from y to x
+    const la::fixed_vector<double, 2> x{{3, 4}};
+    const std::array<double, 2> origin{0, 0};
+    const auto grad = snicholls::math::gradient([&](const auto& p) { return mt::euclidean{}(p, origin); }, x);
+    // the squared form, smooth everywhere, for optimisation: 2 (x - y)
+    const auto grad2 = snicholls::math::gradient([&](const auto& p) { return mt::squared_euclidean{}(p, origin); }, x);
+    //! [gradient]
+    check(near(grad[0], 0.6) && near(grad[1], 0.8), "d euclidean / dx at (3, 4): (0.6, 0.8)", grad[0]);
+    check(grad2[0] == 6 && grad2[1] == 8, "d squared_euclidean / dx: 2 x", grad2[0]);
 
     std::printf("%s\n", failures == 0 ? "all results as documented" : "SOME RESULTS DIFFER");
     return failures == 0 ? 0 : 1;

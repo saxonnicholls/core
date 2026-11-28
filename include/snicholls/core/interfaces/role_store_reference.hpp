@@ -355,34 +355,46 @@ namespace snicholls {
             return ok(std::move(out));
         }
 
-        // One batch: the grant row (put, or erased when `value` is empty), the event, the next sequence number.
+        // One batch: the grant row (put, or erased when `value` is empty), the event, the next sequence number. The
+        // event row is inserted, never overwritten: two writers that read the same sequence (two processes on one
+        // store) cannot both commit it. The loser's batch fails with kv_errc::conflict and changes nothing, and it
+        // retries at the next free number: the re-read sequence, or one past the number that conflicted if the
+        // sequence row has not caught up yet.
         capability_result<void> append(const std::string& key, std::optional<std::string_view> value, const role_event& e)
         {
-            const auto next = kv_get(kv_, std::string_view{"s"});
-            if (next.is_err())
-                return err(backend_error(next.unwrap_err()));
-            std::uint64_t seq = 0;
-            if (*next) {
-                detail::role_rows::reader in{**next};
-                seq = in.u64();
-                if (!in.ok)
-                    return fail(capability_errc::internal, {}, "the stored sequence is malformed");
+            constexpr int attempts = 64;   // a bound, not a policy: each failure means another writer committed
+            std::uint64_t floor = 0;
+            for (int attempt = 0; attempt < attempts; ++attempt) {
+                const auto next = kv_get(kv_, std::string_view{"s"});
+                if (next.is_err())
+                    return err(backend_error(next.unwrap_err()));
+                std::uint64_t seq = 0;
+                if (*next) {
+                    detail::role_rows::reader in{**next};
+                    seq = in.u64();
+                    if (!in.ok)
+                        return fail(capability_errc::internal, {}, "the stored sequence is malformed");
+                }
+                seq = seq < floor ? floor : seq;
+                std::string event_key = detail::role_rows::tenant_prefix('e', e.grant.tenant.view());
+                detail::role_rows::u64(event_key, seq);
+                std::string next_seq;
+                detail::role_rows::u64(next_seq, seq + 1);
+                kv_write_batch batch;
+                if (value)
+                    batch.put(key, *value);
+                else
+                    batch.erase(key);
+                batch.insert(event_key, detail::role_rows::event(e));
+                batch.put(std::string_view{"s"}, next_seq);
+                const auto applied = kv_.apply(batch);
+                if (applied.is_ok())
+                    return ok();
+                if (applied.unwrap_err() != kv_errc::conflict)
+                    return err(backend_error(applied.unwrap_err()));
+                floor = seq + 1;   // another writer took this number
             }
-            std::string event_key = detail::role_rows::tenant_prefix('e', e.grant.tenant.view());
-            detail::role_rows::u64(event_key, seq);
-            std::string next_seq;
-            detail::role_rows::u64(next_seq, seq + 1);
-            kv_write_batch batch;
-            if (value)
-                batch.put(key, *value);
-            else
-                batch.erase(key);
-            batch.put(event_key, detail::role_rows::event(e));
-            batch.put(std::string_view{"s"}, next_seq);
-            const auto applied = kv_.apply(batch);
-            if (applied.is_err())
-                return err(backend_error(applied.unwrap_err()));
-            return ok();
+            return fail(capability_errc::conflict, {}, "the role history is contended: try again");
         }
 
         S kv_;

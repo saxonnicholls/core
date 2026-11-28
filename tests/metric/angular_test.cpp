@@ -14,6 +14,8 @@
 #include <snicholls/core/metric/angular.hpp>
 
 #include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/linalg/inner_product.hpp>
+#include <snicholls/core/math/autodiff.hpp>
 #include <snicholls/core/metric/concepts.hpp>
 #include <snicholls/core/metric/minkowski.hpp>
 #include <snicholls/core/stats/random.hpp>
@@ -356,6 +358,41 @@ TEST(MetricAngularNoexcept, AThrowingCoordinateReadPropagates)
     const a3d y{4, 5, 6};
     EXPECT_DOUBLE_EQ(mt::dot(x, y), ref_dot);
     EXPECT_DOUBLE_EQ(mt::angle{}(x, y), ref_angle);
+}
+
+} // namespace
+
+// ---- Differentiable: points of math::dual ----------------------------------------------------------------------------
+
+namespace {
+
+namespace dm = snicholls::math;
+
+TEST(MetricAngularGradient, CosineAndAngleAgreeWithCentralDifferences)
+{
+    const la::fixed_vector<double, 3> x{{1.0, 0.5, -0.25}};
+    const std::array<double, 3> y{{0.2, 1.0, 0.7}};
+    const auto check = [&](const auto& f) {
+        const auto g = dm::gradient(f, x), fd = dm::gradient_fd(f, x, 1e-6);
+        for (std::size_t i = 0; i < 3; ++i)
+            EXPECT_NEAR(g[i], fd[i], 1e-8) << i;
+    };
+    check([&](const auto& p) { return mt::cosine_distance{}(p, y); });
+    check([&](const auto& p) { return mt::angular{}(p, y); });
+    check([&](const auto& p) { return mt::angle{}(p, y); });
+    check([&](const auto& p) { return mt::norm(p); });
+    // d(a·y)/da = y
+    const auto gd = dm::gradient([&](const auto& p) { return mt::dot(p, y); }, x);
+    EXPECT_EQ(gd, (la::fixed_vector<double, 3>{{0.2, 1.0, 0.7}}));
+}
+
+TEST(MetricAngularDot, IsTheEuclideanInnerProduct)
+{
+    const la::fixed_vector<double, 4> a{{0.3, -2.0, 1.7, 9.5}}, b{{1.1, 0.4, -0.6, 2.2}};
+    EXPECT_EQ(mt::dot(a, b), la::inner(la::euclidean{}, a, b));
+    EXPECT_EQ(mt::dot(a, b), la::dot(a, b));
+    const std::array<double, 4> aa{{0.3, -2.0, 1.7, 9.5}}, bb{{1.1, 0.4, -0.6, 2.2}};
+    EXPECT_EQ(mt::dot(aa, bb), la::dot(a, b));
 }
 
 } // namespace

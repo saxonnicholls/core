@@ -11,6 +11,9 @@
 
 #include <snicholls/core/geometry/coordinates.hpp>
 
+#include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/math/autodiff.hpp>
+
 #include <cmath>
 #include <cstdio>
 #include <numbers>
@@ -82,6 +85,29 @@ int main()
     ok &= check(near(geo::rotation_2d(pi / 2) * la::make_vector(1.0, 0.0), la::make_vector(0.0, 1.0)), "rotation_2d is anticlockwise");
     const auto r = geo::sensor_rotation(0.3, -0.2, 1.1);
     ok &= check(near(r * la::transpose(r), la::fixed_matrix<double, 3, 3>::identity(), 1e-15) && std::abs(la::determinant(r) - 1) < 1e-15, "orthogonal, determinant 1");
+
+    // Jacobians and covariances
+    //! [jacobians]
+    // A radar measures range 1 km ± 5 m and bearing 30° ± 1 mrad: the Cartesian covariance, to first order
+    const double range = 1000, bearing = pi / 6;
+    const la::fixed_matrix<double, 2, 2> p_polar{{25, 0, 0, 1e-6}};
+    const auto p_cart = geo::polar_to_cart_covariance(range, bearing, p_polar);   // J P Jᵀ, J closed form
+    // the same Jacobian by one dual pass of the conversion itself
+    const auto j_dual = snicholls::math::jacobian([](const auto& v) { return geo::polar_to_cart(v[0], v[1]); }, la::make_vector(range, bearing));
+    //! [jacobians]
+    std::printf("  cartesian sigma: x %.3f m, y %.3f m, correlation %.3f\n", std::sqrt(p_cart(0, 0)), std::sqrt(p_cart(1, 1)),
+                p_cart(0, 1) / std::sqrt(p_cart(0, 0) * p_cart(1, 1)));
+    ok &= check(near(j_dual, geo::polar_to_cart_jacobian(range, bearing), 1e-12), "polar_to_cart_jacobian is the dual Jacobian");
+    ok &= check(std::abs(la::trace(p_cart) - (25 + 1e-6 * range * range)) < 1e-9, "trace = sigma_r^2 + r^2 sigma_b^2");
+    const auto j_back = geo::cart_to_polar_jacobian(3.0, 4.0);
+    ok &= check(near(j_back * geo::polar_to_cart_jacobian(5.0, std::atan2(4.0, 3.0)), la::fixed_matrix<double, 2, 2>::identity(), 1e-15), "cart_to_polar_jacobian inverts it");
+    ok &= check(near(geo::cart_to_polar_covariance(3.0, 4.0, geo::polar_to_cart_covariance(5.0, std::atan2(4.0, 3.0), p_polar)), p_polar, 1e-12), "and the covariance round trips");
+    const auto js = geo::sphere_to_cart_jacobian(2.0, 0.4, 0.3);
+    const auto c = geo::sphere_to_cart(2.0, 0.4, 0.3);
+    ok &= check(near(geo::cart_to_sphere_jacobian(c[0], c[1], c[2]) * js, la::fixed_matrix<double, 3, 3>::identity(), 1e-14), "the spherical pair inverts");
+    const la::fixed_matrix<double, 3, 3> p3{{1, 0, 0, 0, 1e-4, 0, 0, 0, 1e-4}};
+    ok &= check(near(geo::cart_to_sphere_covariance(c[0], c[1], c[2], geo::sphere_to_cart_covariance(2.0, 0.4, 0.3, p3)), p3, 1e-12), "the spherical covariance round trips");
+    ok &= check(geo::cart_to_polar_jacobian(0.0, 0.0) == la::fixed_matrix<double, 2, 2>{} && geo::cart_to_sphere_jacobian(0.0, 0.0, 1.0)(1, 0) == 0, "zero at the origin and on the axis");
 
     std::printf(ok ? "geometry coordinates demo: ok\n" : "geometry coordinates demo: FAILED\n");
     return ok ? 0 : 1;

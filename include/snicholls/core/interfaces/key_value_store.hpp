@@ -60,7 +60,7 @@
 /// **Known issues.** A visitor that swallows an exception of the store and throws another is indistinguishable
 /// from a visitor's own exception, and propagates.
 ///
-/// **Status.** New in 0.22.0. Experimental until two real implementations pass the kit.
+/// **Status.** New in 0.22.0. Stable since 0.29.0: two real implementations (an SQL store on SQLite and on PostgreSQL) pass the kit.
 
 #ifndef snicholls_core_interfaces_key_value_store_hpp
 #define snicholls_core_interfaces_key_value_store_hpp

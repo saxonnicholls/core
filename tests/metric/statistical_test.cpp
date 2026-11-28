@@ -14,6 +14,8 @@
 #include <snicholls/core/metric/statistical.hpp>
 
 #include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/linalg/inner_product.hpp>
+#include <snicholls/core/math/autodiff.hpp>
 #include <snicholls/core/metric/concepts.hpp>
 #include <snicholls/core/metric/minkowski.hpp>
 #include <snicholls/core/stats/random.hpp>
@@ -267,6 +269,40 @@ TEST(MetricGaussian, KlDivergenceIsAsymmetricAndTheHellingerMeasuresAreSymmetric
     EXPECT_GT(std::abs(me::kl_divergence{}(narrow, wide) - me::kl_divergence{}(wide, narrow)), 0.4);
     EXPECT_NEAR(me::hellinger{}(narrow, wide), me::hellinger{}(wide, narrow), 1e-15);
     EXPECT_NEAR(me::squared_hellinger{}(narrow, wide), me::squared_hellinger{}(wide, narrow), 1e-15);
+}
+
+} // namespace
+
+// ---- Differentiable: points of math::dual, on linalg::spd ------------------------------------------------------------
+
+namespace {
+
+namespace dm = snicholls::math;
+
+TEST(MetricStatisticalGradient, MahalanobisGradientIsTheWhitenedDirection)
+{
+    const m3 s{{4.0, 1.0, 0.5, 1.0, 3.0, -0.2, 0.5, -0.2, 2.0}};
+    const auto m = *me::make_mahalanobis(s);
+    const v3 x{{1.0, -2.0, 0.5}}, y{{0.25, 0.5, -1.0}};
+    const auto g = dm::gradient([&](const auto& p) { return m(p, y); }, x);
+    const v3 sinv_d = la::cholesky_solve(m.factor, x - y);
+    const double d = m(x, y);
+    for (std::size_t i = 0; i < 3; ++i)
+        EXPECT_NEAR(g[i], sinv_d[i] / d, 1e-14);
+    // the squared form: 2 S⁻¹ (x - y)
+    const auto gr = dm::gradient([&](const auto& p) { return m.reduced(p, y); }, x);
+    for (std::size_t i = 0; i < 3; ++i)
+        EXPECT_NEAR(gr[i], 2.0 * sinv_d[i], 1e-14);
+}
+
+TEST(MetricStatisticalMahalanobis, IsTheNormOfTheSpdInnerProduct)
+{
+    const m3 s{{4.0, 1.0, 0.5, 1.0, 3.0, -0.2, 0.5, -0.2, 2.0}};
+    const auto m = *me::make_mahalanobis(s);
+    const v3 x{{1.0, -2.0, 0.5}}, y{{0.25, 0.5, -1.0}};
+    EXPECT_EQ(m(x, y), la::distance(m.metric_tensor(), x, y));
+    EXPECT_EQ(m.reduced(x, y), tr::whitened_squared_norm(v3(x - y), m.factor));
+    static_assert(std::is_same_v<decltype(m(x, y)), double>);
 }
 
 } // namespace

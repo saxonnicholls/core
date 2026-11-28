@@ -133,6 +133,10 @@ int main()
     static_assert(cl.is_ok() && (*cl)(2, 0) == -8 && (*cl)(2, 2) == 3);
     ok &= check((*cl)(1, 1) == 1, "cholesky in a constant expression");
 
+    // element_cast: the elements converted (here to float; a constant double matrix into duals the same way)
+    const auto as_float = la::element_cast<float>(m2{{1, 2, 3, 4}});
+    ok &= check(as_float(1, 0) == 3.0F && la::element_cast<double>(as_float) == m2{{1, 2, 3, 4}}, "element_cast to float and back");
+
     std::printf(ok ? "linalg fixed demo: ok\n" : "linalg fixed demo: FAILED\n");
     return ok ? 0 : 1;
 }

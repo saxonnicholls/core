@@ -54,7 +54,16 @@
 /// **Tests and demos.** `tests/concepts/sql_dialect_test.cpp` (golden SQL for both dialects),
 /// `demos/concepts/sql_dialect_demo.cpp`.
 ///
-/// **Dependencies.** `<concepts>`, `<cstddef>`, `<optional>`, `<string>`, `<string_view>`, `<vector>`, `sql_value.hpp`.
+/// **Dependencies.** `<concepts>`, `<cstddef>`, `<optional>`, `<string>`, `<string_view>`, `<vector>`, `sql_value.hpp`,
+/// `strings/escape.hpp` (`quote_identifier`).
+///
+/// **No string literals, by design.** A dialect has no function that escapes a value into SQL text, and core has none
+/// anywhere (`strings/escape.hpp` stops at identifiers): every value is a bound parameter (`append_placeholder`,
+/// `sql_param`), which the engine never parses as SQL. An escaped literal is only as safe as the escaper's idea of the
+/// connection's character set. With a multibyte client set such as GBK, Big5 or SJIS, the byte 0x5C (`\`) can be the
+/// second byte of a character: an escaper that adds a backslash before a quote produces a character and a bare quote,
+/// which is how `mysql_real_escape_string` was defeated (and `addslashes` before it). Parameters have no such failure;
+/// connections are UTF-8 besides (`concepts/sql_connection.hpp`).
 ///
 /// **Known issues.** Identifiers are always quoted, so they are case-sensitive: `"Price"` and `"price"` are two
 /// columns.
@@ -65,6 +74,7 @@
 #define snicholls_core_concepts_sql_dialect_hpp
 
 #include <snicholls/core/sql_value.hpp>
+#include <snicholls/core/strings/escape.hpp>
 
 #include <concepts>
 #include <cstddef>
@@ -363,7 +373,8 @@ namespace snicholls {
         return ok(std::move(out));
     }
 
-    /// \brief The standard quoting both engines share: `"` around `id`, each `"` inside doubled.
+    /// \brief The standard quoting both engines share: `"` around `id`, each `"` inside doubled
+    /// (`strings::quote_identifier`).
     /// \ingroup core
     /// \param out Where to append.
     /// \param id  The identifier.
@@ -372,13 +383,7 @@ namespace snicholls {
     {
         if (id.empty() || id.find('\0') != std::string_view::npos)
             return false;
-        out += '"';
-        for (const char c : id) {
-            if (c == '"')
-                out += '"';
-            out += c;
-        }
-        out += '"';
+        strings::quote_identifier.write([&out](char c) { out += c; }, id);   // '"' around, '"' inside doubled
         return true;
     }
 

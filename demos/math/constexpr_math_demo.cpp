@@ -69,6 +69,14 @@ int main()
     std::printf("  chi-square gates: 99%% in 2-D %.6f, 99.9%% in 3-D %.6f; back through the CDF %.12f\n", gate_2d, gate_3d, math::chi_square_cdf(gate_3d, 3));
     ok &= math::near(gate_3d, 16.26623619623813, 1e-11) && math::near(math::chi_square_cdf(gate_3d, 3), 0.999, 1e-13);
 
+    //! [in_range]
+    // lodash's inRange: the half-open band, its bounds in either order.
+    static_assert(math::in_range(1.0849, 1.0840, 1.0850) && math::in_range(1.0849, 1.0850, 1.0840));
+    static_assert(!math::in_range(1.0850, 1.0840, 1.0850));   // the upper bound is excluded
+    //! [in_range]
+    ok &= math::in_range(3, 10) && !math::in_range(10, 10);
+    std::printf("  in_range: 3 is in [0, 10), 10 is not\n");
+
     std::printf(ok ? "constexpr_math demo: ok\n" : "constexpr_math demo: FAILED\n");
     return ok ? 0 : 1;
 }

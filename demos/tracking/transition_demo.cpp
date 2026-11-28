@@ -13,6 +13,7 @@
 #include <snicholls/core/tracking/transition.hpp>
 
 #include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/math/autodiff.hpp>
 
 #include <cmath>
 #include <cstddef>
@@ -121,6 +122,15 @@ int main()
     const auto ym = mixed.apply(xm, 20);
     const auto jm = mixed.jacobian(xm, 20);
     ok &= check(ym[5] == 7 && std::abs(ym[2] - 2 * r) < 1e-12 && jm(5, 5) == 1 && jm(0, 4) == jt(0, 4) && mixed.covariance(20)(5, 5) == 20, "a combination applies each block's model");
+
+    // f: every model's formula, generic in the number; apply is f in double, and f in dual gives the Jacobian
+    ok &= check(turning.f(banking, 20) == turning.apply(banking, 20) && sing.f(la::fixed_vector<double, 3>{{1, 2, 3}}, 0.5) == sing.apply({{1, 2, 3}}, 0.5) &&
+                    sing_approx.f(la::fixed_vector<double, 3>{{1, 2, 3}}, 0.5) == sing_approx.apply({{1, 2, 3}}, 0.5) &&
+                    known.f(la::fixed_vector<double, 4>{{1, 2, 3, 4}}, 1.0) == known.apply({{1, 2, 3, 4}}, 1.0),
+                "f(x, dt) is apply(x, dt), to the bit");
+    const auto jauto = snicholls::math::jacobian([&](const auto& s) { return turning.f(s, 20.0); }, banking);
+    ok &= check(la::norm(jauto - jt) < 1e-12 && mixed.f(la::fixed_vector<double, 6>{{1, 2, 3, 4, 0.1, 6}}, 1.0) == mixed.apply({{1, 2, 3, 4, 0.1, 6}}, 1.0),
+                "math::jacobian of f is the hand-written Jacobian; combined has f");
 
     std::printf(ok ? "transition demo: ok\n" : "transition demo: FAILED\n");
     return ok ? 0 : 1;

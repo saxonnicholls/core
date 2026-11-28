@@ -36,6 +36,7 @@ sockets or codecs; those are the business of the libraries above it.
 
 For how the pieces fit together, start with [the patterns page](docs/PATTERNS.md): each pattern's problem, its
 types and compiled examples. For whole programs, see [`showcase/`](showcase/).
+Coming from lodash? [lodash to snicholls-core](docs/LODASH.md) maps each of its functions to core's name and header.
 
 ### Foundations
 
@@ -92,6 +93,9 @@ types and compiled examples. For whole programs, see [`showcase/`](showcase/).
 
 - **Maths:** `constexpr` elementary and special functions (gamma, erf, Lambert W, Bessel, the normal quantile) in any
   floating-point type, root finding (Brent, safeguarded Newton), and complex numbers usable at compile time.
+- **Formulae and derivatives:** formulae written once over `math::op` run in `double`, `float`, forward-mode duals
+  (exact gradients, Jacobians and Hessians at compile time) and symbolic values; Black-76, Bachelier, bonds, swap
+  legs and variance swaps priced from the caller's curves, with every greek checked against QuantLib.
 - **Linear algebra:** an interface resolved at compile time (BLAS operations, LU, Cholesky, LDLT, QR, least squares,
   the symmetric eigenproblem, SVD, batched solves with a status per system) over `md_span` views, a
   standard-library reference backend, and a conformance suite for backends in other libraries. On top of it:
@@ -181,7 +185,7 @@ As a git submodule, pinned to a release tag:
 
 ```cmake
 add_subdirectory(third_party/core EXCLUDE_FROM_ALL)
-snicholls_core_require(0.28.0)
+snicholls_core_require(0.29.0)
 target_link_libraries(my_target PRIVATE snicholls::core)
 
 # last line of the top-level CMakeLists.txt
@@ -191,7 +195,7 @@ snicholls_core_assert_single_version()
 Installed, with `cmake --install`:
 
 ```cmake
-find_package(snicholls_core 0.28 REQUIRED)
+find_package(snicholls_core 0.29 REQUIRED)
 target_link_libraries(my_target PRIVATE snicholls::core)
 ```
 
@@ -200,8 +204,8 @@ In code:
 ```cpp
 #include <snicholls/core/version.hpp>
 
-SNICHOLLS_CORE_REQUIRE_VERSION(0, 28, 0);   // fails to compile against an older core
-static_assert(snicholls::core::version() >= SNICHOLLS_CORE_VERSION_CHECK(0, 28, 0));
+SNICHOLLS_CORE_REQUIRE_VERSION(0, 29, 0);   // fails to compile against an older core
+static_assert(snicholls::core::version() >= SNICHOLLS_CORE_VERSION_CHECK(0, 29, 0));
 ```
 
 ### Two copies in one build

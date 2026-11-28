@@ -42,7 +42,7 @@
 ///
 /// **Tests and demos.** `tests/finance/attribution_test.cpp`, `demos/finance/attribution_demo.cpp`.
 ///
-/// **Dependencies.** `<array>`, `<cmath>`, `<concepts>`, `<cstddef>`.
+/// **Dependencies.** `<array>`, `<cmath>`, `<concepts>`, `<cstddef>`, `math/scalar.hpp` (for `greeks`, generic over `math::scalar`).
 ///
 /// **Known issues.** The greeks are in the units of the moves: a vega per unit of volatility with the
 /// move in units of volatility, a theta per year with the move in years. Third-order terms (speed,
@@ -52,6 +52,8 @@
 
 #ifndef snicholls_core_finance_attribution_hpp
 #define snicholls_core_finance_attribution_hpp
+
+#include <snicholls/core/math/scalar.hpp>
 
 #include <array>
 #include <cmath>
@@ -117,8 +119,8 @@ namespace snicholls::finance {
 
     /// \brief The greeks of a position in one underlying, in the units of the moves.
     /// \ingroup core
-    /// \tparam T The number type.
-    template <std::floating_point T = double>
+    /// \tparam T The number type: any `math::scalar`, so a dual carries the greeks' own sensitivities.
+    template <math::scalar T = double>
     struct greeks {
         T delta{};   ///< dV/dS.
         T gamma{};   ///< d2V/dS2.

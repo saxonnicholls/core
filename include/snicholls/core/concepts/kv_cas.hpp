@@ -41,7 +41,7 @@
 ///
 /// **Known issues.** None.
 ///
-/// **Status.** New in 0.27.0. Experimental.
+/// **Status.** New in 0.27.0. Stable since 0.29.0: two real implementations (an SQL store on SQLite and on PostgreSQL) pass the kit.
 
 #ifndef snicholls_core_concepts_kv_cas_hpp
 #define snicholls_core_concepts_kv_cas_hpp

@@ -310,6 +310,8 @@ namespace snicholls {
                 const bool present = it != data_->end();
                 if (present != expected.has_value() || (present && !kv_equal(kv_bytes(it->second), *expected)))
                     return ok(false);
+                if (!present && !desired)
+                    return ok(true);   // absent to absent: it holds, and nothing changed, so the sequence stays
                 auto& m = writable();
                 if (!desired) {
                     if (present)

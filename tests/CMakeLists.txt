@@ -13,6 +13,7 @@ add_executable(snicholls_core_tests
     constexpr_for_test.cpp
     constexpr_map_test.cpp
     country_test.cpp
+    debounce_test.cpp
     decimal_test.cpp
     display_test.cpp
     endian_test.cpp
@@ -32,6 +33,7 @@ add_executable(snicholls_core_tests
     uint256_test.cpp
     uuid_test.cpp
     version_test.cpp
+    waterfall_test.cpp
     zip_test.cpp
     chain/chains_test.cpp
     combinatorics/assignment_test.cpp
@@ -53,6 +55,7 @@ add_executable(snicholls_core_tests
     concepts/kv_backup_test.cpp
     concepts/kv_cas_test.cpp
     concepts/kv_health_test.cpp
+    concepts/kv_history_test.cpp
     concepts/loop_clock_test.cpp
     concepts/message_sender_test.cpp
     concepts/named_test.cpp
@@ -104,16 +107,24 @@ add_executable(snicholls_core_tests
     detail/unicode_tables_test.cpp
     detail/wide_mul_test.cpp
     finance/attribution_test.cpp
+    finance/bachelier_test.cpp
+    finance/black76_test.cpp
+    finance/bond_test.cpp
     finance/business_day_test.cpp
     finance/cash_flow_test.cpp
     finance/cash_ladder_test.cpp
+    finance/compounding_test.cpp
     finance/day_count_test.cpp
     finance/money_ratio_test.cpp
+    finance/option_kind_test.cpp
     finance/option_pricing_test.cpp
     finance/ratio_test.cpp
     finance/returns_test.cpp
+    finance/swap_test.cpp
+    finance/variance_swap_test.cpp
     finance/year_fraction_test.cpp
     fsm/diagram_test.cpp
+    fsm/guards_test.cpp
     fsm/lifecycle_test.cpp
     fsm/persist_test.cpp
     fsm/securities_test.cpp
@@ -145,6 +156,7 @@ add_executable(snicholls_core_tests
     functional/rewrite_test.cpp
     functional/rust_test.cpp
     functional/rust_iter_test.cpp
+    functional/sets_test.cpp
     functional/state_test.cpp
     functional/state_laws_test.cpp
     functional/tabulate_test.cpp
@@ -215,6 +227,9 @@ add_executable(snicholls_core_tests
     interfaces/kv_backup_test.cpp
     interfaces/kv_cas_test.cpp
     interfaces/kv_health_test.cpp
+    interfaces/kv_history_conformance_test.cpp
+    interfaces/kv_history_reference_test.cpp
+    interfaces/kv_history_test.cpp
     interfaces/loop_clock_conformance_test.cpp
     interfaces/loop_clock_reference_test.cpp
     interfaces/loop_clock_test.cpp
@@ -273,12 +288,16 @@ add_executable(snicholls_core_tests
     linalg/backend_test.cpp
     linalg/batched_test.cpp
     linalg/fixed_test.cpp
+    linalg/inner_product_test.cpp
     linalg/krylov_test.cpp
     linalg/randomized_svd_test.cpp
     linalg/reference_test.cpp
     linalg/types_test.cpp
+    math/autodiff_test.cpp
     math/constexpr_math_test.cpp
+    math/dual_test.cpp
     math/roots_test.cpp
+    math/scalar_test.cpp
     math/special_test.cpp
     meta/assignable_test.cpp
     meta/attributes_test.cpp
@@ -421,6 +440,15 @@ add_executable(snicholls_core_tests
     stats/uniform_int_test.cpp
     stochastic/martingale_test.cpp
     stochastic/snell_test.cpp
+    strings/ascii_test.cpp
+    strings/case_test.cpp
+    strings/checked_test.cpp
+    strings/escape_test.cpp
+    strings/inplace_test.cpp
+    strings/pad_test.cpp
+    strings/text_test.cpp
+    strings/trim_test.cpp
+    strings/utf8_test.cpp
     time/business_days_test.cpp
     time/civil_test.cpp
     time/names_test.cpp
@@ -436,6 +464,7 @@ add_executable(snicholls_core_tests
     tracking/discrete_test.cpp
     tracking/fusion_test.cpp
     tracking/gaussian_test.cpp
+    tracking/generated_test.cpp
     tracking/kalman_test.cpp
     tracking/measurement_test.cpp
     tracking/mixture_test.cpp
@@ -559,6 +588,11 @@ set_tests_properties(generated.time_fixtures_up_to_date PROPERTIES LABELS bounda
 add_test(NAME generated.finance_fixtures_up_to_date
     COMMAND Python3::Interpreter ${PROJECT_SOURCE_DIR}/scripts/generate_finance_fixtures.py --check)
 set_tests_properties(generated.finance_fixtures_up_to_date PROPERTIES LABELS boundary)
+# The pricing oracle fixtures (tests/fixtures/finance/black76.txt, bachelier.txt, bond.txt, swap.txt,
+# variance_swap.txt) must be what scripts/generate_pricing_fixtures.py computes with QuantLib; skipped without QuantLib 1.44.
+add_test(NAME generated.pricing_fixtures_up_to_date
+    COMMAND Python3::Interpreter ${PROJECT_SOURCE_DIR}/scripts/generate_pricing_fixtures.py --check)
+set_tests_properties(generated.pricing_fixtures_up_to_date PROPERTIES LABELS boundary)
 # The check-digit oracle fixture (tests/fixtures/ids/check_digits.txt) must be what
 # scripts/generate_check_digit_fixtures.py computes with python-stdnum; skipped when python-stdnum 2.2 is not installed.
 add_test(NAME generated.check_digit_fixtures_up_to_date

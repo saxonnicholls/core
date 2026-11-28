@@ -120,7 +120,7 @@
 /// `demos/fsm/state_machine_demo.cpp` and the replicated examples `demos/fsm/state_machine_*_demo.cpp`.
 ///
 /// \deps `<array>`, `<cstddef>`, `<cstdint>`, `<functional>`, `<span>`, `<string_view>`, `<type_traits>`,
-/// `<utility>`, `<variant>`, and core's `fixed_string.hpp`, `result.hpp` (which brings `<format>`, the heaviest part),
+/// `<utility>`, `<variant>`, and core's `fixed_string.hpp`, `fsm/guards.hpp` (the guard algebra), `result.hpp` (which brings `<format>`, the heaviest part),
 /// `meta/callable_traits.hpp`, `meta/enums.hpp`, `meta/type_list.hpp`, `meta/type_name.hpp`.
 ///
 /// \gotchas
@@ -152,6 +152,7 @@
 #define snicholls_core_fsm_state_machine_hpp
 
 #include <snicholls/core/fixed_string.hpp>
+#include <snicholls/core/fsm/guards.hpp>
 #include <snicholls/core/meta/callable_traits.hpp>
 #include <snicholls/core/meta/enums.hpp>
 #include <snicholls/core/meta/type_list.hpp>
@@ -337,40 +338,14 @@ namespace snicholls::fsm {
         template <class... Rs>
         inline constexpr bool is_table_v<transition_table<meta::type_list<Rs...>>> = true;
 
-        template <class S>
-        concept complete = requires { sizeof(S); };
-
         // A composite state: a class whose operator() returns a transition table (sml's state<sub>).
         template <class S>
         concept machine_definition = std::is_class_v<S> && complete<S> && std::is_default_constructible_v<S> &&
             requires(S& s) { requires is_table_v<std::remove_cvref_t<decltype(s())>>; };
 
-        // Something with an operator(), template or not: &T::operator() is ambiguous in a class that adds one.
-        struct call_probe {
-            void operator()();
-        };
-        template <class T>
-        struct call_probe_derived : T, call_probe {};
-        template <class T>
-        concept has_call_operator = std::is_class_v<T> && !std::is_final_v<T> && complete<T> &&
-            !requires { &call_probe_derived<T>::operator(); };
-
         // ---- guard and action combinators ----------------------------------------------------------------------
 
-        template <class G>
-        struct not_ {
-            SNICHOLLS_RESULT_NO_UNIQUE_ADDRESS G g;
-        };
-        template <class A, class B>
-        struct and_ {
-            SNICHOLLS_RESULT_NO_UNIQUE_ADDRESS A a;
-            SNICHOLLS_RESULT_NO_UNIQUE_ADDRESS B b;
-        };
-        template <class A, class B>
-        struct or_ {
-            SNICHOLLS_RESULT_NO_UNIQUE_ADDRESS A a;
-            SNICHOLLS_RESULT_NO_UNIQUE_ADDRESS B b;
-        };
+        // not_, and_, or_ and wrapped are fsm/guards.hpp's; the action combinators are here.
         template <class A, class B>
         struct seq {
             // Clang 18 (LLVM 18; Apple clang 17 is LLVM 19 and unaffected) crashes compiling a sequence that holds an
@@ -406,19 +381,6 @@ namespace snicholls::fsm {
             }
         };
 
-        template <class F>
-        struct wrapped {
-            F f;
-        };
-
-        template <class T>
-        inline constexpr bool is_combinator_v = false;
-        template <class G>
-        inline constexpr bool is_combinator_v<not_<G>> = true;
-        template <class A, class B>
-        inline constexpr bool is_combinator_v<and_<A, B>> = true;
-        template <class A, class B>
-        inline constexpr bool is_combinator_v<or_<A, B>> = true;
         template <class A, class B>
         inline constexpr bool is_combinator_v<seq<A, B>> = true;
         template <>
@@ -427,32 +389,15 @@ namespace snicholls::fsm {
         inline constexpr bool is_combinator_v<process_t<E>> = true;
         template <class G, class A>
         inline constexpr bool is_combinator_v<eval_t<G, A>> = true;
-        template <class F>
-        inline constexpr bool is_combinator_v<wrapped<F>> = true;
 
-        template <class T>
-        inline constexpr bool is_dsl_v = false;
         template <class S, bool I, bool Hs>
         inline constexpr bool is_dsl_v<state_t<S, I, Hs>> = true;
         template <class E>
         inline constexpr bool is_dsl_v<event_t<E>> = true;
 
-        template <class T>
-        concept callable_object = has_call_operator<T> && !is_dsl_v<T>;
-
-        // An operand of the guard algebra and of action sequences.
-        template <class T>
-        concept operand = callable_object<T> || is_combinator_v<T> || std::is_member_function_pointer_v<T> ||
-            (std::is_pointer_v<T> && std::is_function_v<std::remove_pointer_t<T>>);
-
     } // namespace detail
 
     // ---- the DSL -----------------------------------------------------------------------------------------------
-
-    /// \brief The guard or action of a row: a callable that takes the event and/or dependencies, or a combination.
-    /// \ingroup core
-    template <class T>
-    concept guard_or_action = detail::operand<T>;
 
     /// \brief One row of a transition table, built by the DSL: `src + event [guard] / action = dst`.
     /// \ingroup core
@@ -739,51 +684,7 @@ namespace snicholls::fsm {
         return {std::move(e)};
     }
 
-    /// \brief `wrap(f)`: a function or member function pointer as an operand of `&&`, `||`, `!` or `,`.
-    /// \ingroup core
-    /// \param f the function.
-    /// \return the wrapped function.
-    template <class F>
-        requires std::is_member_function_pointer_v<F> || (std::is_pointer_v<F> && std::is_function_v<std::remove_pointer_t<F>>)
-    [[nodiscard]] constexpr detail::wrapped<F> wrap(F f) noexcept
-    {
-        return {f};
-    }
-
-    /// \brief `g1 && g2`.
-    /// \ingroup core
-    /// \param a the first guard.
-    /// \param b the second guard, called only if the first holds.
-    /// \return the conjunction.
-    template <guard_or_action A, guard_or_action B>
-        requires(std::is_class_v<A> || std::is_class_v<B>)
-    constexpr detail::and_<A, B> operator&&(A a, B b)
-    {
-        return {a, b};
-    }
-
-    /// \brief `g1 || g2`.
-    /// \ingroup core
-    /// \param a the first guard.
-    /// \param b the second guard, called only if the first refuses.
-    /// \return the disjunction.
-    template <guard_or_action A, guard_or_action B>
-        requires(std::is_class_v<A> || std::is_class_v<B>)
-    constexpr detail::or_<A, B> operator||(A a, B b)
-    {
-        return {a, b};
-    }
-
-    /// \brief `!g`.
-    /// \ingroup core
-    /// \param g the guard.
-    /// \return the negation.
-    template <guard_or_action G>
-        requires std::is_class_v<G>
-    constexpr detail::not_<G> operator!(G g)
-    {
-        return {g};
-    }
+    // wrap, &&, || and ! are fsm/guards.hpp's.
 
     /// \brief `(a1, a2)`: both actions, in order.
     /// \ingroup core

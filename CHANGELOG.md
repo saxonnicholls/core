@@ -3,6 +3,217 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.29.0 - 2026-11-29
+
+Also `waterfall.hpp` (preferences tried in order, with guards, caps and partial fills), `kv_history`,
+compile-time Jacobians with inner products as types and differentiable metrics, one owner for escaping and UTF-8, and
+two key-value reference fixes found in use. The family stays pinned at 0.28.0.
+
+Formulae templated on the number: one definition runs in `double`, `float`, `long double`, forward-mode duals and
+symbolic expressions, with exact derivatives from the same code; and the first instruments' arithmetic on it.
+
+lodash's ideas, each in the area that owns it: no `lodash/` directory, no second copy of a concept.
+
+### Added
+
+- **`kv_history`**, per-key versions and history of a key-value store: `concepts/kv_history.hpp`
+  (`kv_history<S>`, `kv_revision`, `kv_version_of`, `kv_history_of`, `kv_get_as_of`, `kv_compare_and_swap_version`),
+  its virtual twin `kv_history_interface` and `kv_history_adapter` (`interfaces/kv_history.hpp`), the reference
+  `reference_kv_history_store` (`interfaces/kv_history_reference.hpp`, every revision kept; `prune_before` as a test
+  hook for a retention policy) and the kit `run_kv_history_conformance(make[, prune])`
+  (`interfaces/kv_history_conformance.hpp`, 15 checks, 16 with `prune`). Every change is one revision at
+  version = previous + 1, none for a call that changes nothing; a revision carries the store's sequence after its
+  call, one per `apply`; an erase is a tombstone keeping the version, and re-creation continues it (version 0: never
+  written); `compare_and_swap_version` compares versions, so it detects ABA, and from absent to absent at a matching
+  version is `true` and changes nothing; `read_as_of` a sequence not reached is `invalid_argument`. For audit trails,
+  optimistic updates by version and point-in-time reads. Experimental until two real implementations pass the kit.
+- `kv_errc::not_retained`, appended to the enumeration: the version or sequence asked for is older than the backend
+  retains (`kv_history`'s `read_as_of` of a pruned moment). The earlier values keep their numbers.
+
+- `math/scalar.hpp`: the `math::scalar` and `math::formula_value` concepts, `scalar_traits<T>`, and the customisation
+  points in `math::op`: the functions (`abs sqrt cbrt exp expm1 log log1p pow sin cos tan asin acos atan atan2 sinh
+  cosh tanh asinh acosh atanh hypot erf erfc normal_cdf normal_pdf`), each dispatching by ranked overloads to the
+  traits, then the type's own function by ADL, then the `math::` kernel (bit-identical for `double`); the comparisons
+  (`less` ... `equal`) and connectives (`both`, `either`, `negate`); `select`, `max`, `min`, `positive_part`;
+  `lit<V>(like)` and the named constants. It includes only `math/constexpr_math.hpp` and three standard headers
+  (about 8,900 preprocessed lines). A test-only stand-in of an expression library's shape
+  (`tests/math/support/expr_standin.hpp`) checks every closed-form formula symbolically.
+- `math/dual.hpp`: `math::dual<T, N>` (trivially copyable, `(N + 1) * sizeof(T)`, a `linalg::scalar`, so
+  `fixed_matrix` takes it), every `op::` function with its chain rule, `variable`, `constant`, `value_of`,
+  `dual_or_value`, `derivative`, and `solve_tangent` (a root's derivatives by the implicit-function theorem); about
+  19,800 preprocessed lines.
+- `math/autodiff.hpp`: the vector drivers over `fixed_vector`: `seed`, `gradient`, `jacobian`, `linearise`,
+  `hessian` (nested duals), `jacobian_fd`, `gradient_fd`. A benchmark against the same forward-mode arithmetic by
+  hand and against a hand-written Jacobian.
+- `finance/option_kind.hpp`: `option_kind` and `exercise_style`, moved out of `option_pricing.hpp` (same names, same
+  namespace) so the closed forms need not include the lattice.
+- `finance/black76.hpp`: `black76`, `displaced_black76`, `black76_digital`, `caplet`, `swaption_black`,
+  `black76_greeks`, `black76_implied_vol` (plain, and dual through `solve_tangent`), `implied_vol_errc`.
+- `finance/bachelier.hpp`: `bachelier`, `bachelier_greeks`, `bachelier_implied_vol` (safeguarded Newton).
+- `finance/compounding.hpp`: `compounding`, `discount_factor`, `zero_rate` (the convention as a template argument or
+  a run-time value), `convert_rate`, `forward_rate`.
+- `finance/bond.hpp`: `timed_flow`, `flow_times` (any dated flows, such as `cash_flow`, timed by a day count; the header
+  does not include money), `price`, `yield` (plain and
+  dual), `macaulay_duration`, `modified_duration`, `convexity`, `dv01`, `accrued_interest`, `clean_price`,
+  `dirty_price`, `price_on_curve`, `z_spread`, `bond_errc`.
+- `finance/swap.hpp`: `accrual_period`, `annuity`, `fixed_leg_pv`, `float_leg_pv`, `par_swap_rate` (one curve, and
+  projection and discount separate), `swap_pv`, `fx_forward`, `xccy_leg_pv`, `xccy_resetting_leg_pv`,
+  `xccy_par_basis`.
+- `finance/variance_swap.hpp`: `realized_variance`, `fair_variance_strike` (the DDKZ strip), `variance_swap_value`,
+  `vega_to_variance_notional`, `volatility_swap_strike` (Brockhaus-Long).
+- `scripts/generate_pricing_fixtures.py` and `tests/fixtures/finance/{black76,bachelier,bond,swap,variance_swap}.txt`:
+  QuantLib 1.44 as the oracle (CTest `generated.pricing_fixtures_up_to_date`, skipped without QuantLib). Every greek
+  is checked three ways: closed form, dual and central differences (`tests/support/greeks_three_ways.hpp`).
+- `linalg/inner_product.hpp`: inner products as types, each by its metric tensor: `euclidean`, `weighted<W>`,
+  `spd<M>` (and `spd<M, spd_form::inverse_cholesky>`, Mahalanobis from a covariance's Cholesky factor),
+  `tensor<M>`, `minkowski_eta<Space, signature>`, `metric_field<F, Definite>` (g(x)); `inner`, `squared_norm`,
+  `norm`, `squared_distance`, `distance`, `angle`, `project`, `gram_schmidt`, and the field's forms at a point;
+  `make_weighted`, `make_spd`, `spd_from_covariance`, `make_metric_field`; the concepts `inner_product_space` and
+  `definite_inner_product`. Generic over the element type, so gradients by `math::dual` work through every one.
+  `inner(euclidean{}, a, b)` is `linalg::dot` to the bit. A benchmark: `inner` under a 6 x 6 SPD tensor and a dual
+  Mahalanobis gradient against the hand-written ones.
+- `linalg::element_cast<U>(m)` (`linalg/fixed.hpp`): a matrix with its elements converted (a constant matrix into
+  duals).
+- `geometry/coordinates.hpp`: `cart_to_polar_jacobian`, `polar_to_cart_jacobian`, `cart_to_sphere_jacobian`,
+  `sphere_to_cart_jacobian` (closed form) and the first-order covariance transforms `polar_to_cart_covariance`,
+  `cart_to_polar_covariance`, `sphere_to_cart_covariance`, `cart_to_sphere_covariance` (through `linalg::sandwich`),
+  checked against `math::jacobian` and central differences.
+- `tracking/generated.hpp`: `generated<Model>` and `generate_jacobians(model)`, a model whose Jacobian is generated
+  from its formula by dual numbers (a drop-in for `predict` and `update`); `measurement_jacobian`,
+  `transition_jacobian`; the concepts `generic_measurement_model` and `generic_transition_model`. A model of the
+  caller's needs only its formula. A benchmark against the hand-written Jacobians.
+- Every tracking model has its formula once, generic in the number: `h<U>(x)` on the measurement models
+  (`linear_gaussian`, `bearing`, `bearing_range`, `elevation_bearing`, `elevation_bearing_range`,
+  `bearing_range_rate`), `f<U>(x, dt)` on the transition models (`constant_nth_derivative` and its aliases,
+  `nth_derivative_decay` (Singer, Ornstein-Uhlenbeck), `singer_approximate`, `known_turn_rate`, `constant_turn`,
+  `combined`); `measure` and `apply` call them, bit for bit as before.
+- `optim/lbfgs.hpp`: `lbfgs_minimize<M>(f, std::span<T, N> x, options, work)` for an objective without a gradient,
+  and `with_gradient<N>(f)` / `dual_objective` (the `fg` it builds, for the span form); `differentiable_objective`.
+- `metric::mahalanobis::metric_tensor()`: the `linalg::spd` its distance is the norm of. A benchmark of the dual
+  gradient of `metric::euclidean` against the hand-written one.
+
+- `waterfall.hpp` (`snicholls::wf`, experimental): preferences tried in order, with guards, caps and partial fills.
+  `waterfall(tier("treasury").take(f), tier("deposit").when(open && hours).cap(limit).take(g), ...)`: each tier has
+  a guard (fsm's `&&`, `||`, `!`; a `bool` or `result<void, R>`, `named("reason", f)`), caps (the tightest, named in
+  the outcome), a cost (`finance::ratio`), `.min_fill`, `.retry(backoff_policy, attempts, wait)` and `.undo`, and can
+  itself be a waterfall. `order_by(cost, then_written_order)`; stop rules `until(filled)`, `until(first_success)`,
+  `until(every_tier)`; exhausted policies `accept_partial`, `fail_with(e)`, `at_least(q)`, `all_or_nothing` (undo in
+  reverse, a failed undo reported) and `fallback(f)`. `plan(need, quotes)` calls no action and is `constexpr` for
+  the tuple form; `run` calls the actions and re-plans the remainder after each partial or failure. The outcome,
+  `waterfall_outcome<Q, Detail, E, N>`, has a step per tier (taken, partial, failed, refused with the guard's
+  reason, empty with the cap that was zero, violation, not reached), `blended(cost)` exact through
+  `finance::ratio`, `from(name)`, `excluded()`, `shortfall_reason()`, and prints itself through acout. Quantities are
+  exact (integers, `uint256`, `money`, `money_of<T>`; `double` is a compile error); a fill above what was asked is
+  reported as a contract violation, never clamped. Two forms: the tiers as a tuple (inlined, `constexpr` plans) and
+  a run-time list of `any_tier` (configured order). A benchmark against the same greedy fill written by hand.
+  Lightweight: it includes `fsm/guards.hpp`, `finance/ratio.hpp`, `meta/enums.hpp` and `result.hpp` only; money,
+  `uint256` and the retry policy are recognised by shape, and an outcome prints through its `print` member.
+- `fsm/guards.hpp`: fsm's guard algebra (`&&`, `||`, `!`, `wrap`, `guard_or_action`) in a header of its own, so a
+  caller that takes guards need not compile a state machine; `fsm/state_machine.hpp` includes it, names unchanged.
+  New: `fsm::holds(g, args...)` evaluates a combination with every leaf called on the same arguments.
+
+- `docs/LODASH.md` (`\ref lodash`): every lodash 4.18 function, by lodash's categories, mapped to core's name and
+  header, to what C++ does natively, or to why it is not in core. Linked from the README.
+- `functional/list.hpp`: `fn::nub_by(eq, xs)` and `fn::nub_on(key, xs)` (lodash's `uniqWith` and `uniqBy`),
+  `fn::compact(xs)` (the elements true as `bool`) and `fn::key_by(key, xs)` (one `(key, element)` pair per key, the
+  last element winning), each an `inplace_vector`, at compile time.
+- `functional/sets.hpp`: `fn::difference`, `fn::intersection`, `fn::union_of` and `fn::symmetric_difference` (lodash's
+  `difference`, `intersection`, `union`, `xor`), stable and order-preserving over `std::array`s, each with a `_by`
+  (an equality) and an `_on` (a key) form; the second list of `difference` and `intersection` may be any range. A
+  benchmark against the hand-written loops.
+- `stats/random.hpp`: `stats::shuffled(xs, g)` (a shuffled copy), `stats::sample(xs, g)` and
+  `stats::sample_size<K>(xs, g)` (lodash's `shuffle`, `sample`, `sampleSize`), through `uniform_index` and the
+  existing `shuffle`, so a seed reproduces everywhere.
+- `math/constexpr_math.hpp`: `math::in_range(x, start, end)` and `in_range(x, end)`, lodash's `inRange`: the half-open
+  range with its bounds in either order.
+- `strings/`, a new area (`snicholls::strings`, ASCII, no locale, `constexpr`):
+  - `strings/ascii.hpp`: the ASCII classes, `lower_char` / `upper_char`, `iequals`, `icompare`, `istarts_with`,
+    `iends_with`. `http_header.hpp`'s `ascii_iequals` now calls `strings::iequals` (one implementation).
+  - `strings/text.hpp`: `text_fn`, the one shape of every transformation: any `char` string in (through
+    `reflect/string_access.hpp`, and `inplace_string`), a `std::string`, the characters to a sink, or a
+    `fixed_string` of exactly the result's length made by the compiler (`fixed_v<op, "literal">`,
+    `fixed_from_v<constant>`).
+  - `strings/inplace.hpp`: `strings::into<N>(f, s, args...)`, the result in an `inplace_string<N>` with no allocation
+    (`too_long` rather than truncated); kept out of `text.hpp` so that a caller wanting only `std::string`s does not
+    pull in `inplace_string` and `result`.
+  - `strings/case.hpp`: `camel_case`, `pascal_case`, `kebab_case`, `snake_case`, `constant_case`, `start_case`,
+    `lower_case`, `upper_case`, `to_lower`, `to_upper`, `capitalize`, `upper_first`, `lower_first`, and the word
+    splitter under them (`for_each_word`, `word_count`, `words`), with lodash's word rules. A benchmark of
+    `strings::into<64>(snake_case, s)` against the hand-written split and join.
+  - `strings/trim.hpp`: `trim`, `trim_start`, `trim_end` with a character set, views into the input (a temporary
+    owning string is refused).
+  - `strings/pad.hpp`: `pad`, `pad_start`, `pad_end`, `truncate` (with an omission marker) and `repeat`.
+  - `strings/escape.hpp`: escaping in one place, the context a type: `escape<html_text>`, `<html_attribute>`,
+    `<xml_text>`, `<xml_attribute>`, `<json_string>` (RFC 8259), `<url_component>` (RFC 3986), `<csv_field>`
+    (RFC 4180), and `unescape<C>` for HTML, JSON, URLs and CSV. The formats that require UTF-8 (XML, JSON, URLs)
+    validate their input first and refuse invalid text with its offset, never passing it through or replacing it.
+    `escape_html` / `unescape_html` (lodash's `escape` / `unescape`) are `escape<html_text>` / `unescape<html_text>`.
+    `quote_identifier(id, open, close)` quotes an SQL name; there is no SQL value escape, by design.
+  - `strings/checked.hpp`: `checked_text_fn` and `text_error` (`invalid_utf8`, `not_allowed`, `malformed`,
+    `too_long`, with the byte offset): the shape of a transformation that can refuse its input, with the same outputs
+    as `text_fn`, each a `result`; `into<N>` and `fixed_v` take it too (refused input does not compile).
+  - `strings/utf8.hpp`: UTF-8 in one place: `validate_utf8` (`result<void, utf8_error>`, the kind and byte offset of
+    the first error: truncated, bad continuation, unexpected continuation, overlong, surrogate, too large, invalid
+    byte), `is_valid_utf8`, `decode_utf8`, `for_each_code_point`, `encode_utf8_to` (strict), `encode_utf8`,
+    `utf8_length`, `replace_invalid_utf8`, and `utf8_checker` (a byte at a time).
+- SQL text is UTF-8: `sql_check_text(params)` (`sql_value.hpp`) refuses a text parameter that is not, as
+  `type_mismatch`, and `memory_sql_connection` calls it before anything is stored. The `sql_connection` contract says
+  a connection's client character set is UTF-8 (MySQL `utf8mb4` with a `utf8mb4` collation, never `utf8`/utf8mb3;
+  PostgreSQL `client_encoding` `UTF8` with `standard_conforming_strings` on), and its kit has a tenth check: a
+  four-byte character (U+1F600) round-trips, and invalid UTF-8 is refused. `sql_dialect` documents why there is no
+  string-literal escape (multibyte character-set attacks such as GBK against `mysql_real_escape_string`).
+- `debounce.hpp`: `debouncer<Duration>` and `throttler<Duration>`, lodash's `debounce` (leading, trailing, `max_wait`)
+  and `throttle` as pure state machines over the caller's time: `call(now)`, `should_fire(now)`, `deadline()`,
+  `pending()`, `cancel()`, `flush()`. No timers, no threads, no clock read; trivially copyable.
+
+### Changed
+
+- **`key_value_store`, `kv_cas` and `kv_health` are stable**: two real implementations pass their kits (an SQL
+  store on SQLite, in memory and on file, and on PostgreSQL 18.6, through the concept and the adapters, with
+  `kv_check_failure_changes_nothing` on a real trigger), and core's reference is a third.
+- `key_value_store`'s snapshot guarantee notes that a held snapshot can block schema changes on its table: keep
+  snapshots short.
+- `signature_algorithm::rs256` may sign where a third party requires it (Wise's strong customer authentication); our
+  own tokens still use ES256 or EdDSA. Verification is unchanged.
+
+- `finance/option_pricing.hpp`: `vanilla_option`, `black_scholes`, `black_scholes_greeks` and `binomial` take any
+  `math::scalar` (a dual option gives its price's derivatives), through `math::op`; a flat closed form
+  `black_scholes<kind>(s, k, t, r, q, vol)` beside the struct form, which calls it. Every `double` result is unchanged
+  to the bit, at compile time and at run time (the benchmark's fairness check).
+- `linalg::scalar` is `math::scalar` plus `std::numeric_limits`, `math_limits` and `std::regular`; `fixed.hpp` and
+  `types.hpp` call `math::op`, so `fixed_matrix<dual<T, N>, R, C>` factorises.
+- `finance::greeks<T>` takes any `math::scalar`.
+- `stochastic::lattice_envelope` initialises its sum as `T(0)`, so a dual lattice compiles.
+- `metric/`: differentiable. A point's coordinates may be a closed-scalar class (`math::dual`): `point_traits`
+  accepts it, `distance_t` is it, `distance_for` accepts it as a result, and `minkowski`, `chebyshev`,
+  `squared_euclidean`, `weighted_minkowski`, `dot`, `norm`, `cosine_similarity`, `cosine_distance`, `angular`,
+  `angle`, `haversine` and `mahalanobis` compute through `math::op`, so `math::gradient` of a distance is one pass.
+  Results for arithmetic coordinates are unchanged to the bit (`haversine` still returns `double`, `mahalanobis` its
+  `T`). `mahalanobis` is now the norm of `linalg::spd` in inverse-Cholesky form. Each header says where its metric
+  is not differentiable (Euclidean at `a == b`, Manhattan and Chebyshev at their kinks, `angle` at 0 and π, the set
+  metrics' assignment switches, the discrete metrics everywhere) and recommends the squared forms for optimisation.
+- `geometry/coordinates.hpp`: every conversion and rotation goes through `math::op`, so it takes `math::dual`
+  (double results unchanged to the bit).
+
+- `ml/unicode.hpp`'s UTF-8 decoder and encoder (`decode_utf8`, `encode_utf8`, `utf8_length`, `is_valid_utf8`,
+  `replace_invalid_utf8`, `utf8_decoded`, `replacement_character`) moved to `strings/utf8.hpp`; `ml::` names them
+  still, with the same behaviour. `ml/json_schema.hpp` writes JSON strings with `strings/escape.hpp`'s JSON writer
+  and encodes code points with `strings/utf8.hpp`'s, byte for byte as before.
+- `append_quoted_identifier` (`concepts/sql_dialect.hpp`), and so `sqlite_dialect` and `postgres_dialect`, quote
+  through `strings::quote_identifier`; the output is unchanged.
+
+### Fixed
+
+- **`kv_role_store` keeps every event when two processes grant at once** (found on PostgreSQL). A grant read
+  the sequence and then batch-put its event under that number, so two writers that read the same sequence could
+  overwrite one event row. The event row is now inserted, never overwritten: the loser's batch fails with
+  `kv_errc::conflict`, changes nothing, and retries at the next free number. A grant that cannot find a number in 64
+  attempts reports `capability_errc::conflict`. Within one process nothing changes.
+- **`reference_key_value_store::compare_and_swap` from absent to absent no longer moves the sequence** (found in use).
+  It holds and changes nothing, so the store's guarantee ("the sequence never moves on a call that changed
+  nothing") applies. `check_kv_cas` now checks it on any store that has a sequence.
+
+
 ## 0.28.0 - 2026-11-27
 
 The version the family pins: 0.27.0 with the elementary algorithms usable at compile time from C++17, an MSVC build

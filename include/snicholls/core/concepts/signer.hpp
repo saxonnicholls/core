@@ -78,7 +78,7 @@ namespace snicholls {
         eddsa = 2,   ///< Ed25519
         es256k = 3,  ///< ECDSA secp256k1 (EVM: Keccak-256 digests, recoverable)
         hs256 = 4,   ///< HMAC-SHA256: tests and the reference only, never production tokens
-        rs256 = 5,   ///< RSASSA-PKCS1-v1_5 with SHA-256: verification of third-party tokens only; never signs
+        rs256 = 5,   ///< RSASSA-PKCS1-v1_5 with SHA-256: verification of third-party tokens, and signing only where a third party requires it (Wise SCA); our own tokens use ES256 or EdDSA
     };
 
     /// \brief The JOSE `alg` name: a wire token, not the enumerator's name.
