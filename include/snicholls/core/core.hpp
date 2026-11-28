@@ -39,6 +39,7 @@
 #include <snicholls/core/constexpr_for.hpp>
 #include <snicholls/core/constexpr_map.hpp>
 #include <snicholls/core/country.hpp>
+#include <snicholls/core/debounce.hpp>
 #include <snicholls/core/decimal.hpp>
 #include <snicholls/core/display.hpp>
 #include <snicholls/core/endian.hpp>
@@ -157,6 +158,7 @@
 #include <snicholls/core/functional/rewrite.hpp>
 #include <snicholls/core/functional/rust.hpp>
 #include <snicholls/core/functional/rust_iter.hpp>
+#include <snicholls/core/functional/sets.hpp>
 #include <snicholls/core/functional/state.hpp>
 #include <snicholls/core/functional/tabulate.hpp>
 #include <snicholls/core/functional/typeclasses.hpp>
@@ -434,6 +436,15 @@
 #include <snicholls/core/stats/uniform_int.hpp>
 #include <snicholls/core/stochastic/martingale.hpp>
 #include <snicholls/core/stochastic/snell.hpp>
+#include <snicholls/core/strings/ascii.hpp>
+#include <snicholls/core/strings/case.hpp>
+#include <snicholls/core/strings/checked.hpp>
+#include <snicholls/core/strings/escape.hpp>
+#include <snicholls/core/strings/inplace.hpp>
+#include <snicholls/core/strings/pad.hpp>
+#include <snicholls/core/strings/text.hpp>
+#include <snicholls/core/strings/trim.hpp>
+#include <snicholls/core/strings/utf8.hpp>
 #include <snicholls/core/time/business_days.hpp>
 #include <snicholls/core/time/civil.hpp>
 #include <snicholls/core/time/names.hpp>

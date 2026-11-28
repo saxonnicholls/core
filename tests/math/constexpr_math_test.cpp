@@ -248,3 +248,20 @@ TEST(ConstexprMathCustomType, AtRunTimeItsOwnFunctionsAreFound)
 }
 
 } // namespace
+
+namespace {
+
+static_assert(m::in_range(3, 1, 5) && m::in_range(3, 5, 1) && m::in_range(1, 1, 5) && !m::in_range(5, 1, 5));
+static_assert(!m::in_range(0, 1, 5) && !m::in_range(2, 2, 2));
+static_assert(m::in_range(2.5, 4.0) && m::in_range(-2.5, -4.0) && !m::in_range(4.0, 4.0) && !m::in_range(-0.5, 4.0));
+static_assert(noexcept(m::in_range(1, 2, 3)));
+
+TEST(ConstexprMathInRange, NaNIsInNoRange)
+{
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    EXPECT_FALSE(m::in_range(nan, 0.0, 1.0));
+    EXPECT_FALSE(m::in_range(0.5, nan, 1.0));
+    EXPECT_TRUE(m::in_range(0.5, 1.0, 0.0));
+}
+
+} // namespace

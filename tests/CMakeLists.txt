@@ -13,6 +13,7 @@ add_executable(snicholls_core_tests
     constexpr_for_test.cpp
     constexpr_map_test.cpp
     country_test.cpp
+    debounce_test.cpp
     decimal_test.cpp
     display_test.cpp
     endian_test.cpp
@@ -155,6 +156,7 @@ add_executable(snicholls_core_tests
     functional/rewrite_test.cpp
     functional/rust_test.cpp
     functional/rust_iter_test.cpp
+    functional/sets_test.cpp
     functional/state_test.cpp
     functional/state_laws_test.cpp
     functional/tabulate_test.cpp
@@ -437,6 +439,15 @@ add_executable(snicholls_core_tests
     stats/uniform_int_test.cpp
     stochastic/martingale_test.cpp
     stochastic/snell_test.cpp
+    strings/ascii_test.cpp
+    strings/case_test.cpp
+    strings/checked_test.cpp
+    strings/escape_test.cpp
+    strings/inplace_test.cpp
+    strings/pad_test.cpp
+    strings/text_test.cpp
+    strings/trim_test.cpp
+    strings/utf8_test.cpp
     time/business_days_test.cpp
     time/civil_test.cpp
     time/names_test.cpp

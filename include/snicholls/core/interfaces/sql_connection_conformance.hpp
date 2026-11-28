@@ -19,8 +19,9 @@
 ///
 /// A fresh probe is made for every check. The checks: `values round-trip`, `a duplicate key is a unique_violation
 /// and conflicts resolve`, `a rollback discards and a commit keeps`, `misuse and missing objects are errors`, `a
-/// failed batch changes nothing`, `ranges, orders and limits select as written`, `a visitor can stop`, `errors carry
-/// no value`, `a lost connection is connection_lost`.
+/// failed batch changes nothing`, `ranges, orders and limits select as written`, `a visitor can stop`, `text is
+/// UTF-8: four bytes round-trip, invalid text is refused`, `errors carry no value`, `a lost connection is
+/// connection_lost`.
 ///
 /// \snippet interfaces/sql_connection_conformance_demo.cpp kit
 ///
@@ -318,6 +319,30 @@ namespace snicholls {
                                 : sql_result<std::size_t>(err(q.unwrap_err()));
             expect(calls == 2, "the visitor is not called after it returns false");
             expect(seen.is_ok() && *seen == 2, "the result counts the rows seen");
+        });
+
+        detail::capability_check<Probe>(report, "text is UTF-8: four bytes round-trip, invalid text is refused", [](Probe& p, const auto& expect) {
+            auto& c = p.connection();
+            const sql_table t = kit_series_table();
+            if (!detail::kit_fresh_table(c, t, expect))
+                return;
+            constexpr std::string_view grinning = "\xF0\x9F\x98\x80";   // U+1F600, four bytes: utf8mb3 cannot hold it
+            expect(detail::kit_insert_series(c, grinning, 1).is_ok(), "a four-byte character is stored");
+            std::string back;
+            const auto all = sql_select_rows(c.dialect(), t);
+            if (all)
+                static_cast<void>(sql_query(c, *all, std::span<const sql_param>{}, [&back](const sql_row& r) {
+                    const auto s = r.get_text(0);
+                    if (s)
+                        back = std::string(*s);
+                }));
+            expect(back == grinning, "and read back unchanged, byte for byte");
+            for (const std::string_view bad : {std::string_view("\xC3\x28"), std::string_view("\xED\xA0\x80"), std::string_view("\xF0\x9F\x98")}) {
+                const auto r = detail::kit_insert_series(c, bad, 2);
+                expect(r.is_err() && r.unwrap_err().code == sql_errc::type_mismatch,
+                       "text that is not UTF-8 (a bad continuation, a surrogate, a cut sequence) is a type_mismatch");
+            }
+            expect(detail::kit_count(c, t) == 1, "nothing that is not UTF-8 was stored");
         });
 
         detail::capability_check<Probe>(report, "errors carry no value", [](Probe& p, const auto& expect) {

@@ -67,6 +67,28 @@ static_assert(fn::nub(std::array<int, 0>{}).empty());
 static_assert(fn::sort_on([](const std::pair<int, char>& p) { return p.first; },
                           std::array{std::pair{2, 'a'}, std::pair{1, 'b'}, std::pair{2, 'c'}})[2].second == 'c');   // stable
 
+static_assert(eq(fn::nub_by([](int a, int b) { return a % 3 == b % 3; }, xs), {3, 1, 5}));
+static_assert(eq(fn::nub_on([](int x) { return x % 2; }, xs), {3, 4}));
+static_assert(fn::nub_on([](int x) { return x; }, std::array<int, 0>{}).empty());
+static_assert(eq(fn::compact(std::array{0, 1, 0, 2, 3, 0}), {1, 2, 3}) && fn::compact(std::array{0, 0}).empty());
+static_assert(fn::compact(std::array{std::optional<int>{}, std::optional<int>{4}}).size() == 1);
+constexpr auto keyed = fn::key_by([](const std::pair<char, int>& p) { return p.first; },
+                                  std::array{std::pair{'a', 1}, std::pair{'b', 2}, std::pair{'a', 3}});
+static_assert(keyed.size() == 2 && keyed[0].first == 'a' && keyed[0].second.second == 3 && keyed[1].first == 'b');   // last wins, first order
+static_assert(fn::lookup('b', keyed).value().second == 2);
+
+TEST(FunctionalList, NubOnAndKeyByTakeStrings)
+{
+    const std::array<std::string, 4> desks{"rates", "fx", "FX", "repo"};
+    const auto by_initial = fn::nub_on([](const std::string& d) { return d[0]; }, desks);
+    ASSERT_EQ(by_initial.size(), 3U);
+    EXPECT_EQ(by_initial[2], "FX");
+    const auto by_length = fn::key_by([](const std::string& d) { return d.size(); }, desks);
+    ASSERT_EQ(by_length.size(), 3U);
+    EXPECT_EQ(by_length[1].second, "FX");
+    EXPECT_EQ(fn::compact(std::array<const char*, 3>{"a", nullptr, "b"}).size(), 2U);
+}
+
 TEST(FunctionalList, FoldsAndSearchesTakeRunTimeRanges)
 {
     const std::vector<double> fills{10.5, 20.25, 5.0};

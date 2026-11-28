@@ -58,6 +58,17 @@ int main()
     check(fn::concat(std::array{std::array{1, 2}, std::array{3, 4}}) == std::array{1, 2, 3, 4}, "concat");
     check(fn::intercalate(std::array{0}, std::array{std::array{1}, std::array{2}}) == std::array{1, 0, 2}, "intercalate");
 
+    //! [lodash]
+    // lodash's uniqBy, uniqWith, compact and keyBy, on a list the compiler knows.
+    constexpr std::array orders{std::pair{'B', 101}, std::pair{'S', 102}, std::pair{'B', 103}};
+    static_assert(fn::nub_on([](const auto& o) { return o.first; }, orders).size() == 2);          // one per side
+    static_assert(fn::nub_by([](const auto& a, const auto& b) { return a.second / 10 == b.second / 10; }, orders).size() == 1);
+    static_assert(fn::compact(std::array{0, 500, 0, -200}).size() == 2);                             // the non-zero fills
+    constexpr auto last_by_side = fn::key_by([](const auto& o) { return o.first; }, orders);
+    static_assert(fn::lookup('B', last_by_side).value().second == 103);                              // the last buy
+    //! [lodash]
+    check(last_by_side.size() == 2, "key_by: one entry per side");
+
     std::printf("%s\n", failures == 0 ? "all ok" : "FAILED");
     return failures == 0 ? 0 : 1;
 }

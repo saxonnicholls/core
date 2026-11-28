@@ -32,7 +32,7 @@ TEST(SqlConnectionInterface, TheKitPassesInEveryForm)
     const auto handle = run_sql_connection_conformance<test::sql_connection_probe<test::form::ref>>();
     for (const auto* r : {&direct, &virtual_form, &handle}) {
         EXPECT_TRUE(r->ok()) << test::describe(*r);
-        EXPECT_EQ(r->checks, 9u);
+        EXPECT_EQ(r->checks, 10u);
     }
 }
 

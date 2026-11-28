@@ -54,6 +54,7 @@ snicholls_core_add_benchmark(fsm_state_machine_benchmark fsm/state_machine_bench
 snicholls_core_add_benchmark(functional_combinators_benchmark functional/combinators_benchmark.cpp)
 snicholls_core_add_benchmark(functional_lazy_benchmark functional/lazy_benchmark.cpp)
 snicholls_core_add_benchmark(functional_rust_iter_benchmark functional/rust_iter_benchmark.cpp)
+snicholls_core_add_benchmark(functional_sets_benchmark functional/sets_benchmark.cpp)
 snicholls_core_add_benchmark(shapley_benchmark game/shapley_benchmark.cpp)
 snicholls_core_add_benchmark(blake2_benchmark hash/blake2_benchmark.cpp)
 snicholls_core_add_benchmark(blake3_benchmark hash/blake3_benchmark.cpp)
@@ -149,6 +150,7 @@ snicholls_core_add_benchmark(normal_benchmark stats/normal_benchmark.cpp)
 snicholls_core_add_benchmark(pivot_benchmark stats/pivot_benchmark.cpp)
 snicholls_core_add_benchmark(stats_resample_benchmark stats/resample_benchmark.cpp)
 snicholls_core_add_benchmark(snell_benchmark stochastic/snell_benchmark.cpp)
+snicholls_core_add_benchmark(strings_case_benchmark strings/case_benchmark.cpp)
 # The baselines it compares against are the C library's POSIX calls (gmtime_r,
 # timegm), which MSVC does not have.
 if(NOT WIN32)

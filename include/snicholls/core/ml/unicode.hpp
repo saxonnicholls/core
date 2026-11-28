@@ -16,6 +16,8 @@
 ///   surrogates, nothing past U+10FFFF). A byte that does not start a valid sequence decodes as one byte of U+FFFD
 ///   with `valid == false`, as llama.cpp's tokenizers treat it, so a tokenizer never stalls on bad input.
 ///   `encode_utf8(cp, out)` is the inverse; `is_valid_utf8` and `replace_invalid_utf8` check and repair whole texts.
+///   These are `strings/utf8.hpp`'s (`strings::decode_utf8`, ...), the one UTF-8 implementation in core, named here as
+///   `ml::` for the tokenizers.
 /// - `category(cp)`: the general category (`unicode_category`, Unicode 16.0), and the group tests the split
 ///   patterns use: `is_letter`, `is_mark`, `is_number`, `is_punctuation`, `is_symbol`, `is_separator`,
 ///   `is_other`, and `is_uppercase_class` / `is_lowercase_class` (GPT-4o's `[\p{Lu}\p{Lt}\p{Lm}\p{Lo}\p{M}]` and
@@ -49,7 +51,7 @@
 /// **Tests and demos.** `tests/ml/unicode_test.cpp` (decoding against the UTF-8 rules of Unicode Table 3-7, every
 /// category run against the extract, decompositions against Hangul's algorithm and spot values), `demos/ml/unicode_demo.cpp`.
 ///
-/// **Dependencies.** `<array>`, `<cstddef>`, `<cstdint>`, `<span>`, `<string_view>`, `detail/unicode_tables.hpp`
+/// **Dependencies.** `<array>`, `<cstddef>`, `<cstdint>`, `<span>`, `<string_view>`, `strings/utf8.hpp`, `detail/unicode_tables.hpp`
 /// (about 90 KB of integer tables; including it costs a few milliseconds of compile time).
 ///
 /// **Known issues.** The tables are Unicode 16.0; llama.cpp's category flags predate it, so for the 5,185 code points
@@ -63,6 +65,7 @@
 #define snicholls_core_ml_unicode_hpp
 
 #include <snicholls/core/detail/unicode_tables.hpp>
+#include <snicholls/core/strings/utf8.hpp>
 
 #include <array>
 #include <cstddef>
@@ -109,132 +112,17 @@ enum class unicode_category : std::uint8_t
     private_use,             ///< Co.
 };
 
-/// \brief U+FFFD REPLACEMENT CHARACTER, what an invalid byte decodes as.
-inline constexpr char32_t replacement_character = U'�';
+// The UTF-8 decoder and encoder are strings/utf8.hpp's, the one copy in core; the tokenizers name them as ml's.
+using strings::decode_utf8;
+using strings::encode_utf8;
+using strings::is_valid_utf8;
+using strings::replace_invalid_utf8;
+using strings::replacement_character;
+using strings::utf8_decoded;
+using strings::utf8_length;
 
 /// \brief The most code points `decompose` writes for one code point (U+1E08 and friends need 3; 4 is the bound).
 inline constexpr std::size_t max_decomposition = 4;
-
-/// \brief One decoded code point: its value, the bytes it took, and whether those bytes were valid UTF-8.
-/// \ingroup core
-struct utf8_decoded
-{
-    char32_t code_point;   ///< The code point, or U+FFFD for an invalid byte.
-    std::uint8_t length;   ///< The bytes consumed: 1 to 4, and 1 for an invalid byte; 0 only at the end of the text.
-    bool valid;            ///< False when the byte at the offset does not start a well-formed sequence.
-};
-
-/// \brief Decodes the code point at byte `at` of `text`, strictly (Unicode Table 3-7).
-/// \param text UTF-8 bytes.
-/// \param at A byte offset; at or past the end gives `{0, 0, false}`.
-/// \return The code point and its length; an invalid byte is one byte of U+FFFD with `valid == false`.
-constexpr utf8_decoded decode_utf8(std::string_view text, std::size_t at) noexcept
-{
-    if (at >= text.size())
-        return {0, 0, false};
-    const auto byte = [&](std::size_t i) -> std::uint32_t { return static_cast<unsigned char>(text[at + i]); };
-    const std::size_t left = text.size() - at;
-    const std::uint32_t b0 = byte(0);
-    constexpr utf8_decoded bad{replacement_character, 1, false};
-    if (b0 < 0x80)
-        return {b0, 1, true};
-    const auto cont = [&](std::size_t i, std::uint32_t lo = 0x80, std::uint32_t hi = 0xBF) {
-        return i < left && byte(i) >= lo && byte(i) <= hi;
-    };
-    if (b0 >= 0xC2 && b0 <= 0xDF)
-        return cont(1) ? utf8_decoded{((b0 & 0x1F) << 6) | (byte(1) & 0x3F), 2, true} : bad;
-    if (b0 >= 0xE0 && b0 <= 0xEF) {
-        const std::uint32_t lo = b0 == 0xE0 ? 0xA0 : 0x80, hi = b0 == 0xED ? 0x9F : 0xBF;
-        if (!cont(1, lo, hi) || !cont(2))
-            return bad;
-        return {((b0 & 0x0F) << 12) | ((byte(1) & 0x3F) << 6) | (byte(2) & 0x3F), 3, true};
-    }
-    if (b0 >= 0xF0 && b0 <= 0xF4) {
-        const std::uint32_t lo = b0 == 0xF0 ? 0x90 : 0x80, hi = b0 == 0xF4 ? 0x8F : 0xBF;
-        if (!cont(1, lo, hi) || !cont(2) || !cont(3))
-            return bad;
-        return {((b0 & 0x07) << 18) | ((byte(1) & 0x3F) << 12) | ((byte(2) & 0x3F) << 6) | (byte(3) & 0x3F), 4, true};
-    }
-    return bad;
-}
-
-/// \brief The UTF-8 length of a code point: 1 to 4 (a surrogate or a value past U+10FFFF counts as U+FFFD's 3).
-/// \param cp The code point.
-/// \return Its encoded length in bytes.
-constexpr std::size_t utf8_length(char32_t cp) noexcept
-{
-    if (cp < 0x80)
-        return 1;
-    if (cp < 0x800)
-        return 2;
-    if (cp < 0x10000 || cp > 0x10FFFF)
-        return 3;
-    return 4;
-}
-
-/// \brief Encodes a code point as UTF-8; a surrogate or a value past U+10FFFF is written as U+FFFD.
-/// \param cp The code point.
-/// \param out At least `utf8_length(cp)` bytes.
-/// \return The bytes written: 1 to 4.
-constexpr std::size_t encode_utf8(char32_t cp, char* out) noexcept
-{
-    if ((cp >= 0xD800 && cp <= 0xDFFF) || cp > 0x10FFFF)
-        cp = replacement_character;
-    if (cp < 0x80) {
-        out[0] = static_cast<char>(cp);
-        return 1;
-    }
-    if (cp < 0x800) {
-        out[0] = static_cast<char>(0xC0 | (cp >> 6));
-        out[1] = static_cast<char>(0x80 | (cp & 0x3F));
-        return 2;
-    }
-    if (cp < 0x10000) {
-        out[0] = static_cast<char>(0xE0 | (cp >> 12));
-        out[1] = static_cast<char>(0x80 | ((cp >> 6) & 0x3F));
-        out[2] = static_cast<char>(0x80 | (cp & 0x3F));
-        return 3;
-    }
-    out[0] = static_cast<char>(0xF0 | (cp >> 18));
-    out[1] = static_cast<char>(0x80 | ((cp >> 12) & 0x3F));
-    out[2] = static_cast<char>(0x80 | ((cp >> 6) & 0x3F));
-    out[3] = static_cast<char>(0x80 | (cp & 0x3F));
-    return 4;
-}
-
-/// \brief Whether text is well-formed UTF-8 throughout.
-/// \param text Any bytes.
-/// \return True when every byte belongs to a valid sequence.
-constexpr bool is_valid_utf8(std::string_view text) noexcept
-{
-    for (std::size_t i = 0; i < text.size();) {
-        const utf8_decoded d = decode_utf8(text, i);
-        if (!d.valid)
-            return false;
-        i += d.length;
-    }
-    return true;
-}
-
-/// \brief Copies text with every invalid byte replaced by U+FFFD, as llama.cpp and Hugging Face's lossy decoding
-/// treat it.
-/// \param text Any bytes.
-/// \param out At least `3 * text.size()` bytes (asserted).
-/// \return The bytes written.
-constexpr std::size_t replace_invalid_utf8(std::string_view text, std::span<char> out) noexcept
-{
-    std::size_t at = 0;
-    for (std::size_t i = 0; i < text.size();) {
-        const utf8_decoded d = decode_utf8(text, i);
-        if (d.valid)
-            for (std::size_t k = 0; k < d.length; ++k)
-                out[at++] = text[i + k];
-        else
-            at += encode_utf8(replacement_character, out.data() + at);
-        i += d.length;
-    }
-    return at;
-}
 
 namespace detail::unicode
 {

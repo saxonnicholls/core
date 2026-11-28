@@ -163,3 +163,63 @@ TEST(StatsRandomKnownSequences, DrawsIndicesRealsAndStreamsMatchTheReferenceAtRu
 }
 
 } // namespace
+
+namespace {
+
+namespace stats_sample = snicholls::stats;
+
+constexpr std::array<int, 6> deck{1, 2, 3, 4, 5, 6};
+
+constexpr bool shuffled_is_a_permutation()
+{
+    wyrand g(11);
+    std::array<int, 6> s = stats_sample::shuffled(deck, g);
+    std::array<int, 6> sorted = s;
+    std::sort(sorted.begin(), sorted.end());
+    return sorted == deck;
+}
+static_assert(shuffled_is_a_permutation());
+
+constexpr bool shuffled_is_shuffle_of_a_copy()
+{
+    wyrand a(5), b(5);
+    std::array<int, 6> copy = deck;
+    stats_sample::shuffle(std::span<int>(copy), a);
+    return stats_sample::shuffled(deck, b) == copy && a == b;
+}
+static_assert(shuffled_is_shuffle_of_a_copy());
+
+constexpr bool sample_size_is_distinct_positions()
+{
+    wyrand g(3);
+    const std::array<int, 4> four = stats_sample::sample_size<4>(deck, g);
+    for (std::size_t i = 0; i < four.size(); ++i)
+        for (std::size_t j = i + 1; j < four.size(); ++j)
+            if (four[i] == four[j]) return false;
+    wyrand h(3);
+    const std::array<int, 6> all = stats_sample::shuffled(deck, h);
+    return four[0] == all[0] && four[3] == all[3];
+}
+static_assert(sample_size_is_distinct_positions());
+static_assert([] { wyrand g(1); return stats_sample::sample_size<0>(deck, g).empty(); }());
+static_assert([] { wyrand g(1); return stats_sample::sample(std::array{42}, g) == 42; }());
+static_assert([] { wyrand g(9), h(9); return stats_sample::sample(deck, g) == deck[stats_sample::uniform_index(h, 6)]; }());
+static_assert(noexcept(stats_sample::sample(deck, std::declval<wyrand&>())));
+
+TEST(StatsRandomSample, EveryElementIsDrawnAndASeedReproduces)
+{
+    const std::vector<int> fills{10, 20, 30};
+    wyrand g(2026);
+    std::array<int, 3> seen{};
+    for (int i = 0; i < 300; ++i) {
+        const int v = stats_sample::sample(fills, g);
+        ++seen[static_cast<std::size_t>(v / 10 - 1)];
+    }
+    EXPECT_GT(seen[0], 60);
+    EXPECT_GT(seen[1], 60);
+    EXPECT_GT(seen[2], 60);
+    wyrand a(77), b(77);
+    EXPECT_EQ(stats_sample::shuffled(deck, a), stats_sample::shuffled(deck, b));
+}
+
+} // namespace

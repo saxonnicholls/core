@@ -8,6 +8,8 @@ A version is released when its tag is on a commit where every blocking CI leg is
 Formulae templated on the number: one definition runs in `double`, `float`, `long double`, forward-mode duals and
 symbolic expressions, with exact derivatives from the same code; and the first instruments' arithmetic on it.
 
+lodash's ideas, each in the area that owns it: no `lodash/` directory, no second copy of a concept.
+
 ### Added
 
 - **`kv_history`**, per-key versions and history of a key-value store, drafted by crtp: `concepts/kv_history.hpp`
@@ -79,6 +81,60 @@ symbolic expressions, with exact derivatives from the same code; and the first i
   caller that takes guards need not compile a state machine; `fsm/state_machine.hpp` includes it, names unchanged.
   New: `fsm::holds(g, args...)` evaluates a combination with every leaf called on the same arguments.
 
+- `docs/LODASH.md` (`\ref lodash`): every lodash 4.18 function, by lodash's categories, mapped to core's name and
+  header, to what C++ does natively, or to why it is not in core. Linked from the README.
+- `functional/list.hpp`: `fn::nub_by(eq, xs)` and `fn::nub_on(key, xs)` (lodash's `uniqWith` and `uniqBy`),
+  `fn::compact(xs)` (the elements true as `bool`) and `fn::key_by(key, xs)` (one `(key, element)` pair per key, the
+  last element winning), each an `inplace_vector`, at compile time.
+- `functional/sets.hpp`: `fn::difference`, `fn::intersection`, `fn::union_of` and `fn::symmetric_difference` (lodash's
+  `difference`, `intersection`, `union`, `xor`), stable and order-preserving over `std::array`s, each with a `_by`
+  (an equality) and an `_on` (a key) form; the second list of `difference` and `intersection` may be any range. A
+  benchmark against the hand-written loops.
+- `stats/random.hpp`: `stats::shuffled(xs, g)` (a shuffled copy), `stats::sample(xs, g)` and
+  `stats::sample_size<K>(xs, g)` (lodash's `shuffle`, `sample`, `sampleSize`), through `uniform_index` and the
+  existing `shuffle`, so a seed reproduces everywhere.
+- `math/constexpr_math.hpp`: `math::in_range(x, start, end)` and `in_range(x, end)`, lodash's `inRange`: the half-open
+  range with its bounds in either order.
+- `strings/`, a new area (`snicholls::strings`, ASCII, no locale, `constexpr`):
+  - `strings/ascii.hpp`: the ASCII classes, `lower_char` / `upper_char`, `iequals`, `icompare`, `istarts_with`,
+    `iends_with`. `http_header.hpp`'s `ascii_iequals` now calls `strings::iequals` (one implementation).
+  - `strings/text.hpp`: `text_fn`, the one shape of every transformation: any `char` string in (through
+    `reflect/string_access.hpp`, and `inplace_string`), a `std::string`, the characters to a sink, or a
+    `fixed_string` of exactly the result's length made by the compiler (`fixed_v<op, "literal">`,
+    `fixed_from_v<constant>`).
+  - `strings/inplace.hpp`: `strings::into<N>(f, s, args...)`, the result in an `inplace_string<N>` with no allocation
+    (`too_long` rather than truncated); kept out of `text.hpp` so that a caller wanting only `std::string`s does not
+    pull in `inplace_string` and `result`.
+  - `strings/case.hpp`: `camel_case`, `pascal_case`, `kebab_case`, `snake_case`, `constant_case`, `start_case`,
+    `lower_case`, `upper_case`, `to_lower`, `to_upper`, `capitalize`, `upper_first`, `lower_first`, and the word
+    splitter under them (`for_each_word`, `word_count`, `words`), with lodash's word rules. A benchmark of
+    `strings::into<64>(snake_case, s)` against the hand-written split and join.
+  - `strings/trim.hpp`: `trim`, `trim_start`, `trim_end` with a character set, views into the input (a temporary
+    owning string is refused).
+  - `strings/pad.hpp`: `pad`, `pad_start`, `pad_end`, `truncate` (with an omission marker) and `repeat`.
+  - `strings/escape.hpp`: escaping in one place, the context a type: `escape<html_text>`, `<html_attribute>`,
+    `<xml_text>`, `<xml_attribute>`, `<json_string>` (RFC 8259), `<url_component>` (RFC 3986), `<csv_field>`
+    (RFC 4180), and `unescape<C>` for HTML, JSON, URLs and CSV. The formats that require UTF-8 (XML, JSON, URLs)
+    validate their input first and refuse invalid text with its offset, never passing it through or replacing it.
+    `escape_html` / `unescape_html` (lodash's `escape` / `unescape`) are `escape<html_text>` / `unescape<html_text>`.
+    `quote_identifier(id, open, close)` quotes an SQL name; there is no SQL value escape, by design.
+  - `strings/checked.hpp`: `checked_text_fn` and `text_error` (`invalid_utf8`, `not_allowed`, `malformed`,
+    `too_long`, with the byte offset): the shape of a transformation that can refuse its input, with the same outputs
+    as `text_fn`, each a `result`; `into<N>` and `fixed_v` take it too (refused input does not compile).
+  - `strings/utf8.hpp`: UTF-8 in one place: `validate_utf8` (`result<void, utf8_error>`, the kind and byte offset of
+    the first error: truncated, bad continuation, unexpected continuation, overlong, surrogate, too large, invalid
+    byte), `is_valid_utf8`, `decode_utf8`, `for_each_code_point`, `encode_utf8_to` (strict), `encode_utf8`,
+    `utf8_length`, `replace_invalid_utf8`, and `utf8_checker` (a byte at a time).
+- SQL text is UTF-8: `sql_check_text(params)` (`sql_value.hpp`) refuses a text parameter that is not, as
+  `type_mismatch`, and `memory_sql_connection` calls it before anything is stored. The `sql_connection` contract says
+  a connection's client character set is UTF-8 (MySQL `utf8mb4` with a `utf8mb4` collation, never `utf8`/utf8mb3;
+  PostgreSQL `client_encoding` `UTF8` with `standard_conforming_strings` on), and its kit has a tenth check: a
+  four-byte character (U+1F600) round-trips, and invalid UTF-8 is refused. `sql_dialect` documents why there is no
+  string-literal escape (multibyte character-set attacks such as GBK against `mysql_real_escape_string`).
+- `debounce.hpp`: `debouncer<Duration>` and `throttler<Duration>`, lodash's `debounce` (leading, trailing, `max_wait`)
+  and `throttle` as pure state machines over the caller's time: `call(now)`, `should_fire(now)`, `deadline()`,
+  `pending()`, `cancel()`, `flush()`. No timers, no threads, no clock read; trivially copyable.
+
 ### Changed
 
 - **`key_value_store`, `kv_cas` and `kv_health` are stable**: two real implementations pass their kits (crtp's SQL
@@ -97,6 +153,13 @@ symbolic expressions, with exact derivatives from the same code; and the first i
   `types.hpp` call `math::op`, so `fixed_matrix<dual<T, N>, R, C>` factorises.
 - `finance::greeks<T>` takes any `math::scalar`.
 - `stochastic::lattice_envelope` initialises its sum as `T(0)`, so a dual lattice compiles.
+
+- `ml/unicode.hpp`'s UTF-8 decoder and encoder (`decode_utf8`, `encode_utf8`, `utf8_length`, `is_valid_utf8`,
+  `replace_invalid_utf8`, `utf8_decoded`, `replacement_character`) moved to `strings/utf8.hpp`; `ml::` names them
+  still, with the same behaviour. `ml/json_schema.hpp` writes JSON strings with `strings/escape.hpp`'s JSON writer
+  and encodes code points with `strings/utf8.hpp`'s, byte for byte as before.
+- `append_quoted_identifier` (`concepts/sql_dialect.hpp`), and so `sqlite_dialect` and `postgres_dialect`, quote
+  through `strings::quote_identifier`; the output is unchanged.
 
 ### Fixed
 

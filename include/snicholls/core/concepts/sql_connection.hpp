@@ -36,7 +36,16 @@
 /// discards and a commit keeps; a nested `begin` and a `commit` without one are `misuse`; the wrong number of
 /// parameters is `misuse`; an unknown table is `undefined_object`; text the engine does not understand is
 /// `syntax_error`; a batch that fails changes nothing; ranges, orders and limits select what the dialect's SQL says;
-/// and no error carries a parameter's value (`sql_error::message` is a literal).
+/// text is UTF-8 both ways (a four-byte character, U+1F600, round-trips unchanged, and a text parameter that is not
+/// UTF-8 is `type_mismatch` before it reaches the engine: `sql_check_text`); and no error carries a parameter's value
+/// (`sql_error::message` is a literal).
+///
+/// **The character set is UTF-8, always.** A connection's client character set is UTF-8 and nothing else, set when it
+/// connects and never changed: for MySQL and MariaDB `utf8mb4` with a `utf8mb4` collation (`utf8mb4_0900_ai_ci`,
+/// `utf8mb4_bin`), never `utf8`, which is `utf8mb3` and cannot hold a four-byte character such as an emoji; for
+/// PostgreSQL `client_encoding` `UTF8` (and `standard_conforming_strings` on, the default since 9.1); SQLite's text is
+/// UTF-8 already. Values are bound parameters, never SQL text (`concepts/sql_dialect.hpp` says why there is no literal
+/// escape), so the character set decides how text is stored, never how a statement parses.
 ///
 /// **Relationships.** `sql_value.hpp`, `concepts/sql_dialect.hpp`; the twin `interfaces/sql_connection.hpp`, the
 /// reference `interfaces/sql_connection_reference.hpp` (`memory_sql_connection`), the kit

@@ -36,6 +36,7 @@ sockets or codecs; those are the business of the libraries above it.
 
 For how the pieces fit together, start with [the patterns page](docs/PATTERNS.md): each pattern's problem, its
 types and compiled examples. For whole programs, see [`showcase/`](showcase/).
+Coming from lodash? [lodash to snicholls-core](docs/LODASH.md) maps each of its functions to core's name and header.
 
 ### Foundations
 

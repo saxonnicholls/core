@@ -39,6 +39,6 @@ int main()
     const capability_conformance_report report = run_sql_connection_conformance<probe>();
     //! [kit]
     check(report.ok(), "the reference passes");
-    check(report.checks == 9, "nine checks ran");
+    check(report.checks == 10, "ten checks ran");
     return failures == 0 ? 0 : 1;
 }
