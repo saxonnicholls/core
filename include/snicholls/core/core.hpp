@@ -129,6 +129,7 @@
 #include <snicholls/core/finance/returns.hpp>
 #include <snicholls/core/finance/year_fraction.hpp>
 #include <snicholls/core/fsm/diagram.hpp>
+#include <snicholls/core/fsm/guards.hpp>
 #include <snicholls/core/fsm/lifecycle.hpp>
 #include <snicholls/core/fsm/persist.hpp>
 #include <snicholls/core/fsm/securities.hpp>

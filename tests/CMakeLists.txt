@@ -115,6 +115,7 @@ add_executable(snicholls_core_tests
     finance/returns_test.cpp
     finance/year_fraction_test.cpp
     fsm/diagram_test.cpp
+    fsm/guards_test.cpp
     fsm/lifecycle_test.cpp
     fsm/persist_test.cpp
     fsm/securities_test.cpp
