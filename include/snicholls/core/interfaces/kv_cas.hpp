@@ -45,7 +45,9 @@
 #include <snicholls/core/interfaces/key_value_store.hpp>
 
 #include <array>
+#include <concepts>
 #include <cstddef>
+#include <cstdint>
 #include <optional>
 #include <string_view>
 #include <type_traits>
@@ -117,6 +119,26 @@ namespace snicholls {
     /// \ingroup core
     /// \param store The store; the keys `kit/cas/*` are written and erased.
     /// \return `std::nullopt` when it conforms, or the first check that failed.
+    namespace detail {
+        // Absent to absent: the swap holds and changes nothing, so a store that keeps a sequence must not move it.
+        template <typename S>
+        [[nodiscard]] bool kv_cas_absent_to_absent_keeps_sequence(S& store, kv_bytes key)
+        {
+            const auto held = store.compare_and_swap(key, std::nullopt, std::nullopt);
+            return held && *held;
+        }
+
+        template <typename S>
+            requires requires(S& s) { { s.sequence() } -> std::same_as<result<std::uint64_t, kv_errc>>; }
+        [[nodiscard]] bool kv_cas_absent_to_absent_keeps_sequence(S& store, kv_bytes key)
+        {
+            const auto before = store.sequence();
+            const auto held = store.compare_and_swap(key, std::nullopt, std::nullopt);
+            const auto after = store.sequence();
+            return held && *held && before && after && *before == *after;
+        }
+    } // namespace detail
+
     template <typename S>
         requires kv_cas<S> && kv_readable<S>
     [[nodiscard]] std::optional<std::string_view> check_kv_cas(S& store)
@@ -131,6 +153,8 @@ namespace snicholls {
         static_cast<void>(store.compare_and_swap(key, value() ? std::optional<kv_bytes>(bytes(*value())) : std::nullopt, std::nullopt));
         if (value())
             return "check_kv_cas: the kit's key could not be cleared";
+        if (!detail::kv_cas_absent_to_absent_keeps_sequence(store, key))
+            return "kv_cas: absent to absent holds and changes nothing, so the sequence does not move";
         const auto created = store.compare_and_swap(key, std::nullopt, bytes("owner-a"));
         if (!created || !*created || value() != "owner-a")
             return "kv_cas: expected-absent on an absent key swaps";

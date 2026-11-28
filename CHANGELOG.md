@@ -28,6 +28,9 @@ A version is released when its tag is on a commit where every blocking CI leg is
   overwrite one event row. The event row is now inserted, never overwritten: the loser's batch fails with
   `kv_errc::conflict`, changes nothing, and retries at the next free number. A grant that cannot find a number in 64
   attempts reports `capability_errc::conflict`. Within one process nothing changes.
+- **`reference_key_value_store::compare_and_swap` from absent to absent no longer moves the sequence** (found by servers
+  and crtp). It holds and changes nothing, so the store's guarantee ("the sequence never moves on a call that changed
+  nothing") applies. `check_kv_cas` now checks it on any store that has a sequence.
 
 ### Changed
 
