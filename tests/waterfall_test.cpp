@@ -11,7 +11,11 @@
 //
 
 #include <snicholls/core/waterfall.hpp>
+#include <snicholls/core/acout.hpp>
+#include <snicholls/core/backoff.hpp>
 #include <snicholls/core/money/iso4217.hpp>
+#include <snicholls/core/money/money.hpp>
+#include <snicholls/core/uint256.hpp>
 
 #include <gtest/gtest.h>
 
@@ -596,8 +600,10 @@ TEST(WaterfallPrint, OneLineAStep)
                         "  1. a: taken 30 of 30 at 1/100, capped by cap 1 [0]\n"
                         "  2. b: taken 40 of 40 at 1/50, capped by cap 1 [1]\n"
                         "  3. c: refused (closed)");
-    std::ostringstream through_acout;
-    print_to(through_acout, out);
+    std::ostringstream through_print_to, through_acout;
+    print_to(through_print_to, out);   // acout's engine finds the print member
+    EXPECT_EQ(through_print_to.str(), os.str());
+    acout{through_acout} << out;
     EXPECT_EQ(through_acout.str(), os.str());
     std::ostringstream failed;
     book f{{at(1, 1)}};

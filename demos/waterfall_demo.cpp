@@ -10,7 +10,11 @@
 //
 
 #include <snicholls/core/waterfall.hpp>
+#include <snicholls/core/acout.hpp>
+#include <snicholls/core/backoff.hpp>
+#include <snicholls/core/money/money.hpp>
 #include <snicholls/core/token/tokens.hpp>
+#include <snicholls/core/uint256.hpp>
 
 #include <chrono>
 #include <cstdint>

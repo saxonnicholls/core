@@ -18,14 +18,15 @@
 /// - an ordered list of **tiers**, `tier("name")`, each with
 ///   - `.when(guard)`: may it be tried, and if not, why. A guard returns `bool` or `result<void, R>` (R a string or
 ///     anything a `std::string` is made from) and combines with `&&`, `||` and `!`: fsm's guard algebra
-///     (`fsm/state_machine.hpp`), not a second one. `named("label", f)` gives a `bool` guard its reason;
+///     (`fsm/guards.hpp`), not a second one. `named("label", f)` gives a `bool` guard its reason;
 ///   - `.cap(f...)`: how much it can take, the least of several caps and the remaining need; the cap that bound is
 ///     named in the outcome (`named("peg band", f)`, or its position);
 ///   - `.cost(f)`: a `finance::ratio` (or an integer) for `order_by(cost, then_written_order)` and `blended(cost)`;
 ///   - `.min_fill(q)`: not worth trying below `q`;
 ///   - `.take(action)`: `(const Q& asked, Ctx&) -> result<fill<Q, Detail>, E>`; a fill below what was asked is a
 ///     partial and the rest spills down; an error is a failure and the whole remainder spills down;
-///   - `.retry(backoff_policy, attempts, wait)`: core's `backoff_policy`; `wait(policy, attempt)` is the caller's own
+///   - `.retry(policy, attempts, wait)`: up to `attempts` calls while the action fails; `policy` is core's
+///     `backoff_policy` (or any value the caller's `wait` reads), and `wait(policy, attempt)` is the caller's own
 ///     sleep, so the clock and the randomness stay with the caller;
 ///   - `.undo(f)`: `(const fill<Q, Detail>&, Ctx&) -> result<void, E>`, for `all_or_nothing`;
 ///   - `.take(waterfall(...))`: a tier can be a waterfall ("the CEXs, cheapest first" is one tier of the outer one);
@@ -48,16 +49,28 @@
 /// policy gave, and `steps`, one per tier (the leaves of a nested waterfall each have their own) in the order tried:
 /// `taken`, `partial`, `failed`, `refused` (with the guard's reason), `empty` (with the cap that was zero), `violation`
 /// or `not_reached`. Then the sums every caller writes by hand: `blended(cost)` exact through `finance::ratio`,
-/// `from("name")`, `excluded()`, `shortfall_reason()`. It prints itself, one line a step, through `acout`.
+/// `from("name")`, `excluded()`, `shortfall_reason()`. It prints itself, one line a step (`print(std::ostream&)`, the
+/// house `printable`, so `acout{} << out` and `print_to` print it too).
+///
+/// How to read an outcome: `status` first (did the policy accept it: `ok()`); then `steps` in the order tried, one
+/// line each: a `taken` or `partial` step says what it gave of what it was asked and which cap bound
+/// (`binding_cap`, or `cap_index` 0 when the need itself did); `refused` and `empty` say why in `reason`; `failed`
+/// holds the action's `error` and its `attempts`; `undo` says what `all_or_nothing` did to the fill; `not_reached`
+/// steps were never asked. `shortfall_reason()` is that, in one sentence, for a log.
 ///
 /// Use it for any ordered fallback with partial outcomes: sourcing liquidity, routing a payment across providers,
 /// drawing on credit lines, filling an order across venues. Do not use it for a choice over types (`first_match`), a
 /// scheduler, or a single retry loop (that is one tier's `.retry`, or `backoff.hpp` alone).
 ///
 /// \relations
-/// `fsm/state_machine.hpp` (the guard algebra), `backoff.hpp` (`retry`), `result.hpp` and `traced.hpp` (an `E`
-/// may be a `traced<E>`), `finance/ratio.hpp` (costs and the blended cost), `money/money.hpp` and `uint256.hpp` (the
-/// quantities), `acout.hpp` (printing). ts-moveables runs a waterfall asynchronously; the products write the tiers.
+/// - `fsm/guards.hpp`: the guard algebra of `when` (`&&`, `||`, `!`, `wrap`), shared with the state machine.
+/// - `backoff.hpp`: the `backoff_policy` that `retry` passes to the caller's `wait` (not included: any policy works).
+/// - `result.hpp` (actions, undos and guards return `result`) and `traced.hpp` (an `E` may be a `traced<E>`).
+/// - `finance/ratio.hpp`: costs and the exact blended cost.
+/// - `money/money.hpp` and `uint256.hpp`: the quantities, recognised by shape, so neither is included.
+/// - `acout.hpp`: prints an outcome through its `print` member (not included).
+/// - ts-moveables runs a waterfall asynchronously; the products above core write the tiers.
+///
 /// Group: \ref core.
 ///
 /// \impls
@@ -116,16 +129,27 @@
 /// reason and detail, the order re-planned at every step, and the steps sorted into the order tried. A waterfall
 /// whose actions call a venue is dominated by the venue.
 ///
+/// Compile cost of a translation unit that includes only this header (`clang++ -std=c++20 -fsyntax-only`, Apple
+/// clang 17, the same machine and date, load about 35, three runs each): 0.29.0's first form, which included the state
+/// machine, acout, backoff, money and uint256, 110,914 preprocessed lines and 2.5-3.0 s; this form 80,428 lines and
+/// 1.65-1.87 s.
+///
 /// \testing
 /// `tests/waterfall_test.cpp`, `demos/waterfall_demo.cpp`.
 ///
 /// \deps
-/// `<algorithm>`, `<array>`, `<cstddef>`, `<cstdint>`, `<memory>`, `<optional>`, `<ostream>`, `<span>`,
-/// `<sstream>`, `<string>`, `<string_view>`, `<tuple>`, `<type_traits>`, `<utility>`, `<vector>`; `acout.hpp`,
-/// `backoff.hpp`, `finance/ratio.hpp`, `fsm/state_machine.hpp`, `money/money.hpp`, `result.hpp`, `uint256.hpp`. Heavier
-/// than it looks: the state machine header comes in for its three guard operators, and acout for printing.
+/// `<array>`, `<concepts>`, `<cstddef>`, `<cstdint>`, `<limits>`, `<memory>` (`any_tier`), `<optional>`, `<ostream>`
+/// (printing), `<sstream>` (`shortfall_reason`), `<string>`, `<string_view>`, `<tuple>`, `<type_traits>`, `<utility>`,
+/// `<vector>` (the run-time list, `excluded`); `finance/ratio.hpp`, `fsm/guards.hpp`, `meta/enums.hpp` (statuses
+/// printed by name), `result.hpp`. Neither `fsm/state_machine.hpp`, `acout.hpp`, `backoff.hpp`, `money/money.hpp`
+/// nor `uint256.hpp` comes in: a test or a program includes what it uses. What remains heavy is `result.hpp`
+/// (`<format>`, `<expected>`) and `finance/ratio.hpp` (through `checked.hpp`, `<charconv>` and `<algorithm>`): together
+/// about 68,000 of the 80,000 preprocessed lines below; both are needed (actions return `result`, costs are exact).
 ///
 /// \gotchas
+/// - A quantity type of the caller's own needs `+`, `-`, `<` and `Q{}`, or the shape of `money`, or its own
+///   `quantity_traits` (with `units` for `blended`). An outcome prints values through a `print(std::ostream&)`
+///   member, an enumeration's name, or `operator<<`.
 /// - The guard operators are fsm's: they are found with `using namespace snicholls::wf;` (or `snicholls::fsm`).
 ///   Written qualified without either, `a && b` of two lambdas is the built-in `&&` of their conversions, a compile
 ///   error.
@@ -141,15 +165,11 @@
 #ifndef snicholls_core_waterfall_hpp
 #define snicholls_core_waterfall_hpp
 
-#include <snicholls/core/acout.hpp>
-#include <snicholls/core/backoff.hpp>
 #include <snicholls/core/finance/ratio.hpp>
-#include <snicholls/core/fsm/state_machine.hpp>
-#include <snicholls/core/money/money.hpp>
+#include <snicholls/core/fsm/guards.hpp>
+#include <snicholls/core/meta/enums.hpp>
 #include <snicholls/core/result.hpp>
-#include <snicholls/core/uint256.hpp>
 
-#include <algorithm>
 #include <array>
 #include <concepts>
 #include <cstddef>
@@ -158,7 +178,6 @@
 #include <memory>
 #include <optional>
 #include <ostream>
-#include <span>
 #include <sstream>
 #include <string>
 #include <string_view>
@@ -310,6 +329,10 @@ namespace snicholls::wf {
         return {label, std::move(f)};
     }
 
+    /// \brief The step count of an outcome whose steps are a `std::vector` (the run-time list).
+    /// \ingroup core
+    inline constexpr std::size_t dynamic_steps = static_cast<std::size_t>(-1);
+
     // ---- quantities ---------------------------------------------------------------------------------------------
 
     namespace detail {
@@ -327,7 +350,9 @@ namespace snicholls::wf {
                 return std::nullopt;
             return static_cast<std::int64_t>(v);
         }
-        constexpr std::optional<std::int64_t> units_of(const uint256& v, bool negative = false) noexcept
+        template <class W>
+            requires requires(const W& w) { { w.to_uint64() } -> std::same_as<std::optional<std::uint64_t>>; }
+        constexpr std::optional<std::int64_t> units_of(const W& v, bool negative = false) noexcept
         {
             const auto u = v.to_uint64();
             if (!u || *u > max_units)
@@ -389,30 +414,51 @@ namespace snicholls::wf {
         static constexpr std::optional<std::int64_t> units(const Q& q) noexcept { return detail::units_of(q); }
     };
 
-    /// \brief `money_of<T>`: exact, the asset in the type.
+    namespace detail {
+        // money and money_of<T>: a sign and a magnitude of one asset, with checked add and subtract found by ADL.
+        template <class Q>
+        concept signed_magnitude = !arithmetic_quantity<Q> && std::default_initializable<Q> && requires(const Q& a) {
+            { *add(a, a) } -> std::convertible_to<Q>;
+            { *subtract(a, a) } -> std::convertible_to<Q>;
+            { a.is_zero() } -> std::same_as<bool>;
+            { a.is_negative() } -> std::same_as<bool>;
+            { a.asset_of() == a.asset_of() } -> std::convertible_to<bool>;
+            units_of(a.magnitude());
+        };
+    } // namespace detail
+
+    /// \brief `money` and `money_of<T>`: exact amounts of one asset; another asset is a different kind.
     /// \ingroup core
-    /// \tparam T The asset type.
-    template <class T>
-    struct quantity_traits<money_of<T>> {
-        /// \brief The quantity type.
-        using Q = money_of<T>;
-        /// \brief Zero.
+    ///
+    /// Found by shape, so this header does not include `money/money.hpp`: a sign and a magnitude, `is_zero()`,
+    /// `is_negative()`, `asset_of()`, and the checked `add` and `subtract` found by ADL.
+    /// \tparam Q The amount type.
+    template <detail::signed_magnitude Q>
+    struct quantity_traits<Q> {
+        /// \brief Zero of the same asset.
+        /// \param like An amount of the asset.
         /// \return Zero.
-        static constexpr Q zero(const Q&) noexcept { return Q{}; }
-        /// \brief Always the same asset.
-        /// \return `true`.
-        static constexpr bool same_kind(const Q&, const Q&) noexcept { return true; }
-        /// \brief `a < b`.
+        static constexpr Q zero(const Q& like) noexcept { return *subtract(like, like); }
+        /// \brief The same asset.
+        /// \param a One.
+        /// \param b The other.
+        /// \return Whether the assets agree.
+        static constexpr bool same_kind(const Q& a, const Q& b) noexcept { return a.asset_of() == b.asset_of(); }
+        /// \brief `a < b`, of one asset.
         /// \param a One.
         /// \param b The other.
         /// \return `a < b`.
-        static constexpr bool less(const Q& a, const Q& b) noexcept { return a < b; }
-        /// \brief `a - b`.
+        static constexpr bool less(const Q& a, const Q& b) noexcept
+        {
+            const auto d = subtract(b, a);
+            return d && !d->is_zero() && !d->is_negative();
+        }
+        /// \brief `a - b`, of one asset.
         /// \param a One.
         /// \param b The other.
         /// \return `a - b`.
         static constexpr Q minus(const Q& a, const Q& b) noexcept { return *subtract(a, b); }
-        /// \brief `a + b`.
+        /// \brief `a + b`, of one asset.
         /// \param a One.
         /// \param b The other.
         /// \return `a + b`.
@@ -425,51 +471,6 @@ namespace snicholls::wf {
         /// \param q The amount.
         /// \return The count, or `std::nullopt` when it does not fit.
         static constexpr std::optional<std::int64_t> units(const Q& q) noexcept
-        {
-            return detail::units_of(q.magnitude(), q.is_negative());
-        }
-    };
-
-    /// \brief `money`: exact, the asset a value; another asset is a different kind.
-    /// \ingroup core
-    template <>
-    struct quantity_traits<money> {
-        /// \brief Zero of the same asset.
-        /// \param like An amount of the asset.
-        /// \return Zero.
-        static constexpr money zero(const money& like) noexcept { return money::zero(like.asset_of()); }
-        /// \brief The same asset.
-        /// \param a One.
-        /// \param b The other.
-        /// \return Whether the assets agree.
-        static constexpr bool same_kind(const money& a, const money& b) noexcept { return a.asset_of() == b.asset_of(); }
-        /// \brief `a < b`, of one asset.
-        /// \param a One.
-        /// \param b The other.
-        /// \return `a < b`.
-        static constexpr bool less(const money& a, const money& b) noexcept
-        {
-            const auto d = subtract(b, a);
-            return d && !d->is_zero() && !d->is_negative();
-        }
-        /// \brief `a - b`, of one asset.
-        /// \param a One.
-        /// \param b The other.
-        /// \return `a - b`.
-        static constexpr money minus(const money& a, const money& b) noexcept { return *subtract(a, b); }
-        /// \brief `a + b`, of one asset.
-        /// \param a One.
-        /// \param b The other.
-        /// \return `a + b`.
-        static constexpr money plus(const money& a, const money& b) noexcept { return *add(a, b); }
-        /// \brief Above zero.
-        /// \param q The amount.
-        /// \return Whether `q > 0`.
-        static constexpr bool positive(const money& q) noexcept { return !q.is_zero() && !q.is_negative(); }
-        /// \brief Minor units as a count.
-        /// \param q The amount.
-        /// \return The count, or `std::nullopt` when it does not fit.
-        static constexpr std::optional<std::int64_t> units(const money& q) noexcept
         {
             return detail::units_of(q.magnitude(), q.is_negative());
         }
@@ -549,14 +550,14 @@ namespace snicholls::wf {
     /// \tparam Q      The quantity.
     /// \tparam Detail The fills' detail.
     /// \tparam E      The tiers' error.
-    /// \tparam Leaves The number of steps when it is fixed (the tuple form), else `std::dynamic_extent`.
-    template <class Q, class Detail = no_detail, class E = no_error, std::size_t Leaves = std::dynamic_extent>
+    /// \tparam Leaves The number of steps when it is fixed (the tuple form), else `dynamic_steps`.
+    template <class Q, class Detail = no_detail, class E = no_error, std::size_t Leaves = dynamic_steps>
     struct waterfall_outcome {
         /// \brief One step.
         using step_type = step<Q, Detail, E>;
         /// \brief The steps: an array for the tuple form, a vector for the run-time list.
-        using steps_type = std::conditional_t<Leaves == std::dynamic_extent, std::vector<step_type>,
-                                              std::array<step_type, Leaves == std::dynamic_extent ? 1 : Leaves>>;
+        using steps_type = std::conditional_t<Leaves == dynamic_steps, std::vector<step_type>,
+                                              std::array<step_type, Leaves == dynamic_steps ? 1 : Leaves>>;
 
         /// \brief The need.
         Q requested{};
@@ -732,11 +733,12 @@ namespace snicholls::wf {
 
     /// \brief `.retry(policy, attempts, wait)`: up to `attempts` calls, `wait(policy, attempt)` between them.
     /// \ingroup core
-    /// \tparam W `(const backoff_policy&, std::uint32_t attempt)`: the caller's sleep.
-    template <class W>
+    /// \tparam P The backoff policy: core's `backoff_policy` (`backoff.hpp`), or the caller's own.
+    /// \tparam W `(const P&, std::uint32_t attempt)`: the caller's sleep.
+    template <class P, class W>
     struct retry_t {
         /// \brief The backoff policy, for `wait` to read.
-        backoff_policy policy;
+        P policy;
         /// \brief The most calls, the first included.
         std::uint32_t attempts;
         /// \brief The caller's sleep, called before each retry with its 0-based number.
@@ -786,7 +788,7 @@ namespace snicholls::wf {
         template <class P, class... Ts>
         inline constexpr std::size_t body_leaves_v<basic_waterfall<P, std::tuple<Ts...>>> = (leaf_count_v<Ts> + ... + 0);
         template <class P, class T>
-        inline constexpr std::size_t body_leaves_v<basic_waterfall<P, std::vector<T>>> = std::dynamic_extent;
+        inline constexpr std::size_t body_leaves_v<basic_waterfall<P, std::vector<T>>> = dynamic_steps;
 
         // The detail and error of a run: the first leaf's action decides.
         template <class R>
@@ -825,7 +827,7 @@ namespace snicholls::wf {
         template <class... Ts>
         inline constexpr std::size_t steps_of = (leaf_count_v<Ts> + ... + 0);
         template <class... Ts>
-        inline constexpr bool fixed_steps = ((leaf_count_v<Ts> != std::dynamic_extent) && ...);
+        inline constexpr bool fixed_steps = ((leaf_count_v<Ts> != dynamic_steps) && ...);
         template <class T0, class... Ts, class Q, class Ctx>
         struct run_outcome<std::tuple<T0, Ts...>, Q, Ctx> {
             static_assert(fixed_steps<T0, Ts...>, "snicholls::wf: a run-time list nests only inside an any_tier, not in the tuple form");
@@ -1238,8 +1240,8 @@ namespace snicholls::wf {
                 calls = 1;
                 return action(asked, ctx);
             }
-            template <class W, class A, class Q, class Ctx>
-            static constexpr auto attempt(const retry_t<W>& r, const A& action, const Q& asked, Ctx& ctx, std::uint32_t& calls)
+            template <class P, class W, class A, class Q, class Ctx>
+            static constexpr auto attempt(const retry_t<P, W>& r, const A& action, const Q& asked, Ctx& ctx, std::uint32_t& calls)
             {
                 auto out = action(asked, ctx);
                 calls = 1;
@@ -1480,6 +1482,12 @@ namespace snicholls::wf {
                 out.status = out.complete() ? outcome_status::complete : outcome_status::fallen_back;
             }
 
+            template <class S>
+            static constexpr bool before(const S& a, const S& b) noexcept
+            {
+                return a.sequence != b.sequence ? a.sequence < b.sequence : a.leaf < b.leaf;
+            }
+
             template <class W, class Q, class M, class O>
             static constexpr O top(const W& w, const Q& need, M& m, O out)
             {
@@ -1502,9 +1510,9 @@ namespace snicholls::wf {
                 bool violated = false;
                 out.filled = flow(w.tiers(), w.order(), w.stop(), need, m, out.steps.data(), seq, violated);
                 out.remaining = QT::minus(need, out.filled);
-                std::sort(out.steps.begin(), out.steps.end(), [](const auto& a, const auto& b) {
-                    return a.sequence != b.sequence ? a.sequence < b.sequence : a.leaf < b.leaf;
-                });
+                for (std::size_t i = 1; i < out.steps.size(); ++i)   // into the order tried; a few steps, so by insertion
+                    for (std::size_t j = i; j > 0 && before(out.steps[j], out.steps[j - 1]); --j)
+                        std::swap(out.steps[j], out.steps[j - 1]);
                 if (violated) {
                     out.status = outcome_status::violation;
                     return out;
@@ -1608,16 +1616,17 @@ namespace snicholls::wf {
             return tier_t<Guard, Caps, Cost, Body, Undo, M, Retry>{name, guard, caps, cost_fn, body, undo_fn, std::move(q), retry_rule};
         }
         /// \brief `.retry(policy, attempts, wait)`: up to `attempts` calls while the action fails.
-        /// \tparam W `(const backoff_policy&, std::uint32_t retry)`: the caller's sleep, e.g. for `backoff_delay`.
+        /// \tparam P The backoff policy, core's `backoff_policy` (`backoff.hpp`) or any other.
+        /// \tparam W `(const P&, std::uint32_t retry)`: the caller's sleep, e.g. for `backoff_delay`.
         /// \param policy   The backoff policy, passed to `wait`.
         /// \param attempts The most calls, the first included.
         /// \param wait     Called before each retry with its 0-based number.
         /// \return The tier with the retry rule.
-        template <class W>
-        [[nodiscard]] constexpr auto retry(backoff_policy policy, std::uint32_t attempts, W wait) const
+        template <class P, class W>
+        [[nodiscard]] constexpr auto retry(P policy, std::uint32_t attempts, W wait) const
         {
-            return tier_t<Guard, Caps, Cost, Body, Undo, Min, retry_t<W>>{name, guard, caps, cost_fn, body, undo_fn, min_quantity,
-                                                                       retry_t<W>{policy, attempts, std::move(wait)}};
+            return tier_t<Guard, Caps, Cost, Body, Undo, Min, retry_t<P, W>>{name, guard, caps, cost_fn, body, undo_fn, min_quantity,
+                                                                          retry_t<P, W>{std::move(policy), attempts, std::move(wait)}};
         }
     };
 
@@ -1871,22 +1880,46 @@ namespace snicholls::wf {
             if (r.denominator() != 1)
                 os << '/' << r.denominator();
         }
+        // Anything the outcome prints: a print(std::ostream&) member (the house printable), money_of through its
+        // money, an enumeration by name, or operator<<.
+        template <class T>
+        concept has_print = requires(const T& t, std::ostream& os) { t.print(os); };
+        template <class T>
+            requires has_print<T>
+        void put(std::ostream& os, const T& v)
+        {
+            v.print(os);
+        }
+        template <class T>
+            requires(!has_print<T> && requires(const T& t) { t.to_money(); })
+        void put(std::ostream& os, const T& v)
+        {
+            put(os, v.to_money());
+        }
+        template <class T>
+            requires std::is_enum_v<T>
+        void put(std::ostream& os, T v)
+        {
+            os << enum_name(v);
+        }
+        template <class T>
+            requires(!has_print<T> && !std::is_enum_v<T> && !requires(const T& t) { t.to_money(); } &&
+                     requires(std::ostream& os, const T& t) { os << t; })
+        void put(std::ostream& os, const T& v)
+        {
+            os << v;
+        }
         template <class Q>
         void print_quantity(std::ostream& os, const Q& q)
         {
-            print_to(os, q);
-        }
-        template <class T>
-        void print_quantity(std::ostream& os, const money_of<T>& q)   // money_of has no print of its own
-        {
-            q.to_money().print(os);
+            put(os, q);
         }
         inline void print_detail(std::ostream&, const no_detail&) {}
         template <class D>
         void print_detail(std::ostream& os, const D& d)
         {
             os << " [";
-            print_to(os, d);
+            put(os, d);
             os << ']';
         }
     } // namespace detail
@@ -1897,7 +1930,7 @@ namespace snicholls::wf {
         if (!group.empty())
             os << group << '/';
         os << name << ": ";
-        print_to(os, status);
+        wf::detail::put(os, status);
         switch (status) {
         case step_status::taken:
         case step_status::partial:
@@ -1922,7 +1955,7 @@ namespace snicholls::wf {
         case step_status::failed:
             os << " (";
             if (error)
-                print_to(os, *error);
+                wf::detail::put(os, *error);
             os << ", " << attempts << (attempts == 1 ? " attempt)" : " attempts)");
             break;
         case step_status::violation:
@@ -1941,10 +1974,10 @@ namespace snicholls::wf {
         }
         if (undo != undo_status::none) {
             os << ", undo ";
-            print_to(os, undo);
+            wf::detail::put(os, undo);
             if (undo_error) {
                 os << " (";
-                print_to(os, *undo_error);
+                wf::detail::put(os, *undo_error);
                 os << ')';
             }
         }
@@ -1954,7 +1987,7 @@ namespace snicholls::wf {
     void waterfall_outcome<Q, Detail, E, Leaves>::print(std::ostream& os) const
     {
         os << "waterfall ";
-        print_to(os, status);
+        wf::detail::put(os, status);
         os << ": ";
         wf::detail::print_quantity(os, filled);
         os << " of ";
@@ -1968,7 +2001,7 @@ namespace snicholls::wf {
         }
         if (error) {
             os << ", error ";
-            print_to(os, *error);
+            wf::detail::put(os, *error);
         }
         std::size_t i = 0;
         for (const auto& s : steps) {
@@ -2009,7 +2042,7 @@ namespace snicholls::wf {
                 continue;
             os << sep << s.name << ' ';
             sep = "; ";
-            print_to(os, s.status);
+            wf::detail::put(os, s.status);
             if (s.status == step_status::partial) {
                 os << " (";
                 wf::detail::print_quantity(os, s.got);
@@ -2018,7 +2051,7 @@ namespace snicholls::wf {
                 os << ')';
             } else if (s.status == step_status::failed && s.error) {
                 os << " (";
-                print_to(os, *s.error);
+                wf::detail::put(os, *s.error);
                 os << ')';
             } else if (!s.reason.empty())
                 os << " (" << s.reason << ')';
@@ -2027,7 +2060,7 @@ namespace snicholls::wf {
         }
         if (error) {
             os << sep;
-            print_to(os, *error);
+            wf::detail::put(os, *error);
         }
         return std::move(os).str();
     }
