@@ -53,6 +53,12 @@ lodash's ideas, each in the area that owns it: no `lodash/` directory, no second
     the first error: truncated, bad continuation, unexpected continuation, overlong, surrogate, too large, invalid
     byte), `is_valid_utf8`, `decode_utf8`, `for_each_code_point`, `encode_utf8_to` (strict), `encode_utf8`,
     `utf8_length`, `replace_invalid_utf8`, and `utf8_checker` (a byte at a time).
+- SQL text is UTF-8: `sql_check_text(params)` (`sql_value.hpp`) refuses a text parameter that is not, as
+  `type_mismatch`, and `memory_sql_connection` calls it before anything is stored. The `sql_connection` contract says
+  a connection's client character set is UTF-8 (MySQL `utf8mb4` with a `utf8mb4` collation, never `utf8`/utf8mb3;
+  PostgreSQL `client_encoding` `UTF8` with `standard_conforming_strings` on), and its kit has a tenth check: a
+  four-byte character (U+1F600) round-trips, and invalid UTF-8 is refused. `sql_dialect` documents why there is no
+  string-literal escape (multibyte character-set attacks such as GBK against `mysql_real_escape_string`).
 - `debounce.hpp`: `debouncer<Duration>` and `throttler<Duration>`, lodash's `debounce` (leading, trailing, `max_wait`)
   and `throttle` as pure state machines over the caller's time: `call(now)`, `should_fire(now)`, `deadline()`,
   `pending()`, `cancel()`, `flush()`. No timers, no threads, no clock read; trivially copyable.
@@ -63,6 +69,8 @@ lodash's ideas, each in the area that owns it: no `lodash/` directory, no second
   `replace_invalid_utf8`, `utf8_decoded`, `replacement_character`) moved to `strings/utf8.hpp`; `ml::` names them
   still, with the same behaviour. `ml/json_schema.hpp` writes JSON strings with `strings/escape.hpp`'s JSON writer
   and encodes code points with `strings/utf8.hpp`'s, byte for byte as before.
+- `append_quoted_identifier` (`concepts/sql_dialect.hpp`), and so `sqlite_dialect` and `postgres_dialect`, quote
+  through `strings::quote_identifier`; the output is unchanged.
 
 ## 0.28.0 - 2026-11-27
 

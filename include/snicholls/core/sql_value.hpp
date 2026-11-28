@@ -18,7 +18,8 @@
 /// - `sql_param`: a parameter, one of the six storage classes every engine shares: `sql_null`, `bool`,
 ///   `std::int64_t`, `double`, text (`std::string_view`) and blob (`std::span<const std::byte>`). Text and blob are
 ///   **views** of the caller's bytes, valid for the call that receives them: values cross as typed parameters,
-///   never as SQL text, so there is no quoting and no injection. `sql_text(s)` and `sql_blob(b)` make them explicitly;
+///   never as SQL text, so there is no quoting and no injection. Text is UTF-8: `sql_check_text(params)` refuses a
+///   text parameter that is not, and every connection calls it. `sql_text(s)` and `sql_blob(b)` make them explicitly;
 ///   `sql_value` is the owning twin, and `view_of` / `to_value` convert.
 /// - `sql_row`: one result row, seen by a query's visitor (valid during the call), with typed getters that convert
 ///   exactly or return `type_mismatch` / `out_of_range`, never a silent truncation.
@@ -51,7 +52,7 @@
 ///
 /// **Dependencies.** `<array>`, `<cstddef>`, `<cstdint>`, `<limits>`, `<span>`, `<string>`, `<string_view>`,
 /// `<variant>`, `<vector>`, `capability_error.hpp` (`capability_message`), `containers/inplace_string.hpp`,
-/// `decimal.hpp`, `money/money.hpp`, `result.hpp`, `time/utc.hpp`, `uuid.hpp`.
+/// `decimal.hpp`, `money/money.hpp`, `result.hpp`, `strings/utf8.hpp`, `time/utc.hpp`, `uuid.hpp`.
 ///
 /// **Known issues.** A `uuid`'s blob view points into the `uuid`: keep it alive for the call. C++ types of the
 /// libraries above core (crtp's objects, enumerations, durations) map through their own column traits, not here
@@ -67,6 +68,7 @@
 #include <snicholls/core/decimal.hpp>
 #include <snicholls/core/money/money.hpp>
 #include <snicholls/core/result.hpp>
+#include <snicholls/core/strings/utf8.hpp>
 #include <snicholls/core/time/utc.hpp>
 #include <snicholls/core/uuid.hpp>
 
@@ -248,6 +250,19 @@ namespace snicholls {
         case sql_kind::null: break;
         }
         return sql_null;
+    }
+
+    /// \brief Whether every text parameter is valid UTF-8, the character set of every connection
+    /// (`concepts/sql_connection.hpp`): what a connection calls before anything reaches its engine.
+    /// \ingroup core
+    /// \param params The parameters.
+    /// \return Success, or `type_mismatch` for the first text parameter that is not UTF-8 (`strings::validate_utf8`).
+    [[nodiscard]] constexpr sql_result<void> sql_check_text(std::span<const sql_param> params) noexcept
+    {
+        for (const sql_param& p : params)
+            if (kind_of(p) == sql_kind::text && !strings::is_valid_utf8(std::get<4>(p)))
+                return sql_fail(sql_errc::type_mismatch, "a text parameter that is not UTF-8");
+        return ok();
     }
 
     /// \brief A column's logical type, which a dialect names.
