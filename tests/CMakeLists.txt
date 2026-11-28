@@ -430,6 +430,7 @@ add_executable(snicholls_core_tests
     strings/pad_test.cpp
     strings/text_test.cpp
     strings/trim_test.cpp
+    strings/utf8_test.cpp
     time/business_days_test.cpp
     time/civil_test.cpp
     time/names_test.cpp

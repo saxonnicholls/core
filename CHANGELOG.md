@@ -41,9 +41,19 @@ lodash's ideas, each in the area that owns it: no `lodash/` directory, no second
     owning string is refused).
   - `strings/pad.hpp`: `pad`, `pad_start`, `pad_end`, `truncate` (with an omission marker) and `repeat`.
   - `strings/escape.hpp`: `escape_html` and `unescape_html` of `& < > " '`, lodash's five.
+  - `strings/utf8.hpp`: UTF-8 in one place: `validate_utf8` (`result<void, utf8_error>`, the kind and byte offset of
+    the first error: truncated, bad continuation, unexpected continuation, overlong, surrogate, too large, invalid
+    byte), `is_valid_utf8`, `decode_utf8`, `for_each_code_point`, `encode_utf8_to` (strict), `encode_utf8`,
+    `utf8_length`, `replace_invalid_utf8`, and `utf8_checker` (a byte at a time).
 - `debounce.hpp`: `debouncer<Duration>` and `throttler<Duration>`, lodash's `debounce` (leading, trailing, `max_wait`)
   and `throttle` as pure state machines over the caller's time: `call(now)`, `should_fire(now)`, `deadline()`,
   `pending()`, `cancel()`, `flush()`. No timers, no threads, no clock read; trivially copyable.
+
+### Changed
+
+- `ml/unicode.hpp`'s UTF-8 decoder and encoder (`decode_utf8`, `encode_utf8`, `utf8_length`, `is_valid_utf8`,
+  `replace_invalid_utf8`, `utf8_decoded`, `replacement_character`) moved to `strings/utf8.hpp`; `ml::` names them
+  still, with the same behaviour.
 
 ## 0.28.0 - 2026-11-27
 

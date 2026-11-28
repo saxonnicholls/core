@@ -427,6 +427,7 @@
 #include <snicholls/core/strings/pad.hpp>
 #include <snicholls/core/strings/text.hpp>
 #include <snicholls/core/strings/trim.hpp>
+#include <snicholls/core/strings/utf8.hpp>
 #include <snicholls/core/time/business_days.hpp>
 #include <snicholls/core/time/civil.hpp>
 #include <snicholls/core/time/names.hpp>
