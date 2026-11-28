@@ -15,7 +15,9 @@
 /// - `state_dim`, `measurement_dim`, `value_type`, and `kinds`, an `angle_kinds<measurement_dim>` saying which
 ///   components are bearings or elevations (so residuals wrap);
 /// - `measure(x)`: the noise-free measurement `h(x)`;
-/// - `jacobian(x)`: `∂h/∂x`, analytic;
+/// - `h<U>(x)`: the same formula, written once, generic in the number: `measure` is `h` in T, and `h` in
+///   `math::dual` is what `tracking/generated.hpp` differentiates (bit for bit `measure`'s values in T);
+/// - `jacobian(x)`: `∂h/∂x`, analytic (hand-written, the fast path; the tests hold it equal to the generated one);
 /// - `covariance()`: the measurement noise `R`.
 ///
 /// Which state components are the position (and velocity) is a template argument, a `std::array` of indices
@@ -52,12 +54,12 @@
 /// **Tests and demos.** `tests/tracking/measurement_test.cpp`, `demos/tracking/measurement_demo.cpp`.
 ///
 /// **Dependencies.** `<array>`, `<concepts>`, `<cstddef>`, `linalg/fixed.hpp`, `geometry/angle.hpp`,
-/// `geometry/coordinates.hpp`, `math/constexpr_math.hpp`.
+/// `geometry/coordinates.hpp`, `math/constexpr_math.hpp`, `math/scalar.hpp`.
 ///
 /// **Known issues.** The 2-D models use the upper-left 2 x 2 block of the rotation, as Stone Soup does (a roll or
 /// pitch is ignored in the plane).
 ///
-/// **Status.** Experimental, new in 0.19.0.
+/// **Status.** Experimental, new in 0.19.0; the generic `h` in 0.29.0.
 
 #ifndef snicholls_core_tracking_measurement_hpp
 #define snicholls_core_tracking_measurement_hpp
@@ -66,6 +68,7 @@
 #include <snicholls/core/geometry/coordinates.hpp>
 #include <snicholls/core/linalg/fixed.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
+#include <snicholls/core/math/scalar.hpp>
 
 #include <array>
 #include <concepts>
@@ -173,6 +176,43 @@ namespace snicholls::tracking {
             }
             return s;
         }
+
+        // x == 0 on the value alone (a dual's tangents do not count); for double exactly x == 0
+        template <typename T>
+        constexpr bool is_zero(const T& x) noexcept(linalg::detail::nothrow_scalar<T>)
+        {
+            return x <= T(0) && x >= T(0);
+        }
+
+        // (bearing, range) of p in the plane, generic in the number: zero at the origin; polar()'s values
+        template <typename U>
+        constexpr linalg::fixed_vector<U, 2> polar_value(const linalg::fixed_vector<U, 2>& p) noexcept(linalg::detail::nothrow_scalar<U>)
+        {
+            const U r2 = p[0] * p[0] + p[1] * p[1];
+            if (is_zero(r2))
+                return {{U(0), U(0)}};
+            return {{static_cast<U>(math::op::atan2(p[1], p[0])), static_cast<U>(math::op::sqrt(r2))}};
+        }
+
+        // (elevation, bearing, range) of p in space, generic in the number: sphere()'s values
+        template <typename U>
+        constexpr linalg::fixed_vector<U, 3> sphere_value(const linalg::fixed_vector<U, 3>& p) noexcept(linalg::detail::nothrow_scalar<U>)
+        {
+            const U h2 = p[0] * p[0] + p[1] * p[1];
+            const U r2 = h2 + p[2] * p[2];
+            if (is_zero(r2))
+                return {{U(0), U(0), U(0)}};
+            const U r = static_cast<U>(math::op::sqrt(r2));
+            return {{static_cast<U>(math::op::asin(p[2] / r)), is_zero(h2) ? U(0) : static_cast<U>(math::op::atan2(p[1], p[0])), r}};
+        }
+
+        // the sensor-frame position R (x_mapped - t), in the state's number type
+        template <std::size_t D, std::size_t N, auto Map, typename U, typename T>
+        constexpr linalg::fixed_vector<U, D> in_sensor_frame(const linalg::fixed_vector<U, N>& x, const linalg::fixed_matrix<T, 3, 3>& rotation,
+                                                             const linalg::fixed_vector<T, D>& translation) noexcept(linalg::detail::nothrow_scalar<U>)
+        {
+            return linalg::element_cast<U>(upper_left<T, D>(rotation)) * (gather<U, D, N, Map>(x) - linalg::element_cast<U>(translation));
+        }
     } // namespace detail::measurement
 
     /// \brief The mapped state components plus Gaussian noise: `z = H x + v` (Stone Soup's `LinearGaussian`).
@@ -200,7 +240,14 @@ namespace snicholls::tracking {
         /// \brief `H x`, a gather. \param x The state. \return The measurement.
         [[nodiscard]] constexpr linalg::fixed_vector<T, measurement_dim> measure(const linalg::fixed_vector<T, N>& x) const noexcept(linalg::detail::nothrow_scalar<T>)
         {
-            return detail::measurement::gather<T, measurement_dim, N, Map>(x);
+            return h(x);
+        }
+        /// \brief `h(x)` generic in the number, which `measure` calls with T: a state of duals gives the Jacobian.
+        /// \tparam U The state's number type. \param x The state. \return The mapped components.
+        template <linalg::scalar U>
+        [[nodiscard]] constexpr linalg::fixed_vector<U, measurement_dim> h(const linalg::fixed_vector<U, N>& x) const noexcept(linalg::detail::nothrow_scalar<U>)
+        {
+            return detail::measurement::gather<U, measurement_dim, N, Map>(x);
         }
         /// \brief `H`. \param x The state (unused). \return `H`.
         [[nodiscard]] constexpr linalg::fixed_matrix<T, measurement_dim, N> jacobian(const linalg::fixed_vector<T, N>& x) const noexcept(linalg::detail::nothrow_scalar<T>)
@@ -239,8 +286,14 @@ namespace snicholls::tracking {
         /// \brief `(φ)`. \param x The state. \return The bearing in the sensor's frame.
         [[nodiscard]] constexpr linalg::fixed_vector<T, 1> measure(const linalg::fixed_vector<T, N>& x) const noexcept(linalg::detail::nothrow_scalar<T>)
         {
-            const auto p = detail::measurement::upper_left<T, 2>(rotation) * (detail::measurement::gather<T, 2, N, Map>(x) - translation);
-            return {{detail::measurement::polar(p).phi}};
+            return h(x);
+        }
+        /// \brief `h(x)` generic in the number, which `measure` calls with T: a state of duals gives the Jacobian.
+        /// \tparam U The state's number type. \param x The state. \return The bearing.
+        template <linalg::scalar U>
+        [[nodiscard]] constexpr linalg::fixed_vector<U, 1> h(const linalg::fixed_vector<U, N>& x) const noexcept(linalg::detail::nothrow_scalar<U>)
+        {
+            return {{detail::measurement::polar_value(detail::measurement::in_sensor_frame<2, N, Map>(x, rotation, translation))[0]}};
         }
         /// \brief `∂φ/∂x`. \param x The state. \return The Jacobian.
         [[nodiscard]] constexpr linalg::fixed_matrix<T, 1, N> jacobian(const linalg::fixed_vector<T, N>& x) const noexcept(linalg::detail::nothrow_scalar<T>)
@@ -272,8 +325,14 @@ namespace snicholls::tracking {
         /// \brief `(φ, ρ)`. \param x The state. \return The measurement.
         [[nodiscard]] constexpr linalg::fixed_vector<T, 2> measure(const linalg::fixed_vector<T, N>& x) const noexcept(linalg::detail::nothrow_scalar<T>)
         {
-            const auto pr = detail::measurement::polar(detail::measurement::upper_left<T, 2>(rotation) * (detail::measurement::gather<T, 2, N, Map>(x) - translation));
-            return {{pr.phi, pr.rho}};
+            return h(x);
+        }
+        /// \brief `h(x)` generic in the number, which `measure` calls with T: a state of duals gives the Jacobian.
+        /// \tparam U The state's number type. \param x The state. \return (bearing, range).
+        template <linalg::scalar U>
+        [[nodiscard]] constexpr linalg::fixed_vector<U, 2> h(const linalg::fixed_vector<U, N>& x) const noexcept(linalg::detail::nothrow_scalar<U>)
+        {
+            return detail::measurement::polar_value(detail::measurement::in_sensor_frame<2, N, Map>(x, rotation, translation));
         }
         /// \brief `∂(φ, ρ)/∂x`. \param x The state. \return The Jacobian.
         [[nodiscard]] constexpr linalg::fixed_matrix<T, 2, N> jacobian(const linalg::fixed_vector<T, N>& x) const noexcept(linalg::detail::nothrow_scalar<T>)
@@ -314,8 +373,15 @@ namespace snicholls::tracking {
         /// \brief `(θ, φ)`. \param x The state. \return The measurement.
         [[nodiscard]] constexpr linalg::fixed_vector<T, 2> measure(const linalg::fixed_vector<T, N>& x) const noexcept(linalg::detail::nothrow_scalar<T>)
         {
-            const auto s = detail::measurement::sphere(rotation * (detail::measurement::gather<T, 3, N, Map>(x) - translation));
-            return {{s.theta, s.phi}};
+            return h(x);
+        }
+        /// \brief `h(x)` generic in the number, which `measure` calls with T: a state of duals gives the Jacobian.
+        /// \tparam U The state's number type. \param x The state. \return (elevation, bearing).
+        template <linalg::scalar U>
+        [[nodiscard]] constexpr linalg::fixed_vector<U, 2> h(const linalg::fixed_vector<U, N>& x) const noexcept(linalg::detail::nothrow_scalar<U>)
+        {
+            const auto s = detail::measurement::sphere_value(detail::measurement::in_sensor_frame<3, N, Map>(x, rotation, translation));
+            return {{s[0], s[1]}};
         }
         /// \brief `∂(θ, φ)/∂x`. \param x The state. \return The Jacobian.
         [[nodiscard]] constexpr linalg::fixed_matrix<T, 2, N> jacobian(const linalg::fixed_vector<T, N>& x) const noexcept(linalg::detail::nothrow_scalar<T>)
@@ -347,8 +413,14 @@ namespace snicholls::tracking {
         /// \brief `(θ, φ, ρ)`. \param x The state. \return The measurement.
         [[nodiscard]] constexpr linalg::fixed_vector<T, 3> measure(const linalg::fixed_vector<T, N>& x) const noexcept(linalg::detail::nothrow_scalar<T>)
         {
-            const auto s = detail::measurement::sphere(rotation * (detail::measurement::gather<T, 3, N, Map>(x) - translation));
-            return {{s.theta, s.phi, s.rho}};
+            return h(x);
+        }
+        /// \brief `h(x)` generic in the number, which `measure` calls with T: a state of duals gives the Jacobian.
+        /// \tparam U The state's number type. \param x The state. \return (elevation, bearing, range).
+        template <linalg::scalar U>
+        [[nodiscard]] constexpr linalg::fixed_vector<U, 3> h(const linalg::fixed_vector<U, N>& x) const noexcept(linalg::detail::nothrow_scalar<U>)
+        {
+            return detail::measurement::sphere_value(detail::measurement::in_sensor_frame<3, N, Map>(x, rotation, translation));
         }
         /// \brief `∂(θ, φ, ρ)/∂x`. \param x The state. \return The Jacobian.
         [[nodiscard]] constexpr linalg::fixed_matrix<T, 3, N> jacobian(const linalg::fixed_vector<T, N>& x) const noexcept(linalg::detail::nothrow_scalar<T>)
@@ -415,8 +487,19 @@ namespace snicholls::tracking {
         /// \brief `(φ, ρ, ρ̇)`. \param x The state. \return The measurement.
         [[nodiscard]] constexpr linalg::fixed_vector<T, 3> measure(const linalg::fixed_vector<T, N>& x) const noexcept(linalg::detail::nothrow_scalar<T>)
         {
-            const auto c = compute(x);
-            return {{c.phi, c.rho, c.rate}};
+            return h(x);
+        }
+        /// \brief `h(x)` generic in the number, which `measure` calls with T: a state of duals gives the Jacobian.
+        /// \tparam U The state's number type. \param x The state. \return (bearing, range, range rate).
+        template <linalg::scalar U>
+        [[nodiscard]] constexpr linalg::fixed_vector<U, 3> h(const linalg::fixed_vector<U, N>& x) const noexcept(linalg::detail::nothrow_scalar<U>)
+        {
+            const auto rel = detail::measurement::gather<U, d, N, Map>(x) - linalg::element_cast<U>(translation);
+            const auto vel = detail::measurement::gather<U, d, N, VelMap>(x) - linalg::element_cast<U>(velocity);
+            const auto p = linalg::element_cast<U>(detail::measurement::upper_left<T, d>(rotation)) * rel;
+            const linalg::fixed_vector<U, 2> pxy{{p[0], p[1]}};
+            const U rho = linalg::norm(rel);
+            return {{detail::measurement::polar_value(pxy)[0], rho, rho > U(0) ? linalg::dot(rel, vel) / rho : U(0)}};
         }
         /// \brief `∂(φ, ρ, ρ̇)/∂x`. \param x The state. \return The Jacobian.
         [[nodiscard]] constexpr linalg::fixed_matrix<T, 3, N> jacobian(const linalg::fixed_vector<T, N>& x) const noexcept(linalg::detail::nothrow_scalar<T>)

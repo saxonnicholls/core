@@ -13,6 +13,8 @@
 #include <snicholls/core/metric/statistical.hpp>
 
 #include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/linalg/inner_product.hpp>
+#include <snicholls/core/math/autodiff.hpp>
 #include <snicholls/core/metric/concepts.hpp>
 #include <snicholls/core/tracking/gaussian.hpp>
 
@@ -79,6 +81,11 @@ int main()
     const tr::gaussian<double, 2> broken{v2{{0, 0}}, m2{{1, 2, 2, 1}}};
     ok &= check(std::isnan(me::hellinger{}(a, broken)) && std::isnan(me::squared_hellinger{}(a, broken)) && std::isnan(me::kl_divergence{}(broken, a)),
                 "an indefinite covariance gives NaN");
+
+    // Mahalanobis is the norm of linalg::spd in inverse-Cholesky form, and differentiates with dual points
+    ok &= check(gate(predicted, detections[0]) == snicholls::linalg::distance(gate.metric_tensor(), predicted, detections[0]), "the norm of its metric_tensor()");
+    const auto grad = snicholls::math::gradient([&](const auto& p) { return gate(p, predicted); }, detections[1]);
+    ok &= check(std::abs(grad[0]) < 1e-15 && std::abs(grad[1] - 1.0) < 1e-15, "d mahalanobis / dx at (0, 4): (0, 1), the whitened direction");
 
     std::printf(ok ? "statistical demo: ok\n" : "statistical demo: FAILED\n");
     return ok ? 0 : 1;

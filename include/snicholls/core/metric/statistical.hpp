@@ -35,10 +35,13 @@
 ///
 /// **Tests and demos.** `tests/metric/statistical_test.cpp`, `demos/metric/statistical_demo.cpp`.
 ///
-/// **Dependencies.** `<cstddef>`, `<limits>`, `linalg/fixed.hpp`, `math/constexpr_math.hpp`, `metric/concepts.hpp`, `result.hpp`,
-/// `tracking/gaussian.hpp`.
+/// **Dependencies.** `<cstddef>`, `<limits>`, `<type_traits>`, `linalg/fixed.hpp`, `linalg/inner_product.hpp`,
+/// `math/constexpr_math.hpp`, `math/scalar.hpp`, `metric/concepts.hpp`, `result.hpp`, `tracking/gaussian.hpp`.
 ///
-/// **Known issues.** None known.
+/// **Known issues.** `mahalanobis` is the norm of `linalg::spd` in inverse-Cholesky form (`metric_tensor()`), so its
+/// `double` results are `tracking::whitened_squared_norm`'s to the bit, and with points of `math::dual` it
+/// differentiates (the distance is then in the dual type); not at `a == b`, where the root's derivative is infinite:
+/// optimise `reduced`, the squared distance. The distributional metrics take Gaussians of one number type.
 ///
 /// **Status.** Experimental, new in 0.20.0.
 
@@ -46,15 +49,26 @@
 #define snicholls_core_metric_statistical_hpp
 
 #include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/linalg/inner_product.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
+#include <snicholls/core/math/scalar.hpp>
 #include <snicholls/core/metric/concepts.hpp>
 #include <snicholls/core/result.hpp>
 #include <snicholls/core/tracking/gaussian.hpp>
 
 #include <cstddef>
 #include <limits>
+#include <type_traits>
 
 namespace snicholls::metric {
+
+    /// \cond SNICHOLLS_DETAIL
+    namespace detail {
+        // T for arithmetic coordinates (unchanged); the coordinates' number class (a dual) for differentiable ones
+        template <typename T, typename A, typename B>
+        using mahalanobis_t = std::conditional_t<std::is_arithmetic_v<value_t<A>> && std::is_arithmetic_v<value_t<B>>, T, distance_t<A, B>>;
+    } // namespace detail
+    /// \endcond
 
     /// \brief The Mahalanobis distance for a fixed covariance `S`, through its Cholesky factor `L`.
     /// \ingroup core
@@ -65,22 +79,29 @@ namespace snicholls::metric {
         static constexpr bool is_metric = true;  ///< It is a Euclidean distance after whitening.
         linalg::fixed_matrix<T, N, N> factor{};  ///< `L` with `L Lᵀ = S`.
 
+        /// \brief The metric tensor `S⁻¹`, held as `factor`: `linalg::spd` in inverse-Cholesky form.
+        /// \return The inner product the distance is the norm of.
+        [[nodiscard]] constexpr linalg::spd<linalg::fixed_matrix<T, N, N>, linalg::spd_form::inverse_cholesky> metric_tensor() const noexcept(linalg::detail::nothrow_scalar<T>)
+        {
+            return {factor};
+        }
         /// \brief The reduced form, `(a - b)ᵀ S⁻¹ (a - b)`. \tparam A A `point` of dimension N. \tparam B Another.
         /// \param a One point. \param b The other. \return The squared distance.
         template <point A, point B>
             requires compatible_points<A, B>
-        [[nodiscard]] constexpr T reduced(const A& a, const B& b) const noexcept(linalg::detail::nothrow_scalar<T> && noexcept(coordinate(a, 0)) && noexcept(coordinate(b, 0)))
+        [[nodiscard]] constexpr auto reduced(const A& a, const B& b) const noexcept(linalg::detail::nothrow_scalar<detail::mahalanobis_t<T, A, B>> && noexcept(coordinate(a, 0)) && noexcept(coordinate(b, 0)))
         {
-            linalg::fixed_vector<T, N> d{};
+            using U = detail::mahalanobis_t<T, A, B>;
+            linalg::fixed_vector<U, N> d{};
             for (std::size_t i = 0; i < N; ++i)
-                d[i] = static_cast<T>(coordinate(a, i)) - static_cast<T>(coordinate(b, i));
-            return tracking::whitened_squared_norm(d, factor);
+                d[i] = static_cast<U>(coordinate(a, i)) - static_cast<U>(coordinate(b, i));
+            return linalg::squared_norm(metric_tensor(), d);
         }
         /// \brief The distance of a reduced value. \tparam U The number type. \param r The squared distance. \return `√r`.
         template <typename U>
         [[nodiscard]] constexpr U expand(U r) const noexcept
         {
-            return static_cast<U>(math::sqrt(r));
+            return static_cast<U>(math::op::sqrt(r));
         }
         /// \brief The reduced value of a distance. \tparam U The number type. \param d The distance. \return `d²`.
         template <typename U>
@@ -92,7 +113,7 @@ namespace snicholls::metric {
         /// \param b The other. \return `√((a - b)ᵀ S⁻¹ (a - b))`.
         template <point A, point B>
             requires compatible_points<A, B>
-        [[nodiscard]] constexpr T operator()(const A& a, const B& b) const noexcept(linalg::detail::nothrow_scalar<T> && noexcept(coordinate(a, 0)) && noexcept(coordinate(b, 0)))
+        [[nodiscard]] constexpr auto operator()(const A& a, const B& b) const noexcept(linalg::detail::nothrow_scalar<detail::mahalanobis_t<T, A, B>> && noexcept(coordinate(a, 0)) && noexcept(coordinate(b, 0)))
         {
             return expand(reduced(a, b));
         }

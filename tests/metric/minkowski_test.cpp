@@ -14,6 +14,7 @@
 #include <snicholls/core/metric/minkowski.hpp>
 
 #include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/math/autodiff.hpp>
 #include <snicholls/core/metric/concepts.hpp>
 #include <snicholls/core/stats/random.hpp>
 
@@ -349,6 +350,64 @@ TEST(MetricMinkowskiNoexcept, AThrowingCoordinateReadPropagates)
     const a3d b{4, 2, -1};
     EXPECT_DOUBLE_EQ(mt::euclidean{}(a, b), ref_euclidean);
     EXPECT_EQ(mt::weighted<1>(a)(b, b), 0.0);
+}
+
+} // namespace
+
+// ---- Differentiable: points of math::dual, the gradient in one pass ----------------------------------------------------
+
+namespace {
+
+namespace dm = snicholls::math;
+using dv3 = la::fixed_vector<double, 3>;
+
+TEST(MetricMinkowskiGradient, EuclideanGradientIsTheUnitDifference)
+{
+    const dv3 x{{1.0, 2.0, 2.5}};
+    const std::array<double, 3> y{{0.0, 0.0, 0.5}};
+    const auto g = dm::gradient([&](const auto& p) { return mt::euclidean{}(p, y); }, x);
+    for (std::size_t i = 0; i < 3; ++i)
+        EXPECT_NEAR(g[i], (x[i] - y[i]) / 3.0, 1e-15);
+    // the value through dual is the double value to the bit
+    const auto seeded = dm::seed(x);
+    EXPECT_EQ(mt::euclidean{}(seeded, y).v, mt::euclidean{}(x, y));
+    static_assert(std::is_same_v<mt::distance_t<la::fixed_vector<dm::dual<double, 3>, 3>, std::array<double, 3>>, dm::dual<double, 3>>);
+}
+
+TEST(MetricMinkowskiGradient, EveryOrderAgreesWithCentralDifferences)
+{
+    const dv3 x{{0.3, -1.2, 2.0}}, y{{-0.4, 0.5, 1.0}};
+    const auto check = [&](const auto& m) {
+        const auto f = [&](const auto& p) { return m(p, la::element_cast<std::remove_cvref_t<decltype(p[0])>>(y)); };
+        const auto g = dm::gradient(f, x), fd = dm::gradient_fd(f, x, 1e-6);
+        for (std::size_t i = 0; i < 3; ++i)
+            EXPECT_NEAR(g[i], fd[i], 1e-7) << i;
+    };
+    check(mt::euclidean{});
+    check(mt::manhattan{});
+    check(mt::minkowski<3>{});
+    check(mt::minkowski<5>{});
+    check(mt::chebyshev{});
+    check(mt::squared_euclidean{});
+    check(mt::weighted<2>(std::array<double, 3>{{1.0, 2.0, 0.5}}));
+    // the squared form's gradient is 2 (x - y), exactly
+    const auto gs = dm::gradient([&](const auto& p) { return mt::squared_euclidean{}(p, y); }, x);
+    EXPECT_EQ(gs, (x - y) * 2.0);
+}
+
+TEST(MetricMinkowskiGradient, KinksTakeOneSide)
+{
+    // manhattan at a zero difference: the positive branch's slope, +1
+    const dv3 x{{1.0, 2.0, 3.0}};
+    const std::array<double, 3> same_z{{0.0, 0.0, 3.0}};
+    const auto g = dm::gradient([&](const auto& p) { return mt::manhattan{}(p, same_z); }, x);
+    EXPECT_EQ(g, (dv3{{1.0, 1.0, 1.0}}));
+    // chebyshev: only the largest axis moves the distance
+    const auto gc = dm::gradient([&](const auto& p) { return mt::chebyshev{}(p, same_z); }, x);
+    EXPECT_EQ(gc, (dv3{{0.0, 1.0, 0.0}}));
+    // euclidean at a == b: the root's derivative is not finite
+    const auto ge = dm::gradient([&](const auto& p) { return mt::euclidean{}(p, x); }, x);
+    EXPECT_FALSE(std::isfinite(ge[0]));
 }
 
 } // namespace

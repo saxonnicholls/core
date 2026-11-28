@@ -38,14 +38,20 @@
 /// **Errors.** None. Points of different dimensions are a precondition violation (the shorter's extent is not
 /// checked at run time).
 ///
-/// **Performance.** Not benchmarked on their own: `containers/kd_tree.hpp`'s and `containers/ann_forest.hpp`'s
+/// **Performance.** `benchmarks/metric/minkowski_benchmark.cpp` (Intel Xeon W-3245, macOS 26, Apple clang 17, Release, 2026-11-29): the gradient of `euclidean` in 3-D by one
+/// dual pass 41.9 million a second, by hand 216 million, the double distance alone 268 million. Otherwise not
+/// benchmarked on their own: `containers/kd_tree.hpp`'s and `containers/ann_forest.hpp`'s
 /// benchmarks time them inside searches.
 ///
 /// **Tests and demos.** `tests/metric/minkowski_test.cpp`, `demos/metric/minkowski_demo.cpp`.
 ///
-/// **Dependencies.** `<cstddef>`, `<type_traits>`, `math/constexpr_math.hpp`, `metric/concepts.hpp`.
+/// **Dependencies.** `<cstddef>`, `<type_traits>`, `math/constexpr_math.hpp`, `math/scalar.hpp`, `metric/concepts.hpp`.
 ///
-/// **Known issues.** None known.
+/// **Known issues.** Differentiable (points of `math::dual`, `math::gradient(distance)`) except at kinks, where the
+/// derivative is one-sided: `euclidean` and every `minkowski<P>` at `a == b` (the root's derivative is infinite, a
+/// dual gives NaN or infinity), `manhattan` where any coordinate difference is zero (`|d|`: the positive branch),
+/// `chebyshev` where two axes tie for the largest difference (the derivative jumps between them). For optimisation
+/// use `squared_euclidean` or `reduced` (Σ|d|ᵖ, smooth for P >= 2), or `linalg::squared_distance`.
 ///
 /// **Status.** Experimental, new in 0.20.0.
 
@@ -53,6 +59,7 @@
 #define snicholls_core_metric_minkowski_hpp
 
 #include <snicholls/core/math/constexpr_math.hpp>
+#include <snicholls/core/math/scalar.hpp>
 #include <snicholls/core/metric/concepts.hpp>
 
 #include <cstddef>
@@ -77,9 +84,9 @@ namespace snicholls::metric {
             if constexpr (P == 1)
                 return r;
             else if constexpr (P == 2)
-                return static_cast<T>(math::sqrt(r));
+                return static_cast<T>(math::op::sqrt(r));
             else
-                return r > T(0) ? static_cast<T>(math::pow(r, T(1) / T(P))) : T(0);
+                return r > T(0) ? static_cast<T>(math::op::pow(r, T(1) / T(P))) : T(0);
         }
     } // namespace detail
 

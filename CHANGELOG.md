@@ -60,6 +60,33 @@ lodash's ideas, each in the area that owns it: no `lodash/` directory, no second
 - `scripts/generate_pricing_fixtures.py` and `tests/fixtures/finance/{black76,bachelier,bond,swap,variance_swap}.txt`:
   QuantLib 1.44 as the oracle (CTest `generated.pricing_fixtures_up_to_date`, skipped without QuantLib). Every greek
   is checked three ways: closed form, dual and central differences (`tests/support/greeks_three_ways.hpp`).
+- `linalg/inner_product.hpp`: inner products as types, each by its metric tensor: `euclidean`, `weighted<W>`,
+  `spd<M>` (and `spd<M, spd_form::inverse_cholesky>`, Mahalanobis from a covariance's Cholesky factor),
+  `tensor<M>`, `minkowski_eta<Space, signature>`, `metric_field<F, Definite>` (g(x)); `inner`, `squared_norm`,
+  `norm`, `squared_distance`, `distance`, `angle`, `project`, `gram_schmidt`, and the field's forms at a point;
+  `make_weighted`, `make_spd`, `spd_from_covariance`, `make_metric_field`; the concepts `inner_product_space` and
+  `definite_inner_product`. Generic over the element type, so gradients by `math::dual` work through every one.
+  `inner(euclidean{}, a, b)` is `linalg::dot` to the bit. A benchmark: `inner` under a 6 x 6 SPD tensor and a dual
+  Mahalanobis gradient against the hand-written ones.
+- `linalg::element_cast<U>(m)` (`linalg/fixed.hpp`): a matrix with its elements converted (a constant matrix into
+  duals).
+- `geometry/coordinates.hpp`: `cart_to_polar_jacobian`, `polar_to_cart_jacobian`, `cart_to_sphere_jacobian`,
+  `sphere_to_cart_jacobian` (closed form) and the first-order covariance transforms `polar_to_cart_covariance`,
+  `cart_to_polar_covariance`, `sphere_to_cart_covariance`, `cart_to_sphere_covariance` (through `linalg::sandwich`),
+  checked against `math::jacobian` and central differences.
+- `tracking/generated.hpp`: `generated<Model>` and `generate_jacobians(model)`, a model whose Jacobian is generated
+  from its formula by dual numbers (a drop-in for `predict` and `update`); `measurement_jacobian`,
+  `transition_jacobian`; the concepts `generic_measurement_model` and `generic_transition_model`. A model of the
+  caller's needs only its formula. A benchmark against the hand-written Jacobians.
+- Every tracking model has its formula once, generic in the number: `h<U>(x)` on the measurement models
+  (`linear_gaussian`, `bearing`, `bearing_range`, `elevation_bearing`, `elevation_bearing_range`,
+  `bearing_range_rate`), `f<U>(x, dt)` on the transition models (`constant_nth_derivative` and its aliases,
+  `nth_derivative_decay` (Singer, Ornstein-Uhlenbeck), `singer_approximate`, `known_turn_rate`, `constant_turn`,
+  `combined`); `measure` and `apply` call them, bit for bit as before.
+- `optim/lbfgs.hpp`: `lbfgs_minimize<M>(f, std::span<T, N> x, options, work)` for an objective without a gradient,
+  and `with_gradient<N>(f)` / `dual_objective` (the `fg` it builds, for the span form); `differentiable_objective`.
+- `metric::mahalanobis::metric_tensor()`: the `linalg::spd` its distance is the norm of. A benchmark of the dual
+  gradient of `metric::euclidean` against the hand-written one.
 
 - `waterfall.hpp` (`snicholls::wf`, experimental): preferences tried in order, with guards, caps and partial fills.
   `waterfall(tier("treasury").take(f), tier("deposit").when(open && hours).cap(limit).take(g), ...)`: each tier has
@@ -153,6 +180,16 @@ lodash's ideas, each in the area that owns it: no `lodash/` directory, no second
   `types.hpp` call `math::op`, so `fixed_matrix<dual<T, N>, R, C>` factorises.
 - `finance::greeks<T>` takes any `math::scalar`.
 - `stochastic::lattice_envelope` initialises its sum as `T(0)`, so a dual lattice compiles.
+- `metric/`: differentiable. A point's coordinates may be a closed-scalar class (`math::dual`): `point_traits`
+  accepts it, `distance_t` is it, `distance_for` accepts it as a result, and `minkowski`, `chebyshev`,
+  `squared_euclidean`, `weighted_minkowski`, `dot`, `norm`, `cosine_similarity`, `cosine_distance`, `angular`,
+  `angle`, `haversine` and `mahalanobis` compute through `math::op`, so `math::gradient` of a distance is one pass.
+  Results for arithmetic coordinates are unchanged to the bit (`haversine` still returns `double`, `mahalanobis` its
+  `T`). `mahalanobis` is now the norm of `linalg::spd` in inverse-Cholesky form. Each header says where its metric
+  is not differentiable (Euclidean at `a == b`, Manhattan and Chebyshev at their kinks, `angle` at 0 and π, the set
+  metrics' assignment switches, the discrete metrics everywhere) and recommends the squared forms for optimisation.
+- `geometry/coordinates.hpp`: every conversion and rotation goes through `math::op`, so it takes `math::dual`
+  (double results unchanged to the bit).
 
 - `ml/unicode.hpp`'s UTF-8 decoder and encoder (`decode_utf8`, `encode_utf8`, `utf8_length`, `is_valid_utf8`,
   `replace_invalid_utf8`, `utf8_decoded`, `replacement_character`) moved to `strings/utf8.hpp`; `ml::` names them

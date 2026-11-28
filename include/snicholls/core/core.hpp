@@ -286,6 +286,7 @@
 #include <snicholls/core/linalg/backend.hpp>
 #include <snicholls/core/linalg/batched.hpp>
 #include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/linalg/inner_product.hpp>
 #include <snicholls/core/linalg/krylov.hpp>
 #include <snicholls/core/linalg/randomized_svd.hpp>
 #include <snicholls/core/linalg/reference.hpp>
@@ -460,6 +461,7 @@
 #include <snicholls/core/tracking/discrete.hpp>
 #include <snicholls/core/tracking/fusion.hpp>
 #include <snicholls/core/tracking/gaussian.hpp>
+#include <snicholls/core/tracking/generated.hpp>
 #include <snicholls/core/tracking/kalman.hpp>
 #include <snicholls/core/tracking/measurement.hpp>
 #include <snicholls/core/tracking/mixture.hpp>

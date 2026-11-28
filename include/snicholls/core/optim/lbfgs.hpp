@@ -25,10 +25,17 @@
 /// - `lbfgs_minimize<M>(fg, x, options, work)`: from `x`, repeat `d = -H ∇f`, a strong-Wolfe line search along `d`
 ///   (`optim/line_search.hpp`), `push(s, y)`, until `‖∇f‖∞ ≤ gradient_tolerance`. `work` is `lbfgs_workspace(n, M)`
 ///   values. The first step is `min(1, 1 / ‖∇f‖₂)` along `-∇f`; later steps start at 1.
+/// - Without a gradient: `lbfgs_minimize<M>(f, std::span<T, N> x, options, work)` for `f(x)` written once, generic in
+///   its element type and reading `x[i]` (it is given an `std::array` of `math::dual<T, N>`, so this header stays off
+///   `linalg/fixed.hpp`); the gradient is exact, by one pass of `f` (`with_gradient<N>(f)`, the `fg` it builds, also
+///   works with the first form). For N up to a few dozen; beyond, write the gradient (reverse mode is not in core).
 ///
 /// \snippet optim/lbfgs_demo.cpp lbfgs
 ///
-/// **Relationships.** `optim/line_search.hpp` (`strong_wolfe`), `linalg/types.hpp` (`scalar`),
+/// \snippet optim/lbfgs_demo.cpp gradient_free
+///
+/// **Relationships.** `optim/line_search.hpp` (`strong_wolfe`), `linalg/types.hpp` (`scalar`), `math/dual.hpp`
+/// (the gradient-free form; `math/autodiff.hpp` has the same seeding over `fixed_vector`),
 /// `linalg/krylov.hpp` (CG, which L-BFGS matches on a quadratic with exact line searches). Group: \ref core.
 ///
 /// **Implementations.** The history holds `ρₖ = 1 / yₖᵀsₖ` with each pair. When `d` is not a descent direction
@@ -45,26 +52,30 @@
 /// `iteration_limit`, `line_search_failed` (no decrease along `-∇f`: usually the gradient tolerance is below what
 /// rounding allows, or the gradient is wrong), `invalid_input` (`work` too short; `x` untouched).
 ///
-/// **Performance.** Not benchmarked: the cost is the objective's evaluations, which the result counts.
+/// **Performance.** Not benchmarked: the cost is the objective's evaluations, which the result counts; in the
+/// gradient-free form each evaluation is one pass of `f` in `dual<T, N>`, about N + 1 times `f`'s arithmetic.
 ///
 /// **Tests and demos.** `tests/optim/lbfgs_test.cpp`, `demos/optim/lbfgs_demo.cpp`.
 ///
-/// **Dependencies.** `<array>`, `<cstddef>`, `<cstdint>`, `<limits>`, `<span>`, `<type_traits>`, `linalg/types.hpp`,
-/// `math/constexpr_math.hpp`, `optim/line_search.hpp`.
+/// **Dependencies.** `<array>`, `<concepts>`, `<cstddef>`, `<cstdint>`, `<limits>`, `<span>`, `<type_traits>`,
+/// `linalg/types.hpp`, `math/constexpr_math.hpp`, `math/dual.hpp` (for the gradient-free form),
+/// `optim/line_search.hpp`.
 ///
 /// **Known issues.** `M` between 3 and 20 is usual; beyond that the O(Mn) work grows without much gain. The gradient
 /// tolerance is absolute: scale the objective, or the variables, so that 1e-6 means something.
 ///
-/// **Status.** Experimental, new in 0.21.0.
+/// **Status.** Experimental, new in 0.21.0; the gradient-free form in 0.29.0.
 
 #ifndef snicholls_core_optim_lbfgs_hpp
 #define snicholls_core_optim_lbfgs_hpp
 
 #include <snicholls/core/linalg/types.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
+#include <snicholls/core/math/dual.hpp>
 #include <snicholls/core/optim/line_search.hpp>
 
 #include <array>
+#include <concepts>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
@@ -335,6 +346,69 @@ namespace snicholls::optim {
                     return {lbfgs_status::value_converged, k, evaluations, f, gnorm};
             }
         }
+    }
+
+    /// \brief An objective of `N` variables without a gradient: `f(x)` for `x` an `std::array<math::dual<T, N>, N>` (indexed as `x[i]`).
+    /// \ingroup core
+    /// \tparam F The objective. \tparam T The number type. \tparam N The variables.
+    template <typename F, typename T, std::size_t N>
+    concept differentiable_objective = requires(const F& f, const std::array<math::dual<T, N>, N>& x) {
+        { f(x) } -> std::convertible_to<math::dual<T, N>>;
+    };
+
+    /// \brief An objective with its gradient by dual numbers: the `fg(x, g)` that `lbfgs_minimize` takes, from `f(x)` alone.
+    ///
+    /// One call evaluates `f` once in `math::dual<T, N>` (about N + 1 times the cost of `f`) and writes the exact
+    /// gradient. Made by `with_gradient<N>(f)`.
+    /// \ingroup core
+    /// \tparam F The objective, generic in its element type. \tparam N The variables.
+    template <typename F, std::size_t N>
+    struct dual_objective {
+        F f;   ///< The objective.
+
+        /// \brief `f(x)`, and `∇f(x)` into `g`. \tparam T The number type.
+        /// \param x The point, N values. \param g The gradient's storage, N values.
+        /// \return `f(x)`.
+        template <linalg::scalar T>
+            requires differentiable_objective<F, T, N>
+        constexpr T operator()(std::span<const T> x, std::span<T> g) const
+        {
+            std::array<math::dual<T, N>, N> v{};
+            for (std::size_t i = 0; i < N; ++i) {
+                v[i] = math::dual<T, N>(x[i]);
+                v[i].d[i] = T(1);
+            }
+            const math::dual<T, N> y = f(v);
+            for (std::size_t i = 0; i < N; ++i)
+                g[i] = y.d[i];
+            return y.v;
+        }
+    };
+
+    /// \brief The `fg` of an objective written without its gradient. \tparam N The variables.
+    /// \ingroup core
+    /// \tparam F The objective. \param f `f(x)`, generic in its element type (`[](const auto& x) { ... x[i] ... }`).
+    /// \return The objective with its gradient by dual numbers.
+    template <std::size_t N, typename F>
+    [[nodiscard]] constexpr dual_objective<std::decay_t<F>, N> with_gradient(F&& f) noexcept(std::is_nothrow_constructible_v<std::decay_t<F>, F&&>)
+    {
+        return {static_cast<F&&>(f)};
+    }
+
+    /// \brief Minimises `f` by L-BFGS from `x`, its gradient taken by dual numbers: for an objective written without one.
+    ///
+    /// As the other `lbfgs_minimize`, with `with_gradient<N>(f)` as the objective. The number of variables is
+    /// `x`'s static extent, so a `std::span<T, N>` (`std::span(array)`).
+    /// \ingroup core
+    /// \tparam M The pairs kept. \tparam F The objective. \tparam T The number type. \tparam N The variables.
+    /// \param f `f(x)`, generic in its element type. \param x The start, overwritten with the best point reached.
+    /// \param options The tolerances and limits. \param work At least `lbfgs_workspace(N, M)` values, not aliasing `x`.
+    /// \return How it ended, with the value and gradient norm at `x`.
+    template <std::size_t M, typename F, linalg::scalar T, std::size_t N>
+        requires(N != std::dynamic_extent && differentiable_objective<F, T, N> && !std::is_invocable_v<F&, std::span<const T>, std::span<T>>)
+    [[nodiscard]] constexpr lbfgs_result<T> lbfgs_minimize(F&& f, std::span<T, N> x, const std::type_identity_t<lbfgs_options<T>>& options, std::type_identity_t<std::span<T>> work)
+    {
+        return lbfgs_minimize<M>(with_gradient<N>(static_cast<F&&>(f)), std::span<T>(x), options, work);
     }
 
 } // namespace snicholls::optim

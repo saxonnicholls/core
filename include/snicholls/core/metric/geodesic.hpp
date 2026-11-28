@@ -33,9 +33,11 @@
 ///
 /// **Tests and demos.** `tests/metric/geodesic_test.cpp`, `demos/metric/geodesic_demo.cpp`.
 ///
-/// **Dependencies.** `math/constexpr_math.hpp`, `metric/concepts.hpp`.
+/// **Dependencies.** `<type_traits>`, `math/constexpr_math.hpp`, `math/scalar.hpp`, `metric/concepts.hpp`.
 ///
-/// **Known issues.** None known.
+/// **Known issues.** The distance is a `double` for arithmetic coordinates and the coordinates' number class
+/// otherwise, so `math::gradient` differentiates it with points of `math::dual`; not differentiable at `a == b` (the
+/// root at 0) or at antipodes (the clamp of `h` to 1).
 ///
 /// **Status.** Experimental, new in 0.20.0.
 
@@ -43,7 +45,10 @@
 #define snicholls_core_metric_geodesic_hpp
 
 #include <snicholls/core/math/constexpr_math.hpp>
+#include <snicholls/core/math/scalar.hpp>
 #include <snicholls/core/metric/concepts.hpp>
+
+#include <type_traits>
 
 namespace snicholls::metric {
 
@@ -56,14 +61,16 @@ namespace snicholls::metric {
         /// \brief The distance. \tparam A A `point` of at least two coordinates. \tparam B Another. \param a One position.
         /// \param b The other. \return The distance along the sphere, in the units of `radius`.
         template <point A, point B>
-        [[nodiscard]] constexpr double operator()(const A& a, const B& b) const noexcept(noexcept(coordinate(a, 0)) && noexcept(coordinate(b, 0)))
+        [[nodiscard]] constexpr auto operator()(const A& a, const B& b) const noexcept(noexcept(coordinate(a, 0)) && noexcept(coordinate(b, 0)))
         {
-            const double p1 = static_cast<double>(coordinate(a, 0)), p2 = static_cast<double>(coordinate(b, 0));
-            const double dl = static_cast<double>(coordinate(b, 1)) - static_cast<double>(coordinate(a, 1));
-            const double sp = math::sin((p2 - p1) / 2), sl = math::sin(dl / 2);
-            double h = sp * sp + math::cos(p1) * math::cos(p2) * sl * sl;
-            h = h < 0 ? 0 : h > 1 ? 1 : h;
-            return 2 * radius * math::asin(math::sqrt(h));
+            // double for arithmetic coordinates, as ever; a number class (a dual) for differentiable ones
+            using D = std::conditional_t<std::is_arithmetic_v<value_t<A>> && std::is_arithmetic_v<value_t<B>>, double, distance_t<A, B>>;
+            const D p1 = static_cast<D>(coordinate(a, 0)), p2 = static_cast<D>(coordinate(b, 0));
+            const D dl = static_cast<D>(coordinate(b, 1)) - static_cast<D>(coordinate(a, 1));
+            const D sp = math::op::sin((p2 - p1) / 2), sl = math::op::sin(dl / 2);
+            D h = sp * sp + math::op::cos(p1) * math::op::cos(p2) * sl * sl;
+            h = h < D(0) ? D(0) : h > D(1) ? D(1) : h;
+            return static_cast<D>(2 * radius * math::op::asin(math::op::sqrt(h)));
         }
     };
 

@@ -12,6 +12,8 @@
 
 #include <snicholls/core/optim/lbfgs.hpp>
 
+#include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/math/scalar.hpp>
 #include <snicholls/core/stats/random.hpp>
 
 #include <gtest/gtest.h>
@@ -379,6 +381,66 @@ TEST(OptimLbfgsMinimize, WorksInFloat)
     EXPECT_TRUE(r.converged());
     EXPECT_NEAR(x[0], 1.0f, 1e-4f);
     EXPECT_NEAR(x[1], -1.0f, 1e-4f);
+}
+
+// ---- Without a gradient: the gradient by dual numbers ----------------------------------------------------------------
+constexpr auto rosenbrock_f = [](const auto& x) { return 100.0 * (x[1] - x[0] * x[0]) * (x[1] - x[0] * x[0]) + (1.0 - x[0]) * (1.0 - x[0]); };
+
+TEST(OptimLbfgsGradientFree, WithGradientIsTheHandWrittenGradient)
+{
+    const auto fg = op::with_gradient<2>(rosenbrock_f);
+    const std::array<double, 2> x{-1.2, 1.0};
+    std::array<double, 2> g{}, gh{};
+    const double f = fg(cspan(x), std::span<double>(g));
+    const double fh = rosenbrock(cspan(x), std::span<double>(gh));
+    EXPECT_DOUBLE_EQ(f, fh);
+    EXPECT_DOUBLE_EQ(g[0], gh[0]);
+    EXPECT_DOUBLE_EQ(g[1], gh[1]);
+}
+
+TEST(OptimLbfgsGradientFree, SolvesRosenbrockFromTheFunctionAlone)
+{
+    std::array<double, 2> x{-1.2, 1.0}, xh{-1.2, 1.0};
+    std::vector<double> work(op::lbfgs_workspace(2, 5));
+    const auto r = op::lbfgs_minimize<5>(rosenbrock_f, std::span(x), {1e-9}, work);
+    EXPECT_EQ(r.status, op::lbfgs_status::gradient_converged);
+    EXPECT_NEAR(x[0], 1, 1e-8);
+    EXPECT_NEAR(x[1], 1, 1e-8);
+    // the same path as the hand-written gradient: the gradients agree to rounding, so do the iterates
+    const auto rh = op::lbfgs_minimize<5>(rosenbrock, std::span<double>(xh), {1e-9}, work);
+    EXPECT_EQ(r.iterations, rh.iterations);
+    EXPECT_NEAR(x[0], xh[0], 1e-12);
+    // with_gradient's fg also goes to the first form, over a run-time span
+    std::vector<double> xv{-1.2, 1.0};
+    const auto rv = op::lbfgs_minimize<5>(op::with_gradient<2>(rosenbrock_f), std::span<double>(xv), {1e-9}, work);
+    EXPECT_EQ(rv.iterations, r.iterations);
+    EXPECT_EQ(xv[0], x[0]);
+}
+
+TEST(OptimLbfgsGradientFree, MinimisesALogSumExpInSixVariables)
+{
+    // log Σ exp(a_i·x) + ½‖x‖²: smooth, strictly convex, its gradient tedious by hand
+    const auto f = [](const auto& x) {
+        using U = std::remove_cvref_t<decltype(x[0])>;
+        U s(0), q(0);
+        for (std::size_t i = 0; i < 6; ++i) {
+            s += snicholls::math::op::exp(x[i] * (0.5 + 0.1 * static_cast<double>(i)) - x[(i + 1) % 6] * 0.3);
+            q += x[i] * x[i];
+        }
+        return snicholls::math::op::log(s) + q * 0.5;
+    };
+    std::array<double, 6> x{1, -1, 2, 0.5, -0.5, 3};
+    std::vector<double> work(op::lbfgs_workspace(6, 6));
+    const auto r = op::lbfgs_minimize<6>(f, std::span(x), {1e-8}, work);
+    ASSERT_TRUE(r.converged()) << static_cast<int>(r.status) << " after " << r.iterations << ", |g| " << r.gradient_norm;
+    // at the minimum the central-difference gradient is zero too
+    for (std::size_t i = 0; i < 6; ++i) {
+        auto up = x, down = x;
+        up[i] += 1e-6;
+        down[i] -= 1e-6;
+        const auto at = [&](const std::array<double, 6>& p) { return f(snicholls::linalg::fixed_vector<double, 6>{p}); };
+        EXPECT_NEAR((at(up) - at(down)) / 2e-6, 0.0, 1e-8);
+    }
 }
 
 } // namespace

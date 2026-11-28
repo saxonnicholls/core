@@ -288,6 +288,7 @@ add_executable(snicholls_core_tests
     linalg/backend_test.cpp
     linalg/batched_test.cpp
     linalg/fixed_test.cpp
+    linalg/inner_product_test.cpp
     linalg/krylov_test.cpp
     linalg/randomized_svd_test.cpp
     linalg/reference_test.cpp
@@ -463,6 +464,7 @@ add_executable(snicholls_core_tests
     tracking/discrete_test.cpp
     tracking/fusion_test.cpp
     tracking/gaussian_test.cpp
+    tracking/generated_test.cpp
     tracking/kalman_test.cpp
     tracking/measurement_test.cpp
     tracking/mixture_test.cpp
