@@ -13,6 +13,7 @@
 #include <snicholls/core/concepts/key_value_store.hpp>
 #include <snicholls/core/interfaces/key_value_store.hpp>
 #include <snicholls/core/interfaces/key_value_store_reference.hpp>
+#include <snicholls/core/meta/enums.hpp>
 
 #include <gtest/gtest.h>
 
@@ -189,12 +190,23 @@ std::string text(kv_bytes b) { return {reinterpret_cast<const char*>(b.data()), 
 TEST(KvErrc, EveryErrorIsNonZeroAndDistinct)
 {
     const std::array all{kv_errc::unavailable, kv_errc::io, kv_errc::corrupt, kv_errc::read_only, kv_errc::conflict,
-                         kv_errc::limit, kv_errc::invalid_argument, kv_errc::out_of_memory, kv_errc::backend};
+                         kv_errc::limit, kv_errc::invalid_argument, kv_errc::out_of_memory, kv_errc::backend,
+                         kv_errc::not_retained};
     for (std::size_t i = 0; i < all.size(); ++i) {
         EXPECT_NE(static_cast<int>(all[i]), 0);
         for (std::size_t j = i + 1; j < all.size(); ++j)
             EXPECT_NE(all[i], all[j]);
     }
+}
+
+// not_retained (0.29.0) is appended: the earlier values keep their numbers, and it prints by name.
+static_assert(static_cast<int>(kv_errc::backend) == 9 && static_cast<int>(kv_errc::not_retained) == 10);
+static_assert(enum_name(kv_errc::not_retained) == "not_retained");
+
+TEST(KvErrc, NotRetainedIsAppendedAndPrintsByName)
+{
+    EXPECT_EQ(enum_name(kv_errc::not_retained), "not_retained");
+    EXPECT_EQ(enum_cast<kv_errc>("not_retained"), kv_errc::not_retained);
 }
 
 TEST(KvBytes, AnyOneByteSequenceIsViewedWithoutCopy)

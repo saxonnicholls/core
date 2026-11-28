@@ -65,7 +65,7 @@
 ///   forces an allocation: reads and scans hand out views to a visitor.
 ///
 /// **Errors.** `kv_errc`: `unavailable`, `io`, `corrupt`, `read_only`, `conflict`, `limit`, `invalid_argument`,
-/// `out_of_memory`, `backend`. Nothing here throws, except `kv_write_batch`, which may throw `std::bad_alloc`
+/// `out_of_memory`, `backend`, and `not_retained` (only from `kv_history`'s point-in-time reads). Nothing here throws, except `kv_write_batch`, which may throw `std::bad_alloc`
 /// while it is being built.
 ///
 /// **Examples.** \snippet concepts/key_value_store_demo.cpp scan
@@ -125,7 +125,8 @@ namespace snicholls {
         limit,             ///< a key, value or batch the backend cannot represent (size, encoding)
         invalid_argument,  ///< an argument the operation rejects (a checkpoint destination that exists)
         out_of_memory,     ///< the backend could not allocate
-        backend            ///< any other failure the backend reported, translated (a third-party exception)
+        backend,           ///< any other failure the backend reported, translated (a third-party exception)
+        not_retained       ///< the version or sequence asked for is older than the backend retains (`kv_history`)
     };
 
     /// \brief A key that encodes itself (crtp's `encoded_key`, 0.27.0): not a byte sequence, but `k.key_bytes()` is a
