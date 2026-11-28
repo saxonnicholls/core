@@ -13,13 +13,13 @@ and commit the result. The "relative" column is each row's time over the fastest
 
 | | |
 | --- | --- |
-| date | 2026-11-24 |
+| date | 2026-11-28 |
 | machine | Intel(R) Xeon(R) W-3245 CPU @ 3.20GHz, 32 CPUs |
 | OS | Darwin 25.6.0 |
 | compiler | AppleClang 17.0.0.17000309 |
 | build | Release, `build-bench` |
 | min time per benchmark | 0.5 s |
-| this run | only `goertzel`; other sections are from earlier runs |
+| this run | only `waterfall`; other sections are from earlier runs |
 
 ## accumulators_benchmark
 
@@ -816,6 +816,18 @@ and commit the result. The "relative" column is each row's time over the fastest
 | `calendar_std_year_month_day` | 44.20 us | 3.31x | 93.76 M/s |
 | `unix_ms_core` | 13.36 us | 1.00x | 308.27 M/s |
 | `unix_ms_std_chrono` | 13.71 us | 1.03x | 300.37 M/s |
+
+## waterfall_benchmark
+
+`benchmarks/waterfall_benchmark.cpp`
+
+| benchmark | time | relative | throughput |
+| --- | ---: | ---: | ---: |
+| `plan_library` | 934.53 us | 6.22x | 4.51 M/s |
+| `plan_hand` | 150.32 us | 1.00x | 27.94 M/s |
+| `run_library` | 993.38 us | 6.61x | 4.22 M/s |
+| `run_list` | 3.72 ms | 24.72x | 1.13 M/s |
+| `run_hand` | 159.40 us | 1.06x | 26.33 M/s |
 
 ## wyhash_benchmark
 
