@@ -47,7 +47,11 @@
 /// arithmetic, comparisons, conversion to and from `long long` and `double`, `std::numeric_limits`, and, for run
 /// time, `exp`, `log`, ... in its own namespace.
 ///
-/// **Status.** New in 0.5.0.
+/// `in_range(x, start, end)` is the half-open interval test with the bounds in either order (lodash's `inRange`):
+///
+/// \snippet math/constexpr_math_demo.cpp in_range
+///
+/// **Status.** New in 0.5.0; `in_range` new in 0.29.0.
 
 #ifndef snicholls_core_math_constexpr_math_hpp
 #define snicholls_core_math_constexpr_math_hpp
@@ -956,6 +960,35 @@ constexpr bool near(std::type_identity_t<T> a, std::type_identity_t<T> b, std::t
 {
     const T scale = T(1.0) + (abs(a) > abs(b) ? abs(a) : abs(b));
     return abs(a - b) <= tol * scale;
+}
+
+/// \brief Whether `x` lies in the half-open range from `start` up to, not including, `end`, the bounds taken in
+/// either order (lodash's `inRange`): `in_range(3, 1, 5)` and `in_range(3, 5, 1)` are both true, `in_range(5, 1, 5)`
+/// is not. For clamping, `std::clamp` is `constexpr` already.
+/// \tparam T Any type with `<`: an integer, a floating-point number, a `decimal`, a time point.
+/// \param x     The value.
+/// \param start One bound, included when it is the lower.
+/// \param end   The other, excluded when it is the upper.
+/// \return `min(start, end) <= x < max(start, end)`; false when `start == end` or a NaN is involved.
+template <typename T>
+[[nodiscard]] constexpr bool in_range(const T& x, const std::type_identity_t<T>& start,
+                                      const std::type_identity_t<T>& end) noexcept(noexcept(x < x))
+{
+    const bool ascending = start < end;
+    const T& lo = ascending ? start : end;
+    const T& hi = ascending ? end : start;
+    return !(x < lo) && x < hi;
+}
+
+/// \brief Whether `x` lies in the half-open range from zero to `end`, either side of zero (lodash's `inRange(x, end)`).
+/// \tparam T Any type with `<` that is constructible from `0`.
+/// \param x   The value.
+/// \param end The bound other than zero.
+/// \return `in_range(x, T(0), end)`.
+template <typename T>
+[[nodiscard]] constexpr bool in_range(const T& x, const std::type_identity_t<T>& end) noexcept(noexcept(x < x) && noexcept(T(0)))
+{
+    return math::in_range(x, T(0), end);
 }
 
 namespace detail

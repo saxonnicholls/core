@@ -22,6 +22,11 @@
 /// `std::mt19937_64`, `wyrand`); the draws here are specified to the bit, so the same generator state
 /// gives the same draws everywhere.
 ///
+/// `shuffle` shuffles a span in place; `shuffled`, `sample` and `sample_size` are lodash's `shuffle`, `sample` and
+/// `sampleSize`: a shuffled copy of an array, one element, and `K` distinct elements, all through `uniform_index`.
+///
+/// \snippet stats/random_demo.cpp sample
+///
 /// **Relationships.** `stats/bootstrap.hpp`, `stats/low_discrepancy.hpp`, `game/shapley.hpp`'s
 /// samplers; `stats/uniform_int.hpp` for `std::uniform_int_distribution`'s interface, and to reproduce libstdc++'s or
 /// libc++'s draws exactly; `hash/wyhash.hpp` for the mixer. Group: \ref core.
@@ -35,13 +40,13 @@
 ///
 /// **Tests and demos.** `tests/stats/random_test.cpp`, `demos/stats/random_demo.cpp`.
 ///
-/// **Dependencies.** `<cassert>`, `<cstdint>`, `<limits>`, `<random>` (for the concept only),
-/// `<span>`, `<type_traits>`, `<utility>`, `detail/wide_mul.hpp`, `hash/wyhash.hpp`.
+/// **Dependencies.** `<array>`, `<cassert>`, `<cstddef>`, `<cstdint>`, `<limits>`, `<random>` (for the concept only),
+/// `<ranges>`, `<span>`, `<type_traits>`, `<utility>`, `detail/wide_mul.hpp`, `hash/wyhash.hpp`.
 ///
 /// **Known issues.** wyrand's period is 2^64, ample for resampling and Monte Carlo, not for
 /// cryptography.
 ///
-/// **Status.** New in 0.5.0.
+/// **Status.** New in 0.5.0; `shuffled`, `sample` and `sample_size` new in 0.29.0.
 
 #ifndef snicholls_core_stats_random_hpp
 #define snicholls_core_stats_random_hpp
@@ -49,10 +54,13 @@
 #include <snicholls/core/detail/wide_mul.hpp>
 #include <snicholls/core/hash/wyhash.hpp>
 
+#include <array>
 #include <cassert>
+#include <cstddef>
 #include <cstdint>
 #include <limits>
 #include <random>
+#include <ranges>
 #include <span>
 #include <type_traits>
 #include <utility>
@@ -205,6 +213,60 @@ namespace snicholls::stats {
             using std::swap;
             swap(values[i - 1], values[static_cast<std::size_t>(uniform_index(g, i))]);
         }
+    }
+
+    /// \brief A shuffled copy of an array (lodash's `shuffle`): `shuffle` on the copy, the same order everywhere for the
+    /// same generator state.
+    /// \ingroup core
+    /// \tparam T The element type.
+    /// \tparam N The length.
+    /// \tparam G The generator's type.
+    /// \param values The values, taken by copy.
+    /// \param g      The generator; `N - 1` draws are taken.
+    /// \return The values in a uniformly random order.
+    template <typename T, std::size_t N, full_range_generator G>
+    [[nodiscard]] constexpr std::array<T, N> shuffled(std::array<T, N> values, G& g) noexcept(
+        noexcept(g()) && std::is_nothrow_swappable_v<T> && std::is_nothrow_move_constructible_v<T>)
+    {
+        stats::shuffle(std::span<T>(values), g);
+        return values;
+    }
+
+    /// \brief One element drawn uniformly (lodash's `sample`).
+    /// \ingroup core
+    /// \tparam R A sized random-access range.
+    /// \tparam G The generator's type.
+    /// \param values The values. \pre not empty (asserted).
+    /// \param g      The generator; one `uniform_index` draw is taken.
+    /// \return A copy of the element drawn.
+    template <std::ranges::random_access_range R, full_range_generator G>
+        requires std::ranges::sized_range<R>
+    [[nodiscard]] constexpr std::ranges::range_value_t<R> sample(const R& values, G& g) noexcept(
+        noexcept(g()) && std::is_nothrow_copy_constructible_v<std::ranges::range_value_t<R>>)
+    {
+        const auto n = static_cast<std::uint64_t>(std::ranges::size(values));
+        assert(n > 0 && "snicholls::stats::sample: no values");
+        return std::ranges::begin(values)[static_cast<std::ranges::range_difference_t<R>>(uniform_index(g, n))];
+    }
+
+    /// \brief `K` distinct elements drawn uniformly, in a uniformly random order (lodash's `sampleSize`): the first `K`
+    /// of `shuffled(values, g)`.
+    /// \ingroup core
+    /// \tparam K How many, at most `N`.
+    /// \tparam T The element type.
+    /// \tparam N The length.
+    /// \tparam G The generator's type.
+    /// \param values The values.
+    /// \param g      The generator; `N - 1` draws are taken.
+    /// \return `K` elements from `K` different positions.
+    template <std::size_t K, typename T, std::size_t N, full_range_generator G>
+        requires(K <= N)
+    [[nodiscard]] constexpr std::array<T, K> sample_size(const std::array<T, N>& values, G& g) noexcept(
+        noexcept(stats::shuffled(values, g)) && std::is_nothrow_copy_constructible_v<T>)
+    {
+        const std::array<T, N> all = stats::shuffled(values, g);
+        return [&]<std::size_t... I>(std::index_sequence<I...>) { return std::array<T, K>{{all[I]...}}; }(
+            std::make_index_sequence<K>{});
     }
 
 } // namespace snicholls::stats

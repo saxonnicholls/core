@@ -11,6 +11,18 @@ lodash's ideas, each in the area that owns it: no `lodash/` directory, no second
 
 - `docs/LODASH.md` (`\ref lodash`): every lodash 4.18 function, by lodash's categories, mapped to core's name and
   header, to what C++ does natively, or to why it is not in core. Linked from the README.
+- `functional/list.hpp`: `fn::nub_by(eq, xs)` and `fn::nub_on(key, xs)` (lodash's `uniqWith` and `uniqBy`),
+  `fn::compact(xs)` (the elements true as `bool`) and `fn::key_by(key, xs)` (one `(key, element)` pair per key, the
+  last element winning), each an `inplace_vector`, at compile time.
+- `functional/sets.hpp`: `fn::difference`, `fn::intersection`, `fn::union_of` and `fn::symmetric_difference` (lodash's
+  `difference`, `intersection`, `union`, `xor`), stable and order-preserving over `std::array`s, each with a `_by`
+  (an equality) and an `_on` (a key) form; the second list of `difference` and `intersection` may be any range. A
+  benchmark against the hand-written loops.
+- `stats/random.hpp`: `stats::shuffled(xs, g)` (a shuffled copy), `stats::sample(xs, g)` and
+  `stats::sample_size<K>(xs, g)` (lodash's `shuffle`, `sample`, `sampleSize`), through `uniform_index` and the
+  existing `shuffle`, so a seed reproduces everywhere.
+- `math/constexpr_math.hpp`: `math::in_range(x, start, end)` and `in_range(x, end)`, lodash's `inRange`: the half-open
+  range with its bounds in either order.
 
 ## 0.28.0 - 2026-11-27
 

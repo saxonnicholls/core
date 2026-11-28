@@ -39,6 +39,18 @@ int main()
     stats::wyrand again(2026);
     ok &= stats::uniform_index(again, 6) + 1 == die;
 
+    //! [sample]
+    // lodash's shuffle, sample and sampleSize, through the caller's generator.
+    constexpr std::array<int, 5> venues{1, 2, 3, 4, 5};
+    stats::wyrand pick(7);
+    const std::array<int, 5> order = stats::shuffled(venues, pick);   // a copy; venues is unchanged
+    const int one = stats::sample(venues, pick);                       // one venue
+    const std::array<int, 2> two = stats::sample_size<2>(venues, pick); // two different venues
+    //! [sample]
+    std::printf("  shuffled %d %d %d %d %d, sampled %d, two %d %d\n", order[0], order[1], order[2], order[3], order[4], one,
+                two[0], two[1]);
+    ok &= one >= 1 && one <= 5 && two[0] != two[1] && order[0] + order[1] + order[2] + order[3] + order[4] == 15;
+
     std::printf(ok ? "random demo: ok\n" : "random demo: FAILED\n");
     return ok ? 0 : 1;
 }

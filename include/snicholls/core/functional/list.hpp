@@ -31,6 +31,7 @@
 /// | `span`, `break`                                    | `span(p, xs)`, `break_(p, xs)`                          | pair of `inplace_vector`    |
 /// | `reverse`, `intersperse`, `intercalate`            | `reverse(xs)`, `intersperse(x, xs)`, `intercalate(sep, xss)` | arrays                 |
 /// | `group`, `groupBy`, `partition`, `nub`             | `group(xs)`, `group_by(eq, xs)`, `partition(p, xs)`, `nub(xs)` | `inplace_vector`s     |
+/// | `nubBy`; lodash's `uniqBy`, `compact`, `keyBy`     | `nub_by(eq, xs)`, `nub_on(key, xs)`, `compact(xs)`, `key_by(key, xs)` | `inplace_vector`s |
 /// | `sort`, `sortBy`, `sortOn`                         | `sort(xs)`, `sort_by(less, xs)`, `sort_on(key, xs)` (stable) | `array<T, N>`          |
 /// | `lookup`, `elem`, `find`, `findIndex`, `all`, `any` | `lookup(k, pairs)`, `elem(x, xs)`, `find(p, xs)`, `find_index(p, xs)`, `all(p, xs)`, `any(p, xs)` | any range |
 /// | `replicate`, `transpose`                           | `replicate<N>(x)`, `transpose(xss)`                     | arrays                      |
@@ -59,8 +60,16 @@
 ///
 /// **Examples.** \snippet list_demo.cpp search
 ///
-/// **Performance.** Loops over the elements; `nub` and `group_by` are quadratic, as in Haskell. Not
-/// benchmarked separately.
+/// lodash's `uniqBy`, `uniqWith`, `compact` and `keyBy`:
+///
+/// \snippet list_demo.cpp lodash
+///
+/// Set operations over these lists (`difference`, `intersection`, `union_of`, `symmetric_difference`) are in
+/// `functional/sets.hpp`; sampling and shuffling (`stats::sample`, `stats::shuffled`) in `stats/random.hpp`.
+///
+/// **Performance.** Loops over the elements; `nub`, `nub_by`, `nub_on`, `key_by` and `group_by` are quadratic, as in
+/// Haskell (no hashing, no allocation: suited to the short lists that are built at compile time). Not benchmarked
+/// separately.
 ///
 /// **Tests and demos.** `tests/functional/list_test.cpp`, `demos/functional/list_demo.cpp`.
 ///
@@ -72,7 +81,7 @@
 /// (run-time ranges walked together) and with `std::partition`; with both namespaces opened, qualify
 /// them. `permutations` grows as `N!`: twelve elements are already half a billion lists.
 ///
-/// **Status.** Experimental, new in 0.27.0.
+/// **Status.** Experimental, new in 0.27.0; `nub_by`, `nub_on`, `compact` and `key_by` new in 0.29.0.
 
 #ifndef snicholls_core_functional_list_hpp
 #define snicholls_core_functional_list_hpp
@@ -312,6 +321,54 @@ namespace snicholls::fn {
                 vec<elem_t<A>, size_v<A>> out;
                 for (const auto& x : xs)
                     if (std::find(out.begin(), out.end(), x) == out.end()) out.push_back(x);
+                return out;
+            }
+        };
+
+        struct nub_by_fn {
+            template <class Eq, std_array A>
+            constexpr vec<elem_t<A>, size_v<A>> operator()(Eq&& eq, const A& xs) const
+            {
+                vec<elem_t<A>, size_v<A>> out;
+                for (const auto& x : xs) {
+                    bool seen = false;
+                    for (const auto& y : out) seen = seen || std::invoke(eq, y, x);
+                    if (!seen) out.push_back(x);
+                }
+                return out;
+            }
+        };
+
+        struct nub_on_fn {
+            template <class Key, std_array A>
+            constexpr auto operator()(Key&& key, const A& xs) const
+            {
+                return nub_by_fn{}([&](const auto& a, const auto& b) { return std::invoke(key, a) == std::invoke(key, b); }, xs);
+            }
+        };
+
+        struct compact_fn {
+            template <std_array A>
+            constexpr vec<elem_t<A>, size_v<A>> operator()(const A& xs) const
+            {
+                vec<elem_t<A>, size_v<A>> out;
+                for (const auto& x : xs)
+                    if (static_cast<bool>(x)) out.push_back(x);
+                return out;
+            }
+        };
+
+        struct key_by_fn {
+            template <class Key, std_array A, class K = std::remove_cvref_t<std::invoke_result_t<Key&, const elem_t<A>&>>>
+            constexpr vec<std::pair<K, elem_t<A>>, size_v<A>> operator()(Key&& key, const A& xs) const
+            {
+                vec<std::pair<K, elem_t<A>>, size_v<A>> out;
+                for (const auto& x : xs) {
+                    K k = std::invoke(key, x);
+                    auto at = std::find_if(out.begin(), out.end(), [&](const auto& p) { return p.first == k; });
+                    if (at == out.end()) out.push_back(std::pair<K, elem_t<A>>(std::move(k), x));
+                    else at->second = x;
+                }
                 return out;
             }
         };
@@ -587,6 +644,19 @@ namespace snicholls::fn {
     /// \brief `nub(xs)`: the elements without repeats, first occurrences kept, in order.
     /// \ingroup core
     inline constexpr detail::nub_fn nub{};
+    /// \brief `nub_by(eq, xs)`: the elements without repeats by `eq`, first occurrences kept, in order (lodash's `uniqWith`).
+    /// \ingroup core
+    inline constexpr detail::nub_by_fn nub_by{};
+    /// \brief `nub_on(key, xs)`: the elements without repeats of `key(x)`, first occurrences kept, in order (lodash's `uniqBy`).
+    /// \ingroup core
+    inline constexpr detail::nub_on_fn nub_on{};
+    /// \brief `compact(xs)`: the elements that are true as `bool` (not 0, not null, not an empty optional), in order.
+    /// \ingroup core
+    inline constexpr detail::compact_fn compact{};
+    /// \brief `key_by(key, xs)`: `(key(x), x)` pairs, one per key in the order keys first appear, the last element
+    /// with a key winning (lodash's `keyBy`); look one up with `lookup(k, pairs)`.
+    /// \ingroup core
+    inline constexpr detail::key_by_fn key_by{};
     /// \brief `sort_by(less, xs)`: a stable sort by `less`.
     /// \ingroup core
     inline constexpr detail::sort_by_fn sort_by{};

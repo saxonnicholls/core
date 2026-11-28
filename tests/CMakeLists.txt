@@ -145,6 +145,7 @@ add_executable(snicholls_core_tests
     functional/rewrite_test.cpp
     functional/rust_test.cpp
     functional/rust_iter_test.cpp
+    functional/sets_test.cpp
     functional/state_test.cpp
     functional/state_laws_test.cpp
     functional/tabulate_test.cpp
