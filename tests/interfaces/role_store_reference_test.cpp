@@ -54,6 +54,28 @@ TEST(MemoryRoleStore, GrantsAreRowsOfTheKeyValueStore)
     EXPECT_EQ(writer.history("acme")->size(), 3u) << "the sequence continues where the first store left it";
 }
 
+TEST(MemoryRoleStore, TwoWritersWithTheSameSequenceKeepBothEvents)
+{
+    // Two processes on one store: the second read the sequence before the first committed. Simulated by winding the
+    // sequence row back to what the second writer saw; it must not overwrite the first writer's event.
+    reference_key_value_store kv;
+    kv_role_store<reference_key_value_store&> first{kv};
+    kv_role_store<reference_key_value_store&> second{kv};
+    const auto stale = kv_get(kv, std::string_view{"s"});
+    ASSERT_TRUE(stale.is_ok());
+    ASSERT_FALSE(stale->has_value()) << "nothing written yet: the sequence starts at 0";
+    ASSERT_TRUE(first.grant(grant_of(bob, "acme", "member"), "first").is_ok());
+    ASSERT_TRUE(kv_erase(kv, std::string_view{"s"}).is_ok()) << "the second writer's stale view: sequence 0";
+    ASSERT_TRUE(second.grant(grant_of(alice, "acme", "auditor"), "second").is_ok());
+    const auto h = second.history("acme");
+    ASSERT_TRUE(h.is_ok());
+    ASSERT_EQ(h->size(), 2u) << "both events survive";
+    EXPECT_EQ((*h)[0].confirmation.view(), "first");
+    EXPECT_EQ((*h)[1].confirmation.view(), "second");
+    ASSERT_TRUE(first.grant(grant_of(bob, "acme", "viewer"), "third").is_ok());
+    EXPECT_EQ(first.history("acme")->size(), 3u) << "the sequence carries on past the retried number";
+}
+
 TEST(MemoryRoleStore, AFailingBackendChangesNothingAndSaysNoMore)
 {
     memory_role_store roles;
@@ -71,7 +93,9 @@ TEST(MemoryRoleStore, AFailingBackendChangesNothingAndSaysNoMore)
     EXPECT_EQ(roles.revoke(bob, "acme", "member", alice, "", t0).unwrap_err().code, capability_errc::unavailable);
     roles.backend().set_unavailable(false);
     roles.backend().inject_failure(kv_errc::conflict);
-    EXPECT_EQ(roles.revoke(bob, "acme", "member", alice, "", t0).unwrap_err().code, capability_errc::conflict);
+    EXPECT_TRUE(roles.revoke(bob, "acme", "member", alice, "", t0).is_ok())
+        << "a conflict means another writer committed first: retried at the next number, not reported";
+    EXPECT_EQ(roles.history("acme")->size(), 2u);
     roles.backend().inject_failure(kv_errc::corrupt);
     EXPECT_EQ(roles.grant(grant_of(bob, "acme", "member"), "").unwrap_err().code, capability_errc::internal);
 }

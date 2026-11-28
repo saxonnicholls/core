@@ -21,6 +21,14 @@ A version is released when its tag is on a commit where every blocking CI leg is
 - `kv_errc::not_retained`, appended to the enumeration: the version or sequence asked for is older than the backend
   retains (`kv_history`'s `read_as_of` of a pruned moment). The earlier values keep their numbers.
 
+### Fixed
+
+- **`kv_role_store` keeps every event when two processes grant at once** (found by servers on PostgreSQL). A grant read
+  the sequence and then batch-put its event under that number, so two writers that read the same sequence could
+  overwrite one event row. The event row is now inserted, never overwritten: the loser's batch fails with
+  `kv_errc::conflict`, changes nothing, and retries at the next free number. A grant that cannot find a number in 64
+  attempts reports `capability_errc::conflict`. Within one process nothing changes.
+
 ### Changed
 
 - **`key_value_store`, `kv_cas` and `kv_health` are stable**: two real implementations pass their kits (crtp's SQL
