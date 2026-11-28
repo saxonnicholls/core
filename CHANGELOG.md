@@ -3,6 +3,15 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.29.0 - unreleased
+
+lodash's ideas, each in the area that owns it: no `lodash/` directory, no second copy of a concept.
+
+### Added
+
+- `docs/LODASH.md` (`\ref lodash`): every lodash 4.18 function, by lodash's categories, mapped to core's name and
+  header, to what C++ does natively, or to why it is not in core. Linked from the README.
+
 ## 0.28.0 - 2026-11-27
 
 The version the family pins: 0.27.0 with the elementary algorithms usable at compile time from C++17, an MSVC build
