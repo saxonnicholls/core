@@ -115,10 +115,6 @@ namespace snicholls {
     template <typename S>
     kv_cas_adapter(S) -> kv_cas_adapter<S>;
 
-    /// \brief The `kv_cas` kit: drives `store` (also `kv_readable`, to read back) through the contract.
-    /// \ingroup core
-    /// \param store The store; the keys `kit/cas/*` are written and erased.
-    /// \return `std::nullopt` when it conforms, or the first check that failed.
     namespace detail {
         // Absent to absent: the swap holds and changes nothing, so a store that keeps a sequence must not move it.
         template <typename S>
@@ -139,6 +135,10 @@ namespace snicholls {
         }
     } // namespace detail
 
+    /// \brief The `kv_cas` kit: drives `store` (also `kv_readable`, to read back) through the contract.
+    /// \ingroup core
+    /// \param store The store; the keys `kit/cas/*` are written and erased.
+    /// \return `std::nullopt` when it conforms, or the first check that failed.
     template <typename S>
         requires kv_cas<S> && kv_readable<S>
     [[nodiscard]] std::optional<std::string_view> check_kv_cas(S& store)
