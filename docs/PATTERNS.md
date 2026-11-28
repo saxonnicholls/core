@@ -615,6 +615,18 @@ Orderings come from `index_permutations` / `for_each_permutation`, never a hand-
 
 ---
 
+## Text: one writer, three outputs
+
+A transformation of text in `strings/` (`snake_case`, `pad_start`, `escape_html`, ...) is written once, as a writer of
+characters, and taken out as a `std::string` at run time, an `inplace_string<N>` with no allocation
+(`strings::into<N>`, `strings/inplace.hpp`), or a `fixed_string` of exactly the right length made by the compiler
+(`strings/text.hpp`). Comparisons ignoring case are
+`strings::iequals` / `icompare`, ASCII and locale-free. Coming from lodash, \ref lodash maps every function.
+
+\snippet strings/text_demo.cpp text
+
+---
+
 ## Showcase: the whole library at work {#patterns_showcase}
 
 The programs in `showcase/` each weave many of the patterns above into one realistic program. Each prints what it

@@ -197,7 +197,7 @@ system or reflection over a plain aggregate.
 
 Every `strings/` transformation reads any `char` string (`std::string`, `std::string_view`, a literal, `fixed_string`,
 `inplace_string`, ...) through `reflect/string_access.hpp`, returns a `std::string` at run time, writes into an
-`inplace_string<N>` without allocating (`.into<N>(s)`), and runs in the compiler into a `fixed_string` of exactly
+`inplace_string<N>` without allocating (`strings::into<N>(f, s)`, `strings/inplace.hpp`), and runs in the compiler into a `fixed_string` of exactly
 the result's length (`strings::fixed_v<strings::snake_case, "userId">`), so a JSON field name can be converted
 before the program runs.
 

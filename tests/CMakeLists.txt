@@ -422,6 +422,13 @@ add_executable(snicholls_core_tests
     stats/uniform_int_test.cpp
     stochastic/martingale_test.cpp
     stochastic/snell_test.cpp
+    strings/ascii_test.cpp
+    strings/case_test.cpp
+    strings/escape_test.cpp
+    strings/inplace_test.cpp
+    strings/pad_test.cpp
+    strings/text_test.cpp
+    strings/trim_test.cpp
     time/business_days_test.cpp
     time/civil_test.cpp
     time/names_test.cpp

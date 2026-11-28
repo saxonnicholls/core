@@ -23,6 +23,24 @@ lodash's ideas, each in the area that owns it: no `lodash/` directory, no second
   existing `shuffle`, so a seed reproduces everywhere.
 - `math/constexpr_math.hpp`: `math::in_range(x, start, end)` and `in_range(x, end)`, lodash's `inRange`: the half-open
   range with its bounds in either order.
+- `strings/`, a new area (`snicholls::strings`, ASCII, no locale, `constexpr`):
+  - `strings/ascii.hpp`: the ASCII classes, `lower_char` / `upper_char`, `iequals`, `icompare`, `istarts_with`,
+    `iends_with`. `http_header.hpp`'s `ascii_iequals` now calls `strings::iequals` (one implementation).
+  - `strings/text.hpp`: `text_fn`, the one shape of every transformation: any `char` string in (through
+    `reflect/string_access.hpp`, and `inplace_string`), a `std::string`, the characters to a sink, or a
+    `fixed_string` of exactly the result's length made by the compiler (`fixed_v<op, "literal">`,
+    `fixed_from_v<constant>`).
+  - `strings/inplace.hpp`: `strings::into<N>(f, s, args...)`, the result in an `inplace_string<N>` with no allocation
+    (`too_long` rather than truncated); kept out of `text.hpp` so that a caller wanting only `std::string`s does not
+    pull in `inplace_string` and `result`.
+  - `strings/case.hpp`: `camel_case`, `pascal_case`, `kebab_case`, `snake_case`, `constant_case`, `start_case`,
+    `lower_case`, `upper_case`, `to_lower`, `to_upper`, `capitalize`, `upper_first`, `lower_first`, and the word
+    splitter under them (`for_each_word`, `word_count`, `words`), with lodash's word rules. A benchmark of
+    `strings::into<64>(snake_case, s)` against the hand-written split and join.
+  - `strings/trim.hpp`: `trim`, `trim_start`, `trim_end` with a character set, views into the input (a temporary
+    owning string is refused).
+  - `strings/pad.hpp`: `pad`, `pad_start`, `pad_end`, `truncate` (with an omission marker) and `repeat`.
+  - `strings/escape.hpp`: `escape_html` and `unescape_html` of `& < > " '`, lodash's five.
 
 ## 0.28.0 - 2026-11-27
 

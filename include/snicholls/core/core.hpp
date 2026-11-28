@@ -419,6 +419,13 @@
 #include <snicholls/core/stats/uniform_int.hpp>
 #include <snicholls/core/stochastic/martingale.hpp>
 #include <snicholls/core/stochastic/snell.hpp>
+#include <snicholls/core/strings/ascii.hpp>
+#include <snicholls/core/strings/case.hpp>
+#include <snicholls/core/strings/escape.hpp>
+#include <snicholls/core/strings/inplace.hpp>
+#include <snicholls/core/strings/pad.hpp>
+#include <snicholls/core/strings/text.hpp>
+#include <snicholls/core/strings/trim.hpp>
 #include <snicholls/core/time/business_days.hpp>
 #include <snicholls/core/time/civil.hpp>
 #include <snicholls/core/time/names.hpp>

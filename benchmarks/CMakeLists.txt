@@ -148,6 +148,7 @@ snicholls_core_add_benchmark(normal_benchmark stats/normal_benchmark.cpp)
 snicholls_core_add_benchmark(pivot_benchmark stats/pivot_benchmark.cpp)
 snicholls_core_add_benchmark(stats_resample_benchmark stats/resample_benchmark.cpp)
 snicholls_core_add_benchmark(snell_benchmark stochastic/snell_benchmark.cpp)
+snicholls_core_add_benchmark(strings_case_benchmark strings/case_benchmark.cpp)
 # The baselines it compares against are the C library's POSIX calls (gmtime_r,
 # timegm), which MSVC does not have.
 if(NOT WIN32)
