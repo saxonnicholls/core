@@ -32,6 +32,7 @@ add_executable(snicholls_core_tests
     uint256_test.cpp
     uuid_test.cpp
     version_test.cpp
+    waterfall_test.cpp
     zip_test.cpp
     chain/chains_test.cpp
     combinatorics/assignment_test.cpp
@@ -122,6 +123,7 @@ add_executable(snicholls_core_tests
     finance/variance_swap_test.cpp
     finance/year_fraction_test.cpp
     fsm/diagram_test.cpp
+    fsm/guards_test.cpp
     fsm/lifecycle_test.cpp
     fsm/persist_test.cpp
     fsm/securities_test.cpp

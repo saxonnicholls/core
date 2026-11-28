@@ -59,6 +59,26 @@ symbolic expressions, with exact derivatives from the same code; and the first i
   QuantLib 1.44 as the oracle (CTest `generated.pricing_fixtures_up_to_date`, skipped without QuantLib). Every greek
   is checked three ways: closed form, dual and central differences (`tests/support/greeks_three_ways.hpp`).
 
+- `waterfall.hpp` (`snicholls::wf`, experimental): preferences tried in order, with guards, caps and partial fills.
+  `waterfall(tier("treasury").take(f), tier("deposit").when(open && hours).cap(limit).take(g), ...)`: each tier has
+  a guard (fsm's `&&`, `||`, `!`; a `bool` or `result<void, R>`, `named("reason", f)`), caps (the tightest, named in
+  the outcome), a cost (`finance::ratio`), `.min_fill`, `.retry(backoff_policy, attempts, wait)` and `.undo`, and can
+  itself be a waterfall. `order_by(cost, then_written_order)`; stop rules `until(filled)`, `until(first_success)`,
+  `until(every_tier)`; exhausted policies `accept_partial`, `fail_with(e)`, `at_least(q)`, `all_or_nothing` (undo in
+  reverse, a failed undo reported) and `fallback(f)`. `plan(need, quotes)` calls no action and is `constexpr` for
+  the tuple form; `run` calls the actions and re-plans the remainder after each partial or failure. The outcome,
+  `waterfall_outcome<Q, Detail, E, N>`, has a step per tier (taken, partial, failed, refused with the guard's
+  reason, empty with the cap that was zero, violation, not reached), `blended(cost)` exact through
+  `finance::ratio`, `from(name)`, `excluded()`, `shortfall_reason()`, and prints itself through acout. Quantities are
+  exact (integers, `uint256`, `money`, `money_of<T>`; `double` is a compile error); a fill above what was asked is
+  reported as a contract violation, never clamped. Two forms: the tiers as a tuple (inlined, `constexpr` plans) and
+  a run-time list of `any_tier` (configured order). A benchmark against the same greedy fill written by hand.
+  Lightweight: it includes `fsm/guards.hpp`, `finance/ratio.hpp`, `meta/enums.hpp` and `result.hpp` only; money,
+  `uint256` and the retry policy are recognised by shape, and an outcome prints through its `print` member.
+- `fsm/guards.hpp`: fsm's guard algebra (`&&`, `||`, `!`, `wrap`, `guard_or_action`) in a header of its own, so a
+  caller that takes guards need not compile a state machine; `fsm/state_machine.hpp` includes it, names unchanged.
+  New: `fsm::holds(g, args...)` evaluates a combination with every leaf called on the same arguments.
+
 ### Changed
 
 - **`key_value_store`, `kv_cas` and `kv_health` are stable**: two real implementations pass their kits (crtp's SQL

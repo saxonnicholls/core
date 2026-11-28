@@ -58,6 +58,7 @@
 #include <snicholls/core/uint256.hpp>
 #include <snicholls/core/uuid.hpp>
 #include <snicholls/core/version.hpp>
+#include <snicholls/core/waterfall.hpp>
 #include <snicholls/core/zip.hpp>
 #include <snicholls/core/chain/chains.hpp>
 #include <snicholls/core/combinatorics/assignment.hpp>
@@ -136,6 +137,7 @@
 #include <snicholls/core/finance/variance_swap.hpp>
 #include <snicholls/core/finance/year_fraction.hpp>
 #include <snicholls/core/fsm/diagram.hpp>
+#include <snicholls/core/fsm/guards.hpp>
 #include <snicholls/core/fsm/lifecycle.hpp>
 #include <snicholls/core/fsm/persist.hpp>
 #include <snicholls/core/fsm/securities.hpp>

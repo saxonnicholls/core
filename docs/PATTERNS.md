@@ -638,6 +638,38 @@ Orderings come from `index_permutations` / `for_each_permutation`, never a hand-
 
 ---
 
+## Preferences tried in order: a waterfall
+
+"Try the first preference; if it fails, the next; if all fail, do this": `wf::waterfall` (`waterfall.hpp`). Each
+`tier` has a guard (`.when`, fsm's `&&`, `||`, `!`, a reason for every refusal), caps (`.cap`, the tightest named in
+the outcome), a cost (`.cost`, for `order_by(cost, then_written_order)` and an exact `blended(cost)`), an action
+(`.take`) and its decorators (`.min_fill`, `.retry` with a `backoff_policy`, `.undo`); a tier can be a waterfall. The
+need spills down past partial fills and failures and is re-planned at each step; `until(...)` says when to stop and
+`otherwise(...)` what to do when the tiers run out. One definition gives `plan` (no action called, `constexpr` for a
+ladder fixed in code) and `run`. Never a hand-written loop of `if (tier_a_ok) ... else if (tier_b_ok) ...` with its
+own bookkeeping of what was taken.
+
+\snippet waterfall_demo.cpp ladder
+
+**Reading an outcome.** `status` first: `ok()` says whether the policy accepted it (complete, an accepted partial, or
+a fallback). Then the steps, in the order tried, one line each when printed (`acout{} << out`): `taken` and
+`partial` say what the tier gave of what it was asked and which cap bound (`binding_cap`; `cap_index` 0 when the
+need itself did); `refused` and `empty` give the guard's reason or the cap that was zero; `failed` holds the
+action's error and its attempts; `undo` says what `all_or_nothing` did; `not_reached` tiers were never asked.
+`from("name")` (a tier or a nested group), `excluded()` and the exact `blended(cost)` are the sums;
+`shortfall_reason()` is the one sentence a log wants.
+
+**A ladder from configuration.** The same tiers, type-erased as `any_tier`, in an order read at run time; a nested
+waterfall stays one entry:
+
+\snippet waterfall_demo.cpp configured
+
+The guards are fsm's algebra, also usable alone (`fsm/guards.hpp`):
+
+\snippet fsm/guards_demo.cpp algebra
+
+---
+
 ## Showcase: the whole library at work {#patterns_showcase}
 
 The programs in `showcase/` each weave many of the patterns above into one realistic program. Each prints what it
