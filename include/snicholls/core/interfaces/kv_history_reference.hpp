@@ -1,0 +1,421 @@
+//
+//  kv_history_reference.hpp
+//  snicholls-core
+//
+//  Copyright 2010-2026 Saxon Herschel Nicholls
+//
+//  The reference implementation of kv_history: a key-value store that keeps every revision of every key. Drafted by
+//  crtp for core 0.29.
+//
+
+/// \file
+/// \brief `reference_kv_history_store`: the reference and test fake of `kv_history` (and of `key_value_store`, `kv_cas`).
+/// \ingroup core
+///
+/// **Overview.** A complete store, standard library only, that keeps every revision: a `std::map` from key to its
+/// revisions in version order. It models `key_value_store` (its snapshot is `read_as_of` the sequence it was taken at),
+/// `kv_cas` and `kv_history`, so it is both the behavioural reference for the history kit and a fake for code that
+/// needs versions. Nothing is persisted and nothing is pruned.
+///
+/// \snippet interfaces/kv_history_demo.cpp reference
+///
+/// **Relationships.** Models `kv_history` (`concepts/kv_history.hpp`), `key_value_store`, `kv_cas`; put it behind
+/// `kv_history_adapter` and `key_value_store_adapter` for the virtual forms. Group: \ref core.
+///
+/// **Implementations / variants.** This one only.
+///
+/// **Guarantees.** As the concepts, plus: point operations O(log n + log r) for r revisions of the key; `scan` O(n log r)
+/// (it resolves each key's latest revision); a snapshot costs O(1) to take and stays valid while the store lives.
+/// Writes give the strong guarantee (`std::bad_alloc` changes nothing). Not synchronised.
+///
+/// **Errors.** Only `kv_errc::out_of_memory` (from `std::bad_alloc`); `read_as_of` a sequence the store has not
+/// reached yet is `kv_errc::invalid_argument`.
+///
+/// **Performance.** Not benchmarked.
+///
+/// **Tests and demos.** `tests/interfaces/kv_history_test.cpp`, `demos/interfaces/kv_history_demo.cpp`.
+///
+/// **Dependencies.** `<algorithm>`, `<cstddef>`, `<cstdint>`, `<functional>`, `<map>`, `<new>`, `<optional>`,
+/// `<string>`, `<vector>`, `concepts/kv_history.hpp`, `concepts/kv_cas.hpp`.
+///
+/// **Known issues.** Memory grows with every write (nothing is pruned): a fake, not a cache.
+///
+/// **Status.** New in 0.29.0. Experimental.
+
+#ifndef snicholls_core_interfaces_kv_history_reference_hpp
+#define snicholls_core_interfaces_kv_history_reference_hpp
+
+#include <snicholls/core/concepts/kv_cas.hpp>
+#include <snicholls/core/concepts/kv_history.hpp>
+
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <functional>
+#include <map>
+#include <new>
+#include <optional>
+#include <span>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
+
+namespace snicholls {
+
+    namespace detail {
+        // One stored revision (owns its value).
+        struct kv_stored_revision {
+            std::uint64_t version;
+            std::uint64_t sequence;
+            bool erased;
+            std::string value;
+        };
+        using kv_history_map = std::map<std::string, std::vector<kv_stored_revision>, std::less<>>;
+
+        inline std::string_view kv_sv(kv_bytes b) noexcept { return {reinterpret_cast<const char*>(b.data()), b.size()}; }
+        inline kv_bytes kv_bv(std::string_view s) noexcept { return {reinterpret_cast<const std::byte*>(s.data()), s.size()}; }
+
+        // The revision of `revs` in force at `sequence`: the last one whose sequence is <= it, or none.
+        inline const kv_stored_revision* kv_at(const std::vector<kv_stored_revision>& revs, std::uint64_t sequence) noexcept
+        {
+            const auto it = std::upper_bound(revs.begin(), revs.end(), sequence,
+                                             [](std::uint64_t s, const kv_stored_revision& r) { return s < r.sequence; });
+            return it == revs.begin() ? nullptr : &*std::prev(it);
+        }
+
+        // Reads of one history map as of one sequence: the store's latest state, or a snapshot's.
+        inline result<bool, kv_errc> kv_read_at(const kv_history_map& m, kv_bytes key, std::uint64_t sequence, kv_read_visitor fn)
+        {
+            const auto it = m.find(kv_sv(key));
+            if (it == m.end())
+                return ok(false);
+            const kv_stored_revision* r = kv_at(it->second, sequence);
+            if (r == nullptr || r->erased)
+                return ok(false);
+            fn(kv_bv(r->value));
+            return ok(true);
+        }
+
+        inline result<std::size_t, kv_errc> kv_scan_at(const kv_history_map& m, const kv_range& range, std::uint64_t sequence,
+                                                       kv_scan_visitor fn)
+        {
+            std::size_t n = 0;
+            if (range.empty())
+                return ok(n);
+            for (auto it = m.lower_bound(kv_sv(range.lower())); it != m.end(); ++it) {
+                const kv_bytes k = kv_bv(it->first);
+                if (!range.contains(k)) {
+                    if (range.beyond(k))
+                        break;
+                    continue;   // an open lower bound
+                }
+                const kv_stored_revision* r = kv_at(it->second, sequence);
+                if (r == nullptr || r->erased)
+                    continue;
+                ++n;
+                if (!fn(k, kv_bv(r->value)))
+                    break;
+            }
+            return ok(n);
+        }
+    }
+
+    /// \brief A read-only view of a `reference_kv_history_store` as of one sequence. Models `kv_readable`.
+    /// \ingroup core
+    class reference_kv_history_snapshot {
+    public:
+        /// \brief See `kv_readable`.
+        /// \param key the key.
+        /// \param fn the visitor.
+        /// \return whether the key was present at the snapshot's sequence.
+        result<bool, kv_errc> read(kv_bytes key, kv_read_visitor fn) const { return detail::kv_read_at(*map_, key, sequence_, fn); }
+        /// \brief See `kv_readable`.
+        /// \param key the key.
+        /// \return whether the key was present.
+        result<bool, kv_errc> contains(kv_bytes key) const
+        {
+            return detail::kv_read_at(*map_, key, sequence_, [](kv_bytes) {});
+        }
+        /// \brief See `kv_readable`.
+        /// \param range the keys.
+        /// \param fn the visitor.
+        /// \return the number of entries passed to `fn`.
+        result<std::size_t, kv_errc> scan(const kv_range& range, kv_scan_visitor fn) const
+        {
+            return detail::kv_scan_at(*map_, range, sequence_, fn);
+        }
+        /// \brief The sequence the snapshot was taken at.
+        /// \return it.
+        result<std::uint64_t, kv_errc> sequence() const { return ok(sequence_); }
+
+    private:
+        friend class reference_kv_history_store;
+        reference_kv_history_snapshot(const detail::kv_history_map* m, std::uint64_t s) noexcept : map_(m), sequence_(s) {}
+        const detail::kv_history_map* map_;
+        std::uint64_t sequence_;
+    };
+
+    /// \brief The reference `kv_history` store: every revision of every key, in memory.
+    /// \ingroup core
+    class reference_kv_history_store {
+    public:
+        /// \brief An empty store, sequence 0.
+        reference_kv_history_store() = default;
+        reference_kv_history_store(const reference_kv_history_store&) = delete;
+        reference_kv_history_store& operator=(const reference_kv_history_store&) = delete;
+
+        // --- kv_readable ---
+
+        /// \brief See `kv_readable`. \param key the key. \param fn the visitor. \return found.
+        result<bool, kv_errc> read(kv_bytes key, kv_read_visitor fn) const { return detail::kv_read_at(map_, key, sequence_, fn); }
+        /// \brief See `kv_readable`. \param key the key. \return found.
+        result<bool, kv_errc> contains(kv_bytes key) const { return ok(present(key)); }
+        /// \brief See `kv_readable`. \param range the keys. \param fn the visitor. \return the count.
+        result<std::size_t, kv_errc> scan(const kv_range& range, kv_scan_visitor fn) const
+        {
+            return detail::kv_scan_at(map_, range, sequence_, fn);
+        }
+        /// \brief See `kv_readable`. \return the sequence.
+        result<std::uint64_t, kv_errc> sequence() const { return ok(sequence_); }
+
+        // --- kv_writable ---
+
+        /// \brief See `kv_writable`. \param key the key. \param value the value. \return nothing.
+        result<void, kv_errc> put(kv_bytes key, kv_bytes value)
+        {
+            return commit([&](auto& add) {
+                add(key, value, false);
+                return true;
+            });
+        }
+        /// \brief See `kv_writable`. \param key the key. \param value the value. \return inserted.
+        result<bool, kv_errc> insert(kv_bytes key, kv_bytes value)
+        {
+            if (present(key))
+                return ok(false);
+            auto r = commit([&](auto& add) {
+                add(key, value, false);
+                return true;
+            });
+            if (r.is_err())
+                return err(r.unwrap_err_unchecked());
+            return ok(true);
+        }
+        /// \brief See `kv_writable`. \param key the key. \return existed.
+        result<bool, kv_errc> erase(kv_bytes key)
+        {
+            if (!present(key))
+                return ok(false);
+            auto r = commit([&](auto& add) {
+                add(key, {}, true);
+                return true;
+            });
+            if (r.is_err())
+                return err(r.unwrap_err_unchecked());
+            return ok(true);
+        }
+        /// \brief See `kv_writable`: a tombstone for each removed key, all in one call. \param range the keys. \return the count.
+        result<std::size_t, kv_errc> erase_range(const kv_range& range)
+        {
+            std::vector<std::string> keys;
+            try {
+                static_cast<void>(scan(range, [&](kv_bytes k, kv_bytes) {
+                    keys.emplace_back(detail::kv_sv(k));
+                    return true;
+                }));
+            } catch (const std::bad_alloc&) {
+                return err(kv_errc::out_of_memory);
+            }
+            if (keys.empty())
+                return ok(std::size_t{0});
+            auto r = commit([&](auto& add) {
+                for (const std::string& k : keys)
+                    add(detail::kv_bv(k), {}, true);
+                return true;
+            });
+            if (r.is_err())
+                return err(r.unwrap_err_unchecked());
+            return ok(keys.size());
+        }
+        /// \brief See `kv_writable`: one revision per write that changes a key, all with one sequence.
+        /// \param batch the writes. \return nothing, or `conflict` (nothing applied).
+        result<void, kv_errc> apply(std::span<const kv_write> batch)
+        {
+            bool conflict = false;
+            auto r = commit([&](auto& add) {
+                for (const kv_write& w : batch) {
+                    const bool now = add.present(w.key);
+                    if (w.op == kv_op::insert && now) {
+                        conflict = true;
+                        return false;   // nothing is committed
+                    }
+                    if (w.op == kv_op::erase) {
+                        if (now)
+                            add(w.key, {}, true);
+                    } else {
+                        add(w.key, w.value, false);
+                    }
+                }
+                return true;
+            });
+            if (r.is_err())
+                return err(r.unwrap_err_unchecked());
+            if (conflict)
+                return err(kv_errc::conflict);
+            return ok();
+        }
+
+        // --- key_value_store ---
+
+        /// \brief A view as of the current sequence: O(1), valid while the store lives. \return the snapshot.
+        result<reference_kv_history_snapshot, kv_errc> snapshot() const { return ok(reference_kv_history_snapshot(&map_, sequence_)); }
+
+        // --- kv_cas ---
+
+        /// \brief See `kv_cas`. \param key the key. \param expected the value or absent. \param desired the value or erase.
+        /// \return swapped.
+        result<bool, kv_errc> compare_and_swap(kv_bytes key, std::optional<kv_bytes> expected, std::optional<kv_bytes> desired)
+        {
+            const detail::kv_stored_revision* now = latest(key);
+            const bool is_present = now != nullptr && !now->erased;
+            if (is_present != expected.has_value() || (is_present && !kv_equal(detail::kv_bv(now->value), *expected)))
+                return ok(false);
+            return swap_to(key, is_present, desired);
+        }
+
+        // --- kv_history ---
+
+        /// \brief See `kv_history`. \param key the key. \return the version (0: never written).
+        result<std::uint64_t, kv_errc> version_of(kv_bytes key) const
+        {
+            const detail::kv_stored_revision* now = latest(key);
+            return ok(now == nullptr ? std::uint64_t{0} : now->version);
+        }
+        /// \brief See `kv_history`. \param key the key. \param fn the visitor. \return the count.
+        result<std::size_t, kv_errc> history(kv_bytes key, kv_history_visitor fn) const
+        {
+            std::size_t n = 0;
+            const auto it = map_.find(detail::kv_sv(key));
+            if (it == map_.end())
+                return ok(n);
+            for (const detail::kv_stored_revision& r : it->second) {
+                ++n;
+                if (!fn(kv_revision{r.version, r.sequence, r.erased, detail::kv_bv(r.value)}))
+                    break;
+            }
+            return ok(n);
+        }
+        /// \brief See `kv_history`. \param key the key. \param sequence the moment. \param fn the visitor.
+        /// \return found, or `invalid_argument` for a sequence not reached yet.
+        result<bool, kv_errc> read_as_of(kv_bytes key, std::uint64_t sequence, kv_read_visitor fn) const
+        {
+            if (sequence > sequence_)
+                return err(kv_errc::invalid_argument);
+            return detail::kv_read_at(map_, key, sequence, fn);
+        }
+        /// \brief See `kv_history`. \param key the key. \param expected_version the version. \param desired the value or erase.
+        /// \return swapped.
+        result<bool, kv_errc> compare_and_swap_version(kv_bytes key, std::uint64_t expected_version, std::optional<kv_bytes> desired)
+        {
+            const detail::kv_stored_revision* now = latest(key);
+            if ((now == nullptr ? 0 : now->version) != expected_version)
+                return ok(false);
+            return swap_to(key, now != nullptr && !now->erased, desired);
+        }
+
+    private:
+        // Stages writes, then commits them all with one new sequence: f(stager&) -> commit?; nothing is committed when it
+        // answers false or staged nothing.
+        class stager {
+        public:
+            explicit stager(reference_kv_history_store& s) : s_(s) {}
+            // Whether `key` is present as seen by this batch so far.
+            bool present(kv_bytes key) const
+            {
+                for (auto it = staged_.rbegin(); it != staged_.rend(); ++it)
+                    if (it->first == detail::kv_sv(key))
+                        return !it->second.erased;
+                return s_.present(key);
+            }
+            void operator()(kv_bytes key, kv_bytes value, bool erased)
+            {
+                staged_.emplace_back(std::string(detail::kv_sv(key)), detail::kv_stored_revision{0, 0, erased, std::string(detail::kv_sv(value))});
+            }
+            std::vector<std::pair<std::string, detail::kv_stored_revision>> staged_;
+
+        private:
+            reference_kv_history_store& s_;
+        };
+
+        template <typename F>
+        result<void, kv_errc> commit(F&& f)
+        {
+            try {
+                stager add(*this);
+                if (!f(add) || add.staged_.empty())
+                    return ok();
+                // Allocate everything first (strong guarantee): a copy of each touched key's revisions, plus the new ones.
+                const std::uint64_t seq = sequence_ + 1;
+                std::map<std::string, std::vector<detail::kv_stored_revision>, std::less<>> touched;
+                for (auto& [key, rev] : add.staged_) {
+                    auto [it, fresh] = touched.try_emplace(key);
+                    if (fresh) {
+                        const auto old = map_.find(key);
+                        if (old != map_.end())
+                            it->second = old->second;
+                    }
+                    rev.version = (it->second.empty() ? 0 : it->second.back().version) + 1;
+                    rev.sequence = seq;
+                    it->second.push_back(std::move(rev));
+                }
+                std::vector<std::string> fresh_keys;
+                for (auto& [key, revs] : touched)
+                    if (map_.find(key) == map_.end())
+                        fresh_keys.push_back(key);
+                for (const std::string& key : fresh_keys)
+                    map_.try_emplace(key);   // may throw: an empty entry left behind reads as never written
+                for (auto& [key, revs] : touched)
+                    map_.find(key)->second.swap(revs);   // cannot throw
+                sequence_ = seq;
+                return ok();
+            } catch (const std::bad_alloc&) {
+                return err(kv_errc::out_of_memory);
+            }
+        }
+
+        result<bool, kv_errc> swap_to(kv_bytes key, bool is_present, std::optional<kv_bytes> desired)
+        {
+            if (!desired && !is_present)
+                return ok(true);   // absent to absent: nothing to change
+            auto r = commit([&](auto& add) {
+                add(key, desired ? *desired : kv_bytes{}, !desired);
+                return true;
+            });
+            if (r.is_err())
+                return err(r.unwrap_err_unchecked());
+            return ok(true);
+        }
+
+        const detail::kv_stored_revision* latest(kv_bytes key) const
+        {
+            const auto it = map_.find(detail::kv_sv(key));
+            return it == map_.end() || it->second.empty() ? nullptr : &it->second.back();
+        }
+        bool present(kv_bytes key) const
+        {
+            const detail::kv_stored_revision* now = latest(key);
+            return now != nullptr && !now->erased;
+        }
+
+        detail::kv_history_map map_;
+        std::uint64_t sequence_ = 0;
+    };
+
+    static_assert(kv_readable<reference_kv_history_snapshot>);
+    static_assert(key_value_store<reference_kv_history_store>);
+    static_assert(kv_cas<reference_kv_history_store>);
+    static_assert(kv_history<reference_kv_history_store>);
+}
+
+#endif /* snicholls_core_interfaces_kv_history_reference_hpp */
