@@ -277,8 +277,11 @@ add_executable(snicholls_core_tests
     linalg/randomized_svd_test.cpp
     linalg/reference_test.cpp
     linalg/types_test.cpp
+    math/autodiff_test.cpp
     math/constexpr_math_test.cpp
+    math/dual_test.cpp
     math/roots_test.cpp
+    math/scalar_test.cpp
     math/special_test.cpp
     meta/assignable_test.cpp
     meta/attributes_test.cpp

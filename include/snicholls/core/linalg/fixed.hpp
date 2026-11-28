@@ -323,7 +323,7 @@ namespace snicholls::linalg {
     template <scalar T, std::size_t R, std::size_t C>
     [[nodiscard]] constexpr T norm(const fixed_matrix<T, R, C>& a) noexcept(detail::fixed::nt<T>)
     {
-        return static_cast<T>(math::sqrt(squared_norm(a)));
+        return static_cast<T>(math::op::sqrt(squared_norm(a)));
     }
 
     /// \brief The outer product. \tparam T The element type. \tparam R The elements of `x`.
@@ -474,7 +474,7 @@ namespace snicholls::linalg {
                 out = err(error::not_positive_definite);
                 return out;
             }
-            const T ljj = static_cast<T>(math::sqrt(d));
+            const T ljj = static_cast<T>(math::op::sqrt(d));
             l(j, j) = ljj;
             for (std::size_t i = j + 1; i < N; ++i) {
                 T s = a(i, j);
@@ -539,7 +539,7 @@ namespace snicholls::linalg {
     {
         T s(0);
         for (std::size_t i = 0; i < N; ++i)
-            s += static_cast<T>(math::log(l(i, i)));
+            s += static_cast<T>(math::op::log(l(i, i)));
         return T(2) * s;
     }
 

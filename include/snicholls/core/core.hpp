@@ -275,8 +275,11 @@
 #include <snicholls/core/linalg/randomized_svd.hpp>
 #include <snicholls/core/linalg/reference.hpp>
 #include <snicholls/core/linalg/types.hpp>
+#include <snicholls/core/math/autodiff.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
+#include <snicholls/core/math/dual.hpp>
 #include <snicholls/core/math/roots.hpp>
+#include <snicholls/core/math/scalar.hpp>
 #include <snicholls/core/math/special.hpp>
 #include <snicholls/core/meta/assignable.hpp>
 #include <snicholls/core/meta/attributes.hpp>
