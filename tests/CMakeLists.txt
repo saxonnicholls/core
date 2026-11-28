@@ -106,6 +106,7 @@ add_executable(snicholls_core_tests
     finance/attribution_test.cpp
     finance/bachelier_test.cpp
     finance/black76_test.cpp
+    finance/bond_test.cpp
     finance/business_day_test.cpp
     finance/cash_flow_test.cpp
     finance/cash_ladder_test.cpp
@@ -116,6 +117,8 @@ add_executable(snicholls_core_tests
     finance/option_pricing_test.cpp
     finance/ratio_test.cpp
     finance/returns_test.cpp
+    finance/swap_test.cpp
+    finance/variance_swap_test.cpp
     finance/year_fraction_test.cpp
     fsm/diagram_test.cpp
     fsm/lifecycle_test.cpp

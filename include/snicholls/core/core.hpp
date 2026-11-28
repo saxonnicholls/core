@@ -120,6 +120,7 @@
 #include <snicholls/core/finance/attribution.hpp>
 #include <snicholls/core/finance/bachelier.hpp>
 #include <snicholls/core/finance/black76.hpp>
+#include <snicholls/core/finance/bond.hpp>
 #include <snicholls/core/finance/business_day.hpp>
 #include <snicholls/core/finance/cash_flow.hpp>
 #include <snicholls/core/finance/cash_ladder.hpp>
@@ -130,6 +131,8 @@
 #include <snicholls/core/finance/option_pricing.hpp>
 #include <snicholls/core/finance/ratio.hpp>
 #include <snicholls/core/finance/returns.hpp>
+#include <snicholls/core/finance/swap.hpp>
+#include <snicholls/core/finance/variance_swap.hpp>
 #include <snicholls/core/finance/year_fraction.hpp>
 #include <snicholls/core/fsm/diagram.hpp>
 #include <snicholls/core/fsm/lifecycle.hpp>
