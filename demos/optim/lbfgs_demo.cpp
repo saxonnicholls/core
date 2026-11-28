@@ -12,6 +12,8 @@
 
 #include <snicholls/core/optim/lbfgs.hpp>
 
+#include <snicholls/core/math/scalar.hpp>
+
 #include <array>
 #include <cmath>
 #include <cstddef>
@@ -81,12 +83,38 @@ bool lbfgs_example()
 }
 //! [lbfgs]
 
+//! [gradient_free]
+// No gradient written: a smooth fit, f(x) only, generic in its number; the gradient comes from dual numbers
+bool gradient_free_example()
+{
+    namespace op = snicholls::math::op;
+    // least squares of y = a e^(b t) through four points: (a, b) = (2, -0.5) fits exactly
+    const auto loss = [](const auto& p) {
+        auto s = p[0] * 0.0;
+        for (int i = 0; i < 4; ++i) {
+            const double t = i, y = 2.0 * std::exp(-0.5 * t);
+            const auto r = p[0] * op::exp(p[1] * t) - y;
+            s += r * r;
+        }
+        return s;
+    };
+    std::array<double, 2> p{1.0, 0.0};
+    std::vector<double> work(snicholls::optim::lbfgs_workspace(2, 4));
+    const auto r = snicholls::optim::lbfgs_minimize<4>(loss, std::span(p), {1e-10}, work);
+    std::printf("  fitted a = %.6f, b = %.6f in %zu iterations, from f alone\n", p[0], p[1], r.iterations);
+    // the objective-with-gradient it builds, for the span form
+    std::array<double, 2> g{};
+    const double at_fit = snicholls::optim::with_gradient<2>(loss)(std::span<const double>(p), std::span<double>(g));
+    return r.converged() && std::abs(p[0] - 2) < 1e-6 && std::abs(p[1] + 0.5) < 1e-6 && at_fit < 1e-12 && std::abs(g[0]) < 1e-8;
+}
+//! [gradient_free]
+
 } // namespace
 
 int main()
 {
     std::printf("snicholls-core lbfgs demo\n");
-    const bool ok = lbfgs_example();
+    const bool ok = lbfgs_example() && gradient_free_example();
     std::printf(ok ? "lbfgs demo: ok\n" : "lbfgs demo: FAILED\n");
     return ok ? 0 : 1;
 }

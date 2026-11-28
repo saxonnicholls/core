@@ -364,6 +364,29 @@ never by differentiating the iterations. Closed forms (tier A: `black76`, `bache
 
 ---
 
+## Jacobians from the model, metrics that differentiate
+
+**Problem.** A filter's Jacobian, an optimiser's gradient and a distance's derivative are typed in by hand next to
+the formula they describe, and drift from it.
+
+**Pieces.** A tracking model writes its formula once, generic in the number (`h(x)`, `f(x, dt)`);
+`tracking::generated<Model>` takes its Jacobian from that formula by dual numbers and drops into `predict` and
+`update`. Inner products are types by their metric tensor (`linalg/inner_product.hpp`: `euclidean`, `weighted`,
+`spd`, `minkowski_eta`, `metric_field`), and every `metric/` distance computes in its points' number type, so
+`math::gradient` of a distance is one pass; optimise the squared forms, which have no kink. The coordinate
+conversions have closed-form Jacobians and covariance transforms beside them, checked against the dual ones. An
+objective without a gradient goes to `optim::lbfgs_minimize` as it is.
+
+\snippet tracking/generated_demo.cpp generated
+
+\snippet linalg/inner_product_demo.cpp inner_product
+
+\snippet geometry/coordinates_demo.cpp jacobians
+
+\snippet optim/lbfgs_demo.cpp gradient_free
+
+---
+
 ## Functional programming, at compile time
 
 `functional/` (namespace `snicholls::fn`) brings the vocabulary of Haskell, OCaml and Rust to C++20, every piece

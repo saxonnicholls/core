@@ -67,6 +67,8 @@ symbolic expressions, with exact derivatives from the same code; and the first i
   `bearing_range_rate`), `f<U>(x, dt)` on the transition models (`constant_nth_derivative` and its aliases,
   `nth_derivative_decay` (Singer, Ornstein-Uhlenbeck), `singer_approximate`, `known_turn_rate`, `constant_turn`,
   `combined`); `measure` and `apply` call them, bit for bit as before.
+- `optim/lbfgs.hpp`: `lbfgs_minimize<M>(f, std::span<T, N> x, options, work)` for an objective without a gradient,
+  and `with_gradient<N>(f)` / `dual_objective` (the `fg` it builds, for the span form); `differentiable_objective`.
 - `metric::mahalanobis::metric_tensor()`: the `linalg::spd` its distance is the norm of. A benchmark of the dual
   gradient of `metric::euclidean` against the hand-written one.
 
