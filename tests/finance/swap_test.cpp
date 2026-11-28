@@ -62,8 +62,9 @@ TEST(FinanceSwapQuantLib, FairRatesAndValuesAgree)
         const auto disc = [r = s.r_disc](double t) { return m::exp(-r * t); };
         EXPECT_NEAR(finance::par_swap_rate(s.fixed, s.floating, proj, disc), s.fair, 1e-14) << id;
         EXPECT_NEAR(finance::swap_pv(s.notional, s.rate, s.fixed, s.floating, proj, disc), s.npv, 1e-8 * s.notional) << id;
-        if (s.r_proj == s.r_disc)
+        if (s.r_proj == s.r_disc) {
             EXPECT_NEAR(finance::par_swap_rate(s.fixed, disc), s.fair, 1e-14) << id;
+        }
     }
 }
 
