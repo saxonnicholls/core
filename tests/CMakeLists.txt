@@ -425,6 +425,7 @@ add_executable(snicholls_core_tests
     stochastic/snell_test.cpp
     strings/ascii_test.cpp
     strings/case_test.cpp
+    strings/checked_test.cpp
     strings/escape_test.cpp
     strings/inplace_test.cpp
     strings/pad_test.cpp

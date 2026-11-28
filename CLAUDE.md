@@ -161,8 +161,9 @@ integrity and consistency. The same twelve rules hold in every one of them.
 - Areas: `concepts/` and `interfaces/` for the contracts of capabilities, mirrored: every pure virtual interface in `interfaces/<capability>.hpp` has its concept in `concepts/<capability>.hpp`, adapters both ways, a `_reference` and a `_conformance` header, and unit tests for both (`named`, `asset`, `chain`, `country`, `day_count`, `holiday_calendar`, `token`, `key_value_store`, `kv_health`, `kv_backup`, `kv_cas`, `message_sender`, `signer`, `key_store`, `payment_provider`, `onramp_provider`, `http_handler`, `http_client`, `token_verifier`, `signature_verifier`, `wallet_verifier`, `role_store`, `https_client`, `remote_files`, `security_provider`, `sql_dialect`, `sql_connection` (values and errors in `sql_value.hpp`), `uuid_generator`, `time_zone`, `encryptor` (its reference `insecure_test_encryptor` is a test double, never encryption), and the C++17-clean `task_pool`, `loop_clock` and `random_source` (trait, concept, interface, adapters both ways, `any_` value wrappers, vector-of-strings kits); their shared error and ids in `capability_error.hpp` and `capability_ids.hpp`, the kits' report in `interfaces/capability_conformance.hpp`); `money/` (`asset`, `iso4217`, `native`, `money`, `rate`); `chain/` (`chains`); `token/` (`basic_token`, `tokens`: the major tokens, generated from the issuers' own published addresses); `meta/` for type traits, concepts and type-level algorithms (`concepts`, `callable_traits`, `type_list`,
   `type_name`, `compare`, `assignable`, `values`, `attributes`); `reflect/` for reflection over aggregates and strings
   (`member_count`, `struct_tuple`, `string_traits`, `string_access`); `stats/` (`random`, `bootstrap`, `low_discrepancy`, `accumulators`, `pivot`, `covariance`, `resample`, `ransac`; `snicholls::stats`);
-  `stochastic/` (`martingale`, `snell`; `snicholls::stochastic`); `strings/` (`ascii`, `text`, `inplace`, `case`, `trim`, `pad`, `escape`;
-  `snicholls::strings`, ASCII text: case conversion, trimming, padding, HTML escaping, case-insensitive compare); `math/` (`constexpr_math`, `roots`, `special`; `snicholls::math`); `ml/` (`row`, `activations`, `softmax`, `norm`,
+  `stochastic/` (`martingale`, `snell`; `snicholls::stochastic`); `strings/` (`ascii`, `text`, `checked`, `inplace`, `utf8`, `case`, `trim`, `pad`, `escape`;
+  `snicholls::strings`: case conversion, trimming, padding, case-insensitive compare in ASCII; UTF-8 validation and
+  coding; escaping for HTML, XML, JSON, URLs, CSV and SQL identifiers, the context a type); `math/` (`constexpr_math`, `roots`, `special`; `snicholls::math`); `ml/` (`row`, `activations`, `softmax`, `norm`,
   `minifloat`, `bpe`, `rope`, `attention`, `embedding`, `sampling`, `optim`, `quantize`; `snicholls::ml`); `functional/` (`combinators`, `curry`, `bind`, `typeclasses`, `instances`, `state`, `monad`, `fold`, `list`, `lazy`,
   `match`, `recursion`, `tabulate`, `types`, `ocaml`, `rust`, `rust_iter`, `rewrite`, `pointwise`, `sets`; `snicholls::fn`); `combinatorics/` (`permutations`,
   `partition`, `assignment`); `hash/` (`fnv`, `wyhash`, `hash_combine`, `digest`, `sha1`, `sha2`, `sha3`,
@@ -593,6 +594,11 @@ copies.
   `escape_html`. Each is a `strings::text_fn`: `f(s)` a `std::string`, `strings::into<N>(f, s)` an `inplace_string<N>`,
   `strings::fixed_v<f, "literal">` a `fixed_string` made by the compiler. Never `<cctype>`'s `tolower` (locale,
   not `constexpr`) or a hand-written case loop.
+- Escaping is `strings::escape<Context>` / `unescape<Context>` (`strings/escape.hpp`), the context a type:
+  `html_text`, `html_attribute`, `xml_text`, `xml_attribute`, `json_string`, `url_component`, `csv_field`. Never a
+  hand-written escape table. UTF-8 is `strings/utf8.hpp` (`validate_utf8`, `decode_utf8`, `encode_utf8_to`), the one
+  decoder in core. SQL values are never escaped: they are bound parameters, and connections are UTF-8 (`utf8mb4` on
+  MySQL); identifiers go through `quote_identifier`.
 - Never name `std::char_traits` of a byte or `signed char` unit (`std::basic_string<std::byte>`): libc++ deprecated
   and then removed those specialisations.
 

@@ -637,6 +637,29 @@ characters, and taken out as a `std::string` at run time, an `inplace_string<N>`
 
 ---
 
+## Escaping and encoding
+
+Text placed inside another language is escaped for the place it goes, and the place is a type
+(`strings/escape.hpp`). The formats that require UTF-8 check it first (`strings/utf8.hpp`) and refuse invalid text
+with its offset; nothing is passed through or replaced.
+
+| context | function | standard |
+|---|---|---|
+| HTML element text | `escape<html_text>` (`escape_html`), `unescape<html_text>` | HTML |
+| HTML attribute, quoted | `escape<html_attribute>`, `unescape<html_attribute>` | HTML |
+| XML character data | `escape<xml_text>` | XML 1.0, 2.2 and 2.4 |
+| XML attribute, quoted | `escape<xml_attribute>` | XML 1.0, 3.3.3 |
+| JSON string body | `escape<json_string>`, `unescape<json_string>` | RFC 8259, 7 |
+| URL component | `escape<url_component>`, `unescape<url_component>` | RFC 3986, 2.1 and 2.3 |
+| CSV field | `escape<csv_field>`, `unescape<csv_field>` | RFC 4180, 2 |
+| SQL identifier | `quote_identifier(id, open, close)` | SQL (`"a""b"`) |
+| SQL value | none: a bound parameter (`sql_param`); connections are UTF-8 (`utf8mb4`) | |
+| UTF-8 | `validate_utf8`, `decode_utf8`, `for_each_code_point`, `encode_utf8_to` | Unicode, Table 3-7 |
+
+\snippet strings/escape_demo.cpp escape
+
+---
+
 ## Showcase: the whole library at work {#patterns_showcase}
 
 The programs in `showcase/` each weave many of the patterns above into one realistic program. Each prints what it

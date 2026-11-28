@@ -59,7 +59,8 @@
 /// **Tests and demos.** `tests/ml/json_schema_test.cpp`, `demos/ml/json_schema_demo.cpp`.
 ///
 /// **Dependencies.** `<algorithm>`, `<array>`, `<cstddef>`, `<cstdint>`, `<limits>`, `<string>`, `<string_view>`,
-/// `<utility>`, `<vector>`, `snicholls/core/ml/grammar.hpp`, `snicholls/core/result.hpp`.
+/// `<utility>`, `<vector>`, `snicholls/core/ml/grammar.hpp`, `snicholls/core/result.hpp`, `strings/escape.hpp` (JSON
+/// string escapes) and `strings/utf8.hpp` (encoding).
 ///
 /// **Known issues.** Numbers in `const` and `enum` are written as they appear in the schema; llama.cpp re-prints them
 /// through its JSON library (`1e2` becomes `100.0`), so the two can differ for numbers not in canonical form.
@@ -81,6 +82,8 @@
 #include <snicholls/core/fixed_string.hpp>
 #include <snicholls/core/ml/grammar.hpp>
 #include <snicholls/core/result.hpp>
+#include <snicholls/core/strings/escape.hpp>
+#include <snicholls/core/strings/utf8.hpp>
 
 #include <algorithm>
 #include <array>
@@ -151,23 +154,10 @@ namespace detail::json_schema
         constexpr bool is_true() const { return kind == json_kind::boolean && boolean; }
     };
 
+    // UTF-8's bit layout, strings/utf8.hpp's one copy (unchecked: the bytes llama.cpp writes for any value)
     constexpr void append_utf8(std::string& out, std::uint32_t c)
     {
-        if (c < 0x80) {
-            out += static_cast<char>(c);
-        } else if (c < 0x800) {
-            out += static_cast<char>(0xc0 | (c >> 6));
-            out += static_cast<char>(0x80 | (c & 0x3f));
-        } else if (c < 0x10000) {
-            out += static_cast<char>(0xe0 | (c >> 12));
-            out += static_cast<char>(0x80 | ((c >> 6) & 0x3f));
-            out += static_cast<char>(0x80 | (c & 0x3f));
-        } else {
-            out += static_cast<char>(0xf0 | (c >> 18));
-            out += static_cast<char>(0x80 | ((c >> 12) & 0x3f));
-            out += static_cast<char>(0x80 | ((c >> 6) & 0x3f));
-            out += static_cast<char>(0x80 | (c & 0x3f));
-        }
+        strings::detail::utf8_bits(c, [&out](char b) { out += b; });
     }
 
     struct reader
@@ -401,27 +391,9 @@ namespace detail::json_schema
     // nlohmann::json's compact dump, as llama.cpp prints a const or an enum value (numbers as written)
     constexpr void dump_string(std::string& out, std::string_view s)
     {
-        constexpr char digits[] = "0123456789abcdef";
         out += '"';
-        for (const char c : s) {
-            switch (c) {
-            case '"': out += "\\\""; break;
-            case '\\': out += "\\\\"; break;
-            case '\b': out += "\\b"; break;
-            case '\f': out += "\\f"; break;
-            case '\n': out += "\\n"; break;
-            case '\r': out += "\\r"; break;
-            case '\t': out += "\\t"; break;
-            default:
-                if (static_cast<unsigned char>(c) < 0x20) {
-                    out += "\\u00";
-                    out += digits[(static_cast<unsigned char>(c) >> 4) & 0xf];
-                    out += digits[static_cast<unsigned char>(c) & 0xf];
-                } else {
-                    out += c;
-                }
-            }
-        }
+        auto put = [&out](char c) { out += c; };
+        strings::detail::json_writer::write(s, put);   // strings/escape.hpp's JSON escapes, unchecked as nlohmann's dump
         out += '"';
     }
 

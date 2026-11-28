@@ -40,7 +40,15 @@ lodash's ideas, each in the area that owns it: no `lodash/` directory, no second
   - `strings/trim.hpp`: `trim`, `trim_start`, `trim_end` with a character set, views into the input (a temporary
     owning string is refused).
   - `strings/pad.hpp`: `pad`, `pad_start`, `pad_end`, `truncate` (with an omission marker) and `repeat`.
-  - `strings/escape.hpp`: `escape_html` and `unescape_html` of `& < > " '`, lodash's five.
+  - `strings/escape.hpp`: escaping in one place, the context a type: `escape<html_text>`, `<html_attribute>`,
+    `<xml_text>`, `<xml_attribute>`, `<json_string>` (RFC 8259), `<url_component>` (RFC 3986), `<csv_field>`
+    (RFC 4180), and `unescape<C>` for HTML, JSON, URLs and CSV. The formats that require UTF-8 (XML, JSON, URLs)
+    validate their input first and refuse invalid text with its offset, never passing it through or replacing it.
+    `escape_html` / `unescape_html` (lodash's `escape` / `unescape`) are `escape<html_text>` / `unescape<html_text>`.
+    `quote_identifier(id, open, close)` quotes an SQL name; there is no SQL value escape, by design.
+  - `strings/checked.hpp`: `checked_text_fn` and `text_error` (`invalid_utf8`, `not_allowed`, `malformed`,
+    `too_long`, with the byte offset): the shape of a transformation that can refuse its input, with the same outputs
+    as `text_fn`, each a `result`; `into<N>` and `fixed_v` take it too (refused input does not compile).
   - `strings/utf8.hpp`: UTF-8 in one place: `validate_utf8` (`result<void, utf8_error>`, the kind and byte offset of
     the first error: truncated, bad continuation, unexpected continuation, overlong, surrogate, too large, invalid
     byte), `is_valid_utf8`, `decode_utf8`, `for_each_code_point`, `encode_utf8_to` (strict), `encode_utf8`,
@@ -53,7 +61,8 @@ lodash's ideas, each in the area that owns it: no `lodash/` directory, no second
 
 - `ml/unicode.hpp`'s UTF-8 decoder and encoder (`decode_utf8`, `encode_utf8`, `utf8_length`, `is_valid_utf8`,
   `replace_invalid_utf8`, `utf8_decoded`, `replacement_character`) moved to `strings/utf8.hpp`; `ml::` names them
-  still, with the same behaviour.
+  still, with the same behaviour. `ml/json_schema.hpp` writes JSON strings with `strings/escape.hpp`'s JSON writer
+  and encodes code points with `strings/utf8.hpp`'s, byte for byte as before.
 
 ## 0.28.0 - 2026-11-27
 

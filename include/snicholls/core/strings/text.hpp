@@ -143,6 +143,25 @@ namespace snicholls::strings {
             return n;
         }
 
+        /// \brief The length of the result: what `fixed_v` calls (a `checked_text_fn` refuses here).
+        /// \param s The input.
+        /// \return `size(s)`.
+        template <char_text S>
+        [[nodiscard]] constexpr std::size_t exact_size(const S& s) const noexcept
+        {
+            return size(s);
+        }
+
+        /// \brief The characters of the result: what `fixed_v` calls after `exact_size`.
+        /// \tparam Put A callable taking a `char`.
+        /// \param put The sink.
+        /// \param s   The input.
+        template <class Put, char_text S>
+        constexpr void write_valid(Put&& put, const S& s) const noexcept(noexcept(put('a')))
+        {
+            write(put, s);
+        }
+
         /// \brief The result as a `std::string`.
         /// \param s    The input.
         /// \param args The transformation's parameters, if any.
@@ -172,11 +191,12 @@ namespace snicholls::strings {
 
     /// \brief `Op` applied to the literal `S` by the compiler: a `fixed_string` of exactly the result's length.
     /// \ingroup core
-    /// \tparam Op A `text_fn` constant taking no parameters (`strings::snake_case`).
+    /// \tparam Op A `text_fn` or `checked_text_fn` constant taking no parameters (`strings::snake_case`); input a
+    ///         `checked_text_fn` refuses does not compile.
     /// \tparam S  The input, a string literal.
     template <auto Op, basic_fixed_string S>
     inline constexpr auto fixed_v =
-        detail::make_fixed<Op.size(S.view())>([](auto put) { Op.write(put, S.view()); });
+        detail::make_fixed<Op.exact_size(S.view())>([](auto put) { Op.write_valid(put, S.view()); });
 
     /// \brief The `fixed_string` of a string constant, of exactly its length: the result of `strings::into<N>` with
     /// parameters (`fixed_from_v<strings::into<8>(strings::pad_start, "7", 3, "0").unwrap()>`).

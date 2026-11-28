@@ -28,14 +28,16 @@
 /// **Guarantees.** `constexpr`, `noexcept` (for a writer that is, as every `strings/` writer is), allocation-free;
 /// O(length of the result) plus one copy of at most `N` characters.
 ///
-/// **Errors.** `inplace_string_errc::too_long` when the result has more than `N` characters.
+/// **Errors.** `inplace_string_errc::too_long` when the result has more than `N` characters; for a checked
+/// transformation (`strings/checked.hpp`), its `text_error`, with `text_errc::too_long` for a result that does not fit.
 ///
 /// **Performance.** `benchmarks/strings/case_benchmark.cpp`: `into<64>(snake_case, s)` against the hand-written split
 /// and join into a buffer.
 ///
 /// **Tests and demos.** `tests/strings/inplace_test.cpp`, `demos/strings/inplace_demo.cpp`.
 ///
-/// **Dependencies.** `<cstddef>`, `<string_view>`, `containers/inplace_string.hpp`, `result.hpp`, `strings/text.hpp`.
+/// **Dependencies.** `<cstddef>`, `<string_view>`, `containers/inplace_string.hpp`, `result.hpp`, `strings/checked.hpp`,
+/// `strings/text.hpp`.
 ///
 /// **Known issues and gotchas.** The buffer is `N` characters on the stack; for a large `N` at run time, prefer the
 /// `std::string` form.
@@ -47,6 +49,7 @@
 
 #include <snicholls/core/containers/inplace_string.hpp>
 #include <snicholls/core/result.hpp>
+#include <snicholls/core/strings/checked.hpp>
 #include <snicholls/core/strings/text.hpp>
 
 #include <cstddef>
@@ -78,6 +81,34 @@ namespace snicholls::strings {
         if (over)
             return err(inplace_string_errc::too_long);
         return inplace_string<N>::make(std::string_view(buffer, n));
+    }
+
+    /// \brief The result of a checked transformation in an `inplace_string<N>`, without allocating.
+    /// \ingroup core
+    /// \tparam N The capacity.
+    /// \param f The transformation, a `checked_text_fn` (`strings::escape<json_string>`, ...).
+    /// \param s The input, any `char` string.
+    /// \return The string; the transformation's refusal; or `text_errc::too_long` (its offset `N`) when the result
+    /// has more than `N` characters.
+    template <std::size_t N, class W, char_text S>
+    [[nodiscard]] constexpr result<inplace_string<N>, text_error> into(const checked_text_fn<W>& f, const S& s) noexcept
+    {
+        if (const auto c = f.check(s); c.is_err())
+            return err(c.unwrap_err());
+        char buffer[N]{};
+        std::size_t n = 0;
+        bool over = false;
+        f.write_valid(
+            [&](char c) noexcept {
+                if (n < N)
+                    buffer[n++] = c;
+                else
+                    over = true;
+            },
+            s);
+        if (over)
+            return err(text_error{text_errc::too_long, N});
+        return ok(inplace_string<N>::make(std::string_view(buffer, n)).unwrap());
     }
 
 } // namespace snicholls::strings

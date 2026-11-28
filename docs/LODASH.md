@@ -186,7 +186,9 @@ system or reflection over a plain aggregate.
 | `toLower`, `toUpper` | `strings::to_lower`, `strings::to_upper` (ASCII), added in 0.29.0 | `strings/case.hpp` |
 | `trim`, `trimStart`, `trimEnd` | `strings::trim`, `trim_start`, `trim_end`, with a character set, views (no copy), added in 0.29.0 | `strings/trim.hpp` |
 | `pad`, `padStart`, `padEnd`, `truncate`, `repeat` | `strings::pad`, `pad_start`, `pad_end`, `truncate` (with an omission marker), `repeat`, added in 0.29.0 | `strings/pad.hpp` |
-| `escape`, `unescape` | `strings::escape_html`, `strings::unescape_html` (`& < > " '`), added in 0.29.0 | `strings/escape.hpp` |
+| `escape`, `unescape` | `strings::escape_html` / `unescape_html` (`& < > " '`), which are `escape<html_text>` / `unescape<html_text>`, added in 0.29.0 | `strings/escape.hpp` |
+| (escaping for other formats) | `strings::escape<C>` / `unescape<C>` for `html_attribute`, `xml_text`, `xml_attribute`, `json_string`, `url_component`, `csv_field`; `quote_identifier` for SQL names (SQL values are bound parameters, never escaped), added in 0.29.0 | `strings/escape.hpp` |
+| (UTF-8) | `strings::validate_utf8` (the first error's offset), `decode_utf8`, `for_each_code_point`, `encode_utf8_to`, added in 0.29.0 | `strings/utf8.hpp` |
 | (case-insensitive equality) | `strings::iequals`, `strings::icompare` (ASCII), added in 0.29.0; `ascii_iequals` now calls it | `strings/ascii.hpp` |
 | `startsWith`, `endsWith` | C++ does this natively: `std::string_view::starts_with`, `ends_with` | |
 | `split` | C++ does this natively: `std::views::split`; `strings::for_each_word` for words | |
