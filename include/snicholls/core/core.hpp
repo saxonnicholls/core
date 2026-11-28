@@ -58,6 +58,7 @@
 #include <snicholls/core/uint256.hpp>
 #include <snicholls/core/uuid.hpp>
 #include <snicholls/core/version.hpp>
+#include <snicholls/core/waterfall.hpp>
 #include <snicholls/core/zip.hpp>
 #include <snicholls/core/chain/chains.hpp>
 #include <snicholls/core/combinatorics/assignment.hpp>

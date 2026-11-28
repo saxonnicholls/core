@@ -32,6 +32,7 @@ add_executable(snicholls_core_tests
     uint256_test.cpp
     uuid_test.cpp
     version_test.cpp
+    waterfall_test.cpp
     zip_test.cpp
     chain/chains_test.cpp
     combinatorics/assignment_test.cpp
