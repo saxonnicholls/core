@@ -628,6 +628,23 @@ own bookkeeping of what was taken.
 
 \snippet waterfall_demo.cpp ladder
 
+**Reading an outcome.** `status` first: `ok()` says whether the policy accepted it (complete, an accepted partial, or
+a fallback). Then the steps, in the order tried, one line each when printed (`acout{} << out`): `taken` and
+`partial` say what the tier gave of what it was asked and which cap bound (`binding_cap`; `cap_index` 0 when the
+need itself did); `refused` and `empty` give the guard's reason or the cap that was zero; `failed` holds the
+action's error and its attempts; `undo` says what `all_or_nothing` did; `not_reached` tiers were never asked.
+`from("name")` (a tier or a nested group), `excluded()` and the exact `blended(cost)` are the sums;
+`shortfall_reason()` is the one sentence a log wants.
+
+**A ladder from configuration.** The same tiers, type-erased as `any_tier`, in an order read at run time; a nested
+waterfall stays one entry:
+
+\snippet waterfall_demo.cpp configured
+
+The guards are fsm's algebra, also usable alone (`fsm/guards.hpp`):
+
+\snippet fsm/guards_demo.cpp algebra
+
 ---
 
 ## Showcase: the whole library at work {#patterns_showcase}

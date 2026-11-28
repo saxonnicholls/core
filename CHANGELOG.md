@@ -21,6 +21,11 @@ A version is released when its tag is on a commit where every blocking CI leg is
   exact (integers, `uint256`, `money`, `money_of<T>`; `double` is a compile error); a fill above what was asked is
   reported as a contract violation, never clamped. Two forms: the tiers as a tuple (inlined, `constexpr` plans) and
   a run-time list of `any_tier` (configured order). A benchmark against the same greedy fill written by hand.
+  Lightweight: it includes `fsm/guards.hpp`, `finance/ratio.hpp`, `meta/enums.hpp` and `result.hpp` only; money,
+  `uint256` and the retry policy are recognised by shape, and an outcome prints through its `print` member.
+- `fsm/guards.hpp`: fsm's guard algebra (`&&`, `||`, `!`, `wrap`, `guard_or_action`) in a header of its own, so a
+  caller that takes guards need not compile a state machine; `fsm/state_machine.hpp` includes it, names unchanged.
+  New: `fsm::holds(g, args...)` evaluates a combination with every leaf called on the same arguments.
 
 ## 0.28.0 - 2026-11-27
 
