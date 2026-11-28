@@ -13,6 +13,7 @@ add_executable(snicholls_core_tests
     constexpr_for_test.cpp
     constexpr_map_test.cpp
     country_test.cpp
+    debounce_test.cpp
     decimal_test.cpp
     display_test.cpp
     endian_test.cpp

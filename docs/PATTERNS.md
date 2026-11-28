@@ -615,6 +615,16 @@ Orderings come from `index_permutations` / `for_each_permutation`, never a hand-
 
 ---
 
+## Debouncing and throttling
+
+`debouncer<Duration>` and `throttler<Duration>` (`debounce.hpp`) are lodash's `debounce` and `throttle` with the
+timers taken out: `call(now)` for an event, `should_fire(now)` when polled, `deadline()` for how long to sleep. The
+same contract as backoff: the caller owns the clock and the sleep.
+
+\snippet debounce_demo.cpp throttle
+
+---
+
 ## Text: one writer, three outputs
 
 A transformation of text in `strings/` (`snake_case`, `pad_start`, `escape_html`, ...) is written once, as a writer of

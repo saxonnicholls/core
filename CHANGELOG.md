@@ -41,6 +41,9 @@ lodash's ideas, each in the area that owns it: no `lodash/` directory, no second
     owning string is refused).
   - `strings/pad.hpp`: `pad`, `pad_start`, `pad_end`, `truncate` (with an omission marker) and `repeat`.
   - `strings/escape.hpp`: `escape_html` and `unescape_html` of `& < > " '`, lodash's five.
+- `debounce.hpp`: `debouncer<Duration>` and `throttler<Duration>`, lodash's `debounce` (leading, trailing, `max_wait`)
+  and `throttle` as pure state machines over the caller's time: `call(now)`, `should_fire(now)`, `deadline()`,
+  `pending()`, `cancel()`, `flush()`. No timers, no threads, no clock read; trivially copyable.
 
 ## 0.28.0 - 2026-11-27
 

@@ -39,6 +39,7 @@
 #include <snicholls/core/constexpr_for.hpp>
 #include <snicholls/core/constexpr_map.hpp>
 #include <snicholls/core/country.hpp>
+#include <snicholls/core/debounce.hpp>
 #include <snicholls/core/decimal.hpp>
 #include <snicholls/core/display.hpp>
 #include <snicholls/core/endian.hpp>
