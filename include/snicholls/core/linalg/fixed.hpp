@@ -25,7 +25,9 @@
 ///   `cholesky_log_det`, `spd_inverse`; `solve`, `inverse` and `determinant` by LU with partial pivoting;
 ///   `symmetric_eigen` (cyclic Jacobi, ascending); `tria` (the lower square-root factor of `A Aᵀ`, by Householder QR).
 /// - Interoperation: `view(m)` is a `matrix_view` over the same storage, for the run-time-sized functions of
-///   `linalg/backend.hpp`.
+///   `linalg/backend.hpp`; `element_cast<U>(m)` converts the elements (a constant matrix into duals).
+/// - `dot` is the Euclidean inner product; every other inner product (weighted, SPD, Minkowski, a metric field) is in
+///   `linalg/inner_product.hpp`, where `inner(euclidean{}, x, y)` is this `dot`.
 ///
 /// Use it for anything whose size is fixed and small (up to a few tens). For sizes known only at run time, or large
 /// ones, use `linalg/backend.hpp` over `md_span`.
@@ -58,7 +60,7 @@
 ///
 /// **Tests and demos.** `tests/linalg/fixed_test.cpp`, `demos/linalg/fixed_demo.cpp`.
 ///
-/// **Dependencies.** `<array>`, `<cstddef>`, `<type_traits>`, `linalg/types.hpp`, `math/constexpr_math.hpp`,
+/// **Dependencies.** `<array>`, `<concepts>`, `<cstddef>`, `<type_traits>`, `linalg/types.hpp`, `math/constexpr_math.hpp`,
 /// `result.hpp`.
 ///
 /// **Known issues.** At run time `sqrt` and `log` are the standard library's, so results agree with a constant
@@ -74,6 +76,7 @@
 #include <snicholls/core/result.hpp>
 
 #include <array>
+#include <concepts>
 #include <cstddef>
 #include <limits>
 #include <type_traits>
@@ -158,6 +161,21 @@ namespace snicholls::linalg {
     {
         using T = std::common_type_t<X...>;
         return fixed_vector<T, sizeof...(X)>{{static_cast<T>(x)...}};
+    }
+
+    /// \brief The matrix with every element converted to `U`: a constant matrix of `double` lifted into `math::dual`
+    /// (zero tangents) to multiply a vector of duals, or `U = T` for a copy.
+    /// \ingroup core
+    /// \tparam U The new element type, constructible from `T`. \tparam T The element type.
+    /// \tparam R The rows. \tparam C The columns. \param a The matrix. \return `U(a(i, j))` for every element.
+    template <scalar U, scalar T, std::size_t R, std::size_t C>
+        requires std::constructible_from<U, const T&>
+    [[nodiscard]] constexpr fixed_matrix<U, R, C> element_cast(const fixed_matrix<T, R, C>& a) noexcept(detail::fixed::nt<U> && std::is_nothrow_constructible_v<U, const T&>)
+    {
+        fixed_matrix<U, R, C> r{};
+        for (std::size_t i = 0; i < R * C; ++i)
+            r.elements[i] = static_cast<U>(a.elements[i]);
+        return r;
     }
 
     /// \brief The sum. \tparam T The element type. \tparam R The rows. \tparam C The columns.
@@ -293,7 +311,8 @@ namespace snicholls::linalg {
         return s;
     }
 
-    /// \brief The inner product of two vectors. \tparam T The element type. \tparam N The elements.
+    /// \brief The Euclidean inner product of two vectors: `inner(euclidean{}, x, y)` of `linalg/inner_product.hpp`.
+    /// \tparam T The element type. \tparam N The elements.
     /// \ingroup core
     /// \param x The left operand. \param y The right operand. \return `xᵀ y`.
     template <scalar T, std::size_t N>

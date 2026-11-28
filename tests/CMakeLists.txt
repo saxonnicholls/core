@@ -280,6 +280,7 @@ add_executable(snicholls_core_tests
     linalg/backend_test.cpp
     linalg/batched_test.cpp
     linalg/fixed_test.cpp
+    linalg/inner_product_test.cpp
     linalg/krylov_test.cpp
     linalg/randomized_svd_test.cpp
     linalg/reference_test.cpp

@@ -44,6 +44,16 @@ symbolic expressions, with exact derivatives from the same code; and the first i
 - `scripts/generate_pricing_fixtures.py` and `tests/fixtures/finance/{black76,bachelier,bond,swap,variance_swap}.txt`:
   QuantLib 1.44 as the oracle (CTest `generated.pricing_fixtures_up_to_date`, skipped without QuantLib). Every greek
   is checked three ways: closed form, dual and central differences (`tests/support/greeks_three_ways.hpp`).
+- `linalg/inner_product.hpp`: inner products as types, each by its metric tensor: `euclidean`, `weighted<W>`,
+  `spd<M>` (and `spd<M, spd_form::inverse_cholesky>`, Mahalanobis from a covariance's Cholesky factor),
+  `tensor<M>`, `minkowski_eta<Space, signature>`, `metric_field<F, Definite>` (g(x)); `inner`, `squared_norm`,
+  `norm`, `squared_distance`, `distance`, `angle`, `project`, `gram_schmidt`, and the field's forms at a point;
+  `make_weighted`, `make_spd`, `spd_from_covariance`, `make_metric_field`; the concepts `inner_product_space` and
+  `definite_inner_product`. Generic over the element type, so gradients by `math::dual` work through every one.
+  `inner(euclidean{}, a, b)` is `linalg::dot` to the bit. A benchmark: `inner` under a 6 x 6 SPD tensor and a dual
+  Mahalanobis gradient against the hand-written ones.
+- `linalg::element_cast<U>(m)` (`linalg/fixed.hpp`): a matrix with its elements converted (a constant matrix into
+  duals).
 
 ### Changed
 

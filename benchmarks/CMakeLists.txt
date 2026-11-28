@@ -89,6 +89,7 @@ snicholls_core_add_benchmark(linalg_batched_benchmark linalg/batched_benchmark.c
 # 10^6 systems take minutes; the smoke run solves 4096 (the benchmark reads this variable)
 set_tests_properties(benchmark.linalg_batched_benchmark PROPERTIES ENVIRONMENT SNICHOLLS_CORE_BENCHMARK_SMOKE=1)
 snicholls_core_add_benchmark(linalg_fixed_benchmark linalg/fixed_benchmark.cpp)
+snicholls_core_add_benchmark(linalg_inner_product_benchmark linalg/inner_product_benchmark.cpp)
 snicholls_core_add_benchmark(linalg_krylov_benchmark linalg/krylov_benchmark.cpp)
 snicholls_core_add_benchmark(linalg_randomized_svd_benchmark linalg/randomized_svd_benchmark.cpp)
 snicholls_core_add_benchmark(linalg_reference_benchmark linalg/reference_benchmark.cpp)

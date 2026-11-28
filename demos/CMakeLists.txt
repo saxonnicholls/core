@@ -302,6 +302,7 @@ snicholls_core_add_demo(wallet_verifier_reference_demo interfaces/wallet_verifie
 snicholls_core_add_demo(linalg_backend_demo linalg/backend_demo.cpp)
 snicholls_core_add_demo(linalg_batched_demo linalg/batched_demo.cpp)
 snicholls_core_add_demo(linalg_fixed_demo linalg/fixed_demo.cpp)
+snicholls_core_add_demo(linalg_inner_product_demo linalg/inner_product_demo.cpp)
 snicholls_core_add_demo(linalg_krylov_demo linalg/krylov_demo.cpp)
 snicholls_core_add_demo(linalg_randomized_svd_demo linalg/randomized_svd_demo.cpp)
 snicholls_core_add_demo(linalg_reference_demo linalg/reference_demo.cpp)
