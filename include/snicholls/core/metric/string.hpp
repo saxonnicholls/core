@@ -36,7 +36,8 @@
 ///
 /// **Dependencies.** `<array>`, `<cstddef>`, `<limits>`, `metric/concepts.hpp`.
 ///
-/// **Known issues.** Elements are compared as code units: two encodings of one character differ.
+/// **Known issues.** Elements are compared as code units: two encodings of one character differ. Discrete, so
+/// never differentiable: the result is a count.
 ///
 /// **Status.** Experimental, new in 0.20.0.
 

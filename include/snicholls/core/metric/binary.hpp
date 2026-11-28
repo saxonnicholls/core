@@ -40,6 +40,7 @@
 /// **Dependencies.** `<bit>`, `<concepts>`, `<cstddef>`, `<type_traits>`, `<utility>`, `metric/concepts.hpp`.
 ///
 /// **Known issues.** Signed words are rejected (their bits are an implementation's business): use unsigned ones.
+/// Discrete, so never differentiable: the results are counts.
 ///
 /// **Status.** Experimental, new in 0.20.0.
 

@@ -13,6 +13,7 @@
 #include <snicholls/core/metric/geodesic.hpp>
 
 #include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/math/autodiff.hpp>
 #include <snicholls/core/metric/concepts.hpp>
 #include <snicholls/core/stats/random.hpp>
 
@@ -145,6 +146,28 @@ TEST(MetricHaversine, IsAMetricOnRandomPoints)
             EXPECT_GT(ab, 0.0);
         }
     }
+}
+
+} // namespace
+
+// ---- Differentiable: points of math::dual ----------------------------------------------------------------------------
+
+namespace {
+
+namespace dm = snicholls::math;
+
+TEST(MetricGeodesicGradient, HaversineAgreesWithCentralDifferencesAndKeepsDouble)
+{
+    const me::haversine h{};
+    const la::fixed_vector<double, 2> x{{0.9, -0.1}};
+    const ll y{{0.85, 0.05}};
+    const auto f = [&](const auto& p) { return h(p, y); };
+    const auto g = dm::gradient(f, x), fd = dm::gradient_fd(f, x, 1e-7);
+    for (std::size_t i = 0; i < 2; ++i)
+        EXPECT_NEAR(g[i], fd[i], 1e-3 * std::fabs(fd[i]));
+    // arithmetic coordinates still give double, even float ones
+    static_assert(std::is_same_v<decltype(h(std::array<float, 2>{}, std::array<float, 2>{})), double>);
+    EXPECT_EQ(f(dm::seed(x)).v, h(x, y));
 }
 
 } // namespace

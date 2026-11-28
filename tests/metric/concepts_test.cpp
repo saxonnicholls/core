@@ -14,6 +14,7 @@
 #include <snicholls/core/metric/concepts.hpp>
 
 #include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/math/dual.hpp>
 
 #include <gtest/gtest.h>
 
@@ -327,6 +328,37 @@ TEST(MetricConceptsUserPoint, AStructWithTraitsWorksWithEveryCapability)
     EXPECT_EQ(rounded_taxicab{}(a, b), 7.0);
     EXPECT_DOUBLE_EQ(root_of_square{}(a, b), 5.0);
     EXPECT_EQ(mt::accumulate_within(heavy_x{}, a, b, 0.5), 18.0);
+}
+
+} // namespace
+
+// ---- Coordinates of a number class (math::dual): points, and distances in that class --------------------------------
+namespace {
+
+namespace cm = snicholls::math;
+using dual3 = cm::dual<double, 3>;
+
+static_assert(mt::point<std::array<dual3, 3>> && mt::point<la::fixed_vector<dual3, 3>>);
+static_assert(std::is_same_v<mt::distance_t<std::array<dual3, 3>>, dual3>);
+static_assert(std::is_same_v<mt::distance_t<std::array<dual3, 3>, a3d>, dual3> && std::is_same_v<mt::distance_t<a3d, std::array<dual3, 3>>, dual3>);
+static_assert(std::is_same_v<mt::distance_t<a3d, a3f>, double> && std::is_same_v<mt::distance_t<a3i>, double> && std::is_same_v<mt::distance_t<a3f>, float>);
+
+struct dual_squared {
+    [[nodiscard]] constexpr auto term(std::size_t, auto d) const noexcept { return d * d; }
+    [[nodiscard]] constexpr auto combine(auto acc, auto t) const noexcept { return acc + t; }
+    [[nodiscard]] constexpr auto expand(auto r) const noexcept { return r; }
+    [[nodiscard]] constexpr auto contract(auto d) const noexcept { return d; }
+};
+
+TEST(MetricConceptsDual, AccumulateComputesInTheDualType)
+{
+    std::array<dual3, 3> x{dual3(1.0), dual3(2.0), dual3(3.0)};
+    for (std::size_t i = 0; i < 3; ++i) x[i].d[i] = 1.0;
+    const dual3 r = mt::accumulate(dual_squared{}, x, a3d{0.0, 0.0, 1.0});
+    EXPECT_EQ(r.v, 1.0 + 4.0 + 4.0);
+    EXPECT_EQ(r.d[0], 2.0);
+    EXPECT_EQ(r.d[1], 4.0);
+    EXPECT_EQ(r.d[2], 4.0);
 }
 
 } // namespace

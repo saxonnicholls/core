@@ -48,7 +48,10 @@
 /// `combinatorics/assignment.hpp`, `math/constexpr_math.hpp`, `metric/concepts.hpp`, `metric/minkowski.hpp`,
 /// `result.hpp`.
 ///
-/// **Known issues.** None known.
+/// **Known issues.** Not differentiable as a whole: the optimal assignment switches as the points move, and the
+/// cut-off `min(d, c)` is flat past `c`, so OSPA and GOSPA are piecewise smooth at best. Their values are `T`, never a
+/// dual. To differentiate through a fixed assignment (a loss for an estimator), sum the base metric's
+/// `reduced` distances of the pairs `gospa` assigned, in a dual, and recompute the assignment between steps.
 ///
 /// **Status.** Experimental, new in 0.19.0 as `tracking/metrics.hpp` (Euclidean only); generic over the metric and
 /// moved to `metric/` in 0.20.0.

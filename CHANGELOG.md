@@ -54,6 +54,8 @@ symbolic expressions, with exact derivatives from the same code; and the first i
   Mahalanobis gradient against the hand-written ones.
 - `linalg::element_cast<U>(m)` (`linalg/fixed.hpp`): a matrix with its elements converted (a constant matrix into
   duals).
+- `metric::mahalanobis::metric_tensor()`: the `linalg::spd` its distance is the norm of. A benchmark of the dual
+  gradient of `metric::euclidean` against the hand-written one.
 
 ### Changed
 
@@ -65,6 +67,14 @@ symbolic expressions, with exact derivatives from the same code; and the first i
   `types.hpp` call `math::op`, so `fixed_matrix<dual<T, N>, R, C>` factorises.
 - `finance::greeks<T>` takes any `math::scalar`.
 - `stochastic::lattice_envelope` initialises its sum as `T(0)`, so a dual lattice compiles.
+- `metric/`: differentiable. A point's coordinates may be a closed-scalar class (`math::dual`): `point_traits`
+  accepts it, `distance_t` is it, `distance_for` accepts it as a result, and `minkowski`, `chebyshev`,
+  `squared_euclidean`, `weighted_minkowski`, `dot`, `norm`, `cosine_similarity`, `cosine_distance`, `angular`,
+  `angle`, `haversine` and `mahalanobis` compute through `math::op`, so `math::gradient` of a distance is one pass.
+  Results for arithmetic coordinates are unchanged to the bit (`haversine` still returns `double`, `mahalanobis` its
+  `T`). `mahalanobis` is now the norm of `linalg::spd` in inverse-Cholesky form. Each header says where its metric
+  is not differentiable (Euclidean at `a == b`, Manhattan and Chebyshev at their kinks, `angle` at 0 and π, the set
+  metrics' assignment switches, the discrete metrics everywhere) and recommends the squared forms for optimisation.
 
 ## 0.28.0 - 2026-11-27
 
