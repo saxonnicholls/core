@@ -165,6 +165,7 @@
 #ifndef snicholls_core_waterfall_hpp
 #define snicholls_core_waterfall_hpp
 
+#include <snicholls/core/containers/inplace_string.hpp>
 #include <snicholls/core/finance/ratio.hpp>
 #include <snicholls/core/fsm/guards.hpp>
 #include <snicholls/core/meta/enums.hpp>
@@ -490,6 +491,20 @@ namespace snicholls::wf {
 
     // ---- what comes back ------------------------------------------------------------------------------------------
 
+    /// \brief A step's reason, stored in the step: up to 96 characters, a longer one truncated. Not a `std::string`, so
+    /// a plan's steps are evaluated and destroyed by the compiler (GCC cannot destroy an array of strings in constant
+    /// evaluation), and a step allocates nothing.
+    /// \ingroup core
+    using reason_type = inplace_string<96>;
+
+    namespace detail {
+        /// \brief `text` as a step's reason, truncated to its capacity.
+        [[nodiscard]] constexpr reason_type reason_of(std::string_view text) noexcept
+        {
+            return reason_type::make(text.substr(0, reason_type::capacity())).unwrap();
+        }
+    } // namespace detail
+
     /// \brief One tier's record in an outcome.
     /// \ingroup core
     /// \tparam Q      The quantity.
@@ -510,7 +525,7 @@ namespace snicholls::wf {
         /// \brief Its `.cost` when it was reached.
         finance::ratio cost{};
         /// \brief Why: the guard's reason, the cap that was zero, the violation.
-        std::string reason;
+        reason_type reason;
         /// \brief The cap that bound (named, or empty), when `cap_index` is not 0.
         std::string_view binding_cap;
         /// \brief Which cap bound: 0 for the need itself, 1 for the first cap written, ...
@@ -1187,7 +1202,7 @@ namespace snicholls::wf {
                 s->got = f.quantity;
                 if (!QT::same_kind(f.quantity, asked) || QT::less(asked, f.quantity)) {
                     s->status = step_status::violation;
-                    s->reason = QT::same_kind(f.quantity, asked) ? "filled more than it was asked" : "filled another kind";
+                    s->reason = reason_of(QT::same_kind(f.quantity, asked) ? "filled more than it was asked" : "filled another kind");
                     violated = true;
                     return QT::zero(asked);
                 }
@@ -1300,11 +1315,11 @@ namespace snicholls::wf {
             }
 
             template <class S>
-            static constexpr void mark(S* s, std::size_t width, step_status status, const std::string& reason, std::size_t& seq)
+            static constexpr void mark(S* s, std::size_t width, step_status status, std::string_view reason, std::size_t& seq)
             {
                 for (std::size_t j = 0; j < width; ++j) {
                     s[j].status = status;
-                    s[j].reason = reason;
+                    s[j].reason = reason_of(reason);
                     s[j].sequence = seq++;
                 }
             }
@@ -1466,7 +1481,7 @@ namespace snicholls::wf {
                 s.got = f.quantity;
                 if (!QT::same_kind(f.quantity, out.remaining) || QT::less(out.remaining, f.quantity)) {
                     s.status = step_status::violation;
-                    s.reason = "filled more than it was asked";
+                    s.reason = reason_of("filled more than it was asked");
                     out.status = outcome_status::violation;
                     return;
                 }
@@ -1963,11 +1978,11 @@ namespace snicholls::wf {
             wf::detail::print_quantity(os, got);
             os << " of ";
             wf::detail::print_quantity(os, asked);
-            os << " (" << reason << ')';
+            os << " (" << reason.view() << ')';
             break;
         case step_status::refused:
         case step_status::empty:
-            os << " (" << reason << ')';
+            os << " (" << reason.view() << ')';
             break;
         case step_status::not_reached:
             break;
@@ -2025,9 +2040,9 @@ namespace snicholls::wf {
         if (status == outcome_status::violation) {
             for (const auto& s : steps)
                 if (s.status == step_status::violation)
-                    os << s.name << ' ' << s.reason;
+                    os << s.name << ' ' << s.reason.view();
             if (last_resort && last_resort->status == step_status::violation)
-                os << "the last resort " << last_resort->reason;
+                os << "the last resort " << last_resort->reason.view();
             return std::move(os).str();
         }
         if (complete())
@@ -2054,7 +2069,7 @@ namespace snicholls::wf {
                 wf::detail::put(os, *s.error);
                 os << ')';
             } else if (!s.reason.empty())
-                os << " (" << s.reason << ')';
+                os << " (" << s.reason.view() << ')';
             if (s.undo == undo_status::undone)
                 os << ", undone";
         }
