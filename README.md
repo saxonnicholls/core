@@ -185,7 +185,7 @@ As a git submodule, pinned to a release tag:
 
 ```cmake
 add_subdirectory(third_party/core EXCLUDE_FROM_ALL)
-snicholls_core_require(0.28.0)
+snicholls_core_require(0.29.0)
 target_link_libraries(my_target PRIVATE snicholls::core)
 
 # last line of the top-level CMakeLists.txt
@@ -195,7 +195,7 @@ snicholls_core_assert_single_version()
 Installed, with `cmake --install`:
 
 ```cmake
-find_package(snicholls_core 0.28 REQUIRED)
+find_package(snicholls_core 0.29 REQUIRED)
 target_link_libraries(my_target PRIVATE snicholls::core)
 ```
 
@@ -204,8 +204,8 @@ In code:
 ```cpp
 #include <snicholls/core/version.hpp>
 
-SNICHOLLS_CORE_REQUIRE_VERSION(0, 28, 0);   // fails to compile against an older core
-static_assert(snicholls::core::version() >= SNICHOLLS_CORE_VERSION_CHECK(0, 28, 0));
+SNICHOLLS_CORE_REQUIRE_VERSION(0, 29, 0);   // fails to compile against an older core
+static_assert(snicholls::core::version() >= SNICHOLLS_CORE_VERSION_CHECK(0, 29, 0));
 ```
 
 ### Two copies in one build

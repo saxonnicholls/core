@@ -3,7 +3,11 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
-## 0.29.0 - unreleased
+## 0.29.0 - 2026-11-29
+
+Also `waterfall.hpp` (preferences tried in order, with guards, caps and partial fills), `kv_history` (drafted by crtp),
+compile-time Jacobians with inner products as types and differentiable metrics, one owner for escaping and UTF-8, and
+two key-value reference fixes found by servers. The family stays pinned at 0.28.0.
 
 Formulae templated on the number: one definition runs in `double`, `float`, `long double`, forward-mode duals and
 symbolic expressions, with exact derivatives from the same code; and the first instruments' arithmetic on it.
