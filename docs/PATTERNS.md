@@ -615,6 +615,21 @@ Orderings come from `index_permutations` / `for_each_permutation`, never a hand-
 
 ---
 
+## Preferences tried in order: a waterfall
+
+"Try the first preference; if it fails, the next; if all fail, do this": `wf::waterfall` (`waterfall.hpp`). Each
+`tier` has a guard (`.when`, fsm's `&&`, `||`, `!`, a reason for every refusal), caps (`.cap`, the tightest named in
+the outcome), a cost (`.cost`, for `order_by(cost, then_written_order)` and an exact `blended(cost)`), an action
+(`.take`) and its decorators (`.min_fill`, `.retry` with a `backoff_policy`, `.undo`); a tier can be a waterfall. The
+need spills down past partial fills and failures and is re-planned at each step; `until(...)` says when to stop and
+`otherwise(...)` what to do when the tiers run out. One definition gives `plan` (no action called, `constexpr` for a
+ladder fixed in code) and `run`. Never a hand-written loop of `if (tier_a_ok) ... else if (tier_b_ok) ...` with its
+own bookkeeping of what was taken.
+
+\snippet waterfall_demo.cpp ladder
+
+---
+
 ## Showcase: the whole library at work {#patterns_showcase}
 
 The programs in `showcase/` each weave many of the patterns above into one realistic program. Each prints what it

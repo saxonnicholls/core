@@ -3,6 +3,25 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.29.0 - unreleased
+
+### Added
+
+- `waterfall.hpp` (`snicholls::wf`, experimental): preferences tried in order, with guards, caps and partial fills.
+  `waterfall(tier("treasury").take(f), tier("deposit").when(open && hours).cap(limit).take(g), ...)`: each tier has
+  a guard (fsm's `&&`, `||`, `!`; a `bool` or `result<void, R>`, `named("reason", f)`), caps (the tightest, named in
+  the outcome), a cost (`finance::ratio`), `.min_fill`, `.retry(backoff_policy, attempts, wait)` and `.undo`, and can
+  itself be a waterfall. `order_by(cost, then_written_order)`; stop rules `until(filled)`, `until(first_success)`,
+  `until(every_tier)`; exhausted policies `accept_partial`, `fail_with(e)`, `at_least(q)`, `all_or_nothing` (undo in
+  reverse, a failed undo reported) and `fallback(f)`. `plan(need, quotes)` calls no action and is `constexpr` for
+  the tuple form; `run` calls the actions and re-plans the remainder after each partial or failure. The outcome,
+  `waterfall_outcome<Q, Detail, E, N>`, has a step per tier (taken, partial, failed, refused with the guard's
+  reason, empty with the cap that was zero, violation, not reached), `blended(cost)` exact through
+  `finance::ratio`, `from(name)`, `excluded()`, `shortfall_reason()`, and prints itself through acout. Quantities are
+  exact (integers, `uint256`, `money`, `money_of<T>`; `double` is a compile error); a fill above what was asked is
+  reported as a contract violation, never clamped. Two forms: the tiers as a tuple (inlined, `constexpr` plans) and
+  a run-time list of `any_tier` (configured order). A benchmark against the same greedy fill written by hand.
+
 ## 0.28.0 - 2026-11-27
 
 The version the family pins: 0.27.0 with the elementary algorithms usable at compile time from C++17, an MSVC build
