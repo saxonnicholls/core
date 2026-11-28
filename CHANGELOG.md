@@ -54,6 +54,10 @@ symbolic expressions, with exact derivatives from the same code; and the first i
   Mahalanobis gradient against the hand-written ones.
 - `linalg::element_cast<U>(m)` (`linalg/fixed.hpp`): a matrix with its elements converted (a constant matrix into
   duals).
+- `geometry/coordinates.hpp`: `cart_to_polar_jacobian`, `polar_to_cart_jacobian`, `cart_to_sphere_jacobian`,
+  `sphere_to_cart_jacobian` (closed form) and the first-order covariance transforms `polar_to_cart_covariance`,
+  `cart_to_polar_covariance`, `sphere_to_cart_covariance`, `cart_to_sphere_covariance` (through `linalg::sandwich`),
+  checked against `math::jacobian` and central differences.
 - `metric::mahalanobis::metric_tensor()`: the `linalg::spd` its distance is the norm of. A benchmark of the dual
   gradient of `metric::euclidean` against the hand-written one.
 
@@ -75,6 +79,8 @@ symbolic expressions, with exact derivatives from the same code; and the first i
   `T`). `mahalanobis` is now the norm of `linalg::spd` in inverse-Cholesky form. Each header says where its metric
   is not differentiable (Euclidean at `a == b`, Manhattan and Chebyshev at their kinks, `angle` at 0 and π, the set
   metrics' assignment switches, the discrete metrics everywhere) and recommends the squared forms for optimisation.
+- `geometry/coordinates.hpp`: every conversion and rotation goes through `math::op`, so it takes `math::dual`
+  (double results unchanged to the bit).
 
 ## 0.28.0 - 2026-11-27
 

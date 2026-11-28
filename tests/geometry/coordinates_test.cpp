@@ -12,6 +12,10 @@
 
 #include <snicholls/core/geometry/coordinates.hpp>
 
+#include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/math/autodiff.hpp>
+#include <snicholls/core/stats/random.hpp>
+
 #include <gtest/gtest.h>
 
 #include <cmath>
@@ -206,6 +210,97 @@ TEST(GeometryCoordinatesFloat, WorksInFloat)
     const auto s = geo::cart_to_sphere(1.0f, 2.0f, 2.0f);
     EXPECT_FLOAT_EQ(s[0], 3.0f);
     EXPECT_NEAR(la::determinant(geo::sensor_rotation(0.1f, 0.2f, 0.3f)), 1.0f, 1e-6f);
+}
+
+// ---- Jacobians, three ways: closed form, dual numbers, central differences --------------------------------------------
+namespace sm = snicholls::math;
+using m22 = la::fixed_matrix<double, 2, 2>;
+
+template <std::size_t R, std::size_t C>
+double max_abs(const la::fixed_matrix<double, R, C>& a)
+{
+    double m = 0;
+    for (double e : a.elements) m = std::fabs(e) > m ? std::fabs(e) : m;
+    return m;
+}
+
+constexpr auto polar_f = [](const auto& v) { return geo::cart_to_polar(v[0], v[1]); };
+constexpr auto polar_inv_f = [](const auto& v) { return geo::polar_to_cart(v[0], v[1]); };
+constexpr auto sphere_f = [](const auto& v) { return geo::cart_to_sphere(v[0], v[1], v[2]); };
+constexpr auto sphere_inv_f = [](const auto& v) { return geo::sphere_to_cart(v[0], v[1], v[2]); };
+
+// at compile time, the closed form equals the dual Jacobian
+constexpr auto jp = geo::polar_to_cart_jacobian(2.0, 0.6);
+static_assert(sm::jacobian(polar_inv_f, la::make_vector(2.0, 0.6)) == jp);
+static_assert(noexcept(geo::cart_to_sphere_jacobian(1.0, 2.0, 3.0)) && noexcept(geo::polar_to_cart_covariance(1.0, 2.0, m22{})));
+
+TEST(GeometryCoordinatesJacobian, ClosedFormDualAndDifferencesAgreeAtRandomPoints)
+{
+    snicholls::stats::wyrand rng(29);
+    const auto u = [&](double lo, double hi) { return lo + (hi - lo) * snicholls::stats::uniform_real(rng); };
+    for (int k = 0; k < 200; ++k) {
+        const auto xy = la::make_vector(u(-100, 100), u(-100, 100));
+        const auto rb = la::make_vector(u(0.1, 100), u(-pi, pi));
+        const auto xyz = la::make_vector(u(-100, 100), u(-100, 100), u(-100, 100));
+        const auto rbe = la::make_vector(u(0.1, 100), u(-pi, pi), u(-1.5, 1.5));
+
+        const auto c1 = geo::cart_to_polar_jacobian(xy[0], xy[1]);
+        EXPECT_LE(max_abs(c1 - sm::jacobian(polar_f, xy)), 1e-15 * (1 + max_abs(c1)));
+        EXPECT_LE(max_abs(c1 - sm::jacobian_fd(polar_f, xy, 1e-5)), 1e-7);
+
+        const auto c2 = geo::polar_to_cart_jacobian(rb[0], rb[1]);
+        EXPECT_LE(max_abs(c2 - sm::jacobian(polar_inv_f, rb)), 1e-13);
+        EXPECT_LE(max_abs(c2 - sm::jacobian_fd(polar_inv_f, rb, 1e-5)), 1e-6);
+
+        const auto c3 = geo::cart_to_sphere_jacobian(xyz[0], xyz[1], xyz[2]);
+        EXPECT_LE(max_abs(c3 - sm::jacobian(sphere_f, xyz)), 1e-15 * (1 + max_abs(c3)));
+        EXPECT_LE(max_abs(c3 - sm::jacobian_fd(sphere_f, xyz, 1e-5)), 1e-7);
+
+        const auto c4 = geo::sphere_to_cart_jacobian(rbe[0], rbe[1], rbe[2]);
+        EXPECT_LE(max_abs(c4 - sm::jacobian(sphere_inv_f, rbe)), 1e-13);
+        EXPECT_LE(max_abs(c4 - sm::jacobian_fd(sphere_inv_f, rbe, 1e-5)), 1e-6);
+    }
+}
+
+TEST(GeometryCoordinatesJacobian, PairsAreInversesAndZeroAtTheOriginAndAxis)
+{
+    const auto c = geo::polar_to_cart(5.0, 0.9);
+    const auto prod = geo::cart_to_polar_jacobian(c[0], c[1]) * geo::polar_to_cart_jacobian(5.0, 0.9);
+    EXPECT_LE(max_abs(prod - m22::identity()), 1e-15);
+    const auto s = geo::sphere_to_cart(3.0, -2.0, 0.7);
+    EXPECT_LE(max_abs(geo::cart_to_sphere_jacobian(s[0], s[1], s[2]) * geo::sphere_to_cart_jacobian(3.0, -2.0, 0.7) - m33::identity()), 1e-15);
+    EXPECT_EQ(geo::cart_to_polar_jacobian(0.0, 0.0), m22{});
+    EXPECT_EQ(geo::cart_to_sphere_jacobian(0.0, 0.0, 0.0), m33{});
+    // on the z axis the range row stays, the angle rows are zero
+    const auto axis = geo::cart_to_sphere_jacobian(0.0, 0.0, 2.0);
+    EXPECT_EQ(axis(0, 2), 1.0);
+    EXPECT_EQ(axis(1, 0), 0.0);
+    EXPECT_EQ(axis(2, 2), 0.0);
+}
+
+TEST(GeometryCoordinatesCovariance, IsTheSandwichOfTheJacobian)
+{
+    const m22 p{{4.0, 0.1, 0.1, 1e-4}};
+    EXPECT_EQ(geo::polar_to_cart_covariance(100.0, 0.3, p), la::sandwich(geo::polar_to_cart_jacobian(100.0, 0.3), p));
+    EXPECT_EQ(geo::cart_to_polar_covariance(3.0, -4.0, p), la::sandwich(geo::cart_to_polar_jacobian(3.0, -4.0), p));
+    const m33 q{{1.0, 0.0, 0.0, 0.0, 2e-4, 0.0, 0.0, 0.0, 3e-4}};
+    EXPECT_EQ(geo::sphere_to_cart_covariance(10.0, 0.5, -0.2, q), la::sandwich(geo::sphere_to_cart_jacobian(10.0, 0.5, -0.2), q));
+    EXPECT_EQ(geo::cart_to_sphere_covariance(1.0, 2.0, 3.0, q), la::sandwich(geo::cart_to_sphere_jacobian(1.0, 2.0, 3.0), q));
+    // range variance is unchanged along the line of sight, cross-range grows with r²
+    const auto pc = geo::polar_to_cart_covariance(100.0, 0.0, m22{{4.0, 0.0, 0.0, 1e-4}});
+    EXPECT_DOUBLE_EQ(pc(0, 0), 4.0);
+    EXPECT_DOUBLE_EQ(pc(1, 1), 1.0);
+}
+
+TEST(GeometryCoordinatesDual, ConversionsInDualKeepTheDoubleValues)
+{
+    const auto x = sm::seed(la::make_vector(3.0, 4.0, 12.0));
+    const auto s = geo::cart_to_sphere(x[0], x[1], x[2]);
+    const auto d = geo::cart_to_sphere(3.0, 4.0, 12.0);
+    for (std::size_t i = 0; i < 3; ++i)
+        EXPECT_EQ(s[i].v, d[i]);
+    const auto o = geo::cart_to_polar(sm::dual<double, 1>(0.0), sm::dual<double, 1>(0.0));
+    EXPECT_EQ(o[1].v, 0.0);
 }
 
 } // namespace
