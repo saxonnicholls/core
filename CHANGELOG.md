@@ -3,6 +3,18 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.29.0 - unreleased
+
+### Changed
+
+- **`key_value_store`, `kv_cas` and `kv_health` are stable**: two real implementations pass their kits (crtp's SQL
+  store on SQLite, in memory and on file, and on PostgreSQL 18.6, through the concept and the adapters, with
+  `kv_check_failure_changes_nothing` on a real trigger), and core's reference is a third.
+- `key_value_store`'s snapshot guarantee notes that a held snapshot can block schema changes on its table: keep
+  snapshots short.
+- `signature_algorithm::rs256` may sign where a third party requires it (Wise's strong customer authentication); our
+  own tokens still use ES256 or EdDSA. Verification is unchanged.
+
 ## 0.28.0 - 2026-11-27
 
 The version the family pins: 0.27.0 with the elementary algorithms usable at compile time from C++17, an MSVC build

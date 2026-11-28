@@ -195,11 +195,12 @@ integrity and consistency. The same twelve rules hold in every one of them.
   `harbour_beacons`, `option_risk`, `functional_report`). They mirror no header, so `check_mirror.py` does not look
   there (Demos, below).
 
-## Pinned at 0.28.0 (Saxon, 2026-11-26; 0.28.0 on 2026-11-27)
+## The family is pinned at 0.28.0; core moves on (Saxon, 2026-11-28)
 
-**Core is frozen at v0.28.0 for the next few weeks** (0.27.0 plus `algorithm.hpp`, the MSVC single-include fix and the README), so the family converges on one version. No core release until
-Saxon lifts the freeze: new work is written up in `internal/proposals/core.md` and queued, not merged to `main`. A
-defect that blocks a consumer is the one exception, as a patch release (0.27.x) with only the fix.
+**The family stays pinned at v0.28.0** while core releases 0.29.0 and later: Saxon released the freeze for core
+alone ("happy to release core 0.29.0 - just leave the rest of the repos pinned to 0.28.0"). A new core release does
+not sweep the family; a consumer moves to it only when it needs something new, and the next family-wide sweep is
+Saxon's call. New work is still written up in `internal/proposals/core.md` before it is built.
 
 ## Versioning and the diamond (MUST)
 

@@ -44,7 +44,7 @@
 ///
 /// **Known issues.** `backend` is a view of a static string (the implementation's name), never of a buffer.
 ///
-/// **Status.** New in 0.22.0. Experimental.
+/// **Status.** New in 0.22.0. Stable since 0.29.0: two real implementations (crtp's SQL store on SQLite and PostgreSQL) pass the kit.
 
 #ifndef snicholls_core_concepts_kv_health_hpp
 #define snicholls_core_concepts_kv_health_hpp

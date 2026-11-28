@@ -54,7 +54,9 @@
 ///   that fails (an `insert` whose key is present, a storage failure) changes nothing, the sequence included.
 /// - **Sequence:** `sequence()` never decreases, never moves on a read or on a call that changed nothing, and
 ///   increases with every call that changed the store.
-/// - **Snapshot:** reads of a snapshot see the state at the moment it was taken, whatever is written later.
+/// - **Snapshot:** reads of a snapshot see the state at the moment it was taken, whatever is written later. A held
+///   snapshot can block schema changes on its table (PostgreSQL REPEATABLE READ holds off `DROP TABLE`): keep
+///   snapshots short.
 /// - **Exceptions:** no exception of the backend crosses the contract: failures are `kv_errc` values. The only
 ///   exceptions a call lets out are the caller's own visitor's, unchanged, and the store stays usable after one.
 /// - **Lifetime:** bytes passed to a visitor are valid only during the call; a visitor must not call back into the
@@ -82,7 +84,7 @@
 /// consumers before it moved into core; the name's meaning never changes, and a new definition gets a new name.
 /// Thread safety is a property of each implementation: the reference is not synchronised.
 ///
-/// **Status.** New in 0.22.0; `kv_encoded_key` in 0.27.0. Experimental until two real implementations pass the kit.
+/// **Status.** New in 0.22.0; `kv_encoded_key` in 0.27.0. Stable since 0.29.0: two real implementations (crtp's SQL store on SQLite and PostgreSQL) pass the kit.
 
 #ifndef snicholls_core_concepts_key_value_store_hpp
 #define snicholls_core_concepts_key_value_store_hpp

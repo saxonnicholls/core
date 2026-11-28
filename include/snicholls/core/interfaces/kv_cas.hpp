@@ -36,7 +36,7 @@
 ///
 /// **Known issues.** The kit writes and erases the keys `kit/cas/*`.
 ///
-/// **Status.** New in 0.27.0. Experimental.
+/// **Status.** New in 0.27.0. Stable since 0.29.0: two real implementations (crtp's SQL store on SQLite and PostgreSQL) pass the kit.
 
 #ifndef snicholls_core_interfaces_kv_cas_hpp
 #define snicholls_core_interfaces_kv_cas_hpp
