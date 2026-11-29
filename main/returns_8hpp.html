@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -178,7 +178,7 @@ Functions</h2></td></tr>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> dietz = <a class="code hl_function" href="group__core.html#ga35e45d42df998a97e8fab475d5a4d74b">modified_dietz</a>(cents(100&#39;000&#39;000), cents(132&#39;000&#39;000), flows, start, end);   <span class="comment">// exact</span></div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> mwr = <a class="code hl_function" href="group__core.html#gad31670a911d676c2e8f7db5a584942e3">money_weighted_return</a>(cents(100&#39;000&#39;000), cents(132&#39;000&#39;000), flows, start, end);   <span class="comment">// annual</span></div>
 </div><!-- fragment --><div class="fragment"><div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> bond[] = {-950, 50, 50, 50, 50, 1050};   <span class="comment">// bought at 95, 5% coupons, five years</span></div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> yield = <a class="code hl_function" href="group__core.html#ga41ea19848ddba807ec8d39912d4d5521">irr</a>(bond);                         <span class="comment">// about 6.19% a period</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__core.html#ga3710b00ea4b08783bee52101118a5979">yield</a> = <a class="code hl_function" href="group__core.html#ga41ea19848ddba807ec8d39912d4d5521">irr</a>(bond);                         <span class="comment">// about 6.19% a period</span></div>
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> two[] = {-100, 230, -132};               <span class="comment">// worth zero at 10% and at 20%</span></div>
 <div class="line">    <span class="keywordtype">double</span> rates[4]{};</div>
 <div class="line">    <span class="keyword">const</span> std::size_t n = <a class="code hl_function" href="group__core.html#ga5d15a17c5ae4c0e6a7255e01bbc4832c">irr_roots</a>(two, rates);</div>

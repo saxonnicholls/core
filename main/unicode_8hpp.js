@@ -1,5 +1,6 @@
 var unicode_8hpp =
 [
+    [ "snicholls::ml::utf8_decoded", "structsnicholls_1_1ml_1_1utf8__decoded.html", "structsnicholls_1_1ml_1_1utf8__decoded" ],
     [ "snicholls::ml::unicode_category", "group__core.html#ga224371c45ed55cc808c0072b60380b40", [
       [ "unassigned", "unicode_8hpp.html#gga224371c45ed55cc808c0072b60380b40abad097494597a4e092c1524102eeaea7", null ],
       [ "uppercase_letter", "unicode_8hpp.html#gga224371c45ed55cc808c0072b60380b40aa92a8b24aac043acc8fdcba8b1623f64", null ],
@@ -34,9 +35,9 @@ var unicode_8hpp =
     ] ],
     [ "snicholls::ml::category", "unicode_8hpp.html#a3464fe65392f95fca3285b739f2f996a", null ],
     [ "snicholls::ml::combining_class", "unicode_8hpp.html#a97be9a005cc242e3ca868155bc257b6f", null ],
-    [ "snicholls::ml::decode_utf8", "unicode_8hpp.html#a2df9368a4ce482317fba20bcd4e95440", null ],
+    [ "snicholls::ml::decode_utf8", "unicode_8hpp.html#a0842ed4bbdd24537873a3b5431409909", null ],
     [ "snicholls::ml::decompose", "unicode_8hpp.html#af71d27209a42ccf84786dc998ae5bafd", null ],
-    [ "snicholls::ml::encode_utf8", "unicode_8hpp.html#ace2a05eaaa1d7f04ef9f237b17bb9129", null ],
+    [ "snicholls::ml::encode_utf8", "unicode_8hpp.html#aa92844cbf7c3cbff8a0772bde90d67b8", null ],
     [ "snicholls::ml::is_letter", "unicode_8hpp.html#af8b08ce6b93df429907b2c3da311fc37", null ],
     [ "snicholls::ml::is_lowercase_class", "unicode_8hpp.html#a427dda5cbf99074fd231c8a987eef418", null ],
     [ "snicholls::ml::is_mark", "unicode_8hpp.html#aa44655bea0b72e7b21cd5f79d1ca28ec", null ],
@@ -46,11 +47,11 @@ var unicode_8hpp =
     [ "snicholls::ml::is_separator", "unicode_8hpp.html#a5de472654edf20eb50cb74fa9cb9972b", null ],
     [ "snicholls::ml::is_symbol", "unicode_8hpp.html#af2ed2bdc19d196490167d6ae0c3a89a6", null ],
     [ "snicholls::ml::is_uppercase_class", "unicode_8hpp.html#a6b3c7e48d8e911d7928492748658f491", null ],
-    [ "snicholls::ml::is_valid_utf8", "unicode_8hpp.html#adfc675ef6afb25dfbad8425c7f6331be", null ],
+    [ "snicholls::ml::is_valid_utf8", "unicode_8hpp.html#afaa2ad706f8bea9ce55781adeaaefd90", null ],
     [ "snicholls::ml::is_whitespace", "unicode_8hpp.html#a2b1bc32b64c4566d362a09e0731c8b64", null ],
-    [ "snicholls::ml::replace_invalid_utf8", "unicode_8hpp.html#a67a4b8dbbcf2ff3c7baa2f46586dff44", null ],
+    [ "snicholls::ml::replace_invalid_utf8", "unicode_8hpp.html#aef7b366edc37f713180284dc7518cc4c", null ],
     [ "snicholls::ml::to_lower", "unicode_8hpp.html#a306126b3bde043c3f85d515ab9bb6470", null ],
-    [ "snicholls::ml::utf8_length", "unicode_8hpp.html#adc53609cc27dc97a38e0cfa6e55440bf", null ],
+    [ "snicholls::ml::utf8_length", "unicode_8hpp.html#a335abb7353dec3ab57c9addac26e05cd", null ],
     [ "snicholls::ml::max_decomposition", "unicode_8hpp.html#a784789e6b99efbe9a8754d3f37accc03", null ],
-    [ "snicholls::ml::replacement_character", "unicode_8hpp.html#a8677f0d3216cb602ca977bdb537722ba", null ]
+    [ "snicholls::ml::replacement_character", "unicode_8hpp.html#a6279a67539908217a0925f773e1e7153", null ]
 ];

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -147,10 +147,10 @@ requires detail::threadable&lt;A&gt; &amp;&amp; detail::threadable&lt;B&gt;</td>
 <div class="line">    <span class="keyword">static_assert</span>(<a class="code hl_function" href="group__core.html#ga968ca0f4473bef80d4a8db236c9a6673">snicholls::thread_apply</a>(add, std::tuple{1, 2}, 10) == std::tuple{11, 12});</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// One overload per element&#39;s type, chosen at compile time.</span></div>
-<div class="line">    std::string <a class="code hl_function" href="constexpr__math_8hpp.html#ac4e139fa17377290ae3a108f550d2b29">log</a>;</div>
+<div class="line">    std::string <a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#aa05fbfaf496d2af94360452594bf43a2">log</a>;</div>
 <div class="line">    <a class="code hl_function" href="group__core.html#ga968ca0f4473bef80d4a8db236c9a6673">snicholls::thread_apply</a>(<a class="code hl_struct" href="structsnicholls_1_1overloaded.html">snicholls::overloaded</a>{</div>
-<div class="line">                                [&amp;<a class="code hl_function" href="constexpr__math_8hpp.html#ac4e139fa17377290ae3a108f550d2b29">log</a>](<span class="keywordtype">int</span> qty, <span class="keyword">const</span> <span class="keywordtype">char</span>* venue) { <a class="code hl_function" href="constexpr__math_8hpp.html#ac4e139fa17377290ae3a108f550d2b29">log</a> += std::string(venue) + <span class="stringliteral">&quot; qty &quot;</span> + std::to_string(qty) + <span class="stringliteral">&quot;; &quot;</span>; },</div>
-<div class="line">                                [&amp;<a class="code hl_function" href="constexpr__math_8hpp.html#ac4e139fa17377290ae3a108f550d2b29">log</a>](<span class="keywordtype">double</span> px, <span class="keyword">const</span> <span class="keywordtype">char</span>* venue) { <a class="code hl_function" href="constexpr__math_8hpp.html#ac4e139fa17377290ae3a108f550d2b29">log</a> += std::string(venue) + <span class="stringliteral">&quot; px &quot;</span> + std::to_string(px) + <span class="stringliteral">&quot;; &quot;</span>; },</div>
+<div class="line">                                [&amp;<a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#aa05fbfaf496d2af94360452594bf43a2">log</a>](<span class="keywordtype">int</span> qty, <span class="keyword">const</span> <span class="keywordtype">char</span>* venue) { <a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#aa05fbfaf496d2af94360452594bf43a2">log</a> += std::string(venue) + <span class="stringliteral">&quot; qty &quot;</span> + std::to_string(qty) + <span class="stringliteral">&quot;; &quot;</span>; },</div>
+<div class="line">                                [&amp;<a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#aa05fbfaf496d2af94360452594bf43a2">log</a>](<span class="keywordtype">double</span> px, <span class="keyword">const</span> <span class="keywordtype">char</span>* venue) { <a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#aa05fbfaf496d2af94360452594bf43a2">log</a> += std::string(venue) + <span class="stringliteral">&quot; px &quot;</span> + std::to_string(px) + <span class="stringliteral">&quot;; &quot;</span>; },</div>
 <div class="line">                            },</div>
 <div class="line">                            std::tuple{100, 189.25}, <span class="stringliteral">&quot;NYSE&quot;</span>);</div>
 <div class="line"> </div>
@@ -172,7 +172,7 @@ requires detail::threadable&lt;A&gt; &amp;&amp; detail::threadable&lt;B&gt;</td>
 <p>Wolfram's position specifications are for types (<span class="tt">meta::thread_t</span>); here, <span class="tt">whole(t)</span> marks one tuple to be repeated rather than threaded.</p>
 <p><span class="tt">outer(f, a, b)</span> is <span class="tt">Outer[f, a, b]</span>: every combination rather than corresponding elements.</p>
 <div class="fragment"><div class="line">    <span class="comment">// Outer[f, {a, b}, {x, y}] is {{f[a, x], f[a, y]}, {f[b, x], f[b, y]}}: every combination, row-major.</span></div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> notional = [](<span class="keywordtype">double</span> price, <span class="keywordtype">int</span> quantity) { <span class="keywordflow">return</span> price * quantity; };</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> notional = [](<span class="keywordtype">double</span> <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>, <span class="keywordtype">int</span> quantity) { <span class="keywordflow">return</span> <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a> * quantity; };</div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> grid = <a class="code hl_function" href="group__core.html#gaeb8bc080001002e2fe15c122bf8986a4">snicholls::outer</a>(notional, std::array{189.25, 420.50}, std::array{100, 200, 300});</div>
 <div class="line">    <span class="keyword">static_assert</span>(grid[1][2] == 420.50 * 300);</div>
 </div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="type__list_8hpp.html" title="snicholls::meta::type_list and the compile-time algorithms over type lists.">meta/type_list.hpp</a></span> for <span class="tt">meta::thread_t</span>; <span class="tt"><a class="el" href="overloaded_8hpp.html" title="snicholls::overloaded and snicholls::first_match: several callables as one, resolved at compile time.">overloaded.hpp</a></span> for the callables; <span class="tt"><a class="el" href="zip_8hpp.html" title="snicholls::zip(a, b, ...): walk several ranges together, stopping at the shortest.">zip.hpp</a></span> for ranges whose length is known only at run time. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>

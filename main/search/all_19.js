@@ -18,7 +18,7 @@ var searchData=
   ['year_5ffraction_2ehpp_15',['year_fraction.hpp',['../year__fraction_8hpp.html',1,'']]],
   ['yellow_16',['yellow',['../colour_8hpp.html#a65b9d7740f9a22023e2889b5ada6bd8a',1,'snicholls::colours::yellow'],['../group__core.html#ggadc161e1bb4e3c95fb1f92903c8e89da9ad487dd0b55dfcacdd920ccbdaeafa351',1,'snicholls::yellow']]],
   ['yer_17',['YER',['../structsnicholls_1_1currency_1_1YER.html',1,'snicholls::currency']]],
-  ['yield_18',['yield',['../structsnicholls_1_1finance_1_1vanilla__option.html#a730b1d909fb746a5845510ef2c7de535',1,'snicholls::finance::vanilla_option']]],
+  ['yield_18',['yield',['../structsnicholls_1_1finance_1_1vanilla__option.html#a730b1d909fb746a5845510ef2c7de535',1,'snicholls::finance::vanilla_option::yield'],['../group__core.html#ga3710b00ea4b08783bee52101118a5979',1,'snicholls::finance::yield(const Flows &amp;flows, std::type_identity_t&lt; T &gt; dirty, compounding c=compounding::periodic, int freq=2) noexcept'],['../group__core.html#ga2cc383e104f1ce8f50489e75129d13e6',1,'snicholls::finance::yield(const Flows &amp;flows, const math::dual&lt; T, N &gt; &amp;dirty, compounding c=compounding::periodic, int freq=2) noexcept']]],
   ['yp_19',['yp',['../structsnicholls_1_1ml_1_1moe__activations.html#a64da0a5429ecc4e7ae5d99002b36e59c',1,'snicholls::ml::moe_activations']]],
   ['yt_20',['YT',['../structsnicholls_1_1country_1_1YT.html',1,'snicholls::country']]],
   ['yud_21',['YUD',['../structsnicholls_1_1currency_1_1YUD.html',1,'snicholls::currency']]],

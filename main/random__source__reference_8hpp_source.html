@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -151,7 +151,7 @@ $(function(){initNavTree('random__source__reference_8hpp_source.html','',''); })
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="classsnicholls_1_1unavailable__random__source.html">  100</a></span>    <span class="keyword">class </span><a class="code hl_function" href="classsnicholls_1_1unavailable__random__source.html#afbca0cd2c76ff8b7d7666eb123fb7b67">unavailable_random_source</a> {</div>
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keyword">public</span>:</div>
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="classsnicholls_1_1unavailable__random__source.html#afbca0cd2c76ff8b7d7666eb123fb7b67">  103</a></span>        <span class="keyword">constexpr</span> <a class="code hl_function" href="classsnicholls_1_1unavailable__random__source.html#afbca0cd2c76ff8b7d7666eb123fb7b67">unavailable_random_source</a>() noexcept = default;</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="classsnicholls_1_1unavailable__random__source.html#a4c7b7cdac847ccd08a7e319fca3179ad">  106</a></span>        explicit constexpr <a class="code hl_function" href="classsnicholls_1_1unavailable__random__source.html#afbca0cd2c76ff8b7d7666eb123fb7b67">unavailable_random_source</a>(std::errc code) noexcept : code_(code) {}</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="classsnicholls_1_1unavailable__random__source.html#a4c7b7cdac847ccd08a7e319fca3179ad">  106</a></span>        explicit constexpr <a class="code hl_function" href="classsnicholls_1_1unavailable__random__source.html#afbca0cd2c76ff8b7d7666eb123fb7b67">unavailable_random_source</a>(<a class="code hl_namespace" href="namespacestd.html">std</a>::errc code) noexcept : code_(code) {}</div>
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
 <div class="foldopen" id="foldopen00110" data-start="{" data-end="}">
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="classsnicholls_1_1unavailable__random__source.html#aef6c4ef083da84f781cf6609c92fb92c">  110</a></span>        <span class="keyword">constexpr</span> std::errc <a class="code hl_function" href="classsnicholls_1_1unavailable__random__source.html#aef6c4ef083da84f781cf6609c92fb92c">fill</a>(std::byte*, std::size_t) <span class="keyword">noexcept</span></div>
@@ -179,6 +179,7 @@ $(function(){initNavTree('random__source__reference_8hpp_source.html','',''); })
 <div class="ttc" id="aconcepts_2random__source_8hpp_html"><div class="ttname"><a href="concepts_2random__source_8hpp.html">random_source.hpp</a></div><div class="ttdoc">snicholls::random_source_like: a source of cryptographically secure random bytes, which fails closed.</div></div>
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_a83431fac7e56efdb52d78819389d9264"><div class="ttname"><a href="namespacesnicholls.html#a83431fac7e56efdb52d78819389d9264">snicholls::is_random_source_like_v</a></div><div class="ttdeci">constexpr bool is_random_source_like_v</div><div class="ttdoc">Whether T is a random source: std::errc fill(std::byte* data, std::size_t size) noexcept,...</div><div class="ttdef"><b>Definition</b> <a href="concepts_2random__source_8hpp_source.html#l00077">random_source.hpp:77</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

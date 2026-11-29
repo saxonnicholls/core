@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -106,6 +106,7 @@ $(function(){initNavTree('core_8hpp.html','',''); });
 <code>#include &lt;<a class="el" href="constexpr__for_8hpp_source.html">snicholls/core/constexpr_for.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="constexpr__map_8hpp_source.html">snicholls/core/constexpr_map.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="country_8hpp_source.html">snicholls/core/country.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="debounce_8hpp_source.html">snicholls/core/debounce.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="decimal_8hpp_source.html">snicholls/core/decimal.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="display_8hpp_source.html">snicholls/core/display.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="endian_8hpp_source.html">snicholls/core/endian.hpp</a>&gt;</code><br />
@@ -125,6 +126,7 @@ $(function(){initNavTree('core_8hpp.html','',''); });
 <code>#include &lt;<a class="el" href="uint256_8hpp_source.html">snicholls/core/uint256.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="uuid_8hpp_source.html">snicholls/core/uuid.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="version_8hpp_source.html">snicholls/core/version.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="waterfall_8hpp_source.html">snicholls/core/waterfall.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="zip_8hpp_source.html">snicholls/core/zip.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="chains_8hpp_source.html">snicholls/core/chain/chains.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="assignment_8hpp_source.html">snicholls/core/combinatorics/assignment.hpp</a>&gt;</code><br />
@@ -146,6 +148,7 @@ $(function(){initNavTree('core_8hpp.html','',''); });
 <code>#include &lt;<a class="el" href="concepts_2kv__backup_8hpp_source.html">snicholls/core/concepts/kv_backup.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="concepts_2kv__cas_8hpp_source.html">snicholls/core/concepts/kv_cas.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="concepts_2kv__health_8hpp_source.html">snicholls/core/concepts/kv_health.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="concepts_2kv__history_8hpp_source.html">snicholls/core/concepts/kv_history.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="concepts_2loop__clock_8hpp_source.html">snicholls/core/concepts/loop_clock.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="concepts_2message__sender_8hpp_source.html">snicholls/core/concepts/message_sender.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="concepts_2named_8hpp_source.html">snicholls/core/concepts/named.hpp</a>&gt;</code><br />
@@ -185,16 +188,24 @@ $(function(){initNavTree('core_8hpp.html','',''); });
 <code>#include &lt;snicholls/core/detail/forward_like.hpp&gt;</code><br />
 <code>#include &lt;snicholls/core/detail/pp_for_each.hpp&gt;</code><br />
 <code>#include &lt;<a class="el" href="attribution_8hpp_source.html">snicholls/core/finance/attribution.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="bachelier_8hpp_source.html">snicholls/core/finance/bachelier.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="black76_8hpp_source.html">snicholls/core/finance/black76.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="bond_8hpp_source.html">snicholls/core/finance/bond.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="business__day_8hpp_source.html">snicholls/core/finance/business_day.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="cash__flow_8hpp_source.html">snicholls/core/finance/cash_flow.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="cash__ladder_8hpp_source.html">snicholls/core/finance/cash_ladder.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="compounding_8hpp_source.html">snicholls/core/finance/compounding.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="finance_2day__count_8hpp_source.html">snicholls/core/finance/day_count.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="money__ratio_8hpp_source.html">snicholls/core/finance/money_ratio.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="option__kind_8hpp_source.html">snicholls/core/finance/option_kind.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="option__pricing_8hpp_source.html">snicholls/core/finance/option_pricing.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="ratio_8hpp_source.html">snicholls/core/finance/ratio.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="returns_8hpp_source.html">snicholls/core/finance/returns.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="swap_8hpp_source.html">snicholls/core/finance/swap.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="variance__swap_8hpp_source.html">snicholls/core/finance/variance_swap.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="year__fraction_8hpp_source.html">snicholls/core/finance/year_fraction.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="diagram_8hpp_source.html">snicholls/core/fsm/diagram.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="guards_8hpp_source.html">snicholls/core/fsm/guards.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="lifecycle_8hpp_source.html">snicholls/core/fsm/lifecycle.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="persist_8hpp_source.html">snicholls/core/fsm/persist.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="securities_8hpp_source.html">snicholls/core/fsm/securities.hpp</a>&gt;</code><br />
@@ -214,6 +225,7 @@ $(function(){initNavTree('core_8hpp.html','',''); });
 <code>#include &lt;<a class="el" href="rewrite_8hpp_source.html">snicholls/core/functional/rewrite.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="rust_8hpp_source.html">snicholls/core/functional/rust.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="rust__iter_8hpp_source.html">snicholls/core/functional/rust_iter.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="functional_2sets_8hpp_source.html">snicholls/core/functional/sets.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="state_8hpp_source.html">snicholls/core/functional/state.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="tabulate_8hpp_source.html">snicholls/core/functional/tabulate.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="typeclasses_8hpp_source.html">snicholls/core/functional/typeclasses.hpp</a>&gt;</code><br />
@@ -280,6 +292,9 @@ $(function(){initNavTree('core_8hpp.html','',''); });
 <code>#include &lt;<a class="el" href="interfaces_2kv__backup_8hpp_source.html">snicholls/core/interfaces/kv_backup.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="interfaces_2kv__cas_8hpp_source.html">snicholls/core/interfaces/kv_cas.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="interfaces_2kv__health_8hpp_source.html">snicholls/core/interfaces/kv_health.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="interfaces_2kv__history_8hpp_source.html">snicholls/core/interfaces/kv_history.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="kv__history__conformance_8hpp_source.html">snicholls/core/interfaces/kv_history_conformance.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="kv__history__reference_8hpp_source.html">snicholls/core/interfaces/kv_history_reference.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="interfaces_2loop__clock_8hpp_source.html">snicholls/core/interfaces/loop_clock.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="loop__clock__conformance_8hpp_source.html">snicholls/core/interfaces/loop_clock_conformance.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="loop__clock__reference_8hpp_source.html">snicholls/core/interfaces/loop_clock_reference.hpp</a>&gt;</code><br />
@@ -338,12 +353,16 @@ $(function(){initNavTree('core_8hpp.html','',''); });
 <code>#include &lt;<a class="el" href="backend_8hpp_source.html">snicholls/core/linalg/backend.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="batched_8hpp_source.html">snicholls/core/linalg/batched.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="fixed_8hpp_source.html">snicholls/core/linalg/fixed.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="inner__product_8hpp_source.html">snicholls/core/linalg/inner_product.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="krylov_8hpp_source.html">snicholls/core/linalg/krylov.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="randomized__svd_8hpp_source.html">snicholls/core/linalg/randomized_svd.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="reference_8hpp_source.html">snicholls/core/linalg/reference.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="linalg_2types_8hpp_source.html">snicholls/core/linalg/types.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="autodiff_8hpp_source.html">snicholls/core/math/autodiff.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="constexpr__math_8hpp_source.html">snicholls/core/math/constexpr_math.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="dual_8hpp_source.html">snicholls/core/math/dual.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="roots_8hpp_source.html">snicholls/core/math/roots.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="scalar_8hpp_source.html">snicholls/core/math/scalar.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="special_8hpp_source.html">snicholls/core/math/special.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="assignable_8hpp_source.html">snicholls/core/meta/assignable.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="attributes_8hpp_source.html">snicholls/core/meta/attributes.hpp</a>&gt;</code><br />
@@ -359,7 +378,7 @@ $(function(){initNavTree('core_8hpp.html','',''); });
 <code>#include &lt;<a class="el" href="metric_2concepts_8hpp_source.html">snicholls/core/metric/concepts.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="geodesic_8hpp_source.html">snicholls/core/metric/geodesic.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="minkowski_8hpp_source.html">snicholls/core/metric/minkowski.hpp</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="sets_8hpp_source.html">snicholls/core/metric/sets.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="metric_2sets_8hpp_source.html">snicholls/core/metric/sets.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="statistical_8hpp_source.html">snicholls/core/metric/statistical.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="string_8hpp_source.html">snicholls/core/metric/string.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="activations_8hpp_source.html">snicholls/core/ml/activations.hpp</a>&gt;</code><br />
@@ -485,6 +504,15 @@ $(function(){initNavTree('core_8hpp.html','',''); });
 <code>#include &lt;<a class="el" href="uniform__int_8hpp_source.html">snicholls/core/stats/uniform_int.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="martingale_8hpp_source.html">snicholls/core/stochastic/martingale.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="snell_8hpp_source.html">snicholls/core/stochastic/snell.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="ascii_8hpp_source.html">snicholls/core/strings/ascii.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="case_8hpp_source.html">snicholls/core/strings/case.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="strings_2checked_8hpp_source.html">snicholls/core/strings/checked.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="escape_8hpp_source.html">snicholls/core/strings/escape.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="inplace_8hpp_source.html">snicholls/core/strings/inplace.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="pad_8hpp_source.html">snicholls/core/strings/pad.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="text_8hpp_source.html">snicholls/core/strings/text.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="trim_8hpp_source.html">snicholls/core/strings/trim.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="utf8_8hpp_source.html">snicholls/core/strings/utf8.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="business__days_8hpp_source.html">snicholls/core/time/business_days.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="civil_8hpp_source.html">snicholls/core/time/civil.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="names_8hpp_source.html">snicholls/core/time/names.hpp</a>&gt;</code><br />
@@ -500,6 +528,7 @@ $(function(){initNavTree('core_8hpp.html','',''); });
 <code>#include &lt;<a class="el" href="discrete_8hpp_source.html">snicholls/core/tracking/discrete.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="fusion_8hpp_source.html">snicholls/core/tracking/fusion.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="gaussian_8hpp_source.html">snicholls/core/tracking/gaussian.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="generated_8hpp_source.html">snicholls/core/tracking/generated.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="kalman_8hpp_source.html">snicholls/core/tracking/kalman.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="measurement_8hpp_source.html">snicholls/core/tracking/measurement.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="mixture_8hpp_source.html">snicholls/core/tracking/mixture.hpp</a>&gt;</code><br />

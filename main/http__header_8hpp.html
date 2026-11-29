@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -95,7 +95,7 @@ $(function(){initNavTree('http__header_8hpp.html','',''); });
 
 <p><span class="tt"><a class="el" href="structsnicholls_1_1http__header.html" title="One header field.">snicholls::http_header</a></span>, a header field (HTTP, a webhook's), and <span class="tt">find_header</span>, the case-insensitive lookup.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;cstddef&gt;</code><br />
+<div class="textblock"><code>#include &lt;<a class="el" href="ascii_8hpp_source.html">snicholls/core/strings/ascii.hpp</a>&gt;</code><br />
 <code>#include &lt;optional&gt;</code><br />
 <code>#include &lt;span&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
@@ -116,22 +116,22 @@ Namespaces</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:gaaf0ac55b1d0545adf81f5a1e395c041b" id="r_gaaf0ac55b1d0545adf81f5a1e395c041b"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#gaaf0ac55b1d0545adf81f5a1e395c041b">snicholls::ascii_iequals</a> (std::string_view a, std::string_view b) noexcept</td></tr>
-<tr class="memdesc:gaaf0ac55b1d0545adf81f5a1e395c041b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether two strings are equal ignoring ASCII case (no locale).  <br /></td></tr>
+<tr class="memdesc:gaaf0ac55b1d0545adf81f5a1e395c041b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether two strings are equal ignoring ASCII case (no locale): <span class="tt"><a class="el" href="group__core.html#ga9e6415ba211bccec9fdeed328f061a3b" title="Whether two strings are equal ignoring ASCII case.">strings::iequals</a></span>, under the name it has had since 0.23.0.  <br /></td></tr>
 <tr class="memitem:ga50c4256dc2a97d2f075d9a2df8c1c1a8" id="r_ga50c4256dc2a97d2f075d9a2df8c1c1a8"><td class="memItemLeft" align="right" valign="top">constexpr std::optional&lt; std::string_view &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga50c4256dc2a97d2f075d9a2df8c1c1a8">snicholls::find_header</a> (std::span&lt; const <a class="el" href="structsnicholls_1_1http__header.html">http_header</a> &gt; headers, std::string_view name) noexcept</td></tr>
 <tr class="memdesc:ga50c4256dc2a97d2f075d9a2df8c1c1a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The value of the first header named <span class="tt">name</span>, ignoring case.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><span class="tt"><a class="el" href="structsnicholls_1_1http__header.html" title="One header field.">snicholls::http_header</a></span>, a header field (HTTP, a webhook's), and <span class="tt">find_header</span>, the case-insensitive lookup. </p>
-<p><b>Overview.</b> A header is a name and a value. <span class="tt">find_header</span> finds the first by name ignoring ASCII case, as RFC 9110 requires, with <span class="tt">ascii_iequals</span> (no locale). The HTTP handler contract (<span class="tt"><a class="el" href="concepts_2http__handler_8hpp.html" title="snicholls::http_handler: anything that answers an HTTP request with a response, with no transport in ...">concepts/http_handler.hpp</a></span>) carries headers on its requests and responses; the payment provider contract (<span class="tt"><a class="el" href="concepts_2payment__provider_8hpp.html" title="snicholls::payment_provider: anything that moves fiat money in and out (collections,...">concepts/payment_provider.hpp</a></span>) reads a webhook's signature header with <span class="tt">find_header</span>. Core does no networking: these are the values, not a transport.</p>
+<p><b>Overview.</b> A header is a name and a value. <span class="tt">find_header</span> finds the first by name ignoring ASCII case, as RFC 9110 requires, with <span class="tt">ascii_iequals</span> (<span class="tt">strings::iequals</span>, no locale). The HTTP handler contract (<span class="tt"><a class="el" href="concepts_2http__handler_8hpp.html" title="snicholls::http_handler: anything that answers an HTTP request with a response, with no transport in ...">concepts/http_handler.hpp</a></span>) carries headers on its requests and responses; the payment provider contract (<span class="tt"><a class="el" href="concepts_2payment__provider_8hpp.html" title="snicholls::payment_provider: anything that moves fiat money in and out (collections,...">concepts/payment_provider.hpp</a></span>) reads a webhook's signature header with <span class="tt">find_header</span>. Core does no networking: these are the values, not a transport.</p>
 <div class="fragment"><div class="line">    <span class="keyword">const</span> std::vector&lt;http_header&gt; headers{{<span class="stringliteral">&quot;Content-Type&quot;</span>, <span class="stringliteral">&quot;application/json&quot;</span>}, {<span class="stringliteral">&quot;Stripe-Signature&quot;</span>, <span class="stringliteral">&quot;t=1,v1=ab&quot;</span>}};</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_struct" href="structsnicholls_1_1signature.html">signature</a> = <a class="code hl_function" href="group__core.html#ga50c4256dc2a97d2f075d9a2df8c1c1a8">find_header</a>(headers, <span class="stringliteral">&quot;stripe-signature&quot;</span>);   <span class="comment">// RFC 9110: names ignore case</span></div>
-</div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="concepts_2http__handler_8hpp.html" title="snicholls::http_handler: anything that answers an HTTP request with a response, with no transport in ...">concepts/http_handler.hpp</a></span>, <span class="tt"><a class="el" href="concepts_2payment__provider_8hpp.html" title="snicholls::payment_provider: anything that moves fiat money in and out (collections,...">concepts/payment_provider.hpp</a></span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
+</div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="concepts_2http__handler_8hpp.html" title="snicholls::http_handler: anything that answers an HTTP request with a response, with no transport in ...">concepts/http_handler.hpp</a></span>, <span class="tt"><a class="el" href="concepts_2payment__provider_8hpp.html" title="snicholls::payment_provider: anything that moves fiat money in and out (collections,...">concepts/payment_provider.hpp</a></span>, <span class="tt"><a class="el" href="ascii_8hpp.html" title="ASCII character classes and case folding, and case-insensitive equality and order: strings::iequals,...">strings/ascii.hpp</a></span> (the comparison). Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Implementations / variants.</b> One.</p>
 <p><b>Guarantees.</b> <span class="tt">ascii_iequals</span> and <span class="tt">find_header</span> are <span class="tt">constexpr</span>, <span class="tt">noexcept</span>, allocation-free and locale-free; O(total length). <span class="tt">http_header</span> owns its strings: copying one may throw <span class="tt">std::bad_alloc</span>.</p>
 <p><b>Errors.</b> None; a missing header is <span class="tt">std::nullopt</span>.</p>
 <p><b>Performance.</b> Not benchmarked on its own; measured inside <span class="tt">benchmarks/interfaces/http_handler_benchmark.cpp</span>.</p>
 <p><b>Tests and demos.</b> <span class="tt">tests/http_header_test.cpp</span>, <span class="tt">demos/http_header_demo.cpp</span>.</p>
-<p><b>Dependencies.</b> <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;optional&gt;</span>, <span class="tt">&lt;span&gt;</span>, <span class="tt">&lt;string&gt;</span>, <span class="tt">&lt;string_view&gt;</span>.</p>
+<p><b>Dependencies.</b> <span class="tt">&lt;optional&gt;</span>, <span class="tt">&lt;span&gt;</span>, <span class="tt">&lt;string&gt;</span>, <span class="tt">&lt;string_view&gt;</span>, <span class="tt"><a class="el" href="ascii_8hpp.html" title="ASCII character classes and case folding, and case-insensitive equality and order: strings::iequals,...">strings/ascii.hpp</a></span>.</p>
 <p><b>Known issues.</b> Names are compared, not validated: a name with a space or a colon is found like any other.</p>
 <p><b>Status.</b> New in 0.23.0. </p>
 

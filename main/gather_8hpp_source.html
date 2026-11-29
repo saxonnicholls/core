@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -118,7 +118,7 @@ $(function(){initNavTree('gather_8hpp_source.html','',''); });
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> B, math::math_number T&gt;</div>
 <div class="foldopen" id="foldopen00087" data-start="{" data-end="}">
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="gather_8hpp.html#a3a1a827d19128c846f15d4d326fbbfe3">   87</a></span><span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="gather_8hpp.html#a3a1a827d19128c846f15d4d326fbbfe3">gather_rows</a>(<span class="keyword">const</span> B&amp;, std::type_identity_t&lt;std::span&lt;const T&gt;&gt; src, std::span&lt;const std::uint32_t&gt; indices,</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                           std::span&lt;T&gt; out, std::size_t width, std::size_t sequences = 1) noexcept(std::is_floating_point_v&lt;T&gt;)</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                           std::span&lt;T&gt; out, std::size_t width, std::size_t sequences = 1) noexcept(<a class="code hl_namespace" href="namespacestd.html">std</a>::is_floating_point_v&lt;T&gt;)</div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>{</div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    assert(width &gt; 0 &amp;&amp; sequences &gt; 0 &amp;&amp; src.size() % (width * sequences) == 0 &amp;&amp; indices.size() % sequences == 0</div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>           &amp;&amp; out.size() == indices.size() * width);</div>
@@ -135,7 +135,7 @@ $(function(){initNavTree('gather_8hpp_source.html','',''); });
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> B, math::math_number T&gt;</div>
 <div class="foldopen" id="foldopen00108" data-start="{" data-end="}">
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="gather_8hpp.html#a63cbcc32ccdd59c2c90ed17463a81817">  108</a></span><span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="gather_8hpp.html#a63cbcc32ccdd59c2c90ed17463a81817">scatter_add_rows</a>(<span class="keyword">const</span> B&amp;, std::type_identity_t&lt;std::span&lt;const T&gt;&gt; dout, std::span&lt;const std::uint32_t&gt; indices,</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>                                std::span&lt;T&gt; dsrc, std::size_t width, std::size_t sequences = 1) noexcept(std::is_floating_point_v&lt;T&gt;)</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>                                std::span&lt;T&gt; dsrc, std::size_t width, std::size_t sequences = 1) noexcept(<a class="code hl_namespace" href="namespacestd.html">std</a>::is_floating_point_v&lt;T&gt;)</div>
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>{</div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    assert(width &gt; 0 &amp;&amp; sequences &gt; 0 &amp;&amp; dsrc.size() % (width * sequences) == 0 &amp;&amp; indices.size() % sequences == 0</div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>           &amp;&amp; dout.size() == indices.size() * width);</div>
@@ -153,7 +153,7 @@ $(function(){initNavTree('gather_8hpp_source.html','',''); });
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> B, math::math_number T&gt;</div>
 <div class="foldopen" id="foldopen00130" data-start="{" data-end="}">
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="gather_8hpp.html#acbdbd977cc27b9a42e0c0152e11540c8">  130</a></span><span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="gather_8hpp.html#acbdbd977cc27b9a42e0c0152e11540c8">scatter_rows</a>(<span class="keyword">const</span> B&amp;, std::type_identity_t&lt;std::span&lt;const T&gt;&gt; rows, std::span&lt;const std::uint32_t&gt; indices,</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>                            std::span&lt;T&gt; dst, std::size_t width, std::size_t sequences = 1) noexcept(std::is_floating_point_v&lt;T&gt;)</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>                            std::span&lt;T&gt; dst, std::size_t width, std::size_t sequences = 1) noexcept(<a class="code hl_namespace" href="namespacestd.html">std</a>::is_floating_point_v&lt;T&gt;)</div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>{</div>
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    assert(width &gt; 0 &amp;&amp; sequences &gt; 0 &amp;&amp; dst.size() % (width * sequences) == 0 &amp;&amp; indices.size() % sequences == 0</div>
 <div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>           &amp;&amp; rows.size() == indices.size() * width);</div>
@@ -170,7 +170,7 @@ $(function(){initNavTree('gather_8hpp_source.html','',''); });
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> B, math::math_number T&gt;</div>
 <div class="foldopen" id="foldopen00151" data-start="{" data-end="}">
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno"><a class="line" href="gather_8hpp.html#adbee03a6a87042b0eb8be3bcbe6d5486">  151</a></span><span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="gather_8hpp.html#adbee03a6a87042b0eb8be3bcbe6d5486">concat_rows</a>(<span class="keyword">const</span> B&amp;, std::type_identity_t&lt;std::span&lt;const T&gt;&gt; first, std::type_identity_t&lt;std::span&lt;const T&gt;&gt; second,</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>                           std::span&lt;T&gt; out, [[maybe_unused]] std::size_t width, std::size_t sequences = 1) noexcept(std::is_floating_point_v&lt;T&gt;)</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>                           std::span&lt;T&gt; out, [[maybe_unused]] std::size_t width, std::size_t sequences = 1) noexcept(<a class="code hl_namespace" href="namespacestd.html">std</a>::is_floating_point_v&lt;T&gt;)</div>
 <div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>{</div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    assert(width &gt; 0 &amp;&amp; sequences &gt; 0 &amp;&amp; first.size() % (width * sequences) == 0 &amp;&amp; second.size() % (width * sequences) == 0</div>
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>           &amp;&amp; out.size() == first.size() + second.size());</div>
@@ -185,7 +185,7 @@ $(function(){initNavTree('gather_8hpp_source.html','',''); });
 <div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> B, math::math_number T&gt;</div>
 <div class="foldopen" id="foldopen00171" data-start="{" data-end="}">
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno"><a class="line" href="gather_8hpp.html#a3b5e94480ee3581b9dd9b33fb2d01f4f">  171</a></span><span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="gather_8hpp.html#a3b5e94480ee3581b9dd9b33fb2d01f4f">slice_rows</a>(<span class="keyword">const</span> B&amp;, std::type_identity_t&lt;std::span&lt;const T&gt;&gt; rows, std::size_t first, std::size_t count,</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>                          std::span&lt;T&gt; out, std::size_t width, std::size_t sequences = 1) noexcept(std::is_floating_point_v&lt;T&gt;)</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>                          std::span&lt;T&gt; out, std::size_t width, std::size_t sequences = 1) noexcept(<a class="code hl_namespace" href="namespacestd.html">std</a>::is_floating_point_v&lt;T&gt;)</div>
 <div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>{</div>
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    assert(width &gt; 0 &amp;&amp; sequences &gt; 0 &amp;&amp; rows.size() % (width * sequences) == 0 &amp;&amp; out.size() == sequences * count * width);</div>
 <div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <span class="keyword">const</span> std::size_t n = rows.size() / width / sequences;</div>
@@ -198,7 +198,7 @@ $(function(){initNavTree('gather_8hpp_source.html','',''); });
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> B, math::math_number T&gt;</div>
 <div class="foldopen" id="foldopen00190" data-start="{" data-end="}">
 <div class="line"><a id="l00190" name="l00190"></a><span class="lineno"><a class="line" href="gather_8hpp.html#a468165a7364f75e0a2aa2ebc328989a7">  190</a></span><span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="gather_8hpp.html#a468165a7364f75e0a2aa2ebc328989a7">slice_rows_backward</a>(<span class="keyword">const</span> B&amp;, std::type_identity_t&lt;std::span&lt;const T&gt;&gt; dout, std::size_t first, std::size_t count,</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                                   std::span&lt;T&gt; drows, std::size_t width, std::size_t sequences = 1) noexcept(std::is_floating_point_v&lt;T&gt;)</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                                   std::span&lt;T&gt; drows, std::size_t width, std::size_t sequences = 1) noexcept(<a class="code hl_namespace" href="namespacestd.html">std</a>::is_floating_point_v&lt;T&gt;)</div>
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>{</div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    assert(width &gt; 0 &amp;&amp; sequences &gt; 0 &amp;&amp; drows.size() % (width * sequences) == 0 &amp;&amp; dout.size() == sequences * count * width);</div>
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <span class="keyword">const</span> std::size_t n = drows.size() / width / sequences;</div>
@@ -219,6 +219,7 @@ $(function(){initNavTree('gather_8hpp_source.html','',''); });
 <div class="ttc" id="agather_8hpp_html_a63cbcc32ccdd59c2c90ed17463a81817"><div class="ttname"><a href="gather_8hpp.html#a63cbcc32ccdd59c2c90ed17463a81817">snicholls::ml::scatter_add_rows</a></div><div class="ttdeci">constexpr void scatter_add_rows(const B &amp;, std::type_identity_t&lt; std::span&lt; const T &gt; &gt; dout, std::span&lt; const std::uint32_t &gt; indices, std::span&lt; T &gt; dsrc, std::size_t width, std::size_t sequences=1) noexcept(std::is_floating_point_v&lt; T &gt;)</div><div class="ttdoc">The backward pass of gather_rows: dsrc(s, indices(s, j)) += dout(s, j), sequence by sequence,...</div><div class="ttdef"><b>Definition</b> <a href="#l00108">gather.hpp:108</a></div></div>
 <div class="ttc" id="agather_8hpp_html_acbdbd977cc27b9a42e0c0152e11540c8"><div class="ttname"><a href="gather_8hpp.html#acbdbd977cc27b9a42e0c0152e11540c8">snicholls::ml::scatter_rows</a></div><div class="ttdeci">constexpr void scatter_rows(const B &amp;, std::type_identity_t&lt; std::span&lt; const T &gt; &gt; rows, std::span&lt; const std::uint32_t &gt; indices, std::span&lt; T &gt; dst, std::size_t width, std::size_t sequences=1) noexcept(std::is_floating_point_v&lt; T &gt;)</div><div class="ttdoc">dst(s, indices(s, j)) = rows(s, j): each sequence&#39;s rows written to its positions,...</div><div class="ttdef"><b>Definition</b> <a href="#l00130">gather.hpp:130</a></div></div>
 <div class="ttc" id="agather_8hpp_html_adbee03a6a87042b0eb8be3bcbe6d5486"><div class="ttname"><a href="gather_8hpp.html#adbee03a6a87042b0eb8be3bcbe6d5486">snicholls::ml::concat_rows</a></div><div class="ttdeci">constexpr void concat_rows(const B &amp;, std::type_identity_t&lt; std::span&lt; const T &gt; &gt; first, std::type_identity_t&lt; std::span&lt; const T &gt; &gt; second, std::span&lt; T &gt; out, std::size_t width, std::size_t sequences=1) noexcept(std::is_floating_point_v&lt; T &gt;)</div><div class="ttdoc">Each sequence&#39;s rows of first, then its rows of second, into out.</div><div class="ttdef"><b>Definition</b> <a href="#l00151">gather.hpp:151</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -165,6 +165,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="group__core.html#ggaa134874d2fb1b2194bc67b2752edecf9a5ea42cc8dbd653d9afd96c1d2fd147e2">snicholls::kv_errc::out_of_memory</a>
 , <br />
 &#160;&#160;<a class="el" href="group__core.html#ggaa134874d2fb1b2194bc67b2752edecf9ab43fdd98b1fd705ae4c3a10cf25aad8a">snicholls::kv_errc::backend</a>
+, <a class="el" href="group__core.html#ggaa134874d2fb1b2194bc67b2752edecf9a68d2342a50ac0f53fa1a6f6d146b2d85">snicholls::kv_errc::not_retained</a>
 <br />
  }</td></tr>
 <tr class="memdesc:gaa134874d2fb1b2194bc67b2752edecf9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Why a key-value store operation failed. A missing key is never one of these.  <a href="group__core.html#gaa134874d2fb1b2194bc67b2752edecf9">More...</a><br /></td></tr>
@@ -256,12 +257,12 @@ Variables</h2></td></tr>
 <li><b>Missing is not an error:</b> <span class="tt">read</span>, <span class="tt">contains</span>, <span class="tt">insert</span> and <span class="tt">erase</span> answer <span class="tt">false</span> for an absent key; a storage failure is an error (<span class="tt">kv_errc</span>), never <span class="tt">false</span> or an empty value.</li>
 <li><b>Atomicity:</b> every call is atomic; <span class="tt">scan</span> sees one consistent state; <span class="tt">apply</span> is all or nothing, and a batch that fails (an <span class="tt">insert</span> whose key is present, a storage failure) changes nothing, the sequence included.</li>
 <li><b>Sequence:</b> <span class="tt">sequence()</span> never decreases, never moves on a read or on a call that changed nothing, and increases with every call that changed the store.</li>
-<li><b>Snapshot:</b> reads of a snapshot see the state at the moment it was taken, whatever is written later.</li>
+<li><b>Snapshot:</b> reads of a snapshot see the state at the moment it was taken, whatever is written later. A held snapshot can block schema changes on its table (PostgreSQL REPEATABLE READ holds off <span class="tt">DROP TABLE</span>): keep snapshots short.</li>
 <li><b>Exceptions:</b> no exception of the backend crosses the contract: failures are <span class="tt">kv_errc</span> values. The only exceptions a call lets out are the caller's own visitor's, unchanged, and the store stays usable after one.</li>
 <li><b>Lifetime:</b> bytes passed to a visitor are valid only during the call; a visitor must not call back into the store (copy out what you need).</li>
 <li><span class="tt">kv_range</span>, <span class="tt">kv_write</span> and the comparisons here are <span class="tt">constexpr</span> and <span class="tt">noexcept</span>. Nothing in the contract forces an allocation: reads and scans hand out views to a visitor.</li>
 </ul>
-<p><b>Errors.</b> <span class="tt">kv_errc</span>: <span class="tt">unavailable</span>, <span class="tt">io</span>, <span class="tt">corrupt</span>, <span class="tt">read_only</span>, <span class="tt">conflict</span>, <span class="tt">limit</span>, <span class="tt">invalid_argument</span>, <span class="tt">out_of_memory</span>, <span class="tt">backend</span>. Nothing here throws, except <span class="tt">kv_write_batch</span>, which may throw <span class="tt">std::bad_alloc</span> while it is being built.</p>
+<p><b>Errors.</b> <span class="tt">kv_errc</span>: <span class="tt">unavailable</span>, <span class="tt">io</span>, <span class="tt">corrupt</span>, <span class="tt">read_only</span>, <span class="tt">conflict</span>, <span class="tt">limit</span>, <span class="tt">invalid_argument</span>, <span class="tt">out_of_memory</span>, <span class="tt">backend</span>, and <span class="tt">not_retained</span> (only from <span class="tt">kv_history</span>'s point-in-time reads). Nothing here throws, except <span class="tt">kv_write_batch</span>, which may throw <span class="tt">std::bad_alloc</span> while it is being built.</p>
 <p><b>Examples.</b> </p><div class="fragment"><div class="line">    <span class="comment">// Exactly the keys of one book, in unsigned byte order; then the same keys two at a time.</span></div>
 <div class="line">    std::printf(<span class="stringliteral">&quot;  book cash:\n&quot;</span>);</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> n = <a class="code hl_function" href="group__core.html#ga7a8220440106f1ed25731e4d11d6dfd1">kv_scan_prefix</a>(ledger, <span class="stringliteral">&quot;e/cash/&quot;</span>, [](<a class="code hl_typedef" href="group__core.html#gae2a5fa4c2dcf0018e7e823c72cefd04a">kv_bytes</a> k, <a class="code hl_typedef" href="group__core.html#gae2a5fa4c2dcf0018e7e823c72cefd04a">kv_bytes</a> v) {</div>
@@ -285,7 +286,7 @@ Variables</h2></td></tr>
 <p><b>Tests and demos.</b> <span class="tt">tests/concepts/key_value_store_test.cpp</span>, <span class="tt">demos/concepts/key_value_store_demo.cpp</span>; the kit through both forms in <span class="tt">tests/interfaces/key_value_store_test.cpp</span>.</p>
 <p><b>Dependencies.</b> <span class="tt">&lt;algorithm&gt;</span>, <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;concepts&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;cstdint&gt;</span>, <span class="tt">&lt;memory&gt;</span>, <span class="tt">&lt;optional&gt;</span>, <span class="tt">&lt;span&gt;</span>, <span class="tt">&lt;string&gt;</span>, <span class="tt">&lt;string_view&gt;</span>, <span class="tt">&lt;type_traits&gt;</span>, <span class="tt">&lt;utility&gt;</span>, <span class="tt">&lt;vector&gt;</span>, and core's <span class="tt"><a class="el" href="function__ref_8hpp.html" title="snicholls::function_ref&lt;R(Args...)&gt;: a non-owning, non-allocating reference to a callable.">function_ref.hpp</a></span>, <span class="tt"><a class="el" href="result_8hpp.html" title="snicholls::result&lt;V, E&gt;: Rust&#39;s Result, zero overhead, rethrowable, with SNICHOLLS_TRY as ?...">result.hpp</a></span>, <span class="tt"><a class="el" href="string__access_8hpp.html" title="Zero-copy, allocation-free access to strings and byte sequences.">reflect/string_access.hpp</a></span>, <span class="tt"><a class="el" href="sha2_8hpp.html" title="SHA-224, SHA-256, SHA-384, SHA-512, SHA-512/224 and SHA-512/256 (FIPS 180-4), usable at compile time.">hash/sha2.hpp</a></span> (for the digest).</p>
 <p><b>Known issues.</b> <span class="tt">kv_digest_v1</span> is named <span class="tt">crtp.kv.digest.v1</span> on the wire, the name agreed with its first consumers before it moved into core; the name's meaning never changes, and a new definition gets a new name. Thread safety is a property of each implementation: the reference is not synchronised.</p>
-<p><b>Status.</b> New in 0.22.0; <span class="tt">kv_encoded_key</span> in 0.27.0. Experimental until two real implementations pass the kit. </p>
+<p><b>Status.</b> New in 0.22.0; <span class="tt">kv_encoded_key</span> in 0.27.0. Stable since 0.29.0: two real implementations (an SQL store on SQLite and on PostgreSQL) pass the kit. </p>
 
 <p class="definition">Definition in file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 </div></div><!-- contents -->

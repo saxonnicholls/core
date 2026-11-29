@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -249,7 +249,7 @@ $(function(){initNavTree('snell_8hpp_source.html','',''); });
 <div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>        <span class="keywordflow">for</span> (std::size_t t = Steps + 1; t-- &gt; 0;) {</div>
 <div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>            <span class="keywordflow">if</span> (t &lt; Steps) {</div>
 <div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>                <span class="keyword">const</span> <span class="keyword">auto</span> node = [&amp;](std::size_t j) {   <span class="comment">// in place: node j reads j .. j + width, none yet overwritten but j</span></div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>                    T expected = 0;</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>                    T expected(0);</div>
 <div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>                    <span class="keywordflow">for</span> (std::size_t k = 0; k &lt; Branches; ++k)</div>
 <div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>                        expected += stencil[k] * row[j + k];</div>
 <div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>                    <span class="keyword">const</span> T continuation = discount * expected, stop = <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(std::invoke(g, t, j));</div>

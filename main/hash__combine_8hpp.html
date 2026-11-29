@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -142,11 +142,11 @@ Functions</h2></td></tr>
 <div class="line"><span class="keyword">struct </span>quote_key_hash {</div>
 <div class="line">    std::size_t operator()(<span class="keyword">const</span> quote_key&amp; k) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
 <div class="line">    {</div>
-<div class="line">        std::size_t seed = 0;   <span class="comment">// every member, in declaration order, from seed 0</span></div>
-<div class="line">        seed = <a class="code hl_function" href="group__core.html#gace89d770a926ae46bba7e0481738a6fb">snicholls::hash_combine</a>(seed, std::hash&lt;std::string&gt;{}(k.symbol));</div>
-<div class="line">        seed = <a class="code hl_function" href="group__core.html#gace89d770a926ae46bba7e0481738a6fb">snicholls::hash_combine</a>(seed, std::hash&lt;char&gt;{}(k.side));</div>
-<div class="line">        seed = <a class="code hl_function" href="group__core.html#gace89d770a926ae46bba7e0481738a6fb">snicholls::hash_combine</a>(seed, std::hash&lt;long&gt;{}(k.level));</div>
-<div class="line">        <span class="keywordflow">return</span> seed;</div>
+<div class="line">        std::size_t <a class="code hl_function" href="group__core.html#gabad533c9a220ce5823fe2bf8e9cea4cc">seed</a> = 0;   <span class="comment">// every member, in declaration order, from seed 0</span></div>
+<div class="line">        <a class="code hl_function" href="group__core.html#gabad533c9a220ce5823fe2bf8e9cea4cc">seed</a> = <a class="code hl_function" href="group__core.html#gace89d770a926ae46bba7e0481738a6fb">snicholls::hash_combine</a>(seed, std::hash&lt;std::string&gt;{}(k.symbol));</div>
+<div class="line">        <a class="code hl_function" href="group__core.html#gabad533c9a220ce5823fe2bf8e9cea4cc">seed</a> = <a class="code hl_function" href="group__core.html#gace89d770a926ae46bba7e0481738a6fb">snicholls::hash_combine</a>(seed, std::hash&lt;char&gt;{}(k.side));</div>
+<div class="line">        <a class="code hl_function" href="group__core.html#gabad533c9a220ce5823fe2bf8e9cea4cc">seed</a> = <a class="code hl_function" href="group__core.html#gace89d770a926ae46bba7e0481738a6fb">snicholls::hash_combine</a>(seed, std::hash&lt;long&gt;{}(k.level));</div>
+<div class="line">        <span class="keywordflow">return</span> <a class="code hl_function" href="group__core.html#gabad533c9a220ce5823fe2bf8e9cea4cc">seed</a>;</div>
 <div class="line">    }</div>
 <div class="line">};</div>
 <div class="line"> </div>

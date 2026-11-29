@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -131,14 +131,14 @@ Concepts</h2></td></tr>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> check = store.verify();</div>
 <div class="line">    <span class="keywordflow">if</span> (check.is_err() || !check-&gt;ok())</div>
 <div class="line">        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> taken = store.checkpoint(destination);</div>
-<div class="line">    <span class="keywordflow">if</span> (taken.is_err())</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#gga9ca000cd99f01ec1ebf1aeb98ed6336dabad841dbbeb7132a68b2c649f4a7b875">taken</a> = store.checkpoint(destination);</div>
+<div class="line">    <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="group__core.html#gga9ca000cd99f01ec1ebf1aeb98ed6336dabad841dbbeb7132a68b2c649f4a7b875">taken</a>.is_err())</div>
 <div class="line">        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_struct" href="structsnicholls_1_1digest.html">digest</a> = <a class="code hl_function" href="group__core.html#ga3f0761c6b0254ac4fba998fedeb296c4">kv_digest_v1</a>(store);</div>
 <div class="line">    std::printf(<span class="stringliteral">&quot;  %.*s: %llu keys verified, checkpoint at sequence %llu (%llu bytes), digest %s\n&quot;</span>,</div>
 <div class="line">                <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(destination.size()), destination.data(),</div>
-<div class="line">                <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(check-&gt;keys_checked), <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(taken-&gt;sequence),</div>
-<div class="line">                <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(taken-&gt;bytes.value_or(0)),</div>
+<div class="line">                <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(check-&gt;keys_checked), <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(<a class="code hl_enumvalue" href="group__core.html#gga9ca000cd99f01ec1ebf1aeb98ed6336dabad841dbbeb7132a68b2c649f4a7b875">taken</a>-&gt;sequence),</div>
+<div class="line">                <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(<a class="code hl_enumvalue" href="group__core.html#gga9ca000cd99f01ec1ebf1aeb98ed6336dabad841dbbeb7132a68b2c649f4a7b875">taken</a>-&gt;bytes.value_or(0)),</div>
 <div class="line">                <a class="code hl_struct" href="structsnicholls_1_1digest.html">digest</a>.is_ok() ? std::string(<a class="code hl_struct" href="structsnicholls_1_1digest.html">digest</a>-&gt;<a class="code hl_function" href="structsnicholls_1_1digest.html#a4c991efe92fac9dbb88178287fbdd1e7">hex</a>().view()).c_str() : <span class="stringliteral">&quot;-&quot;</span>);</div>
 <div class="line">    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line">}</div>

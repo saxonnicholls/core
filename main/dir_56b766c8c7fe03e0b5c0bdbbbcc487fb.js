@@ -26,6 +26,7 @@ var dir_56b766c8c7fe03e0b5c0bdbbbcc487fb =
     [ "sparse", "dir_b1069d7bdfa6c87fffca7882ea01d152.html", "dir_b1069d7bdfa6c87fffca7882ea01d152" ],
     [ "stats", "dir_0d02d610c8817c76f68c967517b78f9e.html", "dir_0d02d610c8817c76f68c967517b78f9e" ],
     [ "stochastic", "dir_63bbbbd87e6ee86120d11ef9e0a9b2a4.html", "dir_63bbbbd87e6ee86120d11ef9e0a9b2a4" ],
+    [ "strings", "dir_6e9d6b24bbe2c1697a292daf9acd6f19.html", "dir_6e9d6b24bbe2c1697a292daf9acd6f19" ],
     [ "time", "dir_9296b3facca3c5121c516be610e1702c.html", "dir_9296b3facca3c5121c516be610e1702c" ],
     [ "token", "dir_bbbdc034c7356f4c7dffb16740709ee1.html", "dir_bbbdc034c7356f4c7dffb16740709ee1" ],
     [ "tracking", "dir_a2e28ca3303d09704ffbc62ffaa0ccea.html", "dir_a2e28ca3303d09704ffbc62ffaa0ccea" ],
@@ -41,6 +42,7 @@ var dir_56b766c8c7fe03e0b5c0bdbbbcc487fb =
     [ "constexpr_map.hpp", "constexpr__map_8hpp.html", "constexpr__map_8hpp" ],
     [ "core.hpp", "core_8hpp.html", null ],
     [ "country.hpp", "country_8hpp.html", "country_8hpp" ],
+    [ "debounce.hpp", "debounce_8hpp.html", "debounce_8hpp" ],
     [ "decimal.hpp", "decimal_8hpp.html", "decimal_8hpp" ],
     [ "display.hpp", "display_8hpp.html", "display_8hpp" ],
     [ "endian.hpp", "endian_8hpp.html", "endian_8hpp" ],
@@ -60,5 +62,6 @@ var dir_56b766c8c7fe03e0b5c0bdbbbcc487fb =
     [ "uint256.hpp", "uint256_8hpp.html", null ],
     [ "uuid.hpp", "uuid_8hpp.html", "uuid_8hpp" ],
     [ "version.hpp", "version_8hpp.html", "version_8hpp" ],
+    [ "waterfall.hpp", "waterfall_8hpp.html", "waterfall_8hpp" ],
     [ "zip.hpp", "zip_8hpp.html", "zip_8hpp" ]
 ];

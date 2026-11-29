@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -125,7 +125,7 @@ $(function(){initNavTree('remote__files__reference_8hpp_source.html','',''); });
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
 <div class="foldopen" id="foldopen00073" data-start="{" data-end="}">
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classsnicholls_1_1memory__remote__files.html#a8cf496c2c1d3871ce76a85b216d59b19">   73</a></span>        <span class="keyword">explicit</span> <a class="code hl_function" href="classsnicholls_1_1memory__remote__files.html#a8cf496c2c1d3871ce76a85b216d59b19">memory_remote_files</a>(<span class="keywordtype">bool</span> supports_move, std::size_t chunk_size = 4096) noexcept</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            : movable_(supports_move), chunk_(std::max&lt;std::<span class="keywordtype">size_t</span>&gt;(chunk_size, 1))</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            : movable_(supports_move), chunk_(<a class="code hl_namespace" href="namespacestd.html">std</a>::max&lt;<a class="code hl_namespace" href="namespacestd.html">std</a>::<span class="keywordtype">size_t</span>&gt;(chunk_size, 1))</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        {</div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        }</div>
 </div>
@@ -277,6 +277,7 @@ $(function(){initNavTree('remote__files__reference_8hpp_source.html','',''); });
 <div class="ttc" id="anamespacesnicholls_html_a1233e9897a17b596f4838b5d21e92d74a4b3a6218bb3e3a7303e8a171a60fcf92"><div class="ttname"><a href="namespacesnicholls.html#a1233e9897a17b596f4838b5d21e92d74a4b3a6218bb3e3a7303e8a171a60fcf92">snicholls::code_unit_category::bytes</a></div><div class="ttdeci">@ bytes</div><div class="ttdef"><b>Definition</b> <a href="string__traits_8hpp_source.html#l00092">string_traits.hpp:92</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_aafc1a46abf1c154a79914f5e4860133caa181a603769c1f98ad927e7367c7aa51"><div class="ttname"><a href="namespacesnicholls.html#aafc1a46abf1c154a79914f5e4860133caa181a603769c1f98ad927e7367c7aa51">snicholls::money_digits::all</a></div><div class="ttdeci">@ all</div><div class="ttdoc">exactly scale fractional digits: &quot;1000.500000&quot;</div><div class="ttdef"><b>Definition</b> <a href="money_8hpp_source.html#l00577">money.hpp:577</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_af2d2e27d59b8ddfb641648544da7928b"><div class="ttname"><a href="namespacesnicholls.html#af2d2e27d59b8ddfb641648544da7928b">snicholls::utc_s</a></div><div class="ttdeci">utc&lt; std::chrono::seconds &gt; utc_s</div><div class="ttdoc">The utc s.</div><div class="ttdef"><b>Definition</b> <a href="utc_8hpp_source.html#l00426">utc.hpp:426</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 <div class="ttc" id="astructsnicholls_1_1digest_html"><div class="ttname"><a href="structsnicholls_1_1digest.html">snicholls::digest</a></div><div class="ttdoc">N bytes produced by a hash: compared, ordered, printed and parsed as hexadecimal, all constexpr.</div><div class="ttdef"><b>Definition</b> <a href="digest_8hpp_source.html#l00104">digest.hpp:105</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1inplace__string_html_aad5b7d2cac660b3099cf67b6b915a76d"><div class="ttname"><a href="structsnicholls_1_1inplace__string.html#aad5b7d2cac660b3099cf67b6b915a76d">snicholls::inplace_string&lt; 255 &gt;::make</a></div><div class="ttdeci">static constexpr result&lt; inplace_string, inplace_string_errc &gt; make(std::string_view text) noexcept</div><div class="ttdef"><b>Definition</b> <a href="inplace__string_8hpp_source.html#l00139">inplace_string.hpp:139</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

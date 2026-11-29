@@ -35,5 +35,6 @@ var searchData=
   ['html_32',['html',['../structsnicholls_1_1message.html#aa2e9a7afbf5fca21d090467dd4177112',1,'snicholls::message::html'],['../structsnicholls_1_1memory__message__sender_1_1kept__message.html#a4d15712f9c524eb6fc67a29612da4f5c',1,'snicholls::memory_message_sender::kept_message::html']]],
   ['hybrid_5fattention_5foffset_33',['hybrid_attention_offset',['../structsnicholls_1_1ml_1_1transformer__config.html#abb892fa1b542aa5106bc27e8c9447322',1,'snicholls::ml::transformer_config']]],
   ['hybrid_5fperiod_34',['hybrid_period',['../structsnicholls_1_1ml_1_1transformer__config.html#aaa55f88bc86dfdd09cabb75e0eba602e',1,'snicholls::ml::transformer_config']]],
-  ['hylo_35',['hylo',['../group__core.html#ga17138787ebca0860d5e718ad6b202a86',1,'snicholls::fn']]]
+  ['hylo_35',['hylo',['../group__core.html#ga17138787ebca0860d5e718ad6b202a86',1,'snicholls::fn']]],
+  ['hypot_36',['hypot',['../namespacesnicholls_1_1math_1_1op.html#a968c5c86a4151574d4a1ff57f09f5ef8',1,'snicholls::math::op']]]
 ];

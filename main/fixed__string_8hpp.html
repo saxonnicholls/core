@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -133,7 +133,7 @@ Macros</h2></td></tr>
 <div class="line">    <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacesnicholls_1_1fn_1_1ocaml_1_1option.html#a59caafd5dc966e62928a7b50bcb321ce">value</a> = 0;</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">using </span>price = field&lt;<span class="stringliteral">&quot;price&quot;</span>&gt;;</div>
+<div class="line"><span class="keyword">using </span><a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a> = field&lt;<span class="stringliteral">&quot;price&quot;</span>&gt;;</div>
 <div class="line"><span class="keyword">using </span>quantity = field&lt;<span class="stringliteral">&quot;quantity&quot;</span>&gt;;</div>
 </div><!-- fragment --><p><span class="tt">N</span> is the logical length, excluding the trailing <span class="tt">'\0'</span>, matching <span class="tt">std::string</span>: <span class="tt">fixed_string("abc").size() == 3</span>. Deduction from a string literal drops the literal's terminator, so <span class="tt">fixed_string("abc")</span> is a string of 3 characters.</p>
 <p><b>Implementations / variants.</b> <span class="tt">basic_fixed_string&lt;CharT, N&gt;</span> is the type to name as a template parameter (<span class="tt">template &lt;basic_fixed_string Name&gt;</span>). The convenience wrappers <span class="tt">fixed_string</span>, <span class="tt">wfixed_string</span>, <span class="tt">u8fixed_string</span>, <span class="tt">u16fixed_string</span> and <span class="tt">u32fixed_string</span> mirror the standard character-type family; each derives from <span class="tt">basic_fixed_string</span> and carries its own deduction guide. They are class templates rather than alias templates because alias-template CTAD (P1814) is not supported by every Clang release, so <span class="tt">fixed_string("abc")</span> must deduce through a real class template.</p>

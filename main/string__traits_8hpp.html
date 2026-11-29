@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -225,13 +225,14 @@ Variables</h2></td></tr>
 <div class="line">C[N]  (text: a <span class="keywordtype">string</span> literal)           yes     by contract      N-1, compile time           text</div>
 <div class="line">B[N]  (bytes)                            yes     no               N, compile time             bytes</div>
 <div class="line">std::basic_string&lt;C, T, A&gt; (incl. pmr)   yes     guaranteed       O(1)                        text only</div>
-<div class="line">std::basic_string_view&lt;C, T&gt;             no      no               O(1)                        text only</div>
-<div class="line">std::vector&lt;U, A&gt; (incl. pmr)            yes     no               O(1)                        text or bytes</div>
-<div class="line">std::array&lt;U, N&gt;                         yes     no               N, compile time             text or bytes</div>
-<div class="line">std::span&lt;U, dynamic_extent&gt;             no      no               O(1)                        text or bytes</div>
-<div class="line">std::span&lt;U, N&gt;                          no      no               N, compile time             text or bytes</div>
+<div class="line"><a class="code hl_namespace" href="namespacestd.html">std</a>::basic_string_view&lt;C, T&gt;             no      no               O(1)                        text only</div>
+<div class="line"><a class="code hl_namespace" href="namespacestd.html">std</a>::vector&lt;U, A&gt; (incl. pmr)            yes     no               O(1)                        text or bytes</div>
+<div class="line"><a class="code hl_namespace" href="namespacestd.html">std</a>::array&lt;U, N&gt;                         yes     no               N, compile time             text or bytes</div>
+<div class="line"><a class="code hl_namespace" href="namespacestd.html">std</a>::span&lt;U, dynamic_extent&gt;             no      no               O(1)                        text or bytes</div>
+<div class="line"><a class="code hl_namespace" href="namespacestd.html">std</a>::span&lt;U, N&gt;                          no      no               N, compile time             text or bytes</div>
 <div class="line">basic_fixed_string&lt;C, N&gt; (and the        yes     guaranteed       N, compile time             text only</div>
 <div class="line">  fixed_string&lt;N&gt;, u8/u16/u32/w wrappers)</div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 </div><!-- fragment --><p>Classification rules (see CLAUDE.md "Strings"):</p><ul>
 <li>Text code units are the character types char, wchar_t, char8_t, char16_t, char32_t. Byte code units are std::byte and unsigned char (std::uint8_t is unsigned char on every supported platform). signed char / std::int8_t is neither: it is a small <em>number</em> (canonical int8), not a character type distinct from char, and not one of the types the standard lets inspect object representation. So std::vector&lt;std::uint8_t&gt; is a byte sequence here (same object representation as std::vector&lt;std::byte&gt;, viewing it as bytes is lossless); this says nothing about how a consumer maps it to its own types.</li>
 <li>A character array is a string literal: its length is N-1 (every element but the last, embedded NULs included, never strlen), and its last element must be NUL (checked by the access functions). For a fixed-width, possibly unterminated buffer use std::array or std::span (length N, not NUL-terminated).</li>

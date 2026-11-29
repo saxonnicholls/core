@@ -4,6 +4,10 @@ var concepts =
       [ "containers", null, [
         [ "avl_traits", "conceptsnicholls_1_1containers_1_1avl__traits.html", null ]
       ] ],
+      [ "finance", null, [
+        [ "flow_sequence", "conceptsnicholls_1_1finance_1_1flow__sequence.html", null ],
+        [ "leg_sequence", "conceptsnicholls_1_1finance_1_1leg__sequence.html", null ]
+      ] ],
       [ "fsm", null, [
         [ "guard_or_action", "conceptsnicholls_1_1fsm_1_1guard__or__action.html", null ]
       ] ],
@@ -28,6 +32,8 @@ var concepts =
         [ "backend", "conceptsnicholls_1_1linalg_1_1backend.html", null ],
         [ "range_executor", "conceptsnicholls_1_1linalg_1_1range__executor.html", null ],
         [ "batched_backend", "conceptsnicholls_1_1linalg_1_1batched__backend.html", null ],
+        [ "inner_product_space", "conceptsnicholls_1_1linalg_1_1inner__product__space.html", null ],
+        [ "definite_inner_product", "conceptsnicholls_1_1linalg_1_1definite__inner__product.html", null ],
         [ "linear_operator", "conceptsnicholls_1_1linalg_1_1linear__operator.html", null ],
         [ "preconditioner", "conceptsnicholls_1_1linalg_1_1preconditioner.html", null ],
         [ "sketch", "conceptsnicholls_1_1linalg_1_1sketch.html", null ],
@@ -35,7 +41,11 @@ var concepts =
       ] ],
       [ "math", null, [
         [ "math_number", "conceptsnicholls_1_1math_1_1math__number.html", null ],
-        [ "math_argument", "conceptsnicholls_1_1math_1_1math__argument.html", null ]
+        [ "math_argument", "conceptsnicholls_1_1math_1_1math__argument.html", null ],
+        [ "dual_or_value", "conceptsnicholls_1_1math_1_1dual__or__value.html", null ],
+        [ "symbolic_value", "conceptsnicholls_1_1math_1_1symbolic__value.html", null ],
+        [ "scalar", "conceptsnicholls_1_1math_1_1scalar.html", null ],
+        [ "formula_value", "conceptsnicholls_1_1math_1_1formula__value.html", null ]
       ] ],
       [ "metric", null, [
         [ "bit_vector", "conceptsnicholls_1_1metric_1_1bit__vector.html", null ],
@@ -61,6 +71,9 @@ var concepts =
         [ "accepting_sampler", "conceptsnicholls_1_1ml_1_1accepting__sampler.html", null ],
         [ "resettable_sampler", "conceptsnicholls_1_1ml_1_1resettable__sampler.html", null ]
       ] ],
+      [ "optim", null, [
+        [ "differentiable_objective", "conceptsnicholls_1_1optim_1_1differentiable__objective.html", null ]
+      ] ],
       [ "pipeline", null, [
         [ "stage_spec", "conceptsnicholls_1_1pipeline_1_1stage__spec.html", null ]
       ] ],
@@ -71,12 +84,22 @@ var concepts =
         [ "full_range_generator", "conceptsnicholls_1_1stats_1_1full__range__generator.html", null ],
         [ "standard_int_type", "conceptsnicholls_1_1stats_1_1standard__int__type.html", null ]
       ] ],
+      [ "strings", null, [
+        [ "checked_writer", "conceptsnicholls_1_1strings_1_1checked__writer.html", null ],
+        [ "char_text", "conceptsnicholls_1_1strings_1_1char__text.html", null ],
+        [ "lasting_text", "conceptsnicholls_1_1strings_1_1lasting__text.html", null ]
+      ] ],
       [ "tracking", null, [
+        [ "generic_measurement_model", "conceptsnicholls_1_1tracking_1_1generic__measurement__model.html", null ],
+        [ "generic_transition_model", "conceptsnicholls_1_1tracking_1_1generic__transition__model.html", null ],
         [ "measurement_model", "conceptsnicholls_1_1tracking_1_1measurement__model.html", null ],
         [ "linear_measurement_model", "conceptsnicholls_1_1tracking_1_1linear__measurement__model.html", null ],
         [ "reversible_measurement_model", "conceptsnicholls_1_1tracking_1_1reversible__measurement__model.html", null ],
         [ "transition_model", "conceptsnicholls_1_1tracking_1_1transition__model.html", null ],
         [ "linear_transition", "conceptsnicholls_1_1tracking_1_1linear__transition.html", null ]
+      ] ],
+      [ "wf", null, [
+        [ "quantity", "conceptsnicholls_1_1wf_1_1quantity.html", null ]
       ] ],
       [ "printable_any", "conceptsnicholls_1_1printable__any.html", null ],
       [ "asset_like", "conceptsnicholls_1_1asset__like.html", null ],
@@ -100,6 +123,7 @@ var concepts =
       [ "kv_backup", "conceptsnicholls_1_1kv__backup.html", null ],
       [ "kv_cas", "conceptsnicholls_1_1kv__cas.html", null ],
       [ "kv_health", "conceptsnicholls_1_1kv__health.html", null ],
+      [ "kv_history", "conceptsnicholls_1_1kv__history.html", null ],
       [ "message_sender", "conceptsnicholls_1_1message__sender.html", null ],
       [ "has_name", "conceptsnicholls_1_1has__name.html", null ],
       [ "onramp_provider", "conceptsnicholls_1_1onramp__provider.html", null ],

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -491,7 +491,7 @@ $(function(){initNavTree('acout_8hpp_source.html','',''); });
 <div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span></div>
 <div class="foldopen" id="foldopen00584" data-start="{" data-end="};">
 <div class="line"><a id="l00584" name="l00584"></a><span class="lineno"><a class="line" href="structsnicholls_1_1acerr.html">  584</a></span>    <span class="keyword">struct </span><a class="code hl_function" href="structsnicholls_1_1acerr.html#a588f31b92f4f179b814d6f8461e27775">acerr</a> : <a class="code hl_function" href="classsnicholls_1_1acout.html#a6a80ed18458add590436ede8e137fd73">acout</a> {</div>
-<div class="line"><a id="l00586" name="l00586"></a><span class="lineno"><a class="line" href="structsnicholls_1_1acerr.html#a588f31b92f4f179b814d6f8461e27775">  586</a></span>        <a class="code hl_function" href="structsnicholls_1_1acerr.html#a588f31b92f4f179b814d6f8461e27775">acerr</a>() noexcept : <a class="code hl_function" href="classsnicholls_1_1acout.html#a6a80ed18458add590436ede8e137fd73">acout</a>(std::cerr) {}</div>
+<div class="line"><a id="l00586" name="l00586"></a><span class="lineno"><a class="line" href="structsnicholls_1_1acerr.html#a588f31b92f4f179b814d6f8461e27775">  586</a></span>        <a class="code hl_function" href="structsnicholls_1_1acerr.html#a588f31b92f4f179b814d6f8461e27775">acerr</a>() noexcept : <a class="code hl_function" href="classsnicholls_1_1acout.html#a6a80ed18458add590436ede8e137fd73">acout</a>(<a class="code hl_namespace" href="namespacestd.html">std</a>::cerr) {}</div>
 <div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span>    };</div>
 </div>
 <div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span></div>
@@ -986,6 +986,7 @@ $(function(){initNavTree('acout_8hpp_source.html','',''); });
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="#l00184">acout.hpp:184</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_a02ee22f3627f7bcfcd2de4d3b2659c44"><div class="ttname"><a href="namespacesnicholls.html#a02ee22f3627f7bcfcd2de4d3b2659c44">snicholls::first_match</a></div><div class="ttdeci">first_match(Fs...) -&gt; first_match&lt; detail::set_element_t&lt; Fs &gt;... &gt;</div><div class="ttdoc">Deduction guide: first_match{f, g} deduces first_match&lt;F, G&gt;, wrapping function pointers.</div></div>
 <div class="ttc" id="anamespacesnicholls_html_a1233e9897a17b596f4838b5d21e92d74a1cb251ec0d568de6a929b520c4aed8d1"><div class="ttname"><a href="namespacesnicholls.html#a1233e9897a17b596f4838b5d21e92d74a1cb251ec0d568de6a929b520c4aed8d1">snicholls::code_unit_category::text</a></div><div class="ttdeci">@ text</div><div class="ttdef"><b>Definition</b> <a href="string__traits_8hpp_source.html#l00092">string_traits.hpp:92</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 <div class="ttc" id="aoverloaded_8hpp_html"><div class="ttname"><a href="overloaded_8hpp.html">overloaded.hpp</a></div><div class="ttdoc">snicholls::overloaded and snicholls::first_match: several callables as one, resolved at compile time.</div></div>
 <div class="ttc" id="aresult_8hpp_html"><div class="ttname"><a href="result_8hpp.html">result.hpp</a></div><div class="ttdoc">snicholls::result&lt;V, E&gt;: Rust&#39;s Result, zero overhead, rethrowable, with SNICHOLLS_TRY as ?...</div></div>
 <div class="ttc" id="astructsnicholls_1_1acerr_html_a588f31b92f4f179b814d6f8461e27775"><div class="ttname"><a href="structsnicholls_1_1acerr.html#a588f31b92f4f179b814d6f8461e27775">snicholls::acerr::acerr</a></div><div class="ttdeci">acerr() noexcept</div><div class="ttdoc">A message to std::cerr.</div><div class="ttdef"><b>Definition</b> <a href="#l00586">acout.hpp:586</a></div></div>

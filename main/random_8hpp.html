@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -97,10 +97,13 @@ $(function(){initNavTree('random_8hpp.html','',''); });
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="wide__mul_8hpp_source.html">snicholls/core/detail/wide_mul.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="wyhash_8hpp_source.html">snicholls/core/hash/wyhash.hpp</a>&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
 <code>#include &lt;cassert&gt;</code><br />
+<code>#include &lt;cstddef&gt;</code><br />
 <code>#include &lt;cstdint&gt;</code><br />
 <code>#include &lt;limits&gt;</code><br />
 <code>#include &lt;random&gt;</code><br />
+<code>#include &lt;ranges&gt;</code><br />
 <code>#include &lt;span&gt;</code><br />
 <code>#include &lt;type_traits&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
@@ -144,6 +147,17 @@ requires (G::max() == std::numeric_limits&lt;std::uint32_t&gt;::max())</td></tr>
 <tr class="memitem:gaebe3960a0286178c3f247a80dab15130" id="r_gaebe3960a0286178c3f247a80dab15130"><td class="memTemplParams" colspan="2">template&lt;typename T, full_range_generator G&gt; </td></tr>
 <tr class="memitem:gaebe3960a0286178c3f247a80dab15130 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#gaebe3960a0286178c3f247a80dab15130">snicholls::stats::shuffle</a> (std::span&lt; T &gt; values, G &amp;g) noexcept(noexcept(g()) &amp;&amp;std::is_nothrow_swappable_v&lt; T &gt;)</td></tr>
 <tr class="memdesc:gaebe3960a0286178c3f247a80dab15130"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shuffle in place, uniformly (Fisher-Yates with <span class="tt"><a class="el" href="group__core.html#ga994076086c4d4ef3f1d8877fe5bd0929" title="An unbiased index in [0, n) (Lemire&#39;s nearly divisionless method): one draw almost always.">uniform_index</a></span>): the same order everywhere for the same state.  <br /></td></tr>
+<tr class="memitem:gac45279b0670f66818b7faedca696668f" id="r_gac45279b0670f66818b7faedca696668f"><td class="memTemplParams" colspan="2">template&lt;typename T, std::size_t N, full_range_generator G&gt; </td></tr>
+<tr class="memitem:gac45279b0670f66818b7faedca696668f template"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; T, N &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#gac45279b0670f66818b7faedca696668f">snicholls::stats::shuffled</a> (std::array&lt; T, N &gt; values, G &amp;g) noexcept(noexcept(g()) &amp;&amp;std::is_nothrow_swappable_v&lt; T &gt; &amp;&amp;std::is_nothrow_move_constructible_v&lt; T &gt;)</td></tr>
+<tr class="memdesc:gac45279b0670f66818b7faedca696668f"><td class="mdescLeft">&#160;</td><td class="mdescRight">A shuffled copy of an array (lodash's <span class="tt"><a class="el" href="group__core.html#gaebe3960a0286178c3f247a80dab15130" title="Shuffle in place, uniformly (Fisher-Yates with uniform_index): the same order everywhere for the same...">shuffle</a></span>): <span class="tt"><a class="el" href="group__core.html#gaebe3960a0286178c3f247a80dab15130" title="Shuffle in place, uniformly (Fisher-Yates with uniform_index): the same order everywhere for the same...">shuffle</a></span> on the copy, the same order everywhere for the same generator state.  <br /></td></tr>
+<tr class="memitem:gafd474ef5015913951521edc14b80a7fe" id="r_gafd474ef5015913951521edc14b80a7fe"><td class="memTemplParams" colspan="2">template&lt;std::ranges::random_access_range R, full_range_generator G&gt; <br />
+requires std::ranges::sized_range&lt;R&gt;</td></tr>
+<tr class="memitem:gafd474ef5015913951521edc14b80a7fe template"><td class="memItemLeft" align="right" valign="top">constexpr std::ranges::range_value_t&lt; R &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#gafd474ef5015913951521edc14b80a7fe">snicholls::stats::sample</a> (const R &amp;values, G &amp;g) noexcept(noexcept(g()) &amp;&amp;std::is_nothrow_copy_constructible_v&lt; std::ranges::range_value_t&lt; R &gt; &gt;)</td></tr>
+<tr class="memdesc:gafd474ef5015913951521edc14b80a7fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">One element drawn uniformly (lodash's <span class="tt"><a class="el" href="group__core.html#gafd474ef5015913951521edc14b80a7fe" title="One element drawn uniformly (lodash&#39;s sample).">sample</a></span>).  <br /></td></tr>
+<tr class="memitem:gafce2cd120824d93e442642a9b54036d5" id="r_gafce2cd120824d93e442642a9b54036d5"><td class="memTemplParams" colspan="2">template&lt;std::size_t K, typename T, std::size_t N, full_range_generator G&gt; <br />
+requires (K &lt;= N)</td></tr>
+<tr class="memitem:gafce2cd120824d93e442642a9b54036d5 template"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; T, K &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#gafce2cd120824d93e442642a9b54036d5">snicholls::stats::sample_size</a> (const std::array&lt; T, N &gt; &amp;values, G &amp;g) noexcept(noexcept(<a class="el" href="group__core.html#gac45279b0670f66818b7faedca696668f">stats::shuffled</a>(values, g)) &amp;&amp;std::is_nothrow_copy_constructible_v&lt; T &gt;)</td></tr>
+<tr class="memdesc:gafce2cd120824d93e442642a9b54036d5"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">K</span> distinct elements drawn uniformly, in a uniformly random order (lodash's <span class="tt">sampleSize</span>): the first <span class="tt">K</span> of <span class="tt">shuffled(values, g)</span>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><span class="tt">wyrand</span>, a fast 64-bit generator, and unbiased draws from any full-range generator. </p>
@@ -159,14 +173,21 @@ requires (G::max() == std::numeric_limits&lt;std::uint32_t&gt;::max())</td></tr>
 <div class="line">    <span class="comment">// One stream per worker, from one seed.</span></div>
 <div class="line">    stats::wyrand worker_3 = stats::wyrand::stream(2026, 3);</div>
 </div><!-- fragment --><p>Any <span class="tt">std::uniform_random_bit_generator</span> of 32 or 64 full bits works (<span class="tt">std::mt19937</span>, <span class="tt">std::mt19937_64</span>, <span class="tt">wyrand</span>); the draws here are specified to the bit, so the same generator state gives the same draws everywhere.</p>
-<p><b>Relationships.</b> <span class="tt"><a class="el" href="bootstrap_8hpp.html" title="The bootstrap, fast: resampling by indices, by multinomial or Poisson counts, balanced,...">stats/bootstrap.hpp</a></span>, <span class="tt"><a class="el" href="low__discrepancy_8hpp.html" title="Sobol and Halton sequences: points that fill the unit cube evenly, for faster-converging Monte Carlo.">stats/low_discrepancy.hpp</a></span>, <span class="tt"><a class="el" href="shapley_8hpp.html" title="Shapley attribution of a game, exactly or by sampling, and the attribution methods it is compared wit...">game/shapley.hpp</a></span>'s samplers; <span class="tt"><a class="el" href="uniform__int_8hpp.html" title="uniform_int&lt;T, D&gt;: a drop-in std::uniform_int_distribution whose draws are named, not left to the sta...">stats/uniform_int.hpp</a></span> for <span class="tt">std::uniform_int_distribution</span>'s interface, and to reproduce libstdc++'s or libc++'s draws exactly; <span class="tt"><a class="el" href="wyhash_8hpp.html" title="wyhash final version 4.3: a fast 64-bit hash, usable at compile time and the same on every machine.">hash/wyhash.hpp</a></span> for the mixer. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
+<p><span class="tt">shuffle</span> shuffles a span in place; <span class="tt">shuffled</span>, <span class="tt">sample</span> and <span class="tt">sample_size</span> are lodash's <span class="tt">shuffle</span>, <span class="tt">sample</span> and <span class="tt">sampleSize</span>: a shuffled copy of an array, one element, and <span class="tt">K</span> distinct elements, all through <span class="tt">uniform_index</span>.</p>
+<div class="fragment"><div class="line">    <span class="comment">// lodash&#39;s shuffle, sample and sampleSize, through the caller&#39;s generator.</span></div>
+<div class="line">    <span class="keyword">constexpr</span> std::array&lt;int, 5&gt; venues{1, 2, 3, 4, 5};</div>
+<div class="line">    stats::wyrand pick(7);</div>
+<div class="line">    <span class="keyword">const</span> std::array&lt;int, 5&gt; order = stats::shuffled(venues, pick);   <span class="comment">// a copy; venues is unchanged</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">int</span> one = stats::sample(venues, pick);                       <span class="comment">// one venue</span></div>
+<div class="line">    <span class="keyword">const</span> std::array&lt;int, 2&gt; two = stats::sample_size&lt;2&gt;(venues, pick); <span class="comment">// two different venues</span></div>
+</div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="bootstrap_8hpp.html" title="The bootstrap, fast: resampling by indices, by multinomial or Poisson counts, balanced,...">stats/bootstrap.hpp</a></span>, <span class="tt"><a class="el" href="low__discrepancy_8hpp.html" title="Sobol and Halton sequences: points that fill the unit cube evenly, for faster-converging Monte Carlo.">stats/low_discrepancy.hpp</a></span>, <span class="tt"><a class="el" href="shapley_8hpp.html" title="Shapley attribution of a game, exactly or by sampling, and the attribution methods it is compared wit...">game/shapley.hpp</a></span>'s samplers; <span class="tt"><a class="el" href="uniform__int_8hpp.html" title="uniform_int&lt;T, D&gt;: a drop-in std::uniform_int_distribution whose draws are named, not left to the sta...">stats/uniform_int.hpp</a></span> for <span class="tt">std::uniform_int_distribution</span>'s interface, and to reproduce libstdc++'s or libc++'s draws exactly; <span class="tt"><a class="el" href="wyhash_8hpp.html" title="wyhash final version 4.3: a fast 64-bit hash, usable at compile time and the same on every machine.">hash/wyhash.hpp</a></span> for the mixer. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Guarantees.</b> <span class="tt">constexpr</span>, <span class="tt">noexcept</span>, no allocation. <span class="tt">wyrand</span> is 8 bytes and trivially copyable; <span class="tt">stream(seed, k)</span> gives independent-looking generators for parallel work. Not cryptographic.</p>
 <p><b>Errors.</b> None: <span class="tt">uniform_index</span> of 0 is a precondition violation (asserted).</p>
 <p><b>Performance.</b> See <span class="tt"><a class="el" href="bootstrap_8hpp.html" title="The bootstrap, fast: resampling by indices, by multinomial or Poisson counts, balanced,...">stats/bootstrap.hpp</a></span> and <span class="tt">BENCHMARKS.md</span>.</p>
 <p><b>Tests and demos.</b> <span class="tt">tests/stats/random_test.cpp</span>, <span class="tt">demos/stats/random_demo.cpp</span>.</p>
-<p><b>Dependencies.</b> <span class="tt">&lt;cassert&gt;</span>, <span class="tt">&lt;cstdint&gt;</span>, <span class="tt">&lt;limits&gt;</span>, <span class="tt">&lt;random&gt;</span> (for the concept only), <span class="tt">&lt;span&gt;</span>, <span class="tt">&lt;type_traits&gt;</span>, <span class="tt">&lt;utility&gt;</span>, <span class="tt"><a class="el" href="wide__mul_8hpp.html" title="snicholls::detail::umul128: the full 128-bit product of two 64-bit integers, constexpr and portable.">detail/wide_mul.hpp</a></span>, <span class="tt"><a class="el" href="wyhash_8hpp.html" title="wyhash final version 4.3: a fast 64-bit hash, usable at compile time and the same on every machine.">hash/wyhash.hpp</a></span>.</p>
+<p><b>Dependencies.</b> <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;cassert&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;cstdint&gt;</span>, <span class="tt">&lt;limits&gt;</span>, <span class="tt">&lt;random&gt;</span> (for the concept only), <span class="tt">&lt;ranges&gt;</span>, <span class="tt">&lt;span&gt;</span>, <span class="tt">&lt;type_traits&gt;</span>, <span class="tt">&lt;utility&gt;</span>, <span class="tt"><a class="el" href="wide__mul_8hpp.html" title="snicholls::detail::umul128: the full 128-bit product of two 64-bit integers, constexpr and portable.">detail/wide_mul.hpp</a></span>, <span class="tt"><a class="el" href="wyhash_8hpp.html" title="wyhash final version 4.3: a fast 64-bit hash, usable at compile time and the same on every machine.">hash/wyhash.hpp</a></span>.</p>
 <p><b>Known issues.</b> wyrand's period is 2^64, ample for resampling and Monte Carlo, not for cryptography.</p>
-<p><b>Status.</b> New in 0.5.0. </p>
+<p><b>Status.</b> New in 0.5.0; <span class="tt">shuffled</span>, <span class="tt">sample</span> and <span class="tt">sample_size</span> new in 0.29.0. </p>
 
 <p class="definition">Definition in file <a class="el" href="random_8hpp_source.html">random.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -211,7 +232,7 @@ requires (G::max() == std::numeric_limits&lt;std::uint32_t&gt;::max())</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The bits. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="random_8hpp_source.html#l00133">133</a> of file <a class="el" href="random_8hpp_source.html">random.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="random_8hpp_source.html#l00141">141</a> of file <a class="el" href="random_8hpp_source.html">random.hpp</a>.</p>
 
 </div>
 </div>

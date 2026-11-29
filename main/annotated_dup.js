@@ -669,6 +669,7 @@ var annotated_dup =
         [ "market_move", "structsnicholls_1_1finance_1_1market__move.html", "structsnicholls_1_1finance_1_1market__move" ],
         [ "greeks_explain", "structsnicholls_1_1finance_1_1greeks__explain.html", "structsnicholls_1_1finance_1_1greeks__explain" ],
         [ "risk_contribution", "structsnicholls_1_1finance_1_1risk__contribution.html", "structsnicholls_1_1finance_1_1risk__contribution" ],
+        [ "timed_flow", "structsnicholls_1_1finance_1_1timed__flow.html", "structsnicholls_1_1finance_1_1timed__flow" ],
         [ "weekend_calendar", "structsnicholls_1_1finance_1_1weekend__calendar.html", null ],
         [ "weekends_and_holidays", "structsnicholls_1_1finance_1_1weekends__and__holidays.html", "structsnicholls_1_1finance_1_1weekends__and__holidays" ],
         [ "joint_calendar", "structsnicholls_1_1finance_1_1joint__calendar.html", "structsnicholls_1_1finance_1_1joint__calendar" ],
@@ -688,7 +689,8 @@ var annotated_dup =
         [ "binomial_price", "structsnicholls_1_1finance_1_1binomial__price.html", "structsnicholls_1_1finance_1_1binomial__price" ],
         [ "ratio", "classsnicholls_1_1finance_1_1ratio.html", "classsnicholls_1_1finance_1_1ratio" ],
         [ "valuation", "structsnicholls_1_1finance_1_1valuation.html", "structsnicholls_1_1finance_1_1valuation" ],
-        [ "xirr_flow", "structsnicholls_1_1finance_1_1xirr__flow.html", "structsnicholls_1_1finance_1_1xirr__flow" ]
+        [ "xirr_flow", "structsnicholls_1_1finance_1_1xirr__flow.html", "structsnicholls_1_1finance_1_1xirr__flow" ],
+        [ "accrual_period", "structsnicholls_1_1finance_1_1accrual__period.html", "structsnicholls_1_1finance_1_1accrual__period" ]
       ] ],
       [ "fsm", null, [
         [ "lifecycle_event", "namespacesnicholls_1_1fsm_1_1lifecycle__event.html", [
@@ -814,6 +816,12 @@ var annotated_dup =
         [ "inline_executor", "structsnicholls_1_1linalg_1_1inline__executor.html", "structsnicholls_1_1linalg_1_1inline__executor" ],
         [ "fixed_matrix", "structsnicholls_1_1linalg_1_1fixed__matrix.html", "structsnicholls_1_1linalg_1_1fixed__matrix" ],
         [ "eigen_decomposition", "structsnicholls_1_1linalg_1_1eigen__decomposition.html", "structsnicholls_1_1linalg_1_1eigen__decomposition" ],
+        [ "euclidean", "structsnicholls_1_1linalg_1_1euclidean.html", "structsnicholls_1_1linalg_1_1euclidean" ],
+        [ "weighted", "structsnicholls_1_1linalg_1_1weighted.html", "structsnicholls_1_1linalg_1_1weighted" ],
+        [ "spd", "structsnicholls_1_1linalg_1_1spd.html", "structsnicholls_1_1linalg_1_1spd" ],
+        [ "tensor", "structsnicholls_1_1linalg_1_1tensor.html", "structsnicholls_1_1linalg_1_1tensor" ],
+        [ "minkowski_eta", "structsnicholls_1_1linalg_1_1minkowski__eta.html", "structsnicholls_1_1linalg_1_1minkowski__eta" ],
+        [ "metric_field", "structsnicholls_1_1linalg_1_1metric__field.html", "structsnicholls_1_1linalg_1_1metric__field" ],
         [ "csc_operator", "structsnicholls_1_1linalg_1_1csc__operator.html", "structsnicholls_1_1linalg_1_1csc__operator" ],
         [ "symmetric_csc_operator", "structsnicholls_1_1linalg_1_1symmetric__csc__operator.html", "structsnicholls_1_1linalg_1_1symmetric__csc__operator" ],
         [ "dense_operator", "structsnicholls_1_1linalg_1_1dense__operator.html", "structsnicholls_1_1linalg_1_1dense__operator" ],
@@ -833,12 +841,16 @@ var annotated_dup =
         [ "md_span", "classsnicholls_1_1linalg_1_1md__span.html", "classsnicholls_1_1linalg_1_1md__span" ]
       ] ],
       [ "math", null, [
+        [ "value_and_jacobian", "structsnicholls_1_1math_1_1value__and__jacobian.html", "structsnicholls_1_1math_1_1value__and__jacobian" ],
         [ "math_limits", "structsnicholls_1_1math_1_1math__limits.html", null ],
         [ "math_limits&lt; double &gt;", "structsnicholls_1_1math_1_1math__limits_3_01double_01_4.html", "structsnicholls_1_1math_1_1math__limits_3_01double_01_4" ],
         [ "math_limits&lt; float &gt;", "structsnicholls_1_1math_1_1math__limits_3_01float_01_4.html", "structsnicholls_1_1math_1_1math__limits_3_01float_01_4" ],
         [ "math_limits&lt; long double &gt;", "structsnicholls_1_1math_1_1math__limits_3_01long_01double_01_4.html", null ],
+        [ "dual", "structsnicholls_1_1math_1_1dual.html", "structsnicholls_1_1math_1_1dual" ],
+        [ "math_limits&lt; dual&lt; T, N &gt; &gt;", "structsnicholls_1_1math_1_1math__limits_3_01dual_3_01T_00_01N_01_4_01_4.html", "structsnicholls_1_1math_1_1math__limits_3_01dual_3_01T_00_01N_01_4_01_4" ],
         [ "root_result", "structsnicholls_1_1math_1_1root__result.html", "structsnicholls_1_1math_1_1root__result" ],
-        [ "bracket_result", "structsnicholls_1_1math_1_1bracket__result.html", "structsnicholls_1_1math_1_1bracket__result" ]
+        [ "bracket_result", "structsnicholls_1_1math_1_1bracket__result.html", "structsnicholls_1_1math_1_1bracket__result" ],
+        [ "scalar_traits", "structsnicholls_1_1math_1_1scalar__traits.html", null ]
       ] ],
       [ "meta", null, [
         [ "type_list", "structsnicholls_1_1meta_1_1type__list.html", null ],
@@ -1092,12 +1104,12 @@ var annotated_dup =
         [ "block_activations", "structsnicholls_1_1ml_1_1block__activations.html", "structsnicholls_1_1ml_1_1block__activations" ],
         [ "block_gradients", "structsnicholls_1_1ml_1_1block__gradients.html", "structsnicholls_1_1ml_1_1block__gradients" ],
         [ "transformer_config", "structsnicholls_1_1ml_1_1transformer__config.html", "structsnicholls_1_1ml_1_1transformer__config" ],
-        [ "utf8_decoded", "structsnicholls_1_1ml_1_1utf8__decoded.html", "structsnicholls_1_1ml_1_1utf8__decoded" ],
         [ "precompiled_charsmap", "structsnicholls_1_1ml_1_1precompiled__charsmap.html", "structsnicholls_1_1ml_1_1precompiled__charsmap" ],
         [ "unigram_normalizer_options", "structsnicholls_1_1ml_1_1unigram__normalizer__options.html", "structsnicholls_1_1ml_1_1unigram__normalizer__options" ],
         [ "unigram_lattice_entry", "structsnicholls_1_1ml_1_1unigram__lattice__entry.html", "structsnicholls_1_1ml_1_1unigram__lattice__entry" ],
         [ "unigram_unknown", "structsnicholls_1_1ml_1_1unigram__unknown.html", "structsnicholls_1_1ml_1_1unigram__unknown" ],
-        [ "wordpiece_options", "structsnicholls_1_1ml_1_1wordpiece__options.html", "structsnicholls_1_1ml_1_1wordpiece__options" ]
+        [ "wordpiece_options", "structsnicholls_1_1ml_1_1wordpiece__options.html", "structsnicholls_1_1ml_1_1wordpiece__options" ],
+        [ "utf8_decoded", "structsnicholls_1_1ml_1_1utf8__decoded.html", "structsnicholls_1_1ml_1_1utf8__decoded" ]
       ] ],
       [ "native", null, [
         [ "BTC", "structsnicholls_1_1native_1_1BTC.html", null ],
@@ -1118,6 +1130,7 @@ var annotated_dup =
         [ "lbfgs_history", "classsnicholls_1_1optim_1_1lbfgs__history.html", "classsnicholls_1_1optim_1_1lbfgs__history" ],
         [ "lbfgs_options", "structsnicholls_1_1optim_1_1lbfgs__options.html", "structsnicholls_1_1optim_1_1lbfgs__options" ],
         [ "lbfgs_result", "structsnicholls_1_1optim_1_1lbfgs__result.html", "structsnicholls_1_1optim_1_1lbfgs__result" ],
+        [ "dual_objective", "structsnicholls_1_1optim_1_1dual__objective.html", "structsnicholls_1_1optim_1_1dual__objective" ],
         [ "armijo_options", "structsnicholls_1_1optim_1_1armijo__options.html", "structsnicholls_1_1optim_1_1armijo__options" ],
         [ "armijo_result", "structsnicholls_1_1optim_1_1armijo__result.html", "structsnicholls_1_1optim_1_1armijo__result" ],
         [ "wolfe_options", "structsnicholls_1_1optim_1_1wolfe__options.html", "structsnicholls_1_1optim_1_1wolfe__options" ],
@@ -1216,9 +1229,34 @@ var annotated_dup =
         [ "snell", "structsnicholls_1_1stochastic_1_1snell.html", "structsnicholls_1_1stochastic_1_1snell" ],
         [ "lattice_snell", "structsnicholls_1_1stochastic_1_1lattice__snell.html", "structsnicholls_1_1stochastic_1_1lattice__snell" ]
       ] ],
+      [ "strings", null, [
+        [ "text_error", "structsnicholls_1_1strings_1_1text__error.html", "structsnicholls_1_1strings_1_1text__error" ],
+        [ "checked_text_fn", "structsnicholls_1_1strings_1_1checked__text__fn.html", "structsnicholls_1_1strings_1_1checked__text__fn" ],
+        [ "html_text", "structsnicholls_1_1strings_1_1html__text.html", null ],
+        [ "html_attribute", "structsnicholls_1_1strings_1_1html__attribute.html", null ],
+        [ "xml_text", "structsnicholls_1_1strings_1_1xml__text.html", null ],
+        [ "xml_attribute", "structsnicholls_1_1strings_1_1xml__attribute.html", null ],
+        [ "json_string", "structsnicholls_1_1strings_1_1json__string.html", null ],
+        [ "url_component", "structsnicholls_1_1strings_1_1url__component.html", null ],
+        [ "csv_field", "structsnicholls_1_1strings_1_1csv__field.html", null ],
+        [ "escape_traits", "structsnicholls_1_1strings_1_1escape__traits.html", null ],
+        [ "escape_traits&lt; html_text &gt;", "structsnicholls_1_1strings_1_1escape__traits_3_01html__text_01_4.html", "structsnicholls_1_1strings_1_1escape__traits_3_01html__text_01_4" ],
+        [ "escape_traits&lt; html_attribute &gt;", "structsnicholls_1_1strings_1_1escape__traits_3_01html__attribute_01_4.html", "structsnicholls_1_1strings_1_1escape__traits_3_01html__attribute_01_4" ],
+        [ "escape_traits&lt; xml_text &gt;", "structsnicholls_1_1strings_1_1escape__traits_3_01xml__text_01_4.html", "structsnicholls_1_1strings_1_1escape__traits_3_01xml__text_01_4" ],
+        [ "escape_traits&lt; xml_attribute &gt;", "structsnicholls_1_1strings_1_1escape__traits_3_01xml__attribute_01_4.html", "structsnicholls_1_1strings_1_1escape__traits_3_01xml__attribute_01_4" ],
+        [ "escape_traits&lt; json_string &gt;", "structsnicholls_1_1strings_1_1escape__traits_3_01json__string_01_4.html", "structsnicholls_1_1strings_1_1escape__traits_3_01json__string_01_4" ],
+        [ "escape_traits&lt; url_component &gt;", "structsnicholls_1_1strings_1_1escape__traits_3_01url__component_01_4.html", "structsnicholls_1_1strings_1_1escape__traits_3_01url__component_01_4" ],
+        [ "escape_traits&lt; csv_field &gt;", "structsnicholls_1_1strings_1_1escape__traits_3_01csv__field_01_4.html", "structsnicholls_1_1strings_1_1escape__traits_3_01csv__field_01_4" ],
+        [ "text_fn", "structsnicholls_1_1strings_1_1text__fn.html", "structsnicholls_1_1strings_1_1text__fn" ],
+        [ "utf8_error", "structsnicholls_1_1strings_1_1utf8__error.html", "structsnicholls_1_1strings_1_1utf8__error" ],
+        [ "utf8_decoded", "structsnicholls_1_1strings_1_1utf8__decoded.html", "structsnicholls_1_1strings_1_1utf8__decoded" ],
+        [ "utf8_checker", "classsnicholls_1_1strings_1_1utf8__checker.html", "classsnicholls_1_1strings_1_1utf8__checker" ]
+      ] ],
       [ "tracking", null, [
         [ "gaussian", "structsnicholls_1_1tracking_1_1gaussian.html", "structsnicholls_1_1tracking_1_1gaussian" ],
         [ "ellipse", "structsnicholls_1_1tracking_1_1ellipse.html", "structsnicholls_1_1tracking_1_1ellipse" ],
+        [ "generated", "structsnicholls_1_1tracking_1_1generated.html", null ],
+        [ "generated&lt; Model &gt;", "structsnicholls_1_1tracking_1_1generated_3_01Model_01_4.html", "structsnicholls_1_1tracking_1_1generated_3_01Model_01_4" ],
         [ "measurement_prediction", "structsnicholls_1_1tracking_1_1measurement__prediction.html", "structsnicholls_1_1tracking_1_1measurement__prediction" ],
         [ "kalman_update", "structsnicholls_1_1tracking_1_1kalman__update.html", "structsnicholls_1_1tracking_1_1kalman__update" ],
         [ "information_state", "structsnicholls_1_1tracking_1_1information__state.html", "structsnicholls_1_1tracking_1_1information__state" ],
@@ -1239,6 +1277,27 @@ var annotated_dup =
         [ "unscented_parameters", "structsnicholls_1_1tracking_1_1unscented__parameters.html", "structsnicholls_1_1tracking_1_1unscented__parameters" ],
         [ "point_set", "structsnicholls_1_1tracking_1_1point__set.html", "structsnicholls_1_1tracking_1_1point__set" ],
         [ "transformed", "structsnicholls_1_1tracking_1_1transformed.html", "structsnicholls_1_1tracking_1_1transformed" ]
+      ] ],
+      [ "wf", null, [
+        [ "no_detail", "structsnicholls_1_1wf_1_1no__detail.html", "structsnicholls_1_1wf_1_1no__detail" ],
+        [ "no_error", "structsnicholls_1_1wf_1_1no__error.html", "structsnicholls_1_1wf_1_1no__error" ],
+        [ "fill", "structsnicholls_1_1wf_1_1fill.html", "structsnicholls_1_1wf_1_1fill" ],
+        [ "cost_key", "structsnicholls_1_1wf_1_1cost__key.html", null ],
+        [ "then_written_order_t", "structsnicholls_1_1wf_1_1then__written__order__t.html", null ],
+        [ "named_t", "structsnicholls_1_1wf_1_1named__t.html", "structsnicholls_1_1wf_1_1named__t" ],
+        [ "quantity_traits", "structsnicholls_1_1wf_1_1quantity__traits.html", null ],
+        [ "quantity_traits&lt; Q &gt;", "structsnicholls_1_1wf_1_1quantity__traits_3_01Q_01_4.html", null ],
+        [ "step", "structsnicholls_1_1wf_1_1step.html", "structsnicholls_1_1wf_1_1step" ],
+        [ "waterfall_outcome", "structsnicholls_1_1wf_1_1waterfall__outcome.html", "structsnicholls_1_1wf_1_1waterfall__outcome" ],
+        [ "accept_partial_t", "structsnicholls_1_1wf_1_1accept__partial__t.html", null ],
+        [ "fail_with_t", "structsnicholls_1_1wf_1_1fail__with__t.html", "structsnicholls_1_1wf_1_1fail__with__t" ],
+        [ "at_least_t", "structsnicholls_1_1wf_1_1at__least__t.html", "structsnicholls_1_1wf_1_1at__least__t" ],
+        [ "all_or_nothing_t", "structsnicholls_1_1wf_1_1all__or__nothing__t.html", null ],
+        [ "fallback_t", "structsnicholls_1_1wf_1_1fallback__t.html", "structsnicholls_1_1wf_1_1fallback__t" ],
+        [ "retry_t", "structsnicholls_1_1wf_1_1retry__t.html", "structsnicholls_1_1wf_1_1retry__t" ],
+        [ "tier_t", "structsnicholls_1_1wf_1_1tier__t.html", "structsnicholls_1_1wf_1_1tier__t" ],
+        [ "basic_waterfall", "classsnicholls_1_1wf_1_1basic__waterfall.html", "classsnicholls_1_1wf_1_1basic__waterfall" ],
+        [ "any_tier", "classsnicholls_1_1wf_1_1any__tier.html", "classsnicholls_1_1wf_1_1any__tier" ]
       ] ],
       [ "colour_reset_t", "structsnicholls_1_1colour__reset__t.html", null ],
       [ "acout", "classsnicholls_1_1acout.html", "classsnicholls_1_1acout" ],
@@ -1267,6 +1326,7 @@ var annotated_dup =
       [ "kv_checkpoint_info", "structsnicholls_1_1kv__checkpoint__info.html", "structsnicholls_1_1kv__checkpoint__info" ],
       [ "kv_verify_report", "structsnicholls_1_1kv__verify__report.html", "structsnicholls_1_1kv__verify__report" ],
       [ "kv_diagnostics", "structsnicholls_1_1kv__diagnostics.html", "structsnicholls_1_1kv__diagnostics" ],
+      [ "kv_revision", "structsnicholls_1_1kv__revision.html", "structsnicholls_1_1kv__revision" ],
       [ "message", "structsnicholls_1_1message.html", "structsnicholls_1_1message" ],
       [ "send_receipt", "structsnicholls_1_1send__receipt.html", "structsnicholls_1_1send__receipt" ],
       [ "onramp_asset", "structsnicholls_1_1onramp__asset.html", "structsnicholls_1_1onramp__asset" ],
@@ -1329,6 +1389,8 @@ var annotated_dup =
       [ "wallet_signature_request", "structsnicholls_1_1wallet__signature__request.html", "structsnicholls_1_1wallet__signature__request" ],
       [ "constexpr_map", "structsnicholls_1_1constexpr__map.html", "structsnicholls_1_1constexpr__map" ],
       [ "inplace_string", "structsnicholls_1_1inplace__string.html", "structsnicholls_1_1inplace__string" ],
+      [ "debouncer", "classsnicholls_1_1debouncer.html", "classsnicholls_1_1debouncer" ],
+      [ "throttler", "classsnicholls_1_1throttler.html", "classsnicholls_1_1throttler" ],
       [ "decimal_text", "structsnicholls_1_1decimal__text.html", "structsnicholls_1_1decimal__text" ],
       [ "decimal", "classsnicholls_1_1decimal.html", "classsnicholls_1_1decimal" ],
       [ "sign_colours", "structsnicholls_1_1sign__colours.html", "structsnicholls_1_1sign__colours" ],
@@ -1420,6 +1482,10 @@ var annotated_dup =
       [ "kv_cas_adapter", "classsnicholls_1_1kv__cas__adapter.html", "classsnicholls_1_1kv__cas__adapter" ],
       [ "kv_health_interface", "classsnicholls_1_1kv__health__interface.html", "classsnicholls_1_1kv__health__interface" ],
       [ "kv_health_adapter", "classsnicholls_1_1kv__health__adapter.html", "classsnicholls_1_1kv__health__adapter" ],
+      [ "kv_history_interface", "classsnicholls_1_1kv__history__interface.html", "classsnicholls_1_1kv__history__interface" ],
+      [ "kv_history_adapter", "classsnicholls_1_1kv__history__adapter.html", "classsnicholls_1_1kv__history__adapter" ],
+      [ "reference_kv_history_snapshot", "classsnicholls_1_1reference__kv__history__snapshot.html", "classsnicholls_1_1reference__kv__history__snapshot" ],
+      [ "reference_kv_history_store", "classsnicholls_1_1reference__kv__history__store.html", "classsnicholls_1_1reference__kv__history__store" ],
       [ "loop_clock_interface", "classsnicholls_1_1loop__clock__interface.html", "classsnicholls_1_1loop__clock__interface" ],
       [ "loop_clock_adapter", "classsnicholls_1_1loop__clock__adapter.html", "classsnicholls_1_1loop__clock__adapter" ],
       [ "any_loop_clock", "classsnicholls_1_1any__loop__clock.html", "classsnicholls_1_1any__loop__clock" ],
@@ -1584,7 +1650,8 @@ var annotated_dup =
       [ "zip_view", "classsnicholls_1_1zip__view.html", "classsnicholls_1_1zip__view" ],
       [ "result", "classsnicholls_1_1result__terminates_1_1result.html", "classsnicholls_1_1result__terminates_1_1result" ]
     ] ],
-    [ "std", null, [
+    [ "std", "namespacestd.html", [
+      [ "numeric_limits&lt; snicholls::math::dual&lt; T, N &gt; &gt;", "structstd_1_1numeric__limits_3_01snicholls_1_1math_1_1dual_3_01T_00_01N_01_4_01_4.html", "structstd_1_1numeric__limits_3_01snicholls_1_1math_1_1dual_3_01T_00_01N_01_4_01_4" ],
       [ "hash&lt; snicholls::result&lt; V, E &gt; &gt;", "structstd_1_1hash_3_01snicholls_1_1result_3_01V_00_01E_01_4_01_4.html", "structstd_1_1hash_3_01snicholls_1_1result_3_01V_00_01E_01_4_01_4" ],
       [ "hash&lt; snicholls::traced&lt; E &gt; &gt;", "structstd_1_1hash_3_01snicholls_1_1traced_3_01E_01_4_01_4.html", "structstd_1_1hash_3_01snicholls_1_1traced_3_01E_01_4_01_4" ],
       [ "hash&lt; snicholls::uint256 &gt;", "structstd_1_1hash_3_01snicholls_1_1uint256_01_4.html", "structstd_1_1hash_3_01snicholls_1_1uint256_01_4" ]

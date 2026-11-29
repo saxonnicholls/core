@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -185,7 +185,7 @@ Functions</h2></td></tr>
 <div class="line">    std::array&lt;double, n&gt; x{};</div>
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> t = 0.2;</div>
 <div class="line">    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; iterations; ++k) {</div>
-<div class="line">        <span class="keyword">const</span> <span class="keyword">auto</span> g = gradient(x);</div>
+<div class="line">        <span class="keyword">const</span> <span class="keyword">auto</span> g = <a class="code hl_function" href="group__core.html#ga6212faf1f400526ff8483890116d4976">gradient</a>(x);</div>
 <div class="line">        <span class="keywordflow">for</span> (std::size_t j = 0; j &lt; n; ++j)</div>
 <div class="line">            x[j] -= t * g[j];</div>
 <div class="line">        op::prox_l1(std::span&lt;double&gt;(x), t * mu);</div>
@@ -196,10 +196,10 @@ Functions</h2></td></tr>
 <div class="line"><span class="comment">// KKT for the LASSO: -∇ᵢ = μ sign(xᵢ) where xᵢ ≠ 0, |∇ᵢ| ≤ μ where xᵢ = 0</span></div>
 <div class="line"><span class="keywordtype">double</span> kkt_violation(<span class="keyword">const</span> std::array&lt;double, n&gt;&amp; x)</div>
 <div class="line">{</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> g = gradient(x);</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> g = <a class="code hl_function" href="group__core.html#ga6212faf1f400526ff8483890116d4976">gradient</a>(x);</div>
 <div class="line">    <span class="keywordtype">double</span> worst = 0;</div>
 <div class="line">    <span class="keywordflow">for</span> (std::size_t j = 0; j &lt; n; ++j) {</div>
-<div class="line">        <span class="keyword">const</span> <span class="keywordtype">double</span> v = x[j] != 0 ? std::abs(g[j] + mu * (x[j] &gt; 0 ? 1 : -1)) : std::<a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a>(0.0, std::abs(g[j]) - mu);</div>
+<div class="line">        <span class="keyword">const</span> <span class="keywordtype">double</span> v = x[j] != 0 ? std::abs(g[j] + mu * (x[j] &gt; 0 ? 1 : -1)) : <a class="code hl_namespace" href="namespacestd.html">std</a>::<a class="code hl_function" href="namespacesnicholls_1_1math_1_1op.html#a44959704c89085276bea3899bbbf0e51">max</a>(0.0, <a class="code hl_namespace" href="namespacestd.html">std</a>::<a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#af46400dc2b3e07f3c4fa1e477fb2c0e1">abs</a>(g[j]) - mu);</div>
 <div class="line">        worst = std::max(worst, v);</div>
 <div class="line">    }</div>
 <div class="line">    <span class="keywordflow">return</span> worst;</div>

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -136,7 +136,7 @@ $(function(){initNavTree('interfaces_2random__source_8hpp_source.html','',''); }
 <div class="foldopen" id="foldopen00089" data-start="{" data-end="}">
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classsnicholls_1_1random__source__adapter.html#ae9b92ed39ce89648d71aa17ecd42a122">   89</a></span>        <span class="keyword">explicit</span> <a class="code hl_function" href="classsnicholls_1_1random__source__adapter.html#ae9b92ed39ce89648d71aa17ecd42a122">random_source_adapter</a>(Impl impl) <span class="keyword">noexcept</span>(std::is_nothrow_move_constructible_v&lt;Impl&gt; ||</div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>                                                            std::is_reference_v&lt;Impl&gt;)</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            : impl_(std::forward&lt;Impl&gt;(impl))</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            : impl_(<a class="code hl_namespace" href="namespacestd.html">std</a>::forward&lt;Impl&gt;(impl))</div>
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        {</div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        }</div>
 </div>
@@ -153,7 +153,7 @@ $(function(){initNavTree('interfaces_2random__source_8hpp_source.html','',''); }
 <div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="classsnicholls_1_1any__random__source.html">  109</a></span>    <span class="keyword">class </span><a class="code hl_function" href="classsnicholls_1_1any__random__source.html#ad93142feb9cfdc19304e9386f903f0f8">any_random_source</a> {</div>
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keyword">public</span>:</div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="classsnicholls_1_1any__random__source.html#ad93142feb9cfdc19304e9386f903f0f8">  112</a></span>        <a class="code hl_function" href="classsnicholls_1_1any__random__source.html#ad93142feb9cfdc19304e9386f903f0f8">any_random_source</a>() noexcept = default;</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="classsnicholls_1_1any__random__source.html#ae87c478839347b300a5853b94b6540e3">  115</a></span>        explicit <a class="code hl_function" href="classsnicholls_1_1any__random__source.html#ad93142feb9cfdc19304e9386f903f0f8">any_random_source</a>(std::unique_ptr&lt;<a class="code hl_class" href="classsnicholls_1_1random__source__interface.html">random_source_interface</a>&gt; source) noexcept : source_(std::<a class="code hl_enumvalue" href="group__core.html#gga4bebf24768ac39ca4044a03970107887a3734a903022249b3010be1897042568e">move</a>(source)) {}</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="classsnicholls_1_1any__random__source.html#ae87c478839347b300a5853b94b6540e3">  115</a></span>        explicit <a class="code hl_function" href="classsnicholls_1_1any__random__source.html#ad93142feb9cfdc19304e9386f903f0f8">any_random_source</a>(<a class="code hl_namespace" href="namespacestd.html">std</a>::unique_ptr&lt;<a class="code hl_class" href="classsnicholls_1_1random__source__interface.html">random_source_interface</a>&gt; source) noexcept : source_(<a class="code hl_namespace" href="namespacestd.html">std</a>::<a class="code hl_enumvalue" href="group__core.html#gga4bebf24768ac39ca4044a03970107887a3734a903022249b3010be1897042568e">move</a>(source)) {}</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Impl&gt;</div>
 <div class="foldopen" id="foldopen00121" data-start="{" data-end="}">
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="classsnicholls_1_1any__random__source.html#a09ae5f5963e26c32647720984ca5739a">  121</a></span>        [[nodiscard]] <span class="keyword">static</span> <a class="code hl_function" href="classsnicholls_1_1any__random__source.html#ad93142feb9cfdc19304e9386f903f0f8">any_random_source</a> <a class="code hl_function" href="classsnicholls_1_1any__random__source.html#a09ae5f5963e26c32647720984ca5739a">of</a>(Impl impl)</div>
@@ -201,6 +201,7 @@ $(function(){initNavTree('interfaces_2random__source_8hpp_source.html','',''); }
 <div class="ttc" id="agroup__core_html_gga4bebf24768ac39ca4044a03970107887a3734a903022249b3010be1897042568e"><div class="ttname"><a href="group__core.html#gga4bebf24768ac39ca4044a03970107887a3734a903022249b3010be1897042568e">snicholls::remote_files_op::move</a></div><div class="ttdeci">@ move</div><div class="ttdoc">move: optional</div><div class="ttdef"><b>Definition</b> <a href="concepts_2remote__files_8hpp_source.html#l00096">remote_files.hpp:96</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_a83431fac7e56efdb52d78819389d9264"><div class="ttname"><a href="namespacesnicholls.html#a83431fac7e56efdb52d78819389d9264">snicholls::is_random_source_like_v</a></div><div class="ttdeci">constexpr bool is_random_source_like_v</div><div class="ttdoc">Whether T is a random source: std::errc fill(std::byte* data, std::size_t size) noexcept,...</div><div class="ttdef"><b>Definition</b> <a href="concepts_2random__source_8hpp_source.html#l00077">random_source.hpp:77</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

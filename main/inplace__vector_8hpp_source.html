@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -130,10 +130,10 @@ $(function(){initNavTree('inplace__vector_8hpp_source.html','',''); });
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1inplace__vector.html#a75e9643da679593cd0bb667408721a54">   76</a></span>        <span class="keyword">using </span><a class="code hl_typedef" href="classsnicholls_1_1containers_1_1inplace__vector.html#a75e9643da679593cd0bb667408721a54">iterator</a> = T*;                        </div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1inplace__vector.html#ab528f937aca3fdc9799605401de48923">   77</a></span>        <span class="keyword">using </span><a class="code hl_typedef" href="classsnicholls_1_1containers_1_1inplace__vector.html#ab528f937aca3fdc9799605401de48923">const_iterator</a> = <span class="keyword">const</span> T*;            </div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1inplace__vector.html#a9c2624cca60a05dcc925512b172da54f">   80</a></span>        <span class="keyword">constexpr</span> <a class="code hl_function" href="classsnicholls_1_1containers_1_1inplace__vector.html#a9c2624cca60a05dcc925512b172da54f">inplace_vector</a>() noexcept(std::is_nothrow_default_constructible_v&lt;T&gt;) = default;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1inplace__vector.html#a9c2624cca60a05dcc925512b172da54f">   80</a></span>        <span class="keyword">constexpr</span> <a class="code hl_function" href="classsnicholls_1_1containers_1_1inplace__vector.html#a9c2624cca60a05dcc925512b172da54f">inplace_vector</a>() noexcept(<a class="code hl_namespace" href="namespacestd.html">std</a>::is_nothrow_default_constructible_v&lt;T&gt;) = default;</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span></div>
 <div class="foldopen" id="foldopen00085" data-start="{" data-end="}">
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1inplace__vector.html#aa64e3027b41e67a52c0480396d300403">   85</a></span>        constexpr <a class="code hl_function" href="classsnicholls_1_1containers_1_1inplace__vector.html#a9c2624cca60a05dcc925512b172da54f">inplace_vector</a>(std::initializer_list&lt;T&gt; values)</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1inplace__vector.html#aa64e3027b41e67a52c0480396d300403">   85</a></span>        constexpr <a class="code hl_function" href="classsnicholls_1_1containers_1_1inplace__vector.html#a9c2624cca60a05dcc925512b172da54f">inplace_vector</a>(<a class="code hl_namespace" href="namespacestd.html">std</a>::initializer_list&lt;T&gt; values)</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        {</div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            <span class="keywordflow">if</span> (values.size() &gt; N)</div>
 <div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                <span class="keywordflow">throw</span> std::length_error(<span class="stringliteral">&quot;snicholls::containers::inplace_vector: more values than capacity&quot;</span>);</div>
@@ -210,14 +210,14 @@ $(function(){initNavTree('inplace__vector_8hpp_source.html','',''); });
 </div>
 <div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span></div>
 <div class="foldopen" id="foldopen00205" data-start="{" data-end="}">
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1inplace__vector.html#a12d77c59063dc6db7526d7bbbf735e36">  205</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classsnicholls_1_1containers_1_1inplace__vector.html#a12d77c59063dc6db7526d7bbbf735e36">pop_back</a>() noexcept(std::is_nothrow_default_constructible_v&lt;T&gt; &amp;&amp; std::is_nothrow_move_assignable_v&lt;T&gt;)</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1inplace__vector.html#a12d77c59063dc6db7526d7bbbf735e36">  205</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classsnicholls_1_1containers_1_1inplace__vector.html#a12d77c59063dc6db7526d7bbbf735e36">pop_back</a>() noexcept(<a class="code hl_namespace" href="namespacestd.html">std</a>::is_nothrow_default_constructible_v&lt;T&gt; &amp;&amp; <a class="code hl_namespace" href="namespacestd.html">std</a>::is_nothrow_move_assignable_v&lt;T&gt;)</div>
 <div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        {</div>
 <div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>            data_[--size_] = T{};</div>
 <div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        }</div>
 </div>
 <div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span></div>
 <div class="foldopen" id="foldopen00211" data-start="{" data-end="}">
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1inplace__vector.html#a19d9598982234bc438669c9bda7c3d5b">  211</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classsnicholls_1_1containers_1_1inplace__vector.html#a19d9598982234bc438669c9bda7c3d5b">clear</a>() noexcept(std::is_nothrow_default_constructible_v&lt;T&gt; &amp;&amp; std::is_nothrow_move_assignable_v&lt;T&gt;)</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1inplace__vector.html#a19d9598982234bc438669c9bda7c3d5b">  211</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classsnicholls_1_1containers_1_1inplace__vector.html#a19d9598982234bc438669c9bda7c3d5b">clear</a>() noexcept(<a class="code hl_namespace" href="namespacestd.html">std</a>::is_nothrow_default_constructible_v&lt;T&gt; &amp;&amp; <a class="code hl_namespace" href="namespacestd.html">std</a>::is_nothrow_move_assignable_v&lt;T&gt;)</div>
 <div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        {</div>
 <div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>            <span class="keywordflow">while</span> (size_ &gt; 0)</div>
 <div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>                data_[--size_] = T{};</div>
@@ -334,6 +334,7 @@ $(function(){initNavTree('inplace__vector_8hpp_source.html','',''); });
 <div class="ttc" id="aclasssnicholls_1_1containers_1_1inplace__vector_html_af945d140a180677eaefd92badfd34fa0"><div class="ttname"><a href="classsnicholls_1_1containers_1_1inplace__vector.html#af945d140a180677eaefd92badfd34fa0">snicholls::containers::inplace_vector::resize</a></div><div class="ttdeci">constexpr void resize(size_type n)</div><div class="ttdoc">Grow with default values or shrink to n elements.</div><div class="ttdef"><b>Definition</b> <a href="#l00220">inplace_vector.hpp:220</a></div></div>
 <div class="ttc" id="aclasssnicholls_1_1containers_1_1inplace__vector_html_afb2e3ec0b1c54352203bb16ec898540f"><div class="ttname"><a href="classsnicholls_1_1containers_1_1inplace__vector.html#afb2e3ec0b1c54352203bb16ec898540f">snicholls::containers::inplace_vector::at</a></div><div class="ttdeci">constexpr const_reference at(size_type i) const</div><div class="ttdoc">Element i, checked.</div><div class="ttdef"><b>Definition</b> <a href="#l00131">inplace_vector.hpp:131</a></div></div>
 <div class="ttc" id="agroup__core_html_gac073b93ef918a64ccaed11ad2efa742a"><div class="ttname"><a href="group__core.html#gac073b93ef918a64ccaed11ad2efa742a">snicholls::containers::erase_if</a></div><div class="ttdeci">constexpr std::size_t erase_if(inplace_vector&lt; T, N &gt; &amp;v, Pred pred)</div><div class="ttdoc">Remove every element for which pred holds; returns how many.</div><div class="ttdef"><b>Definition</b> <a href="#l00289">inplace_vector.hpp:289</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

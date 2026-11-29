@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -104,7 +104,7 @@ $(function(){initNavTree('functions_vars_r.html','',''); });
 <li>ratio&#160;:&#160;<a class="el" href="structsnicholls_1_1ml_1_1policy__loss__metrics.html#a2c801e8be7a04225d0625ad3808c6955">snicholls::ml::policy_loss_metrics&lt; T &gt;</a>, <a class="el" href="structsnicholls_1_1ml_1_1policy__token.html#ab9e6d334b3ce1e41272ece09d9e73632">snicholls::ml::policy_token&lt; T &gt;</a>, <a class="el" href="classsnicholls_1_1signal_1_1polyphase__resampler.html#a6e972be740d639909c58cf30275ee9b9">snicholls::signal::polyphase_resampler&lt; T, Up, Down &gt;</a></li>
 <li>re&#160;:&#160;<a class="el" href="structsnicholls_1_1signal_1_1complex.html#a276d5acf0035ffca698c96fabfcbb266">snicholls::signal::complex&lt; T &gt;</a></li>
 <li>read_only&#160;:&#160;<a class="el" href="structsnicholls_1_1kv__diagnostics.html#a1b3b8a4299727cb3d2d86627922d72ce">snicholls::kv_diagnostics</a></li>
-<li>reason&#160;:&#160;<a class="el" href="structsnicholls_1_1refund__request.html#ac27f83177463ecb970b992e8f1e5cf09">snicholls::refund_request</a>, <a class="el" href="structsnicholls_1_1role__grant.html#a384b377c125a37681529041e47917120">snicholls::role_grant</a></li>
+<li>reason&#160;:&#160;<a class="el" href="structsnicholls_1_1refund__request.html#ac27f83177463ecb970b992e8f1e5cf09">snicholls::refund_request</a>, <a class="el" href="structsnicholls_1_1role__grant.html#a384b377c125a37681529041e47917120">snicholls::role_grant</a>, <a class="el" href="structsnicholls_1_1wf_1_1step.html#a041bf1386a31cd554d2c39d379fcfdbd">snicholls::wf::step&lt; Q, Detail, E &gt;</a></li>
 <li>receipt&#160;:&#160;<a class="el" href="structsnicholls_1_1memory__message__sender_1_1sent.html#afe9e970e5740213f7cb8e6ec7a2ee563">snicholls::memory_message_sender::sent</a></li>
 <li>receive&#160;:&#160;<a class="el" href="structsnicholls_1_1onramp__quote.html#a1fe970f907b739e4bd1fca6d19c1e686">snicholls::onramp_quote</a></li>
 <li>received&#160;:&#160;<a class="el" href="structsnicholls_1_1payment.html#a6272b18ca3a3959b0ee12ee186809503">snicholls::payment</a></li>
@@ -122,7 +122,7 @@ $(function(){initNavTree('functions_vars_r.html','',''); });
 <li>rejected&#160;:&#160;<a class="el" href="structsnicholls_1_1ml_1_1preference__metrics.html#a0b0a8204d949a5ad3a3f98c63f8556fd">snicholls::ml::preference_metrics&lt; T &gt;</a></li>
 <li>rejected_reward&#160;:&#160;<a class="el" href="structsnicholls_1_1ml_1_1pair__loss.html#aa53f53c4cc859d19dd217f4ae7cdb46d">snicholls::ml::pair_loss&lt; T &gt;</a></li>
 <li>relative_tolerance&#160;:&#160;<a class="el" href="structsnicholls_1_1linalg_1_1krylov__options.html#a084c2415121fe4c4953c26e25aaaea29">snicholls::linalg::krylov_options&lt; T &gt;</a>, <a class="el" href="structsnicholls_1_1linalg_1_1reference__backend.html#a2b0f15807d0bab36960e8d82fc3e8313">snicholls::linalg::reference_backend</a></li>
-<li>remaining&#160;:&#160;<a class="el" href="structsnicholls_1_1ml_1_1grammar__utf8__state.html#accf4002299a0a922da1b09f7adbcdc10">snicholls::ml::grammar_utf8_state</a></li>
+<li>remaining&#160;:&#160;<a class="el" href="structsnicholls_1_1ml_1_1grammar__utf8__state.html#accf4002299a0a922da1b09f7adbcdc10">snicholls::ml::grammar_utf8_state</a>, <a class="el" href="structsnicholls_1_1wf_1_1waterfall__outcome.html#a24e9ef4721650d7bd2553d0a1c660c44">snicholls::wf::waterfall_outcome&lt; Q, Detail, E, Leaves &gt;</a></li>
 <li>remote_address&#160;:&#160;<a class="el" href="structsnicholls_1_1http__request.html#ac431629078af57d5ffe78ed27dce0957">snicholls::http_request</a></li>
 <li>remove_extra_whitespaces&#160;:&#160;<a class="el" href="structsnicholls_1_1ml_1_1unigram__normalizer__options.html#a1108704bc3b5d0b4da3b1fab38e3ba31">snicholls::ml::unigram_normalizer_options</a></li>
 <li>render_special&#160;:&#160;<a class="el" href="structsnicholls_1_1ml_1_1sentencepiece__decode__options.html#a6a3103cc07fc6604574c1682604ad62b">snicholls::ml::sentencepiece_decode_options</a></li>
@@ -135,12 +135,14 @@ $(function(){initNavTree('functions_vars_r.html','',''); });
 <li>request_body&#160;:&#160;<a class="el" href="structsnicholls_1_1recorded__exchange.html#a4e8cd68115ec39bf758a5818f4d0e13e">snicholls::recorded_exchange</a></li>
 <li>request_headers&#160;:&#160;<a class="el" href="structsnicholls_1_1recorded__exchange.html#a5d0093d6833cb43e9bdda95e05019759">snicholls::recorded_exchange</a></li>
 <li>request_id&#160;:&#160;<a class="el" href="structsnicholls_1_1http__request.html#a1c90c062febb240b973366ac0eff4730">snicholls::http_request</a></li>
+<li>requested&#160;:&#160;<a class="el" href="structsnicholls_1_1wf_1_1waterfall__outcome.html#a34a3563281db8a859beff2afdc438a83">snicholls::wf::waterfall_outcome&lt; Q, Detail, E, Leaves &gt;</a></li>
 <li>require_offset&#160;:&#160;<a class="el" href="structsnicholls_1_1parse__options.html#a11ca3fea08ae11b3eecc56df4e5f4f8a">snicholls::parse_options</a></li>
 <li>residual&#160;:&#160;<a class="el" href="structsnicholls_1_1conversion.html#ad6f6bde685f87d549eff042538164d6d">snicholls::conversion</a>, <a class="el" href="structsnicholls_1_1priced__rate.html#aa385c1f5a5f655229bef206bbdbf5f32">snicholls::priced_rate</a>, <a class="el" href="structsnicholls_1_1sparse_1_1ldl__refine__result.html#af410de88d9402e46e131e5a0dc8f97eb">snicholls::sparse::ldl_refine_result&lt; T &gt;</a></li>
 <li>residual_norm&#160;:&#160;<a class="el" href="structsnicholls_1_1linalg_1_1krylov__result.html#a70c202e7535787a840b921cae6251eb0">snicholls::linalg::krylov_result&lt; T &gt;</a></li>
 <li>response&#160;:&#160;<a class="el" href="structsnicholls_1_1recorded__exchange.html#afec4cdf551736593a06cb36bec9339a1">snicholls::recorded_exchange</a></li>
 <li>response_mask&#160;:&#160;<a class="el" href="structsnicholls_1_1ml_1_1rollout__view.html#a0b531f397aa8a2971789998b869412b4">snicholls::ml::rollout_view&lt; T &gt;</a></li>
 <li>result&#160;:&#160;<a class="el" href="structsnicholls_1_1fn_1_1done__t.html#a3af30e28259ba6f0f63c5d828a294a15">snicholls::fn::done_t&lt; R &gt;</a></li>
+<li>retry_rule&#160;:&#160;<a class="el" href="structsnicholls_1_1wf_1_1tier__t.html#a0d52d5c1be67376f82c9cf7182e395e4">snicholls::wf::tier_t&lt; Guard, Caps, Cost, Body, Undo, Min, Retry &gt;</a></li>
 <li>return_url&#160;:&#160;<a class="el" href="structsnicholls_1_1collection__request.html#aa7ad32bbc1e703904d68a21670039b20">snicholls::collection_request</a></li>
 <li>rewards&#160;:&#160;<a class="el" href="structsnicholls_1_1ml_1_1rollout__view.html#adb05ac18ce202f433431ecf22bfb833e">snicholls::ml::rollout_view&lt; T &gt;</a></li>
 <li>rgb&#160;:&#160;<a class="el" href="structsnicholls_1_1colour.html#a0b5d9092bbf0a19a1d600267107b6642">snicholls::colour</a></li>

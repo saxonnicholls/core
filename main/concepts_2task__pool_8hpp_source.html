@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -138,7 +138,7 @@ $(function(){initNavTree('concepts_2task__pool_8hpp_source.html','',''); });
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keyword">struct </span>is_task_pool_like : std::false_type {};</div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> P&gt;</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keyword">struct </span>is_task_pool_like&lt;P, std::void_t&lt;decltype(std::declval&lt;P&amp;&gt;().submit(std::declval&lt;pool_task_function&gt;())),</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keyword">struct </span>is_task_pool_like&lt;P, <a class="code hl_namespace" href="namespacestd.html">std</a>::void_t&lt;decltype(std::declval&lt;P&amp;&gt;().submit(std::declval&lt;pool_task_function&gt;())),</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>                                                decltype(std::declval&lt;P&amp;&gt;().wait_idle()),</div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>                                                decltype(std::declval&lt;const P&amp;&gt;().worker_count())&gt;&gt;</div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            : std::bool_constant&lt;std::is_same_v&lt;decltype(std::declval&lt;P&amp;&gt;().submit(std::declval&lt;pool_task_function&gt;())), void&gt; &amp;&amp;</div>
@@ -182,6 +182,7 @@ $(function(){initNavTree('concepts_2task__pool_8hpp_source.html','',''); });
 <div class="ttc" id="agroup__core_html_gaac13da4de3577fcfd4d9831f0152638f"><div class="ttname"><a href="group__core.html#gaac13da4de3577fcfd4d9831f0152638f">snicholls::pool_task_function</a></div><div class="ttdeci">std::function&lt; void()&gt; pool_task_function</div><div class="ttdoc">A task: what a pool runs (task_pool_interface::task).</div><div class="ttdef"><b>Definition</b> <a href="#l00090">task_pool.hpp:90</a></div></div>
 <div class="ttc" id="agroup__core_html_gae4a616d076ac9b3ddd9070b144353d7d"><div class="ttname"><a href="group__core.html#gae4a616d076ac9b3ddd9070b144353d7d">snicholls::is_pool_task_v</a></div><div class="ttdeci">constexpr bool is_pool_task_v</div><div class="ttdoc">Whether F can be submitted as a task: callable with no arguments (a result is discarded) and movable ...</div><div class="ttdef"><b>Definition</b> <a href="#l00110">task_pool.hpp:110</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

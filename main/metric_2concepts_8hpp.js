@@ -1,6 +1,6 @@
 var metric_2concepts_8hpp =
 [
-    [ "snicholls::metric::distance_t", "group__core.html#ga2f2c7bf268c1068722de31537cbe713d", null ],
+    [ "snicholls::metric::distance_t", "group__core.html#ga89ea90d4a7209e65312c7a5d627cf98d", null ],
     [ "snicholls::metric::value_t", "group__core.html#gadaf16345f51e9692e6c814d688488472", null ],
     [ "snicholls::metric::accumulate", "group__core.html#ga0ae3efbd37469ecbafc02a13c1fe35e1", null ],
     [ "snicholls::metric::accumulate_within", "group__core.html#gac4da62933c6b8545d14faa52e97fe8c4", null ],

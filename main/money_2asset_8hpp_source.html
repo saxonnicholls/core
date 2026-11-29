@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -195,7 +195,7 @@ $(function(){initNavTree('money_2asset_8hpp_source.html','',''); });
 <div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        <span class="keyword">requires</span>(Scale &lt;= <a class="code hl_variable" href="namespacesnicholls.html#a0f749662bc949dd33fdb23c637275089">max_scale</a>)</div>
 <div class="foldopen" id="foldopen00182" data-start="{" data-end="};">
 <div class="line"><a id="l00182" name="l00182"></a><span class="lineno"><a class="line" href="structsnicholls_1_1with__scale.html">  182</a></span>    <span class="keyword">struct</span> <a class="code hl_struct" href="structsnicholls_1_1with__scale.html">with_scale</a> : T {</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno"><a class="line" href="structsnicholls_1_1with__scale.html#ac8c1b3579c0bd7b1fde6e97b4e0e1190">  185</a></span>        static constexpr std::uint8_t <a class="code hl_function" href="structsnicholls_1_1with__scale.html#ac8c1b3579c0bd7b1fde6e97b4e0e1190">scale</a>() noexcept { return static_cast&lt;std::uint8_t&gt;(Scale); }</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno"><a class="line" href="structsnicholls_1_1with__scale.html#ac8c1b3579c0bd7b1fde6e97b4e0e1190">  185</a></span>        static constexpr <a class="code hl_namespace" href="namespacestd.html">std</a>::uint8_t <a class="code hl_function" href="structsnicholls_1_1with__scale.html#ac8c1b3579c0bd7b1fde6e97b4e0e1190">scale</a>() noexcept { return static_cast&lt;<a class="code hl_namespace" href="namespacestd.html">std</a>::uint8_t&gt;(Scale); }</div>
 <div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    };</div>
 </div>
 <div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
@@ -211,6 +211,7 @@ $(function(){initNavTree('money_2asset_8hpp_source.html','',''); });
 <div class="ttc" id="anamespacesnicholls_html_a8bf6c4246f5068ee085c9e0b9895c62c"><div class="ttname"><a href="namespacesnicholls.html#a8bf6c4246f5068ee085c9e0b9895c62c">snicholls::make_asset</a></div><div class="ttdeci">constexpr std::optional&lt; asset &gt; make_asset(std::string_view code, unsigned scale) noexcept</div><div class="ttdoc">The asset with this code and scale, if both are valid.</div><div class="ttdef"><b>Definition</b> <a href="#l00131">asset.hpp:131</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_a93f1d88a1f5ad6bc1689c4f5910aa5d8"><div class="ttname"><a href="namespacesnicholls.html#a93f1d88a1f5ad6bc1689c4f5910aa5d8">snicholls::asset_v</a></div><div class="ttdeci">constexpr asset asset_v</div><div class="ttdoc">The value of an asset type, checked by the compiler: asset_v&lt;currency::AUD&gt; is AUD at scale 2.</div><div class="ttdef"><b>Definition</b> <a href="#l00172">asset.hpp:172</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_af1b2c6e34f933b32838b1ad8b3b9ae1b"><div class="ttname"><a href="namespacesnicholls.html#af1b2c6e34f933b32838b1ad8b3b9ae1b">snicholls::is_asset_code</a></div><div class="ttdeci">constexpr bool is_asset_code(std::string_view code) noexcept</div><div class="ttdoc">Whether code is a valid asset code: 1 to 24 allowed characters.</div><div class="ttdef"><b>Definition</b> <a href="#l00091">asset.hpp:91</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 <div class="ttc" id="astructsnicholls_1_1asset_html"><div class="ttname"><a href="structsnicholls_1_1asset.html">snicholls::asset</a></div><div class="ttdoc">An asset as a value: its code and its scale. 26 bytes, trivially copyable, structural.</div><div class="ttdef"><b>Definition</b> <a href="#l00103">asset.hpp:103</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1asset_html_a0562bc4fae97419232f7d8361b7ef8ad"><div class="ttname"><a href="structsnicholls_1_1asset.html#a0562bc4fae97419232f7d8361b7ef8ad">snicholls::asset::code</a></div><div class="ttdeci">constexpr std::string_view code() const noexcept</div><div class="ttdoc">The code.</div><div class="ttdef"><b>Definition</b> <a href="#l00113">asset.hpp:113</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1asset_html_a45171aa750ac65bd3615681e617e8958"><div class="ttname"><a href="structsnicholls_1_1asset.html#a45171aa750ac65bd3615681e617e8958">snicholls::asset::chars</a></div><div class="ttdeci">std::array&lt; char, max_asset_code &gt; chars</div><div class="ttdoc">The code&#39;s characters, padded with NULs. Public so that the type is structural; use code().</div><div class="ttdef"><b>Definition</b> <a href="#l00105">asset.hpp:105</a></div></div>

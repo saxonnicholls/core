@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -128,7 +128,7 @@ $(function(){initNavTree('dense__id__map_8hpp_source.html','',''); });
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
 <div class="foldopen" id="foldopen00100" data-start="{" data-end="}">
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1dense__id__map.html#aa582c1e8b210787e0329aa993a8e9914">  100</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classsnicholls_1_1containers_1_1dense__id__map.html#aa582c1e8b210787e0329aa993a8e9914">dense_id_map</a>(std::size_t expected = 64, std::size_t max_window = std::size_t{1} &lt;&lt; 26)</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        : fallback_(16), initial_(std::max&lt;std::size_t&gt;(expected, 64)), max_window_(max_window)</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        : fallback_(16), initial_(<a class="code hl_namespace" href="namespacestd.html">std</a>::max&lt;<a class="code hl_namespace" href="namespacestd.html">std</a>::size_t&gt;(expected, 64)), max_window_(max_window)</div>
 <div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    {</div>
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    }</div>
 </div>
@@ -282,6 +282,7 @@ $(function(){initNavTree('dense__id__map_8hpp_source.html','',''); });
 <div class="ttc" id="aclasssnicholls_1_1containers_1_1dense__id__map_html_af9e668eb38aea6a30967f7da6b753db1"><div class="ttname"><a href="classsnicholls_1_1containers_1_1dense__id__map.html#af9e668eb38aea6a30967f7da6b753db1">snicholls::containers::dense_id_map::empty_key</a></div><div class="ttdeci">static constexpr key_type empty_key</div><div class="ttdoc">The reserved key (as in flat_id_map).</div><div class="ttdef"><b>Definition</b> <a href="#l00095">dense_id_map.hpp:95</a></div></div>
 <div class="ttc" id="aclasssnicholls_1_1containers_1_1flat__id__map_html_ae4a2b54de8c0666a464a683686930eea"><div class="ttname"><a href="classsnicholls_1_1containers_1_1flat__id__map.html#ae4a2b54de8c0666a464a683686930eea">snicholls::containers::flat_id_map::empty_key</a></div><div class="ttdeci">static constexpr key_type empty_key</div><div class="ttdoc">The reserved key that marks an empty slot.</div><div class="ttdef"><b>Definition</b> <a href="flat__id__map_8hpp_source.html#l00092">flat_id_map.hpp:92</a></div></div>
 <div class="ttc" id="aflat__id__map_8hpp_html"><div class="ttname"><a href="flat__id__map_8hpp.html">flat_id_map.hpp</a></div><div class="ttdoc">An open-addressing map from 64-bit ids to small values: linear probing, no tombstones.</div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

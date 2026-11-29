@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -126,7 +126,7 @@ $(function(){initNavTree('zip_8hpp_source.html','',''); });
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keyword">template</span> &lt;std::ranges::view... Views&gt;</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        <span class="keyword">requires</span>(<span class="keyword">sizeof</span>...(Views) &gt; 0 &amp;&amp; (std::ranges::input_range&lt;Views&gt; &amp;&amp; ...))</div>
 <div class="foldopen" id="foldopen00083" data-start="{" data-end="};">
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="classsnicholls_1_1zip__view.html">   83</a></span>    class <a class="code hl_function" href="classsnicholls_1_1zip__view.html#aa973a6f5e0fb2e380b1c3b0f82ce3bb2">zip_view</a> : public std::ranges::view_interface&lt;<a class="code hl_function" href="classsnicholls_1_1zip__view.html#aa973a6f5e0fb2e380b1c3b0f82ce3bb2">zip_view</a>&lt;Views...&gt;&gt; {</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="classsnicholls_1_1zip__view.html">   83</a></span>    class <a class="code hl_function" href="classsnicholls_1_1zip__view.html#aa973a6f5e0fb2e380b1c3b0f82ce3bb2">zip_view</a> : public <a class="code hl_namespace" href="namespacestd.html">std</a>::ranges::view_interface&lt;<a class="code hl_function" href="classsnicholls_1_1zip__view.html#aa973a6f5e0fb2e380b1c3b0f82ce3bb2">zip_view</a>&lt;Views...&gt;&gt; {</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> Const, <span class="keyword">typename</span> View&gt;</div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="keyword">using </span>maybe_const = std::conditional_t&lt;Const, const View, View&gt;;</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
@@ -215,7 +215,7 @@ $(function(){initNavTree('zip_8hpp_source.html','',''); });
 <div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keyword">public</span>:</div>
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno"><a class="line" href="classsnicholls_1_1zip__view.html#aa973a6f5e0fb2e380b1c3b0f82ce3bb2">  192</a></span>        <a class="code hl_function" href="classsnicholls_1_1zip__view.html#aa973a6f5e0fb2e380b1c3b0f82ce3bb2">zip_view</a>() = <span class="keywordflow">default</span>;</div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span></div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno"><a class="line" href="classsnicholls_1_1zip__view.html#a29dd03ea24715263730e51ffe8f1e365">  196</a></span>        <span class="keyword">constexpr</span> <span class="keyword">explicit</span> <a class="code hl_function" href="classsnicholls_1_1zip__view.html#a29dd03ea24715263730e51ffe8f1e365">zip_view</a>(Views... views) : views_(std::<a class="code hl_enumvalue" href="group__core.html#gga4bebf24768ac39ca4044a03970107887a3734a903022249b3010be1897042568e">move</a>(views)...) {}</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno"><a class="line" href="classsnicholls_1_1zip__view.html#a29dd03ea24715263730e51ffe8f1e365">  196</a></span>        <span class="keyword">constexpr</span> <span class="keyword">explicit</span> <a class="code hl_function" href="classsnicholls_1_1zip__view.html#a29dd03ea24715263730e51ffe8f1e365">zip_view</a>(Views... views) : views_(<a class="code hl_namespace" href="namespacestd.html">std</a>::<a class="code hl_enumvalue" href="group__core.html#gga4bebf24768ac39ca4044a03970107887a3734a903022249b3010be1897042568e">move</a>(views)...) {}</div>
 <div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span></div>
 <div class="foldopen" id="foldopen00200" data-start="{" data-end="}">
 <div class="line"><a id="l00200" name="l00200"></a><span class="lineno"><a class="line" href="classsnicholls_1_1zip__view.html#aeb90cfae8bb9146cbe0af69bbdd5a8cd">  200</a></span>        <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="classsnicholls_1_1zip__view.html#aeb90cfae8bb9146cbe0af69bbdd5a8cd">begin</a>()</div>
@@ -226,7 +226,7 @@ $(function(){initNavTree('zip_8hpp_source.html','',''); });
 <div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span></div>
 <div class="foldopen" id="foldopen00207" data-start="{" data-end="}">
 <div class="line"><a id="l00207" name="l00207"></a><span class="lineno"><a class="line" href="classsnicholls_1_1zip__view.html#aaa6a0ac958594bb9ca922b54ca010e58">  207</a></span>        <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="classsnicholls_1_1zip__view.html#aaa6a0ac958594bb9ca922b54ca010e58">begin</a>() const</div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>            requires(std::ranges::input_range&lt;const Views&gt; &amp;&amp; ...)</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>            requires(<a class="code hl_namespace" href="namespacestd.html">std</a>::ranges::input_range&lt;const Views&gt; &amp;&amp; ...)</div>
 <div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>        {</div>
 <div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>            <span class="keywordflow">return</span> iterator&lt;true&gt;(std::apply([](<span class="keyword">const</span> <span class="keyword">auto</span>&amp;... v) { <span class="keywordflow">return</span> std::tuple(std::ranges::begin(v)...); }, views_));</div>
 <div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>        }</div>
@@ -241,7 +241,7 @@ $(function(){initNavTree('zip_8hpp_source.html','',''); });
 <div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span></div>
 <div class="foldopen" id="foldopen00222" data-start="{" data-end="}">
 <div class="line"><a id="l00222" name="l00222"></a><span class="lineno"><a class="line" href="classsnicholls_1_1zip__view.html#a0355e6001e010e3249fd514dfc063488">  222</a></span>        <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="classsnicholls_1_1zip__view.html#a0355e6001e010e3249fd514dfc063488">end</a>() const</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>            requires(std::ranges::input_range&lt;const Views&gt; &amp;&amp; ...)</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>            requires(<a class="code hl_namespace" href="namespacestd.html">std</a>::ranges::input_range&lt;const Views&gt; &amp;&amp; ...)</div>
 <div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        {</div>
 <div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>            <span class="keywordflow">return</span> sentinel&lt;true&gt;(std::apply([](<span class="keyword">const</span> <span class="keyword">auto</span>&amp;... v) { <span class="keywordflow">return</span> std::tuple(std::ranges::end(v)...); }, views_));</div>
 <div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        }</div>
@@ -262,7 +262,7 @@ $(function(){initNavTree('zip_8hpp_source.html','',''); });
 <div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span></div>
 <div class="foldopen" id="foldopen00243" data-start="{" data-end="}">
 <div class="line"><a id="l00243" name="l00243"></a><span class="lineno"><a class="line" href="classsnicholls_1_1zip__view.html#ac33fac8feb6f980743d182ab0c060485">  243</a></span>        <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="classsnicholls_1_1zip__view.html#ac33fac8feb6f980743d182ab0c060485">size</a>() const</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>            requires(std::ranges::sized_range&lt;const Views&gt; &amp;&amp; ...)</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>            requires(<a class="code hl_namespace" href="namespacestd.html">std</a>::ranges::sized_range&lt;const Views&gt; &amp;&amp; ...)</div>
 <div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        {</div>
 <div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>            <span class="keywordflow">return</span> std::apply(</div>
 <div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>                [](<span class="keyword">const</span> <span class="keyword">auto</span>&amp;... v) {</div>
@@ -324,6 +324,7 @@ $(function(){initNavTree('zip_8hpp_source.html','',''); });
 <div class="ttc" id="agroup__core_html_ga7a43e5629bb1ee12465e733b78ffb421"><div class="ttname"><a href="group__core.html#ga7a43e5629bb1ee12465e733b78ffb421">snicholls::operator==</a></div><div class="ttdeci">constexpr bool operator==(const utc&lt; D1 &gt; &amp;a, const utc&lt; D2 &gt; &amp;b) noexcept</div><div class="ttdoc">Across resolutions: compared exactly, in the common duration (as std::chrono::time_point).</div><div class="ttdef"><b>Definition</b> <a href="utc_8hpp_source.html#l00482">utc.hpp:482</a></div></div>
 <div class="ttc" id="agroup__core_html_gga4bebf24768ac39ca4044a03970107887a3734a903022249b3010be1897042568e"><div class="ttname"><a href="group__core.html#gga4bebf24768ac39ca4044a03970107887a3734a903022249b3010be1897042568e">snicholls::remote_files_op::move</a></div><div class="ttdeci">@ move</div><div class="ttdoc">move: optional</div><div class="ttdef"><b>Definition</b> <a href="concepts_2remote__files_8hpp_source.html#l00096">remote_files.hpp:96</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 <div class="ttc" id="astructsnicholls_1_1zip__value_html"><div class="ttname"><a href="structsnicholls_1_1zip__value.html">snicholls::zip_value</a></div><div class="ttdoc">The value type of a zip_view: a std::tuple of the elements&#39; values.</div><div class="ttdef"><b>Definition</b> <a href="#l00074">zip.hpp:74</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

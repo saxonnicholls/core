@@ -15,6 +15,7 @@ var dir_c8104d9b5a7f7533b183fde6c20273d0 =
     [ "rewrite.hpp", "rewrite_8hpp.html", "rewrite_8hpp" ],
     [ "rust.hpp", "rust_8hpp.html", "rust_8hpp" ],
     [ "rust_iter.hpp", "rust__iter_8hpp.html", "rust__iter_8hpp" ],
+    [ "sets.hpp", "functional_2sets_8hpp.html", "functional_2sets_8hpp" ],
     [ "state.hpp", "state_8hpp.html", "state_8hpp" ],
     [ "tabulate.hpp", "tabulate_8hpp.html", "tabulate_8hpp" ],
     [ "typeclasses.hpp", "typeclasses_8hpp.html", "typeclasses_8hpp" ],

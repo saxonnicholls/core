@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -174,7 +174,7 @@ Functions</h2></td></tr>
 <div class="fragment"><div class="line">    <span class="keyword">constexpr</span> <a class="code hl_class" href="classsnicholls_1_1two__rule__zone.html">two_rule_zone</a> new_york = <a class="code hl_function" href="group__core.html#gab27f227b508512b238869686f80c78b5">new_york_like_zone</a>();</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> close = cut_off(new_york, year{2026} / July / 1);                       <span class="comment">// 16:00 EDT</span></div>
 <div class="line">    <span class="keyword">const</span> local_seconds in_gap = local_days{year{2026} / March / 8} + hours{2} + minutes{30};</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> refused = <a class="code hl_function" href="group__core.html#ga8b9944b2c3ac716fb6694e7db7d3a944">from_local</a>(new_york, in_gap);                                 <span class="comment">// rejected by default</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#gga9ca000cd99f01ec1ebf1aeb98ed6336da723634aa8cde73188d4661bb3fe81ce4">refused</a> = <a class="code hl_function" href="group__core.html#ga8b9944b2c3ac716fb6694e7db7d3a944">from_local</a>(new_york, in_gap);                                 <span class="comment">// rejected by default</span></div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> moved = <a class="code hl_function" href="group__core.html#ga8b9944b2c3ac716fb6694e7db7d3a944">from_local</a>(new_york, in_gap, {<a class="code hl_enumvalue" href="group__core.html#gga74585c62c5ed106f8834093a12064c52a6bfaf02d9f3b165809fb7f056665a6bd">fold_policy::reject</a>, <a class="code hl_enumvalue" href="group__core.html#gga5526a424aa73452d7bed916ba340b709a0a18d215792aac5b9bbb8bace151949d">gap_policy::next_valid</a>});</div>
 </div><!-- fragment --><p><b>The contract</b> (<span class="tt"><a class="el" href="time__zone__conformance_8hpp.html" title="snicholls::run_time_zone_conformance: the conformance kit of the time_zone contract.">interfaces/time_zone_conformance.hpp</a></span> checks it):</p><ul>
 <li><span class="tt">info(t)</span> holds at <span class="tt">t</span>: <span class="tt">begin &lt;= t &lt; end</span>, and the interval after <span class="tt">end</span> begins at <span class="tt">end</span>;</li>

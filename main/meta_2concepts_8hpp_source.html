@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -205,7 +205,7 @@ $(function(){initNavTree('meta_2concepts_8hpp_source.html','',''); });
 <div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><a id="l00210" name="l00210"></a><span class="lineno"><a class="line" href="structsnicholls_1_1is__std__array.html">  210</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structsnicholls_1_1is__std__array.html">is_std_array</a> : std::false_type {};</div>
 <div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, std::<span class="keywordtype">size_t</span> N&gt;</div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno"><a class="line" href="structsnicholls_1_1is__std__array_3_01std_1_1array_3_01T_00_01N_01_4_01_4.html">  214</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structsnicholls_1_1is__std__array.html">is_std_array</a>&lt;std::array&lt;T, N&gt;&gt; : std::true_type {};</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno"><a class="line" href="structsnicholls_1_1is__std__array_3_01std_1_1array_3_01T_00_01N_01_4_01_4.html">  214</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structsnicholls_1_1is__std__array.html">is_std_array</a>&lt;<a class="code hl_namespace" href="namespacestd.html">std</a>::array&lt;T, N&gt;&gt; : std::true_type {};</div>
 <div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><a id="l00218" name="l00218"></a><span class="lineno"><a class="line" href="group__core.html#gac138be10423d88f3f52274e6c03e1a6d">  218</a></span>    <span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="group__core.html#gac138be10423d88f3f52274e6c03e1a6d">is_std_array_v</a> = <a class="code hl_struct" href="structsnicholls_1_1is__std__array.html">is_std_array&lt;std::remove_cvref_t&lt;T&gt;</a>&gt;::value;</div>
 <div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span></div>
@@ -258,6 +258,7 @@ $(function(){initNavTree('meta_2concepts_8hpp_source.html','',''); });
 <div class="ttc" id="agroup__core_html_gac138be10423d88f3f52274e6c03e1a6d"><div class="ttname"><a href="group__core.html#gac138be10423d88f3f52274e6c03e1a6d">snicholls::is_std_array_v</a></div><div class="ttdeci">constexpr bool is_std_array_v</div><div class="ttdoc">is_std_array&lt;T&gt;::value, for any cv and reference.</div><div class="ttdef"><b>Definition</b> <a href="#l00218">concepts.hpp:218</a></div></div>
 <div class="ttc" id="agroup__core_html_gade004a919886e243a3cb941a3bbeeeb3"><div class="ttname"><a href="group__core.html#gade004a919886e243a3cb941a3bbeeeb3">snicholls::distinct_static_names_v</a></div><div class="ttdeci">constexpr bool distinct_static_names_v</div><div class="ttdoc">Whether the static names of Ts... are all different, at compile time: a registry&#39;s duplicate check.</div><div class="ttdef"><b>Definition</b> <a href="#l00243">concepts.hpp:243</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 <div class="ttc" id="astructsnicholls_1_1is__std__array_html"><div class="ttname"><a href="structsnicholls_1_1is__std__array.html">snicholls::is_std_array</a></div><div class="ttdoc">Whether T is a std::array, which specialisation_of cannot say: its size is a value.</div><div class="ttdef"><b>Definition</b> <a href="#l00210">concepts.hpp:210</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

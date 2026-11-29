@@ -15,6 +15,7 @@ var dir_b2855fe623a5df24d7ef1ef1e97484ee =
     [ "kv_backup.hpp", "concepts_2kv__backup_8hpp.html", null ],
     [ "kv_cas.hpp", "concepts_2kv__cas_8hpp.html", "concepts_2kv__cas_8hpp" ],
     [ "kv_health.hpp", "concepts_2kv__health_8hpp.html", null ],
+    [ "kv_history.hpp", "concepts_2kv__history_8hpp.html", "concepts_2kv__history_8hpp" ],
     [ "loop_clock.hpp", "concepts_2loop__clock_8hpp.html", "concepts_2loop__clock_8hpp" ],
     [ "message_sender.hpp", "concepts_2message__sender_8hpp.html", "concepts_2message__sender_8hpp" ],
     [ "named.hpp", "concepts_2named_8hpp.html", "concepts_2named_8hpp" ],

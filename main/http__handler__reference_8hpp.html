@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -126,7 +126,7 @@ Namespaces</h2></td></tr>
 <div class="line">    <a class="code hl_struct" href="structsnicholls_1_1http__request.html">http_request</a> r;</div>
 <div class="line">    r.method = <a class="code hl_enumvalue" href="group__core.html#ggaf656d96853bb5b22c8bdf16bb58e73d4a8e13ffc9fd9d6a6761231a764bdf106b">http_method::put</a>;</div>
 <div class="line">    r.path = <span class="stringliteral">&quot;/orders&quot;</span>;</div>
-<div class="line">    <span class="keyword">const</span> <a class="code hl_struct" href="structsnicholls_1_1http__response.html">http_response</a> not_allowed = t.<a class="code hl_function" href="classsnicholls_1_1route__table.html#a383f265c6c95c197d5dddea2eb9c4cf2">handle</a>(r);   <span class="comment">// 405, Allow: GET</span></div>
+<div class="line">    <span class="keyword">const</span> <a class="code hl_struct" href="structsnicholls_1_1http__response.html">http_response</a> <a class="code hl_enumvalue" href="group__core.html#gga67618cd8fc1d18f7febc1509b172aa15a3f4f966f7ba8825c9ee13918c6d9481b">not_allowed</a> = t.<a class="code hl_function" href="classsnicholls_1_1route__table.html#a383f265c6c95c197d5dddea2eb9c4cf2">handle</a>(r);   <span class="comment">// 405, Allow: GET</span></div>
 </div><!-- fragment --><p><b>Relationships.</b> Models <span class="tt">http_handler</span> (<span class="tt"><a class="el" href="concepts_2http__handler_8hpp.html" title="snicholls::http_handler: anything that answers an HTTP request with a response, with no transport in ...">concepts/http_handler.hpp</a></span>); passes <span class="tt"><a class="el" href="http__handler__conformance_8hpp.html" title="snicholls::run_http_handler_conformance: the conformance kit of the http_handler contract.">interfaces/http_handler_conformance.hpp</a></span> in every form. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Implementations / variants.</b> Exact paths only; path parameters and middleware belong to the routers above core.</p>
 <p><b>Guarantees.</b> <span class="tt">handle</span> never throws except <span class="tt">std::bad_alloc</span>; it is <span class="tt">const</span> over the table, so one table may serve many threads once built if its handlers are thread-safe. <span class="tt">add</span> is not thread-safe. Lookup is O(log routes).</p>

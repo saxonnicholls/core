@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -96,12 +96,15 @@ $(function(){initNavTree('statistical_8hpp.html','',''); });
 <p><span class="tt"><a class="el" href="structsnicholls_1_1metric_1_1mahalanobis.html" title="The Mahalanobis distance for a fixed covariance S, through its Cholesky factor L.">snicholls::metric::mahalanobis</a></span> and the Gaussian measures <span class="tt">hellinger</span>, <span class="tt">squared_hellinger</span> and <span class="tt">kl_divergence</span> as plug-in metrics.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="fixed_8hpp_source.html">snicholls/core/linalg/fixed.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="inner__product_8hpp_source.html">snicholls/core/linalg/inner_product.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="constexpr__math_8hpp_source.html">snicholls/core/math/constexpr_math.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="scalar_8hpp_source.html">snicholls/core/math/scalar.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="metric_2concepts_8hpp_source.html">snicholls/core/metric/concepts.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="result_8hpp_source.html">snicholls/core/result.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="gaussian_8hpp_source.html">snicholls/core/tracking/gaussian.hpp</a>&gt;</code><br />
 <code>#include &lt;cstddef&gt;</code><br />
 <code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;type_traits&gt;</code><br />
 </div>
 <p><a href="statistical_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -154,8 +157,8 @@ Functions</h2></td></tr>
 <p><b>Errors.</b> <span class="tt">make_mahalanobis</span> returns <span class="tt">linalg::error::not_positive_definite</span> for a covariance without a Cholesky factor. The Gaussian measures return NaN in that case.</p>
 <p><b>Performance.</b> Not benchmarked: <span class="tt">mahalanobis</span> is a triangular solve per pair, O(N²).</p>
 <p><b>Tests and demos.</b> <span class="tt">tests/metric/statistical_test.cpp</span>, <span class="tt">demos/metric/statistical_demo.cpp</span>.</p>
-<p><b>Dependencies.</b> <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;limits&gt;</span>, <span class="tt"><a class="el" href="fixed_8hpp.html" title="snicholls::linalg::fixed_matrix&lt;T, R, C&gt;: a matrix whose size is part of its type,...">linalg/fixed.hpp</a></span>, <span class="tt"><a class="el" href="constexpr__math_8hpp.html" title="snicholls::math: exp, log, log10, expm1, log1p, sqrt, pow, the trigonometric and hyperbolic functions...">math/constexpr_math.hpp</a></span>, <span class="tt"><a class="el" href="metric_2concepts_8hpp.html" title="snicholls::metric::point, point_traits, distance_for, reducible, decomposable: the plug-and-play cont...">metric/concepts.hpp</a></span>, <span class="tt"><a class="el" href="result_8hpp.html" title="snicholls::result&lt;V, E&gt;: Rust&#39;s Result, zero overhead, rethrowable, with SNICHOLLS_TRY as ?...">result.hpp</a></span>, <span class="tt"><a class="el" href="gaussian_8hpp.html" title="snicholls::tracking::gaussian&lt;T, N&gt; and the measures between states: Mahalanobis distance,...">tracking/gaussian.hpp</a></span>.</p>
-<p><b>Known issues.</b> None known.</p>
+<p><b>Dependencies.</b> <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;limits&gt;</span>, <span class="tt">&lt;type_traits&gt;</span>, <span class="tt"><a class="el" href="fixed_8hpp.html" title="snicholls::linalg::fixed_matrix&lt;T, R, C&gt;: a matrix whose size is part of its type,...">linalg/fixed.hpp</a></span>, <span class="tt"><a class="el" href="inner__product_8hpp.html" title="Inner products as types, each defined by its metric tensor G: euclidean, weighted,...">linalg/inner_product.hpp</a></span>, <span class="tt"><a class="el" href="constexpr__math_8hpp.html" title="snicholls::math: exp, log, log10, expm1, log1p, sqrt, pow, the trigonometric and hyperbolic functions...">math/constexpr_math.hpp</a></span>, <span class="tt"><a class="el" href="scalar_8hpp.html" title="math::scalar and math::op: one formula, written once, for double, float, long double,...">math/scalar.hpp</a></span>, <span class="tt"><a class="el" href="metric_2concepts_8hpp.html" title="snicholls::metric::point, point_traits, distance_for, reducible, decomposable: the plug-and-play cont...">metric/concepts.hpp</a></span>, <span class="tt"><a class="el" href="result_8hpp.html" title="snicholls::result&lt;V, E&gt;: Rust&#39;s Result, zero overhead, rethrowable, with SNICHOLLS_TRY as ?...">result.hpp</a></span>, <span class="tt"><a class="el" href="gaussian_8hpp.html" title="snicholls::tracking::gaussian&lt;T, N&gt; and the measures between states: Mahalanobis distance,...">tracking/gaussian.hpp</a></span>.</p>
+<p><b>Known issues.</b> <span class="tt">mahalanobis</span> is the norm of <span class="tt">linalg::spd</span> in inverse-Cholesky form (<span class="tt">metric_tensor()</span>), so its <span class="tt">double</span> results are <span class="tt">tracking::whitened_squared_norm</span>'s to the bit, and with points of <span class="tt">math::dual</span> it differentiates (the distance is then in the dual type); not at <span class="tt">a == b</span>, where the root's derivative is infinite: optimise <span class="tt">reduced</span>, the squared distance. The distributional metrics take Gaussians of one number type.</p>
 <p><b>Status.</b> Experimental, new in 0.20.0. </p>
 
 <p class="definition">Definition in file <a class="el" href="statistical_8hpp_source.html">statistical.hpp</a>.</p>

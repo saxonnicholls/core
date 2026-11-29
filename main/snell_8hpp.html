@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -154,14 +154,14 @@ is worth", so ties stop and <span class="tt">stopping_time</span> is the smalles
 <div class="line">    <span class="keyword">constexpr</span> std::size_t steps = 64;</div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keywordtype">double</span> dt = 1.0 / steps, up = <a class="code hl_function" href="constexpr__math_8hpp.html#ad99fda7fb4e2e932987e71e3e3652619">snicholls::math::exp</a>(0.2 * <a class="code hl_function" href="constexpr__math_8hpp.html#a0b16773df7354cfaf804d91b977b7b69">snicholls::math::sqrt</a>(dt));</div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keywordtype">double</span> p = (<a class="code hl_function" href="constexpr__math_8hpp.html#ad99fda7fb4e2e932987e71e3e3652619">snicholls::math::exp</a>(0.04 * dt) - 1 / up) / (up - 1 / up);</div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#ggaf656d96853bb5b22c8bdf16bb58e73d4a8e13ffc9fd9d6a6761231a764bdf106b">put</a> = [](std::size_t t, std::size_t j) {</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> put = [](std::size_t t, std::size_t j) {</div>
 <div class="line">        <span class="keyword">const</span> <span class="keywordtype">double</span> s = 100 * <a class="code hl_function" href="constexpr__math_8hpp.html#af33ef14ecb69bb601afaa55d2a00ba27">snicholls::math::pow</a>(up, 2 * <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(j) - <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(t));</div>
 <div class="line">        <span class="keywordflow">return</span> s &lt; 100 ? 100 - s : 0.0;</div>
 <div class="line">    };</div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> tree = st::lattice_envelope&lt;steps&gt;(std::array{1 - p, p}, <a class="code hl_enumvalue" href="group__core.html#ggaf656d96853bb5b22c8bdf16bb58e73d4a8e13ffc9fd9d6a6761231a764bdf106b">put</a>, <a class="code hl_function" href="constexpr__math_8hpp.html#ad99fda7fb4e2e932987e71e3e3652619">snicholls::math::exp</a>(-0.04 * dt));</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> tree = st::lattice_envelope&lt;steps&gt;(std::array{1 - p, p}, put, <a class="code hl_function" href="constexpr__math_8hpp.html#ad99fda7fb4e2e932987e71e3e3652619">snicholls::math::exp</a>(-0.04 * dt));</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// Computed by the compiler: worth more than exercising now, and exercised early near expiry from the bottom node up</span></div>
-<div class="line">    <span class="keyword">static_assert</span>(tree.value &gt; <a class="code hl_enumvalue" href="group__core.html#ggaf656d96853bb5b22c8bdf16bb58e73d4a8e13ffc9fd9d6a6761231a764bdf106b">put</a>(0, 0) &amp;&amp; !tree.exercises(0) &amp;&amp; tree.exercises(steps - 1) &amp;&amp; tree.first_exercise[steps - 1] == 0);</div>
+<div class="line">    <span class="keyword">static_assert</span>(tree.value &gt; put(0, 0) &amp;&amp; !tree.exercises(0) &amp;&amp; tree.exercises(steps - 1) &amp;&amp; tree.first_exercise[steps - 1] == 0);</div>
 </div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="martingale_8hpp.html" title="Martingale tools: the Doob decomposition, the martingale transform, quadratic variation,...">stochastic/martingale.hpp</a></span>; <span class="tt"><a class="el" href="constexpr__math_8hpp.html" title="snicholls::math: exp, log, log10, expm1, log1p, sqrt, pow, the trigonometric and hyperbolic functions...">math/constexpr_math.hpp</a></span> for payoffs at compile time. Continuous models (LSM, HJB solvers) belong in the consuming library. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Guarantees.</b> O(Horizon x States^2) arithmetic; the fixed form allocates nothing. <span class="tt">value(t, s)</span> is at least <span class="tt">g(t, s)</span> and is a supermartingale along the chain. <span class="tt">lattice_envelope</span> is O(Steps^2 x Branches) arithmetic in O(Steps) state, <span class="tt">constexpr</span>, allocation-free and loop-bounded by its template arguments (fit for a GPU kernel or FPGA synthesis); its result is trivially copyable. On the same lattice written as a matrix it agrees with the dense form exactly: the same products, summed in the same order.</p>
 <p><b>Errors.</b> None.</p>

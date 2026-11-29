@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -190,7 +190,7 @@ Variables</h2></td></tr>
 <div class="line">    <span class="keyword">static_assert</span>(fn::lift(spread)(bid, <a class="code hl_variable" href="group__core.html#gae7ebf3b1ba4ee26a56e519092f8ee06f">ask</a>).has_value());</div>
 <div class="line">    <span class="keyword">static_assert</span>(!fn::lift(spread)(bid, <a class="code hl_variable" href="namespacesnicholls_1_1fn_1_1ocaml_1_1option.html#a9e6bd410d52f788dd6aaef6b4bf692d6">none</a>).has_value());</div>
 <div class="line">    <span class="comment">// ...or may have failed: the first error is kept.</span></div>
-<div class="line">    <span class="keyword">static_assert</span>(fn::lift(spread)(price(<a class="code hl_function" href="group__core.html#gab1366a52fc6758364b5de782e34cab51">ok</a>(1.0)), price(<a class="code hl_function" href="group__core.html#ga8d76a562dc7f8e33e85297d6ea8406f2">err</a>(feed_error::stale))).unwrap_err_unchecked() ==</div>
+<div class="line">    <span class="keyword">static_assert</span>(fn::lift(spread)(<a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>(<a class="code hl_function" href="group__core.html#gab1366a52fc6758364b5de782e34cab51">ok</a>(1.0)), <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>(<a class="code hl_function" href="group__core.html#ga8d76a562dc7f8e33e85297d6ea8406f2">err</a>(feed_error::stale))).unwrap_err_unchecked() ==</div>
 <div class="line">                  feed_error::stale);</div>
 </div><!-- fragment --><p>Use these when a calculation is a chain of steps that may each fail; use <span class="tt">SNICHOLLS_TRY</span> when the chain is a function body with early returns.</p>
 <p><b>Relationships.</b> <span class="tt"><a class="el" href="typeclasses_8hpp.html" title="Haskell&#39;s type classes as C++20 concepts with instance traits: Semigroup, Monoid, Functor,...">functional/typeclasses.hpp</a></span>, <span class="tt"><a class="el" href="instances_8hpp.html" title="The type-class instances of functional/typeclasses.hpp for std::optional (Maybe), snicholls::result (...">functional/instances.hpp</a></span>, <span class="tt"><a class="el" href="list_8hpp.html" title="Haskell&#39;s Data.List and OCaml&#39;s List over std::array (lists whose length is known at compile time) an...">functional/list.hpp</a></span> (<span class="tt">zip_with</span>, <span class="tt">replicate</span>), <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">snicholls::result</a></span>, <span class="tt">std::optional</span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>

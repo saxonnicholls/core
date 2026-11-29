@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -141,7 +141,7 @@ Variables</h2></td></tr>
 </ul>
 <div class="fragment"><div class="line"><span class="comment">// Re-read on every request: does the party hold `role` in `tenant` now? A store that cannot answer denies.</span></div>
 <div class="line"><span class="keyword">template</span> &lt;role_store S&gt;</div>
-<div class="line"><span class="keywordtype">bool</span> holds(<span class="keyword">const</span> S&amp; roles, <span class="keyword">const</span> <a class="code hl_struct" href="structsnicholls_1_1uuid.html">uuid</a>&amp; party, std::string_view tenant, std::string_view role, <a class="code hl_typedef" href="namespacesnicholls.html#af2d2e27d59b8ddfb641648544da7928b">utc_s</a> now)</div>
+<div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="group__core.html#gaa0efbf72ec0c24c5ff65b52d533bff52">holds</a>(<span class="keyword">const</span> S&amp; roles, <span class="keyword">const</span> <a class="code hl_struct" href="structsnicholls_1_1uuid.html">uuid</a>&amp; party, std::string_view tenant, std::string_view role, <a class="code hl_typedef" href="namespacesnicholls.html#af2d2e27d59b8ddfb641648544da7928b">utc_s</a> now)</div>
 <div class="line">{</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> grants = roles.grants_of(party, tenant, now);</div>
 <div class="line">    <span class="keywordflow">if</span> (grants.is_err())</div>

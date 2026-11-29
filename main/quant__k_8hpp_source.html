@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -199,12 +199,12 @@ $(function(){initNavTree('quant__k_8hpp_source.html','',''); });
 <div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="comment">// error when do_rmse</span></div>
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    <span class="keyword">constexpr</span> <span class="keywordtype">float</span> make_q3_quants(<span class="keywordtype">int</span> n, <span class="keywordtype">int</span> nmax, <span class="keyword">const</span> <span class="keywordtype">float</span>* x, std::int8_t* L, <span class="keywordtype">bool</span> do_rmse)</div>
 <div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    {</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        <span class="keywordtype">float</span> <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = 0, amax = 0;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        <span class="keywordtype">float</span> max = 0, amax = 0;</div>
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; ++i) {</div>
 <div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> ax = abs(x[i]);</div>
 <div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>            <span class="keywordflow">if</span> (ax &gt; amax) {</div>
 <div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>                amax = ax;</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>                <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = x[i];</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>                max = x[i];</div>
 <div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>            }</div>
 <div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        }</div>
 <div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        <span class="keywordflow">if</span> (amax &lt; group_max_eps) {</div>
@@ -212,7 +212,7 @@ $(function(){initNavTree('quant__k_8hpp_source.html','',''); });
 <div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>                L[i] = 0;</div>
 <div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>            <span class="keywordflow">return</span> 0.0f;</div>
 <div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        }</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> iscale = float(-nmax) / <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a>;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> iscale = float(-nmax) / max;</div>
 <div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        <span class="keywordflow">if</span> (do_rmse) {</div>
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>            <span class="keywordtype">float</span> sumlx = 0, suml2 = 0;</div>
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; ++i) {</div>
@@ -969,7 +969,6 @@ $(function(){initNavTree('quant__k_8hpp_source.html','',''); });
 <div class="ttc" id="aquant__iq_8hpp_html_aca42e0daa1512ef59053b1868212a78e"><div class="ttname"><a href="quant__iq_8hpp.html#aca42e0daa1512ef59053b1868212a78e">snicholls::ml::quantize_row</a></div><div class="ttdeci">constexpr void quantize_row(std::span&lt; const float &gt; x, std::span&lt; const float &gt; importance, std::span&lt; block_iq2_xxs &gt; y)</div><div class="ttdoc">Quantises one row to IQ2_XXS, as ggml&#39;s quantize_iq2_xxs: per 8 magnitudes the best of the 256-point ...</div><div class="ttdef"><b>Definition</b> <a href="quant__iq_8hpp_source.html#l01346">quant_iq.hpp:1346</a></div></div>
 <div class="ttc" id="aquant__k_8hpp_html_a8206a5a59a5c188cef3e8cd4243605df"><div class="ttname"><a href="quant__k_8hpp.html#a8206a5a59a5c188cef3e8cd4243605df">snicholls::ml::qk_k</a></div><div class="ttdeci">constexpr std::size_t qk_k</div><div class="ttdoc">The numbers in a K-quant super-block.</div><div class="ttdef"><b>Definition</b> <a href="#l00083">quant_k.hpp:83</a></div></div>
 <div class="ttc" id="aquantize_8hpp_html"><div class="ttname"><a href="quantize_8hpp.html">quantize.hpp</a></div><div class="ttdoc">snicholls::ml quantised weights: ggml&#39;s type ids and block traits, and its 32-element blocks (Q4_0,...</div></div>
-<div class="ttc" id="aspatial_8hpp_html_a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114"><div class="ttname"><a href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">snicholls::ml::pool_kind::max</a></div><div class="ttdeci">@ max</div><div class="ttdoc">The largest tap inside the input.</div><div class="ttdef"><b>Definition</b> <a href="spatial_8hpp_source.html#l00089">spatial.hpp:89</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1ml_1_1block__q2__k_html"><div class="ttname"><a href="structsnicholls_1_1ml_1_1block__q2__k.html">snicholls::ml::block_q2_k</a></div><div class="ttdoc">ggml&#39;s Q2_K: 16 sub-blocks of 16 two-bit numbers, each with a 4-bit scale and minimum.</div><div class="ttdef"><b>Definition</b> <a href="#l00087">quant_k.hpp:88</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1ml_1_1block__q2__k_html_a1c13bce98dda59e1147d736eb0cb5485"><div class="ttname"><a href="structsnicholls_1_1ml_1_1block__q2__k.html#a1c13bce98dda59e1147d736eb0cb5485">snicholls::ml::block_q2_k::dmin</a></div><div class="ttdeci">float16 dmin</div><div class="ttdoc">The super-block scale of the minimums.</div><div class="ttdef"><b>Definition</b> <a href="#l00097">quant_k.hpp:97</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1ml_1_1block__q2__k_html_a26c8f8535d3cfd3e5a75c5fb55f94b44"><div class="ttname"><a href="structsnicholls_1_1ml_1_1block__q2__k.html#a26c8f8535d3cfd3e5a75c5fb55f94b44">snicholls::ml::block_q2_k::elements</a></div><div class="ttdeci">static constexpr std::size_t elements</div><div class="ttdef"><b>Definition</b> <a href="#l00090">quant_k.hpp:90</a></div></div>

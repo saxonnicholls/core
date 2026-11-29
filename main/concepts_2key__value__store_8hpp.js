@@ -12,7 +12,8 @@ var concepts_2key__value__store_8hpp =
       [ "snicholls::kv_errc::limit", "group__core.html#ggaa134874d2fb1b2194bc67b2752edecf9aaa9f73eea60a006820d0f8768bc8a3fc", null ],
       [ "snicholls::kv_errc::invalid_argument", "group__core.html#ggaa134874d2fb1b2194bc67b2752edecf9ae55d43eabeefe5a8271b4a3c898bd18f", null ],
       [ "snicholls::kv_errc::out_of_memory", "group__core.html#ggaa134874d2fb1b2194bc67b2752edecf9a5ea42cc8dbd653d9afd96c1d2fd147e2", null ],
-      [ "snicholls::kv_errc::backend", "group__core.html#ggaa134874d2fb1b2194bc67b2752edecf9ab43fdd98b1fd705ae4c3a10cf25aad8a", null ]
+      [ "snicholls::kv_errc::backend", "group__core.html#ggaa134874d2fb1b2194bc67b2752edecf9ab43fdd98b1fd705ae4c3a10cf25aad8a", null ],
+      [ "snicholls::kv_errc::not_retained", "group__core.html#ggaa134874d2fb1b2194bc67b2752edecf9a68d2342a50ac0f53fa1a6f6d146b2d85", null ]
     ] ],
     [ "snicholls::kv_op", "group__core.html#gaf0f3cd725e9415f2d7350b869e159dad", [
       [ "snicholls::kv_op::put", "group__core.html#ggaf0f3cd725e9415f2d7350b869e159dada8e13ffc9fd9d6a6761231a764bdf106b", null ],

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -134,7 +134,7 @@ Variables</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><span class="tt"><a class="el" href="group__core.html#ga32ddff437f3523e60cb09ce8ee7aceac" title="f curried over N arguments: call it with them one at a time or several at a time.">snicholls::fn::curry</a></span>, <span class="tt">uncurry</span>, <span class="tt">partial</span> and <span class="tt">partial_right</span>: a function of many arguments as a chain of functions of fewer, all <span class="tt">constexpr</span>. </p>
 <p><b>Overview.</b> A curried function takes its arguments one at a time, or several at a time, and calls the original once it has them all:</p>
-<div class="fragment"><div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__core.html#gacbb2177ad645771fa5caceaa82637989">volume</a> = [](<span class="keywordtype">double</span> price, <span class="keywordtype">int</span> lots, <span class="keywordtype">int</span> lot_size) { <span class="keywordflow">return</span> price * lots * lot_size; };</div>
+<div class="fragment"><div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__core.html#gacbb2177ad645771fa5caceaa82637989">volume</a> = [](<span class="keywordtype">double</span> <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>, <span class="keywordtype">int</span> lots, <span class="keywordtype">int</span> lot_size) { <span class="keywordflow">return</span> <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a> * lots * lot_size; };</div>
 <div class="line">    <span class="comment">// One argument at a time, several at a time, or all at once: the same call.</span></div>
 <div class="line">    <span class="keyword">static_assert</span>(fn::curry(volume)(2.0)(3)(100) == 600.0);</div>
 <div class="line">    <span class="keyword">static_assert</span>(fn::curry(volume)(2.0, 3)(100) == 600.0);</div>

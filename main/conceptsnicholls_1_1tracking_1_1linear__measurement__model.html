@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -102,8 +102,8 @@ $(function(){initNavTree('conceptsnicholls_1_1tracking_1_1linear__measurement__m
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptsnicholls_1_1tracking_1_1linear__measurement__model.html">snicholls::tracking::linear_measurement_model</a> =  <a class="code hl_concept" href="conceptsnicholls_1_1tracking_1_1measurement__model.html">measurement_model&lt;M&gt;</a> &amp;&amp; <span class="keyword">requires</span>(<span class="keyword">const</span> M&amp; m) {</div>
 <div class="line">        { m.matrix() } -&gt; std::same_as&lt;linalg::fixed_matrix&lt;typename M::value_type, M::measurement_dim, M::state_dim&gt;&gt;;</div>
 <div class="line">    }</div>
-<div class="ttc" id="aconceptsnicholls_1_1tracking_1_1linear__measurement__model_html"><div class="ttname"><a href="conceptsnicholls_1_1tracking_1_1linear__measurement__model.html">snicholls::tracking::linear_measurement_model</a></div><div class="ttdoc">A linear sensor model: a measurement_model with matrix(), H, and measure(x) = H x.</div><div class="ttdef"><b>Definition</b> <a href="measurement_8hpp_source.html#l00091">measurement.hpp:91</a></div></div>
-<div class="ttc" id="aconceptsnicholls_1_1tracking_1_1measurement__model_html"><div class="ttname"><a href="conceptsnicholls_1_1tracking_1_1measurement__model.html">snicholls::tracking::measurement_model</a></div><div class="ttdoc">A sensor model: state_dim, measurement_dim, kinds, measure(x), jacobian(x), covariance().</div><div class="ttdef"><b>Definition</b> <a href="measurement_8hpp_source.html#l00080">measurement.hpp:80</a></div></div>
+<div class="ttc" id="aconceptsnicholls_1_1tracking_1_1linear__measurement__model_html"><div class="ttname"><a href="conceptsnicholls_1_1tracking_1_1linear__measurement__model.html">snicholls::tracking::linear_measurement_model</a></div><div class="ttdoc">A linear sensor model: a measurement_model with matrix(), H, and measure(x) = H x.</div><div class="ttdef"><b>Definition</b> <a href="measurement_8hpp_source.html#l00094">measurement.hpp:94</a></div></div>
+<div class="ttc" id="aconceptsnicholls_1_1tracking_1_1measurement__model_html"><div class="ttname"><a href="conceptsnicholls_1_1tracking_1_1measurement__model.html">snicholls::tracking::measurement_model</a></div><div class="ttdoc">A sensor model: state_dim, measurement_dim, kinds, measure(x), jacobian(x), covariance().</div><div class="ttdef"><b>Definition</b> <a href="measurement_8hpp_source.html#l00083">measurement.hpp:83</a></div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A linear sensor model: a <span class="tt">measurement_model</span> with <span class="tt">matrix()</span>, <span class="tt">H</span>, and <span class="tt">measure(x) = H x</span>. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
@@ -113,7 +113,7 @@ $(function(){initNavTree('conceptsnicholls_1_1tracking_1_1linear__measurement__m
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00091">91</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00094">94</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

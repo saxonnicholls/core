@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['scalar_0',['scalar',['../conceptsnicholls_1_1linalg_1_1scalar.html',1,'snicholls::linalg']]],
+  ['scalar_0',['scalar',['../conceptsnicholls_1_1linalg_1_1scalar.html',1,'snicholls::linalg'],['../conceptsnicholls_1_1math_1_1scalar.html',1,'snicholls::math']]],
   ['scoped_5fenumeration_1',['scoped_enumeration',['../conceptsnicholls_1_1scoped__enumeration.html',1,'snicholls']]],
   ['security_5fprovider_2',['security_provider',['../conceptsnicholls_1_1security__provider.html',1,'snicholls']]],
   ['semigroup_3',['semigroup',['../conceptsnicholls_1_1fn_1_1semigroup.html',1,'snicholls::fn']]],
@@ -20,5 +20,6 @@ var searchData=
   ['streamable_5fto_17',['streamable_to',['../conceptsnicholls_1_1streamable__to.html',1,'snicholls']]],
   ['string_5flike_18',['string_like',['../conceptsnicholls_1_1string__like.html',1,'snicholls']]],
   ['string_5fview_5flike_19',['string_view_like',['../conceptsnicholls_1_1string__view__like.html',1,'snicholls']]],
-  ['synth_5fthree_5fway_5fcomparable_20',['synth_three_way_comparable',['../conceptsnicholls_1_1synth__three__way__comparable.html',1,'snicholls']]]
+  ['symbolic_5fvalue_20',['symbolic_value',['../conceptsnicholls_1_1math_1_1symbolic__value.html',1,'snicholls::math']]],
+  ['synth_5fthree_5fway_5fcomparable_21',['synth_three_way_comparable',['../conceptsnicholls_1_1synth__three__way__comparable.html',1,'snicholls']]]
 ];

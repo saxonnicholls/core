@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -161,7 +161,7 @@ Protected Member Functions</h2></td></tr>
 <p>None escape <span class="tt"><a class="el" href="#acd88dbb762ca742a5d781d44430ef695" title="Builds the report of e and writes it at level. Never throws.">log_error</a></span>.</p>
 <dl class="section user"><dt>Examples</dt><dd></dd></dl>
 <div class="fragment"><div class="line">    <span class="comment">// Log once, at the top, through any snicholls::error_sink (for example a super-log adapter).</span></div>
-<div class="line">    std::ostringstream <a class="code hl_function" href="constexpr__math_8hpp.html#ac4e139fa17377290ae3a108f550d2b29">log</a>;</div>
+<div class="line">    std::ostringstream <a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#aa05fbfaf496d2af94360452594bf43a2">log</a>;</div>
 <div class="line">    <a class="code hl_class" href="classsnicholls_1_1text__error__sink.html">snicholls::text_error_sink</a> sink(log);</div>
 <div class="line">    <span class="keyword">auto</span> logged = load_positions(<span class="stringliteral">&quot;ACC2&quot;</span>, <span class="stringliteral">&quot;gone.csv&quot;</span>).log_err(sink, <a class="code hl_enumvalue" href="group__core.html#gga05ce5db02909d4d9bfc0fb741a19b8f0a7b83d3f08fa392b79e3f553b585971cd">snicholls::error_level::warning</a>);</div>
 </div><!-- fragment --><dl class="section user"><dt>Performance</dt><dd></dd></dl>

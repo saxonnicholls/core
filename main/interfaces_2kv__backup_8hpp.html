@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -131,10 +131,10 @@ template&lt;typename S&gt; </td></tr>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> check = backup.<a class="code hl_function" href="classsnicholls_1_1kv__backup__interface.html#a734e2e56a80919a48bc68284382e3920">verify</a>();</div>
 <div class="line">    <span class="keywordflow">if</span> (check.is_err() || !check-&gt;ok())</div>
 <div class="line">        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> taken = backup.<a class="code hl_function" href="classsnicholls_1_1kv__backup__interface.html#ac87d6552ab3579013f7d75ef1683b744">checkpoint</a>(name);</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#gga9ca000cd99f01ec1ebf1aeb98ed6336dabad841dbbeb7132a68b2c649f4a7b875">taken</a> = backup.<a class="code hl_function" href="classsnicholls_1_1kv__backup__interface.html#ac87d6552ab3579013f7d75ef1683b744">checkpoint</a>(name);</div>
 <div class="line">    std::printf(<span class="stringliteral">&quot;  %.*s: %s\n&quot;</span>, <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(name.size()), name.data(),</div>
-<div class="line">                taken.is_ok() ? <span class="stringliteral">&quot;checkpoint taken&quot;</span> : <span class="stringliteral">&quot;no checkpoint, migration refused&quot;</span>);</div>
-<div class="line">    <span class="keywordflow">return</span> taken.is_ok();</div>
+<div class="line">                <a class="code hl_enumvalue" href="group__core.html#gga9ca000cd99f01ec1ebf1aeb98ed6336dabad841dbbeb7132a68b2c649f4a7b875">taken</a>.is_ok() ? <span class="stringliteral">&quot;checkpoint taken&quot;</span> : <span class="stringliteral">&quot;no checkpoint, migration refused&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="group__core.html#gga9ca000cd99f01ec1ebf1aeb98ed6336dabad841dbbeb7132a68b2c649f4a7b875">taken</a>.is_ok();</div>
 <div class="line">}</div>
 </div><!-- fragment --><p><b>Relationships.</b> The concept and its reports: <span class="tt"><a class="el" href="concepts_2kv__backup_8hpp.html" title="The backup capability of a store, static form: kv_backup&lt;S&gt; (checkpoint, verify) and its reports.">concepts/kv_backup.hpp</a></span>. The store contract: <span class="tt">key_value_store_interface</span> (<span class="tt"><a class="el" href="interfaces_2key__value__store_8hpp.html" title="The key-value store contract, virtual form: key_value_store_interface, kv_reader_interface and the ad...">interfaces/key_value_store.hpp</a></span>); a backend derives from both. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Implementations / variants.</b> <span class="tt">kv_backup_adapter&lt;S&gt;</span>; backends above core derive directly.</p>

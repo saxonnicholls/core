@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -96,6 +96,7 @@ $(function(){initNavTree('unicode_8hpp.html','',''); });
 <p><span class="tt">snicholls::ml</span> Unicode for tokenizers: strict UTF-8 decoding and encoding, every code point's general category, White_Space, the simple lowercase mapping and canonical decomposition, all <span class="tt">constexpr</span> from tables the compiler holds.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="unicode__tables_8hpp_source.html">snicholls/core/detail/unicode_tables.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="utf8_8hpp_source.html">snicholls/core/strings/utf8.hpp</a>&gt;</code><br />
 <code>#include &lt;array&gt;</code><br />
 <code>#include &lt;cstddef&gt;</code><br />
 <code>#include &lt;cstdint&gt;</code><br />
@@ -160,16 +161,6 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a2df9368a4ce482317fba20bcd4e95440" id="r_a2df9368a4ce482317fba20bcd4e95440"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1ml_1_1utf8__decoded.html">utf8_decoded</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2df9368a4ce482317fba20bcd4e95440">snicholls::ml::decode_utf8</a> (std::string_view text, std::size_t at) noexcept</td></tr>
-<tr class="memdesc:a2df9368a4ce482317fba20bcd4e95440"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decodes the code point at byte <span class="tt">at</span> of <span class="tt">text</span>, strictly (Unicode Table 3-7).  <br /></td></tr>
-<tr class="memitem:adc53609cc27dc97a38e0cfa6e55440bf" id="r_adc53609cc27dc97a38e0cfa6e55440bf"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc53609cc27dc97a38e0cfa6e55440bf">snicholls::ml::utf8_length</a> (char32_t cp) noexcept</td></tr>
-<tr class="memdesc:adc53609cc27dc97a38e0cfa6e55440bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">The UTF-8 length of a code point: 1 to 4 (a surrogate or a value past U+10FFFF counts as U+FFFD's 3).  <br /></td></tr>
-<tr class="memitem:ace2a05eaaa1d7f04ef9f237b17bb9129" id="r_ace2a05eaaa1d7f04ef9f237b17bb9129"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace2a05eaaa1d7f04ef9f237b17bb9129">snicholls::ml::encode_utf8</a> (char32_t cp, char *out) noexcept</td></tr>
-<tr class="memdesc:ace2a05eaaa1d7f04ef9f237b17bb9129"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encodes a code point as UTF-8; a surrogate or a value past U+10FFFF is written as U+FFFD.  <br /></td></tr>
-<tr class="memitem:adfc675ef6afb25dfbad8425c7f6331be" id="r_adfc675ef6afb25dfbad8425c7f6331be"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adfc675ef6afb25dfbad8425c7f6331be">snicholls::ml::is_valid_utf8</a> (std::string_view text) noexcept</td></tr>
-<tr class="memdesc:adfc675ef6afb25dfbad8425c7f6331be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether text is well-formed UTF-8 throughout.  <br /></td></tr>
-<tr class="memitem:a67a4b8dbbcf2ff3c7baa2f46586dff44" id="r_a67a4b8dbbcf2ff3c7baa2f46586dff44"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67a4b8dbbcf2ff3c7baa2f46586dff44">snicholls::ml::replace_invalid_utf8</a> (std::string_view text, std::span&lt; char &gt; out) noexcept</td></tr>
-<tr class="memdesc:a67a4b8dbbcf2ff3c7baa2f46586dff44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies text with every invalid byte replaced by U+FFFD, as llama.cpp and Hugging Face's lossy decoding treat it.  <br /></td></tr>
 <tr class="memitem:a3464fe65392f95fca3285b739f2f996a" id="r_a3464fe65392f95fca3285b739f2f996a"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="group__core.html#ga224371c45ed55cc808c0072b60380b40">unicode_category</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3464fe65392f95fca3285b739f2f996a">snicholls::ml::category</a> (char32_t cp) noexcept</td></tr>
 <tr class="memdesc:a3464fe65392f95fca3285b739f2f996a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The general category of a code point (Unicode 16.0).  <br /></td></tr>
 <tr class="memitem:af8b08ce6b93df429907b2c3da311fc37" id="r_af8b08ce6b93df429907b2c3da311fc37"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8b08ce6b93df429907b2c3da311fc37">snicholls::ml::is_letter</a> (<a class="el" href="group__core.html#ga224371c45ed55cc808c0072b60380b40">unicode_category</a> c) noexcept</td></tr>
@@ -198,19 +189,29 @@ Functions</h2></td></tr>
 <tr class="memdesc:a97be9a005cc242e3ca868155bc257b6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The canonical combining class of a code point (0 for a starter).  <br /></td></tr>
 <tr class="memitem:af71d27209a42ccf84786dc998ae5bafd" id="r_af71d27209a42ccf84786dc998ae5bafd"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af71d27209a42ccf84786dc998ae5bafd">snicholls::ml::decompose</a> (char32_t cp, std::span&lt; char32_t, <a class="el" href="#a784789e6b99efbe9a8754d3f37accc03">max_decomposition</a> &gt; out) noexcept</td></tr>
 <tr class="memdesc:af71d27209a42ccf84786dc998ae5bafd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The full canonical decomposition of a code point, Hangul syllables included, unordered.  <br /></td></tr>
+<tr class="memitem:a0842ed4bbdd24537873a3b5431409909" id="r_a0842ed4bbdd24537873a3b5431409909"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1strings_1_1utf8__decoded.html">utf8_decoded</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0842ed4bbdd24537873a3b5431409909">snicholls::ml::decode_utf8</a> (std::string_view text, std::size_t at) noexcept</td></tr>
+<tr class="memdesc:a0842ed4bbdd24537873a3b5431409909"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decodes the code point at byte <span class="tt">at</span> of <span class="tt">text</span>, strictly (Unicode Table 3-7).  <br /></td></tr>
+<tr class="memitem:aa92844cbf7c3cbff8a0772bde90d67b8" id="r_aa92844cbf7c3cbff8a0772bde90d67b8"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa92844cbf7c3cbff8a0772bde90d67b8">snicholls::ml::encode_utf8</a> (char32_t cp, char *out) noexcept</td></tr>
+<tr class="memdesc:aa92844cbf7c3cbff8a0772bde90d67b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encodes a code point as UTF-8; a surrogate or a value past U+10FFFF is written as U+FFFD.  <br /></td></tr>
+<tr class="memitem:afaa2ad706f8bea9ce55781adeaaefd90" id="r_afaa2ad706f8bea9ce55781adeaaefd90"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afaa2ad706f8bea9ce55781adeaaefd90">snicholls::ml::is_valid_utf8</a> (std::string_view text) noexcept</td></tr>
+<tr class="memdesc:afaa2ad706f8bea9ce55781adeaaefd90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether text is well-formed UTF-8 throughout.  <br /></td></tr>
+<tr class="memitem:aef7b366edc37f713180284dc7518cc4c" id="r_aef7b366edc37f713180284dc7518cc4c"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef7b366edc37f713180284dc7518cc4c">snicholls::ml::replace_invalid_utf8</a> (std::string_view text, std::span&lt; char &gt; out) noexcept</td></tr>
+<tr class="memdesc:aef7b366edc37f713180284dc7518cc4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies text with every invalid byte replaced by U+FFFD, as llama.cpp and Hugging Face's lossy decoding treat it.  <br /></td></tr>
+<tr class="memitem:a335abb7353dec3ab57c9addac26e05cd" id="r_a335abb7353dec3ab57c9addac26e05cd"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a335abb7353dec3ab57c9addac26e05cd">snicholls::ml::utf8_length</a> (char32_t cp) noexcept</td></tr>
+<tr class="memdesc:a335abb7353dec3ab57c9addac26e05cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The UTF-8 length of a code point: 1 to 4 (a surrogate or a value past U+10FFFF counts as U+FFFD's 3).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a8677f0d3216cb602ca977bdb537722ba" id="r_a8677f0d3216cb602ca977bdb537722ba"><td class="memItemLeft" align="right" valign="top">constexpr char32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8677f0d3216cb602ca977bdb537722ba">snicholls::ml::replacement_character</a> = U'�'</td></tr>
-<tr class="memdesc:a8677f0d3216cb602ca977bdb537722ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">U+FFFD REPLACEMENT CHARACTER, what an invalid byte decodes as.  <br /></td></tr>
 <tr class="memitem:a784789e6b99efbe9a8754d3f37accc03" id="r_a784789e6b99efbe9a8754d3f37accc03"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a784789e6b99efbe9a8754d3f37accc03">snicholls::ml::max_decomposition</a> = 4</td></tr>
 <tr class="memdesc:a784789e6b99efbe9a8754d3f37accc03"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most code points <span class="tt"><a class="el" href="#af71d27209a42ccf84786dc998ae5bafd" title="The full canonical decomposition of a code point, Hangul syllables included, unordered.">decompose</a></span> writes for one code point (U+1E08 and friends need 3; 4 is the bound).  <br /></td></tr>
+<tr class="memitem:a6279a67539908217a0925f773e1e7153" id="r_a6279a67539908217a0925f773e1e7153"><td class="memItemLeft" align="right" valign="top">constexpr char32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6279a67539908217a0925f773e1e7153">snicholls::ml::replacement_character</a></td></tr>
+<tr class="memdesc:a6279a67539908217a0925f773e1e7153"><td class="mdescLeft">&#160;</td><td class="mdescRight">U+FFFD REPLACEMENT CHARACTER, what an invalid byte decodes as.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><span class="tt">snicholls::ml</span> Unicode for tokenizers: strict UTF-8 decoding and encoding, every code point's general category, White_Space, the simple lowercase mapping and canonical decomposition, all <span class="tt">constexpr</span> from tables the compiler holds. </p>
 <p><b>Overview.</b> The character facts a tokenizer's split pattern and normaliser ask about, without a regex engine, a locale or ICU:</p>
 <ul>
-<li><span class="tt">decode_utf8(text, at)</span>: the code point at a byte offset and its length, strictly (no overlong forms, no surrogates, nothing past U+10FFFF). A byte that does not start a valid sequence decodes as one byte of U+FFFD with <span class="tt">valid == false</span>, as llama.cpp's tokenizers treat it, so a tokenizer never stalls on bad input. <span class="tt">encode_utf8(cp, out)</span> is the inverse; <span class="tt">is_valid_utf8</span> and <span class="tt">replace_invalid_utf8</span> check and repair whole texts.</li>
+<li><span class="tt">decode_utf8(text, at)</span>: the code point at a byte offset and its length, strictly (no overlong forms, no surrogates, nothing past U+10FFFF). A byte that does not start a valid sequence decodes as one byte of U+FFFD with <span class="tt">valid == false</span>, as llama.cpp's tokenizers treat it, so a tokenizer never stalls on bad input. <span class="tt">encode_utf8(cp, out)</span> is the inverse; <span class="tt">is_valid_utf8</span> and <span class="tt">replace_invalid_utf8</span> check and repair whole texts. These are <span class="tt"><a class="el" href="utf8_8hpp.html" title="UTF-8 in one place: strict validation with the byte offset of the first error, decoding (one code poi...">strings/utf8.hpp</a></span>'s (<span class="tt">strings::decode_utf8</span>, ...), the one UTF-8 implementation in core, named here as <span class="tt">ml::</span> for the tokenizers.</li>
 <li><span class="tt">category(cp)</span>: the general category (<span class="tt">unicode_category</span>, Unicode 16.0), and the group tests the split patterns use: <span class="tt">is_letter</span>, <span class="tt">is_mark</span>, <span class="tt">is_number</span>, <span class="tt">is_punctuation</span>, <span class="tt">is_symbol</span>, <span class="tt">is_separator</span>, <span class="tt">is_other</span>, and <span class="tt">is_uppercase_class</span> / <span class="tt">is_lowercase_class</span> (GPT-4o's <span class="tt">[\p{Lu}\p{Lt}\p{Lm}\p{Lo}\p{M}]</span> and <span class="tt">[\p{Ll}\p{Lm}\p{Lo}\p{M}]</span>). <span class="tt">is_whitespace(cp)</span> is the White_Space property, which is what <span class="tt">\s</span> means in the Rust and Python regex engines the tokenizers were written for.</li>
 <li><span class="tt">to_lower(cp)</span>: the simple lowercase mapping of UnicodeData.txt.</li>
 <li><span class="tt">decompose(cp, out)</span>: the full canonical decomposition, Hangul syllables included, and <span class="tt">combining_class(cp)</span>. Together they are NFD; with the marks dropped, BERT's <span class="tt">strip_accents</span>.</li>
@@ -243,7 +244,7 @@ Variables</h2></td></tr>
 <p><b>Errors.</b> None: invalid UTF-8 is a value (<span class="tt">valid == false</span>), a code point past U+10FFFF is <span class="tt">unassigned</span>. <span class="tt">decompose</span> writes at most <span class="tt">max_decomposition</span> code points and returns how many.</p>
 <p><b>Performance.</b> <span class="tt">benchmarks/ml/unicode_benchmark.cpp</span>, decoding and classifying the fixtures' mixed-script texts (Release, Apple clang 17, Xeon W-3245, 2026-11-19, one thread on a loaded machine (ratios held across runs)): 267 MiB/s, against 1.03 GiB/s for the same decoding with a flat 1.1 MB table of every code point's category (llama.cpp's layout). The bisection costs four times a direct load; the price of 90 KB of <span class="tt">constexpr</span> tables instead of a megabyte built at start-up. ASCII takes the 128-entry table and no bisection.</p>
 <p><b>Tests and demos.</b> <span class="tt">tests/ml/unicode_test.cpp</span> (decoding against the UTF-8 rules of Unicode Table 3-7, every category run against the extract, decompositions against Hangul's algorithm and spot values), <span class="tt">demos/ml/unicode_demo.cpp</span>.</p>
-<p><b>Dependencies.</b> <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;cstdint&gt;</span>, <span class="tt">&lt;span&gt;</span>, <span class="tt">&lt;string_view&gt;</span>, <span class="tt"><a class="el" href="unicode__tables_8hpp.html" title="Generated Unicode 16.0.0 tables for ml/unicode.hpp. Never edit by hand.">detail/unicode_tables.hpp</a></span> (about 90 KB of integer tables; including it costs a few milliseconds of compile time).</p>
+<p><b>Dependencies.</b> <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;cstdint&gt;</span>, <span class="tt">&lt;span&gt;</span>, <span class="tt">&lt;string_view&gt;</span>, <span class="tt"><a class="el" href="utf8_8hpp.html" title="UTF-8 in one place: strict validation with the byte offset of the first error, decoding (one code poi...">strings/utf8.hpp</a></span>, <span class="tt"><a class="el" href="unicode__tables_8hpp.html" title="Generated Unicode 16.0.0 tables for ml/unicode.hpp. Never edit by hand.">detail/unicode_tables.hpp</a></span> (about 90 KB of integer tables; including it costs a few milliseconds of compile time).</p>
 <p><b>Known issues.</b> The tables are Unicode 16.0; llama.cpp's category flags predate it, so for the 5,185 code points first assigned in 16.0 the two disagree (llama.cpp has them unassigned). Lowercasing is the simple mapping, one code point to one; the only unconditional full mapping that differs, U+0130 to "i̇", is the caller's to apply (<span class="tt"><a class="el" href="wordpiece_8hpp.html" title="snicholls::ml::wordpiece_encode: BERT&#39;s tokenizer, its basic tokenisation (control characters removed...">ml/wordpiece.hpp</a></span> does, as Hugging Face's BERT normaliser does).</p>
 <p><b>Status.</b> Experimental, new in 0.17.0. </p>
 
@@ -281,7 +282,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Its category. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00267">267</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00155">155</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
 
 </div>
 </div>
@@ -317,12 +318,12 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Its class, 0 to 240. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00381">381</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00269">269</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a2df9368a4ce482317fba20bcd4e95440" name="a2df9368a4ce482317fba20bcd4e95440"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2df9368a4ce482317fba20bcd4e95440">&#9670;&#160;</a></span>decode_utf8()</h2>
+<a id="a0842ed4bbdd24537873a3b5431409909" name="a0842ed4bbdd24537873a3b5431409909"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0842ed4bbdd24537873a3b5431409909">&#9670;&#160;</a></span>decode_utf8()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -331,7 +332,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">utf8_decoded snicholls::ml::decode_utf8 </td>
+          <td class="memname"><a class="el" href="structsnicholls_1_1ml_1_1utf8__decoded.html">utf8_decoded</a> <a class="el" href="group__core.html#ga0842ed4bbdd24537873a3b5431409909">snicholls::strings::decode_utf8</a> </td>
           <td>(</td>
           <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
         </tr>
@@ -343,7 +344,7 @@ Variables</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -358,7 +359,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The code point and its length; an invalid byte is one byte of U+FFFD with <span class="tt">valid == false</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00131">131</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utf8_8hpp_source.html#l00107">107</a> of file <a class="el" href="utf8_8hpp_source.html">utf8.hpp</a>.</p>
 
 </div>
 </div>
@@ -400,12 +401,12 @@ Variables</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>The code points written: 1 when <span class="tt">cp</span> has no decomposition (then <span class="tt">out[0] == cp</span>).</dd></dl>
 <p>The decomposition is in the order of the table's mappings; NFD is these code points with each run of non-starters sorted stably by <span class="tt">combining_class</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00426">426</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00314">314</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
 
 </div>
 </div>
-<a id="ace2a05eaaa1d7f04ef9f237b17bb9129" name="ace2a05eaaa1d7f04ef9f237b17bb9129"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ace2a05eaaa1d7f04ef9f237b17bb9129">&#9670;&#160;</a></span>encode_utf8()</h2>
+<a id="aa92844cbf7c3cbff8a0772bde90d67b8" name="aa92844cbf7c3cbff8a0772bde90d67b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa92844cbf7c3cbff8a0772bde90d67b8">&#9670;&#160;</a></span>encode_utf8()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -414,7 +415,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::size_t snicholls::ml::encode_utf8 </td>
+          <td class="memname">std::size_t <a class="el" href="group__core.html#gaa92844cbf7c3cbff8a0772bde90d67b8">snicholls::strings::encode_utf8</a> </td>
           <td>(</td>
           <td class="paramtype">char32_t</td>          <td class="paramname"><span class="paramname"><em>cp</em></span>, </td>
         </tr>
@@ -441,7 +442,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The bytes written: 1 to 4. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00179">179</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utf8_8hpp_source.html#l00287">287</a> of file <a class="el" href="utf8_8hpp_source.html">utf8.hpp</a>.</p>
 
 </div>
 </div>
@@ -477,7 +478,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether it is in the class. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00279">279</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00167">167</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
 
 </div>
 </div>
@@ -513,7 +514,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether it is in the class. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00335">335</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00223">223</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
 
 </div>
 </div>
@@ -549,7 +550,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether it is in the class. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00286">286</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00174">174</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
 
 </div>
 </div>
@@ -585,7 +586,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether it is in the class. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00293">293</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00181">181</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
 
 </div>
 </div>
@@ -621,7 +622,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether it is in the class. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00321">321</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00209">209</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
 
 </div>
 </div>
@@ -657,7 +658,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether it is in the class. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00300">300</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00188">188</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
 
 </div>
 </div>
@@ -693,7 +694,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether it is in the class. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00314">314</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00202">202</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
 
 </div>
 </div>
@@ -729,7 +730,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether it is in the class. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00307">307</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00195">195</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
 
 </div>
 </div>
@@ -765,12 +766,12 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether it is in the class. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00328">328</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00216">216</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
 
 </div>
 </div>
-<a id="adfc675ef6afb25dfbad8425c7f6331be" name="adfc675ef6afb25dfbad8425c7f6331be"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adfc675ef6afb25dfbad8425c7f6331be">&#9670;&#160;</a></span>is_valid_utf8()</h2>
+<a id="afaa2ad706f8bea9ce55781adeaaefd90" name="afaa2ad706f8bea9ce55781adeaaefd90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afaa2ad706f8bea9ce55781adeaaefd90">&#9670;&#160;</a></span>is_valid_utf8()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -779,7 +780,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool snicholls::ml::is_valid_utf8 </td>
+          <td class="memname">bool <a class="el" href="group__core.html#gafaa2ad706f8bea9ce55781adeaaefd90">snicholls::strings::is_valid_utf8</a> </td>
           <td>(</td>
           <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
           <td></td>
@@ -787,7 +788,7 @@ Variables</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -801,7 +802,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True when every byte belongs to a valid sequence. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00208">208</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utf8_8hpp_source.html#l00192">192</a> of file <a class="el" href="utf8_8hpp_source.html">utf8.hpp</a>.</p>
 
 </div>
 </div>
@@ -837,12 +838,12 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether it is whitespace. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00344">344</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00232">232</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a67a4b8dbbcf2ff3c7baa2f46586dff44" name="a67a4b8dbbcf2ff3c7baa2f46586dff44"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a67a4b8dbbcf2ff3c7baa2f46586dff44">&#9670;&#160;</a></span>replace_invalid_utf8()</h2>
+<a id="aef7b366edc37f713180284dc7518cc4c" name="aef7b366edc37f713180284dc7518cc4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef7b366edc37f713180284dc7518cc4c">&#9670;&#160;</a></span>replace_invalid_utf8()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -851,7 +852,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::size_t snicholls::ml::replace_invalid_utf8 </td>
+          <td class="memname">std::size_t <a class="el" href="group__core.html#gaef7b366edc37f713180284dc7518cc4c">snicholls::strings::replace_invalid_utf8</a> </td>
           <td>(</td>
           <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
         </tr>
@@ -872,13 +873,13 @@ Variables</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">text</td><td>Any bytes. </td></tr>
-    <tr><td class="paramname">out</td><td>At least <span class="tt">3 * text.size()</span> bytes (asserted). </td></tr>
+    <tr><td class="paramname">out</td><td>At least <span class="tt">3 * text.size()</span> bytes. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The bytes written. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00224">224</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utf8_8hpp_source.html#l00301">301</a> of file <a class="el" href="utf8_8hpp_source.html">utf8.hpp</a>.</p>
 
 </div>
 </div>
@@ -914,12 +915,12 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Its lowercase, or <span class="tt">cp</span> when it has none. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00355">355</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00243">243</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
 
 </div>
 </div>
-<a id="adc53609cc27dc97a38e0cfa6e55440bf" name="adc53609cc27dc97a38e0cfa6e55440bf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adc53609cc27dc97a38e0cfa6e55440bf">&#9670;&#160;</a></span>utf8_length()</h2>
+<a id="a335abb7353dec3ab57c9addac26e05cd" name="a335abb7353dec3ab57c9addac26e05cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a335abb7353dec3ab57c9addac26e05cd">&#9670;&#160;</a></span>utf8_length()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -928,7 +929,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::size_t snicholls::ml::utf8_length </td>
+          <td class="memname">std::size_t <a class="el" href="group__core.html#ga335abb7353dec3ab57c9addac26e05cd">snicholls::strings::utf8_length</a> </td>
           <td>(</td>
           <td class="paramtype">char32_t</td>          <td class="paramname"><span class="paramname"><em>cp</em></span></td><td>)</td>
           <td></td>
@@ -936,7 +937,7 @@ Variables</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -950,7 +951,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Its encoded length in bytes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00164">164</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utf8_8hpp_source.html#l00271">271</a> of file <a class="el" href="utf8_8hpp_source.html">utf8.hpp</a>.</p>
 
 </div>
 </div>
@@ -977,12 +978,12 @@ Variables</h2></td></tr>
 
 <p>The most code points <span class="tt">decompose</span> writes for one code point (U+1E08 and friends need 3; 4 is the bound). </p>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00116">116</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00125">125</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a8677f0d3216cb602ca977bdb537722ba" name="a8677f0d3216cb602ca977bdb537722ba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8677f0d3216cb602ca977bdb537722ba">&#9670;&#160;</a></span>replacement_character</h2>
+<a id="a6279a67539908217a0925f773e1e7153" name="a6279a67539908217a0925f773e1e7153"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6279a67539908217a0925f773e1e7153">&#9670;&#160;</a></span>replacement_character</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -991,7 +992,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">char32_t snicholls::ml::replacement_character = U'�'</td>
+          <td class="memname">char32_t <a class="el" href="group__core.html#ga6279a67539908217a0925f773e1e7153">snicholls::strings::replacement_character</a></td>
         </tr>
       </table>
   </td>
@@ -1003,7 +1004,7 @@ Variables</h2></td></tr>
 
 <p>U+FFFD REPLACEMENT CHARACTER, what an invalid byte decodes as. </p>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00113">113</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utf8_8hpp_source.html#l00071">71</a> of file <a class="el" href="utf8_8hpp_source.html">utf8.hpp</a>.</p>
 
 </div>
 </div>

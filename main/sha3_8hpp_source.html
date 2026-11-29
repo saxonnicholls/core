@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -253,7 +253,7 @@ $(function(){initNavTree('sha3_8hpp_source.html','',''); });
 <div class="line"><a id="l00228" name="l00228"></a><span class="lineno"><a class="line" href="classsnicholls_1_1keccak__xof.html#a8610f98eef616f9af7bb6571f61c944d">  228</a></span>    <span class="keyword">constexpr</span> <a class="code hl_function" href="classsnicholls_1_1keccak__xof.html#a8610f98eef616f9af7bb6571f61c944d">keccak_xof</a>() noexcept = default;</div>
 <div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span></div>
 <div class="foldopen" id="foldopen00232" data-start="{" data-end="}">
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno"><a class="line" href="classsnicholls_1_1keccak__xof.html#a2c538b030f916387a0f4ed6148fc9ef3">  232</a></span>    constexpr <span class="keywordtype">void</span> <a class="code hl_function" href="classsnicholls_1_1keccak__xof.html#a2c538b030f916387a0f4ed6148fc9ef3">squeeze</a>(std::span&lt;std::<span class="keywordtype">byte</span>&gt; out) noexcept</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno"><a class="line" href="classsnicholls_1_1keccak__xof.html#a2c538b030f916387a0f4ed6148fc9ef3">  232</a></span>    constexpr <span class="keywordtype">void</span> <a class="code hl_function" href="classsnicholls_1_1keccak__xof.html#a2c538b030f916387a0f4ed6148fc9ef3">squeeze</a>(<a class="code hl_namespace" href="namespacestd.html">std</a>::span&lt;<a class="code hl_namespace" href="namespacestd.html">std</a>::<span class="keywordtype">byte</span>&gt; out) noexcept</div>
 <div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    {</div>
 <div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        <span class="keywordflow">if</span> (!squeezing_) {</div>
 <div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>            core_.pad();</div>
@@ -329,6 +329,7 @@ $(function(){initNavTree('sha3_8hpp_source.html','',''); });
 <div class="ttc" id="agroup__core_html_gab9b18ecdd549799909c7cb7cbe8f3d04"><div class="ttname"><a href="group__core.html#gab9b18ecdd549799909c7cb7cbe8f3d04">snicholls::shake128</a></div><div class="ttdeci">keccak_xof&lt; 168 &gt; shake128</div><div class="ttdoc">SHAKE128 (FIPS 202): rate 168, any output length, 128-bit security.</div><div class="ttdef"><b>Definition</b> <a href="#l00293">sha3.hpp:293</a></div></div>
 <div class="ttc" id="agroup__core_html_gaeec0c58131d3234aeae870ed140efacb"><div class="ttname"><a href="group__core.html#gaeec0c58131d3234aeae870ed140efacb">snicholls::sha3_384</a></div><div class="ttdeci">keccak_sponge&lt; 104, 0x06, 48 &gt; sha3_384</div><div class="ttdoc">SHA3-384 (FIPS 202): rate 104, 48 bytes.</div><div class="ttdef"><b>Definition</b> <a href="#l00284">sha3.hpp:284</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 <div class="ttc" id="astructsnicholls_1_1digest_html"><div class="ttname"><a href="structsnicholls_1_1digest.html">snicholls::digest</a></div><div class="ttdoc">N bytes produced by a hash: compared, ordered, printed and parsed as hexadecimal, all constexpr.</div><div class="ttdef"><b>Definition</b> <a href="digest_8hpp_source.html#l00104">digest.hpp:105</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1digest_html_a14391932379790ad7cbf96e16277967e"><div class="ttname"><a href="structsnicholls_1_1digest.html#a14391932379790ad7cbf96e16277967e">snicholls::digest::bytes</a></div><div class="ttdeci">std::array&lt; std::byte, N &gt; bytes</div><div class="ttdoc">The bytes. Public, so a digest is structural and an aggregate.</div><div class="ttdef"><b>Definition</b> <a href="digest_8hpp_source.html#l00107">digest.hpp:107</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

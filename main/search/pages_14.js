@@ -4,5 +4,5 @@ var searchData=
   ['value_3a_20result_1',['Expected failure is a value: &lt;span class=&quot;tt&quot;&gt;result&amp;lt;V, E&amp;gt;&lt;/span&gt;',['../patterns.html#autotoc_md26',1,'']]],
   ['values_2',['Dispatch over types and values',['../patterns.html#autotoc_md43',1,'']]],
   ['values_20with_20constexpr_5ffor_20types_20with_20type_5flist_3',['Values with &lt;span class=&quot;tt&quot;&gt;constexpr_for&lt;/span&gt;, types with &lt;span class=&quot;tt&quot;&gt;type_list&lt;/span&gt;',['../patterns.html#autotoc_md45',1,'']]],
-  ['vocabulary_4',['Rust&apos;s vocabulary',['../patterns.html#autotoc_md74',1,'']]]
+  ['vocabulary_4',['Rust&apos;s vocabulary',['../patterns.html#autotoc_md78',1,'']]]
 ];

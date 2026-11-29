@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -118,7 +118,7 @@ $(function(){initNavTree('interfaces_2chain_8hpp_source.html','',''); });
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keyword">public</span>:</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classsnicholls_1_1chain__interface.html#ab117c30a0577c91d6ce07699bc77d06b">   57</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">virtual</span> <a class="code hl_enumeration" href="namespacesnicholls.html#ac738eb3fbb88b7a0c120bf0474ad8876">chain_kind</a> <a class="code hl_function" href="classsnicholls_1_1chain__interface.html#ab117c30a0577c91d6ce07699bc77d06b">kind</a>() const noexcept = 0;</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="classsnicholls_1_1chain__interface.html#a3642318e4a39a02bb5947bc6e0ea505a">   60</a></span>        [[nodiscard]] constexpr virtual <a class="code hl_struct" href="structsnicholls_1_1asset.html">asset</a> <a class="code hl_function" href="classsnicholls_1_1chain__interface.html#a3642318e4a39a02bb5947bc6e0ea505a">native_asset</a>() const noexcept = 0;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classsnicholls_1_1chain__interface.html#aaa41abd7e090ec53d2277ef8514c86b5">   63</a></span>        [[nodiscard]] constexpr virtual std::optional&lt;std::uint64_t&gt; <a class="code hl_function" href="classsnicholls_1_1chain__interface.html#aaa41abd7e090ec53d2277ef8514c86b5">chain_id</a>() const noexcept = 0;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classsnicholls_1_1chain__interface.html#aaa41abd7e090ec53d2277ef8514c86b5">   63</a></span>        [[nodiscard]] constexpr virtual <a class="code hl_namespace" href="namespacestd.html">std</a>::optional&lt;<a class="code hl_namespace" href="namespacestd.html">std</a>::uint64_t&gt; <a class="code hl_function" href="classsnicholls_1_1chain__interface.html#aaa41abd7e090ec53d2277ef8514c86b5">chain_id</a>() const noexcept = 0;</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    };</div>
 </div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
@@ -181,6 +181,7 @@ $(function(){initNavTree('interfaces_2chain_8hpp_source.html','',''); });
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_a93f1d88a1f5ad6bc1689c4f5910aa5d8"><div class="ttname"><a href="namespacesnicholls.html#a93f1d88a1f5ad6bc1689c4f5910aa5d8">snicholls::asset_v</a></div><div class="ttdeci">constexpr asset asset_v</div><div class="ttdoc">The value of an asset type, checked by the compiler: asset_v&lt;currency::AUD&gt; is AUD at scale 2.</div><div class="ttdef"><b>Definition</b> <a href="money_2asset_8hpp_source.html#l00172">asset.hpp:172</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_ac738eb3fbb88b7a0c120bf0474ad8876"><div class="ttname"><a href="namespacesnicholls.html#ac738eb3fbb88b7a0c120bf0474ad8876">snicholls::chain_kind</a></div><div class="ttdeci">chain_kind</div><div class="ttdoc">A chain&#39;s family: what its addresses, transactions and signatures look like.</div><div class="ttdef"><b>Definition</b> <a href="concepts_2chain_8hpp_source.html#l00055">chain.hpp:55</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 <div class="ttc" id="astructsnicholls_1_1asset_html"><div class="ttname"><a href="structsnicholls_1_1asset.html">snicholls::asset</a></div><div class="ttdoc">An asset as a value: its code and its scale. 26 bytes, trivially copyable, structural.</div><div class="ttdef"><b>Definition</b> <a href="money_2asset_8hpp_source.html#l00103">asset.hpp:103</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -123,7 +123,7 @@ $(function(){initNavTree('concepts_2loop__clock_8hpp_source.html','',''); });
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        <span class="keyword">struct </span>is_loop_clock_like : std::false_type {};</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> C&gt;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <span class="keyword">struct </span>is_loop_clock_like&lt;C, std::void_t&lt;decltype(std::declval&lt;const C&amp;&gt;().now()),</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <span class="keyword">struct </span>is_loop_clock_like&lt;C, <a class="code hl_namespace" href="namespacestd.html">std</a>::void_t&lt;decltype(std::declval&lt;const C&amp;&gt;().now()),</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>                                                 decltype(std::declval&lt;const C&amp;&gt;().block_for(std::declval&lt;loop_time_point&gt;())),</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>                                                 decltype(std::declval&lt;C&amp;&gt;().set_waker(std::declval&lt;std::function&lt;void()&gt;&gt;()))&gt;&gt;</div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            : std::bool_constant&lt;std::is_same_v&lt;decltype(std::declval&lt;const C&amp;&gt;().now()), loop_time_point&gt; &amp;&amp;</div>
@@ -157,6 +157,7 @@ $(function(){initNavTree('concepts_2loop__clock_8hpp_source.html','',''); });
 <div class="ttc" id="agroup__core_html_ga413e7488e7ce38423d40ce46de585649"><div class="ttname"><a href="group__core.html#ga413e7488e7ce38423d40ce46de585649">snicholls::loop_time_point</a></div><div class="ttdeci">std::chrono::steady_clock::time_point loop_time_point</div><div class="ttdoc">The loop&#39;s time point: std::chrono::steady_clock&#39;s.</div><div class="ttdef"><b>Definition</b> <a href="#l00069">loop_clock.hpp:69</a></div></div>
 <div class="ttc" id="agroup__core_html_gac133de10671420fb8e442612adfc4cd7"><div class="ttname"><a href="group__core.html#gac133de10671420fb8e442612adfc4cd7">snicholls::is_loop_clock_like_v</a></div><div class="ttdeci">constexpr bool is_loop_clock_like_v</div><div class="ttdoc">Whether C has a loop clock&#39;s members: now() const noexcept, block_for(time_point) const noexcept retu...</div><div class="ttdef"><b>Definition</b> <a href="#l00090">loop_clock.hpp:90</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

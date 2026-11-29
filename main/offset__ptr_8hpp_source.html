@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -118,7 +118,7 @@ $(function(){initNavTree('offset__ptr_8hpp_source.html','',''); });
 <div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1offset__ptr.html#a8948d3fad0ce5814f4473028c426040e">   88</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classsnicholls_1_1containers_1_1offset__ptr.html#a8948d3fad0ce5814f4473028c426040e">element_type</a> = T;   </div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1offset__ptr.html#a6ff9fb7b78e7b295aed8a10868c1aeda">   91</a></span>    <a class="code hl_function" href="classsnicholls_1_1containers_1_1offset__ptr.html#a6ff9fb7b78e7b295aed8a10868c1aeda">offset_ptr</a>() noexcept = default;</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1offset__ptr.html#acd2fccb4c91c43dbaac3150951060faf">   93</a></span>    <a class="code hl_function" href="classsnicholls_1_1containers_1_1offset__ptr.html#a6ff9fb7b78e7b295aed8a10868c1aeda">offset_ptr</a>(std::nullptr_t) noexcept {}</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1offset__ptr.html#acd2fccb4c91c43dbaac3150951060faf">   93</a></span>    <a class="code hl_function" href="classsnicholls_1_1containers_1_1offset__ptr.html#a6ff9fb7b78e7b295aed8a10868c1aeda">offset_ptr</a>(<a class="code hl_namespace" href="namespacestd.html">std</a>::nullptr_t) noexcept {}</div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1offset__ptr.html#abd0878ecc1579bb39f4877365f590852">   96</a></span>    <a class="code hl_function" href="classsnicholls_1_1containers_1_1offset__ptr.html#abd0878ecc1579bb39f4877365f590852">offset_ptr</a>(T* p) noexcept : off_(offset_to(p)) {}   <span class="comment">// NOLINT: implicit, as a raw pointer converts</span></div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1offset__ptr.html#ae2f89b761539033e5d2fd549de572499">   99</a></span>    <a class="code hl_function" href="classsnicholls_1_1containers_1_1offset__ptr.html#ae2f89b761539033e5d2fd549de572499">offset_ptr</a>(<span class="keyword">const</span> <a class="code hl_function" href="classsnicholls_1_1containers_1_1offset__ptr.html#a6ff9fb7b78e7b295aed8a10868c1aeda">offset_ptr</a>&amp; o) noexcept : off_(offset_to(o.get())) {}</div>
 <div class="foldopen" id="foldopen00103" data-start="{" data-end="}">
@@ -183,6 +183,7 @@ $(function(){initNavTree('offset__ptr_8hpp_source.html','',''); });
 <div class="ttc" id="aclasssnicholls_1_1containers_1_1offset__ptr_html_abd0878ecc1579bb39f4877365f590852"><div class="ttname"><a href="classsnicholls_1_1containers_1_1offset__ptr.html#abd0878ecc1579bb39f4877365f590852">snicholls::containers::offset_ptr::offset_ptr</a></div><div class="ttdeci">offset_ptr(T *p) noexcept</div><div class="ttdoc">Point at p.</div><div class="ttdef"><b>Definition</b> <a href="#l00096">offset_ptr.hpp:96</a></div></div>
 <div class="ttc" id="aclasssnicholls_1_1containers_1_1offset__ptr_html_adefa8f2981c3433b4c05b1d4ebc86364"><div class="ttname"><a href="classsnicholls_1_1containers_1_1offset__ptr.html#adefa8f2981c3433b4c05b1d4ebc86364">snicholls::containers::offset_ptr::~offset_ptr</a></div><div class="ttdeci">~offset_ptr()=default</div><div class="ttdoc">Trivial.</div></div>
 <div class="ttc" id="aclasssnicholls_1_1containers_1_1offset__ptr_html_ae2f89b761539033e5d2fd549de572499"><div class="ttname"><a href="classsnicholls_1_1containers_1_1offset__ptr.html#ae2f89b761539033e5d2fd549de572499">snicholls::containers::offset_ptr::offset_ptr</a></div><div class="ttdeci">offset_ptr(const offset_ptr &amp;o) noexcept</div><div class="ttdoc">Point at what o points at.</div><div class="ttdef"><b>Definition</b> <a href="#l00099">offset_ptr.hpp:99</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

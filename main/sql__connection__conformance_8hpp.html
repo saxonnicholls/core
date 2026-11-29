@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -131,8 +131,9 @@ requires detail::sql_connection_probe&lt;Probe&gt;</td></tr>
 </ul>
 <p>A fresh probe is made for every check. The checks: <span class="tt">values round-trip</span>, <span class="tt">a duplicate key is a unique_violation
 and conflicts resolve</span>, <span class="tt">a rollback discards and a commit keeps</span>, <span class="tt">misuse and missing objects are errors</span>, <span class="tt">a
-failed batch changes nothing</span>, <span class="tt">ranges, orders and limits select as written</span>, <span class="tt">a visitor can stop</span>, <span class="tt">errors carry
-no value</span>, <span class="tt">a lost connection is connection_lost</span>.</p>
+failed batch changes nothing</span>, <span class="tt">ranges, orders and limits select as written</span>, <span class="tt">a visitor can stop</span>, <span class="tt">text is
+UTF-8: four bytes round-trip, invalid text is refused</span>, <span class="tt">errors carry no value</span>, <span class="tt">a lost connection is
+connection_lost</span>.</p>
 <div class="fragment"><div class="line">    <span class="keyword">const</span> <a class="code hl_struct" href="structsnicholls_1_1capability__conformance__report.html">capability_conformance_report</a> report = <a class="code hl_function" href="group__core.html#gaf27738efae822eef73b15500187ccc35">run_sql_connection_conformance&lt;probe&gt;</a>();</div>
 </div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="concepts_2sql__connection_8hpp.html" title="snicholls::sql_connection: one connection to an SQL engine; statements, queries, transactions,...">concepts/sql_connection.hpp</a></span>, <span class="tt"><a class="el" href="concepts_2sql__dialect_8hpp.html" title="snicholls::sql_dialect: the SQL text one engine needs, and the statements written once over any diale...">concepts/sql_dialect.hpp</a></span>, <span class="tt"><a class="el" href="interfaces_2sql__connection_8hpp.html" title="snicholls::sql_connection_interface: the pure virtual twin of sql_connection, and the adapters both w...">interfaces/sql_connection.hpp</a></span>, <span class="tt"><a class="el" href="capability__conformance_8hpp.html" title="What the capability conformance kits report, and the redaction check they share.">interfaces/capability_conformance.hpp</a></span>; run on <span class="tt">memory_sql_connection</span> in every form by <span class="tt">tests/interfaces/sql_connection_test.cpp</span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Implementations / variants.</b> One kit for every form and engine.</p>

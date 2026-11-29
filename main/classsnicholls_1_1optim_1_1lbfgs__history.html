@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -141,7 +141,7 @@ class snicholls::optim::lbfgs_history&lt; T, M, N &gt;</div><p>The last <span cl
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00083">83</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00094">94</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a2135f596bb988f6e5792f8ff5056ee23" name="a2135f596bb988f6e5792f8ff5056ee23"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2135f596bb988f6e5792f8ff5056ee23">&#9670;&#160;</a></span>lbfgs_history()</h2>
@@ -188,7 +188,7 @@ template&lt;linalg::scalar T, std::size_t M, std::size_t N = std::dynamic_extent
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>Both spans are at least <span class="tt">n · M</span> long and do not overlap. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00100">100</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00111">111</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
 
 </div>
 </div>
@@ -220,7 +220,7 @@ template&lt;linalg::scalar T, std::size_t M, std::size_t N = std::dynamic_extent
 
 <p>Forgets every pair. </p>
 
-<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00113">113</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00124">124</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
 
 </div>
 </div>
@@ -252,7 +252,7 @@ template&lt;linalg::scalar T, std::size_t M, std::size_t N = std::dynamic_extent
 <p>The dimension. </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">n</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00107">107</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00118">118</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
 
 </div>
 </div>
@@ -284,7 +284,7 @@ template&lt;linalg::scalar T, std::size_t M, std::size_t N = std::dynamic_extent
 <p>Whether no pair is held. </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#ab5216ebbe54792b6df2a5cfd04c032ea" title="The pairs held.">size()</a> == 0</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00111">111</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00122">122</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
 
 </div>
 </div>
@@ -316,7 +316,7 @@ template&lt;linalg::scalar T, std::size_t M, std::size_t N = std::dynamic_extent
 <p>The initial inverse Hessian's scale <span class="tt">γ = sᵀy / yᵀy</span> of the newest pair. </p>
 <dl class="section return"><dt>Returns</dt><dd>It, or 1 when empty. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00120">120</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00131">131</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
 
 </div>
 </div>
@@ -359,7 +359,7 @@ template&lt;linalg::scalar T, std::size_t M, std::size_t N = std::dynamic_extent
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if the pair was added. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00133">133</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00144">144</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
 
 </div>
 </div>
@@ -397,7 +397,7 @@ template&lt;linalg::scalar T, std::size_t M, std::size_t N = std::dynamic_extent
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>It. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00127">127</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00138">138</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
 
 </div>
 </div>
@@ -435,7 +435,7 @@ template&lt;linalg::scalar T, std::size_t M, std::size_t N = std::dynamic_extent
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Its <span class="tt">n</span> values. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00123">123</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00134">134</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
 
 </div>
 </div>
@@ -467,7 +467,7 @@ template&lt;linalg::scalar T, std::size_t M, std::size_t N = std::dynamic_extent
 <p>The pairs held. </p>
 <dl class="section return"><dt>Returns</dt><dd>Between 0 and <span class="tt">M</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00109">109</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00120">120</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
 
 </div>
 </div>
@@ -505,7 +505,7 @@ template&lt;linalg::scalar T, std::size_t M, std::size_t N = std::dynamic_extent
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Its <span class="tt">n</span> values. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00125">125</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00136">136</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
 
 </div>
 </div>
@@ -534,7 +534,7 @@ template&lt;linalg::scalar T, std::size_t M, std::size_t N = std::dynamic_extent
 
 <p>The most pairs kept. </p>
 
-<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00088">88</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00099">99</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
 
 </div>
 </div>

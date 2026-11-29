@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -160,7 +160,7 @@ Variables</h2></td></tr>
 </ul>
 <div class="fragment"><div class="line">    <a class="code hl_class" href="classsnicholls_1_1memory__message__sender.html">memory_message_sender</a> sender;</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> receipt = send_code(sender, <span class="stringliteral">&quot;+61412345678&quot;</span>);</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> refused = send_code(sender, <span class="stringliteral">&quot;0412 345 678&quot;</span>);   <span class="comment">// not E.164: refused before anything is sent</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#gga9ca000cd99f01ec1ebf1aeb98ed6336da723634aa8cde73188d4661bb3fe81ce4">refused</a> = send_code(sender, <span class="stringliteral">&quot;0412 345 678&quot;</span>);   <span class="comment">// not E.164: refused before anything is sent</span></div>
 </div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="capability__error_8hpp.html" title="snicholls::capability_error: the one error of every capability contract, its code capability_errc,...">capability_error.hpp</a></span>, <span class="tt"><a class="el" href="capability__ids_8hpp.html" title="The identifiers of the capability contracts: bounded inplace_strings, one alias per kind of id,...">capability_ids.hpp</a></span>, <span class="tt"><a class="el" href="phone__number_8hpp.html" title="snicholls::phone_number: a normalised E.164 telephone number.">phone_number.hpp</a></span>; the twin <span class="tt"><a class="el" href="interfaces_2message__sender_8hpp.html" title="snicholls::message_sender_interface: the pure virtual twin of message_sender, and the adapters both w...">interfaces/message_sender.hpp</a></span>, the reference <span class="tt"><a class="el" href="message__sender__reference_8hpp.html" title="snicholls::memory_message_sender: the standard-library reference message_sender; it validates,...">interfaces/message_sender_reference.hpp</a></span>, the kit <span class="tt"><a class="el" href="message__sender__conformance_8hpp.html" title="snicholls::run_message_sender_conformance: the conformance kit of the message_sender contract.">interfaces/message_sender_conformance.hpp</a></span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Implementations.</b> <span class="tt">memory_message_sender</span> (<span class="tt"><a class="el" href="message__sender__reference_8hpp.html" title="snicholls::memory_message_sender: the standard-library reference message_sender; it validates,...">interfaces/message_sender_reference.hpp</a></span>, standard library only, records an outbox; for tests). Above core: SMTP and SES email, Twilio SMS.</p>
 <p><b>Guarantees.</b> The validators are <span class="tt">constexpr</span>, <span class="tt">noexcept</span> and allocation-free. Thread safety is the implementation's.</p>

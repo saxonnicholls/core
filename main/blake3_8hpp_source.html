@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -204,10 +204,10 @@ $(function(){initNavTree('blake3_8hpp_source.html','',''); });
 <div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        {</div>
 <div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>            std::uint64_t block_index = seek / 64;</div>
 <div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>            std::size_t skip = <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(seek % 64);</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>            std::size_t written = 0;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>            std::size_t <a class="code hl_enumvalue" href="group__core.html#ggab5c1624c5d06bc3b30b8b3920a361481a9cc26fa09ce37bc95afe01bc718836d1">written</a> = 0;</div>
 <div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>            <span class="keywordflow">while</span> (written &lt; n) {</div>
 <div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>                <span class="keyword">const</span> blake3_words w = blake3_compress(input_cv, block, block_index++, block_len, flags | blake3_root);</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>                <span class="keywordflow">for</span> (std::size_t i = skip; i &lt; 64 &amp;&amp; written &lt; n; ++i)</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>                <span class="keywordflow">for</span> (std::size_t i = skip; i &lt; 64 &amp;&amp; <a class="code hl_enumvalue" href="group__core.html#ggab5c1624c5d06bc3b30b8b3920a361481a9cc26fa09ce37bc95afe01bc718836d1">written</a> &lt; n; ++i)</div>
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>                    out[written++] = <span class="keyword">static_cast&lt;</span>Out<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>std::uint8_t<span class="keyword">&gt;</span>(w[i / 4] &gt;&gt; (8 * (i % 4))));</div>
 <div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>                skip = 0;</div>
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>            }</div>
@@ -448,6 +448,7 @@ $(function(){initNavTree('blake3_8hpp_source.html','',''); });
 <div class="ttc" id="aclasssnicholls_1_1blake3_html_ae5a9c38cf942abe6329153749d11530f"><div class="ttname"><a href="classsnicholls_1_1blake3.html#ae5a9c38cf942abe6329153749d11530f">snicholls::blake3::blake3</a></div><div class="ttdeci">constexpr blake3() noexcept</div><div class="ttdoc">A hasher in the plain hash mode.</div><div class="ttdef"><b>Definition</b> <a href="#l00252">blake3.hpp:252</a></div></div>
 <div class="ttc" id="aclasssnicholls_1_1blake3_html_af839f71f2a112ae585f5e2786c1b0562"><div class="ttname"><a href="classsnicholls_1_1blake3.html#af839f71f2a112ae585f5e2786c1b0562">snicholls::blake3::finish</a></div><div class="ttdeci">constexpr digest_type finish() const noexcept</div><div class="ttdoc">The 32-byte output. const: the hasher can be updated further and finished again.</div><div class="ttdef"><b>Definition</b> <a href="#l00329">blake3.hpp:329</a></div></div>
 <div class="ttc" id="adigest_8hpp_html"><div class="ttname"><a href="digest_8hpp.html">digest.hpp</a></div><div class="ttdoc">digest&lt;N&gt;, the value every hash in core returns, and the concepts the hashes share.</div></div>
+<div class="ttc" id="agroup__core_html_ggab5c1624c5d06bc3b30b8b3920a361481a9cc26fa09ce37bc95afe01bc718836d1"><div class="ttname"><a href="group__core.html#ggab5c1624c5d06bc3b30b8b3920a361481a9cc26fa09ce37bc95afe01bc718836d1">snicholls::wf::order_rule::written</a></div><div class="ttdeci">@ written</div><div class="ttdoc">as written</div><div class="ttdef"><b>Definition</b> <a href="waterfall_8hpp_source.html#l00266">waterfall.hpp:266</a></div></div>
 <div class="ttc" id="agroup__core_html_ggabf150838e94b74b80e34a2e727ab66c1a5c18ef72771564b7f43c497dc507aeab"><div class="ttname"><a href="group__core.html#ggabf150838e94b74b80e34a2e727ab66c1a5c18ef72771564b7f43c497dc507aeab">snicholls::frame_kind::context</a></div><div class="ttdeci">@ context</div><div class="ttdoc">context(&quot;...&quot;): a sentence about what was being done.</div><div class="ttdef"><b>Definition</b> <a href="traced_8hpp_source.html#l00079">traced.hpp:79</a></div></div>
 <div class="ttc" id="anamespacesnicholls_1_1fn_1_1rust_1_1iter_html_a45a83fa3862cfc15826459c5d27f3803"><div class="ttname"><a href="namespacesnicholls_1_1fn_1_1rust_1_1iter.html#a45a83fa3862cfc15826459c5d27f3803">snicholls::fn::rust::iter::last</a></div><div class="ttdeci">constexpr detail::last_fn last</div><div class="ttdoc">last(r): the last element, or empty.</div><div class="ttdef"><b>Definition</b> <a href="rust__iter_8hpp_source.html#l00466">rust_iter.hpp:466</a></div></div>
 <div class="ttc" id="anamespacesnicholls_1_1fn_1_1rust_1_1option_html_adae6268ba1771dad07c8392d78eaf0ac"><div class="ttname"><a href="namespacesnicholls_1_1fn_1_1rust_1_1option.html#adae6268ba1771dad07c8392d78eaf0ac">snicholls::fn::rust::option::take</a></div><div class="ttdeci">constexpr detail::take_fn take</div><div class="ttdoc">take(o): moves the value out and leaves o empty.</div><div class="ttdef"><b>Definition</b> <a href="rust_8hpp_source.html#l00477">rust.hpp:477</a></div></div>

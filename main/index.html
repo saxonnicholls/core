@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -110,7 +110,7 @@ Why</h1>
 <p>So the shared parts live here, once. The libraries that need them pin a release of core and use the names from <span class="tt">namespace <a class="el" href="namespacesnicholls.html" title="Everything the snicholls libraries share, at the bottom of the stack.">snicholls</a></span>. Core depends on nothing, does no I/O, starts no threads and knows nothing about objects, sockets or codecs; those are the business of the libraries above it.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
 What is here</h1>
-<p>For how the pieces fit together, start with <a class="el" href="patterns.html#md__2home_2runner_2work_2core_2core_2docs_2PATTERNS">the patterns page</a>: each pattern's problem, its types and compiled examples. For whole programs, see <a href="showcase/"><span class="tt">showcase/</span></a>.</p>
+<p>For how the pieces fit together, start with <a class="el" href="patterns.html#md__2home_2runner_2work_2core_2core_2docs_2PATTERNS">the patterns page</a>: each pattern's problem, its types and compiled examples. For whole programs, see <a href="showcase/"><span class="tt">showcase/</span></a>. Coming from lodash? <a class="el" href="lodash.html#md__2home_2runner_2work_2core_2core_2docs_2LODASH">lodash to snicholls-core</a> maps each of its functions to core's name and header.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Foundations</h2>
 <ul>
@@ -149,6 +149,7 @@ State machines and functional programming</h2>
 Mathematics and numerics</h2>
 <ul>
 <li><b>Maths:</b> <span class="tt">constexpr</span> elementary and special functions (gamma, erf, Lambert W, Bessel, the normal quantile) in any floating-point type, root finding (Brent, safeguarded Newton), and complex numbers usable at compile time.</li>
+<li><b>Formulae and derivatives:</b> formulae written once over <span class="tt">math::op</span> run in <span class="tt">double</span>, <span class="tt">float</span>, forward-mode duals (exact gradients, Jacobians and Hessians at compile time) and symbolic values; Black-76, Bachelier, bonds, swap legs and variance swaps priced from the caller's curves, with every greek checked against QuantLib.</li>
 <li><p class="startli"><b>Linear algebra:</b> an interface resolved at compile time (BLAS operations, LU, Cholesky, LDLT, QR, least squares, the symmetric eigenproblem, SVD, batched solves with a status per system) over <span class="tt">md_span</span> views, a standard-library reference backend, and a conformance suite for backends in other libraries. On top of it:</p><ul>
 <li>fixed-size matrices for state estimation;</li>
 <li>the conjugate-gradient and MINRES solvers;</li>
@@ -219,19 +220,19 @@ Tokenizer throughput</h2>
 Using it</h1>
 <p>As a git submodule, pinned to a release tag:</p>
 <div class="fragment"><div class="line">add_subdirectory(third_party/core EXCLUDE_FROM_ALL)</div>
-<div class="line">snicholls_core_require(0.28.0)</div>
+<div class="line">snicholls_core_require(0.29.0)</div>
 <div class="line">target_link_libraries(my_target PRIVATE snicholls::core)</div>
 <div class="line"> </div>
 <div class="line"># last line of the top-level CMakeLists.txt</div>
 <div class="line">snicholls_core_assert_single_version()</div>
 </div><!-- fragment --><p>Installed, with <span class="tt">cmake --install</span>:</p>
-<div class="fragment"><div class="line">find_package(snicholls_core 0.28 REQUIRED)</div>
+<div class="fragment"><div class="line">find_package(snicholls_core 0.29 REQUIRED)</div>
 <div class="line">target_link_libraries(my_target PRIVATE snicholls::core)</div>
 </div><!-- fragment --><p>In code:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="version_8hpp.html">snicholls/core/version.hpp</a>&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__core.html#ga19ac2a1db45e45addb66f168c00dae9c">SNICHOLLS_CORE_REQUIRE_VERSION</a>(0, 28, 0);   <span class="comment">// fails to compile against an older core</span></div>
-<div class="line"><span class="keyword">static_assert</span>(<a class="code hl_function" href="group__core.html#ga3f96282a1da786108d1b05820da0cc71">snicholls::core::version</a>() &gt;= <a class="code hl_define" href="group__core.html#ga1e7069d6d9a404d68423cd8a030af191">SNICHOLLS_CORE_VERSION_CHECK</a>(0, 28, 0));</div>
+<div class="line"><a class="code hl_define" href="group__core.html#ga19ac2a1db45e45addb66f168c00dae9c">SNICHOLLS_CORE_REQUIRE_VERSION</a>(0, 29, 0);   <span class="comment">// fails to compile against an older core</span></div>
+<div class="line"><span class="keyword">static_assert</span>(<a class="code hl_function" href="group__core.html#ga3f96282a1da786108d1b05820da0cc71">snicholls::core::version</a>() &gt;= <a class="code hl_define" href="group__core.html#ga1e7069d6d9a404d68423cd8a030af191">SNICHOLLS_CORE_VERSION_CHECK</a>(0, 29, 0));</div>
 <div class="ttc" id="agroup__core_html_ga19ac2a1db45e45addb66f168c00dae9c"><div class="ttname"><a href="group__core.html#ga19ac2a1db45e45addb66f168c00dae9c">SNICHOLLS_CORE_REQUIRE_VERSION</a></div><div class="ttdeci">#define SNICHOLLS_CORE_REQUIRE_VERSION(major, minor, patch)</div><div class="ttdoc">Fail to compile unless snicholls-core is at least major.minor.patch.</div><div class="ttdef"><b>Definition</b> <a href="version_8hpp_source.html#l00100">version.hpp:100</a></div></div>
 <div class="ttc" id="agroup__core_html_ga1e7069d6d9a404d68423cd8a030af191"><div class="ttname"><a href="group__core.html#ga1e7069d6d9a404d68423cd8a030af191">SNICHOLLS_CORE_VERSION_CHECK</a></div><div class="ttdeci">#define SNICHOLLS_CORE_VERSION_CHECK(major, minor, patch)</div><div class="ttdoc">Encode a version as one integer the preprocessor can compare.</div><div class="ttdef"><b>Definition</b> <a href="version_8hpp_source.html#l00072">version.hpp:72</a></div></div>
 <div class="ttc" id="agroup__core_html_ga3f96282a1da786108d1b05820da0cc71"><div class="ttname"><a href="group__core.html#ga3f96282a1da786108d1b05820da0cc71">snicholls::core::version</a></div><div class="ttdeci">constexpr int version() noexcept</div><div class="ttdoc">The encoded version, the same as SNICHOLLS_CORE_VERSION.</div><div class="ttdef"><b>Definition</b> <a href="version_8hpp_source.html#l00126">version.hpp:126</a></div></div>

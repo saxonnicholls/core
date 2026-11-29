@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -162,8 +162,8 @@ Functions</h2></td></tr>
 <div class="line">                                                  std::array{120.0, -40.0, 15.0, 60.0, -5.0});</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// FixedPoint: the yield y with 100 = 105 / (1 + y), by iterating y = 105 / 100 - 1 to a fixed point.</span></div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> yield = <a class="code hl_function" href="group__core.html#gabc5641db0fdd665b648a36e73f6a9eb1">snicholls::fixed_point</a>([](<span class="keywordtype">double</span> y) { <span class="keywordflow">return</span> 0.5 * y + 0.5 * (105.0 / 100.0 - 1.0); }, 0.0, 200);</div>
-<div class="line">    <span class="keyword">static_assert</span>(yield.converged);</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__core.html#ga3710b00ea4b08783bee52101118a5979">yield</a> = <a class="code hl_function" href="group__core.html#gabc5641db0fdd665b648a36e73f6a9eb1">snicholls::fixed_point</a>([](<span class="keywordtype">double</span> y) { <span class="keywordflow">return</span> 0.5 * y + 0.5 * (105.0 / 100.0 - 1.0); }, 0.0, 200);</div>
+<div class="line">    <span class="keyword">static_assert</span>(<a class="code hl_function" href="group__core.html#ga3710b00ea4b08783bee52101118a5979">yield</a>.converged);</div>
 </div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="type__list_8hpp.html" title="snicholls::meta::type_list and the compile-time algorithms over type lists.">meta/type_list.hpp</a></span>; <span class="tt"><a class="el" href="thread__apply_8hpp.html" title="thread_apply and outer: Mathematica&#39;s Thread and Outer over tuples and arrays, resolved per element a...">thread_apply.hpp</a></span>; <span class="tt"><a class="el" href="subsets_8hpp.html" title="Wolfram&#39;s Subsets and Tuples at compile time: combinations, power sets and every tuple,...">combinatorics/subsets.hpp</a></span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Guarantees.</b> <span class="tt">constexpr</span>, allocation-free; <span class="tt">noexcept</span> when <span class="tt">f</span> is (declared on <span class="tt">table</span> and <span class="tt">nest</span>, which <span class="tt"><a class="el" href="group__core.html#ga320eae355d0fcc316e6eaeb3943691bd" title="f over the indices 0 ... N - 1, computed once into a table: a function of std::size_t that looks f(i)...">snicholls::fn::tabulate</a></span> and <span class="tt">fn::iterate_n</span> build on). <span class="tt">nest_while</span> and <span class="tt">fixed_point</span> stop at <span class="tt">limit</span> steps whatever happens.</p>
 <p><b>Errors.</b> None of their own: <span class="tt">fixed_point</span> reports, through <span class="tt">iterations</span>, whether it converged.</p>

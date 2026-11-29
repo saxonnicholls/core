@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -107,6 +107,9 @@ Public Types</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a97b9f062b92f31df4f6ea07194b367ec" id="r_a97b9f062b92f31df4f6ea07194b367ec"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="group__core.html#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 5 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a97b9f062b92f31df4f6ea07194b367ec">apply</a> (const <a class="el" href="group__core.html#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 5 &gt; &amp;x, T dt) const noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
 <tr class="memdesc:a97b9f062b92f31df4f6ea07194b367ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">The state after <span class="tt">dt</span>.  <br /></td></tr>
+<tr class="memitem:a1fa6614dc134478b84b9950a8bb0ba98" id="r_a1fa6614dc134478b84b9950a8bb0ba98"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar U&gt; </td></tr>
+<tr class="memitem:a1fa6614dc134478b84b9950a8bb0ba98 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="group__core.html#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; U, 5 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fa6614dc134478b84b9950a8bb0ba98">f</a> (const <a class="el" href="group__core.html#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; U, 5 &gt; &amp;x, T dt) const noexcept(linalg::detail::nothrow_scalar&lt; U &gt;)</td></tr>
+<tr class="memdesc:a1fa6614dc134478b84b9950a8bb0ba98"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">f(x, dt)</span> generic in the number, which <span class="tt"><a class="el" href="#a97b9f062b92f31df4f6ea07194b367ec" title="The state after dt.">apply</a></span> calls with T: a state of duals gives the Jacobian.  <br /></td></tr>
 <tr class="memitem:aeb9675235cbbf032715e2f7cb1dfe9fa" id="r_aeb9675235cbbf032715e2f7cb1dfe9fa"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 5, 5 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb9675235cbbf032715e2f7cb1dfe9fa">jacobian</a> (const <a class="el" href="group__core.html#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 5 &gt; &amp;x, T dt) const noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
 <tr class="memdesc:aeb9675235cbbf032715e2f7cb1dfe9fa"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">∂apply/∂x</span>, analytic.  <br /></td></tr>
 <tr class="memitem:a11183c69ca49c0520588a93523346d1c" id="r_a11183c69ca49c0520588a93523346d1c"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 5, 5 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11183c69ca49c0520588a93523346d1c">covariance</a> (T dt) const noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
@@ -136,7 +139,7 @@ struct snicholls::tracking::constant_turn&lt; T &gt;</div><p><span class="tt">(x
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00398">398</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00431">431</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a36c122e83fbfa75920b67d61605e4948" name="a36c122e83fbfa75920b67d61605e4948"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a36c122e83fbfa75920b67d61605e4948">&#9670;&#160;</a></span>value_type</h2>
@@ -154,7 +157,7 @@ template&lt;linalg::scalar T&gt; </div>
 
 <p>The number type. </p>
 
-<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00399">399</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00432">432</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 
 </div>
 </div>
@@ -198,7 +201,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The predicted state. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00406">406</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00439">439</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 
 </div>
 </div>
@@ -236,7 +239,58 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The process noise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00436">436</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00476">476</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a1fa6614dc134478b84b9950a8bb0ba98" name="a1fa6614dc134478b84b9950a8bb0ba98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fa6614dc134478b84b9950a8bb0ba98">&#9670;&#160;</a></span>f()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<div class="memtemplate">
+template&lt;linalg::scalar U&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__core.html#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; U, 5 &gt; <a class="el" href="structsnicholls_1_1tracking_1_1constant__turn.html">snicholls::tracking::constant_turn</a>&lt; T &gt;::f </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group__core.html#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; U, 5 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>dt</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">f(x, dt)</span> generic in the number, which <span class="tt"><a class="el" href="#a97b9f062b92f31df4f6ea07194b367ec" title="The state after dt.">apply</a></span> calls with T: a state of duals gives the Jacobian. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">U</td><td>The state's number type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>The state.</td></tr>
+    <tr><td class="paramname">dt</td><td>The step. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The predicted state. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00446">446</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 
 </div>
 </div>
@@ -279,7 +333,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The Jacobian. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00412">412</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00452">452</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 
 </div>
 </div>
@@ -308,7 +362,7 @@ template&lt;linalg::scalar T&gt; </div>
 
 <p>The state dimension. </p>
 
-<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00400">400</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00433">433</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 
 </div>
 </div>
@@ -328,7 +382,7 @@ template&lt;linalg::scalar T&gt; </div>
 
 <p>The turn-rate noise coefficient. </p>
 
-<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00403">403</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00436">436</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 
 </div>
 </div>
@@ -348,7 +402,7 @@ template&lt;linalg::scalar T&gt; </div>
 
 <p>The acceleration noise diffusion coefficient along x. </p>
 
-<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00401">401</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00434">434</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 
 </div>
 </div>
@@ -368,7 +422,7 @@ template&lt;linalg::scalar T&gt; </div>
 
 <p>The acceleration noise diffusion coefficient along y. </p>
 
-<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00402">402</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00435">435</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 
 </div>
 </div>

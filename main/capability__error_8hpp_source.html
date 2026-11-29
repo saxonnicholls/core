@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -159,7 +159,7 @@ $(function(){initNavTree('capability__error_8hpp_source.html','',''); });
 <div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
 <div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="classsnicholls_1_1provider__code.html#abf13751be2bccdf8f4a3574f7d999cd9">  138</a></span>        <span class="keyword">constexpr</span> <a class="code hl_function" href="classsnicholls_1_1provider__code.html#abf13751be2bccdf8f4a3574f7d999cd9">provider_code</a>() noexcept = default;</div>
 <div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span></div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        template &lt;std::<span class="keywordtype">size_t</span> M&gt;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        template &lt;<a class="code hl_namespace" href="namespacestd.html">std</a>::<span class="keywordtype">size_t</span> M&gt;</div>
 <div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>            requires(M &gt;= 2 &amp;&amp; M &lt;= <a class="code hl_variable" href="classsnicholls_1_1provider__code.html#a915e51f87e4f0e702919832e30e0f1ed">capacity</a> + 1)</div>
 <div class="foldopen" id="foldopen00145" data-start="{" data-end="}">
 <div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="classsnicholls_1_1provider__code.html#adcfc9869d3245e023bc62762a48c7a4c">  145</a></span>        consteval <a class="code hl_function" href="classsnicholls_1_1provider__code.html#abf13751be2bccdf8f4a3574f7d999cd9">provider_code</a>(const <span class="keywordtype">char</span> (&amp;literal)[M])   <span class="comment">// NOLINT(google-explicit-constructor)</span></div>
@@ -199,7 +199,7 @@ $(function(){initNavTree('capability__error_8hpp_source.html','',''); });
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span></div>
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno"><a class="line" href="classsnicholls_1_1capability__message.html#aa5746e91629d6a4b115005e9e7dff67b">  194</a></span>        <span class="keyword">constexpr</span> <a class="code hl_function" href="classsnicholls_1_1capability__message.html#aa5746e91629d6a4b115005e9e7dff67b">capability_message</a>() noexcept = default;</div>
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span></div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        template &lt;std::<span class="keywordtype">size_t</span> M&gt;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        template &lt;<a class="code hl_namespace" href="namespacestd.html">std</a>::<span class="keywordtype">size_t</span> M&gt;</div>
 <div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>            requires(M &lt;= <a class="code hl_variable" href="classsnicholls_1_1capability__message.html#ac92cbdad482931b7acaf69d3fc9d5334">capacity</a> + 1)</div>
 <div class="foldopen" id="foldopen00201" data-start="{" data-end="}">
 <div class="line"><a id="l00201" name="l00201"></a><span class="lineno"><a class="line" href="classsnicholls_1_1capability__message.html#aebc295e5e39ac11fd7838abfb145d29b">  201</a></span>        consteval <a class="code hl_function" href="classsnicholls_1_1capability__message.html#aa5746e91629d6a4b115005e9e7dff67b">capability_message</a>(const <span class="keywordtype">char</span> (&amp;literal)[M]) noexcept   <span class="comment">// NOLINT(google-explicit-constructor)</span></div>
@@ -299,6 +299,7 @@ $(function(){initNavTree('capability__error_8hpp_source.html','',''); });
 <div class="ttc" id="ainplace__string_8hpp_html"><div class="ttname"><a href="inplace__string_8hpp.html">inplace_string.hpp</a></div><div class="ttdoc">snicholls::inplace_string&lt;N&gt;: a string of at most N characters stored in place, trivially copyable an...</div></div>
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_a1233e9897a17b596f4838b5d21e92d74a1cb251ec0d568de6a929b520c4aed8d1"><div class="ttname"><a href="namespacesnicholls.html#a1233e9897a17b596f4838b5d21e92d74a1cb251ec0d568de6a929b520c4aed8d1">snicholls::code_unit_category::text</a></div><div class="ttdeci">@ text</div><div class="ttdef"><b>Definition</b> <a href="string__traits_8hpp_source.html#l00092">string_traits.hpp:92</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 <div class="ttc" id="aresult_8hpp_html"><div class="ttname"><a href="result_8hpp.html">result.hpp</a></div><div class="ttdoc">snicholls::result&lt;V, E&gt;: Rust&#39;s Result, zero overhead, rethrowable, with SNICHOLLS_TRY as ?...</div></div>
 <div class="ttc" id="astructsnicholls_1_1capability__error_html"><div class="ttname"><a href="structsnicholls_1_1capability__error.html">snicholls::capability_error</a></div><div class="ttdoc">A capability&#39;s error: the code a caller branches on, the provider&#39;s own code, a fixed diagnostic.</div><div class="ttdef"><b>Definition</b> <a href="#l00227">capability_error.hpp:227</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1capability__error_html_a2f7a966ac2d43e7472f07ffd17f2821a"><div class="ttname"><a href="structsnicholls_1_1capability__error.html#a2f7a966ac2d43e7472f07ffd17f2821a">snicholls::capability_error::message</a></div><div class="ttdeci">capability_message message</div><div class="ttdoc">fixed diagnostic text, if any; never received data</div><div class="ttdef"><b>Definition</b> <a href="#l00230">capability_error.hpp:230</a></div></div>

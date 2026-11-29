@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -183,14 +183,14 @@ Functions</h2></td></tr>
 <div class="line"><span class="comment">// Each branch&#39;s constraint admits only what its body can take: std::from_chars takes no bool</span></div>
 <div class="line"><span class="comment">// and no character type, and snicholls::integer excludes exactly those.</span></div>
 <div class="line"><span class="keyword">struct </span>token_source {</div>
-<div class="line">    std::vector&lt;std::string_view&gt; words;</div>
+<div class="line">    std::vector&lt;std::string_view&gt; <a class="code hl_function" href="group__core.html#ga9b725b27ed1801d3077cac8dcad6bac1">words</a>;</div>
 <div class="line"> </div>
-<div class="line">    [[nodiscard]] std::size_t size() const noexcept { <span class="keywordflow">return</span> words.size(); }</div>
+<div class="line">    [[nodiscard]] std::size_t size() const noexcept { <span class="keywordflow">return</span> <a class="code hl_function" href="group__core.html#ga9b725b27ed1801d3077cac8dcad6bac1">words</a>.size(); }</div>
 <div class="line"> </div>
 <div class="line">    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line">    [[nodiscard]] std::optional&lt;T&gt; <a class="code hl_variable" href="namespacesnicholls_1_1fn_1_1ocaml_1_1option.html#a68be84f919e9577ecae38591cc68826e">get</a>(std::size_t i)<span class="keyword"> const</span></div>
 <div class="line"><span class="keyword">    </span>{</div>
-<div class="line">        <span class="keyword">const</span> std::string_view word = words[i];</div>
+<div class="line">        <span class="keyword">const</span> std::string_view word = <a class="code hl_function" href="group__core.html#ga9b725b27ed1801d3077cac8dcad6bac1">words</a>[i];</div>
 <div class="line">        <span class="keywordflow">return</span> <a class="code hl_function" href="namespacesnicholls.html#a02ee22f3627f7bcfcd2de4d3b2659c44">snicholls::first_match</a>{</div>
 <div class="line">            [word](std::same_as&lt;bool&gt; <span class="keyword">auto</span>*) -&gt; std::optional&lt;bool&gt; {</div>
 <div class="line">                <span class="keywordflow">if</span> (word == <span class="stringliteral">&quot;true&quot;</span> || word == <span class="stringliteral">&quot;on&quot;</span>) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>

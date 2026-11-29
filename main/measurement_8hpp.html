@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -99,6 +99,7 @@ $(function(){initNavTree('measurement_8hpp.html','',''); });
 <code>#include &lt;<a class="el" href="coordinates_8hpp_source.html">snicholls/core/geometry/coordinates.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="fixed_8hpp_source.html">snicholls/core/linalg/fixed.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="constexpr__math_8hpp_source.html">snicholls/core/math/constexpr_math.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="scalar_8hpp_source.html">snicholls/core/math/scalar.hpp</a>&gt;</code><br />
 <code>#include &lt;array&gt;</code><br />
 <code>#include &lt;concepts&gt;</code><br />
 <code>#include &lt;cstddef&gt;</code><br />
@@ -140,7 +141,8 @@ Concepts</h2></td></tr>
 <ul>
 <li><span class="tt">state_dim</span>, <span class="tt">measurement_dim</span>, <span class="tt">value_type</span>, and <span class="tt">kinds</span>, an <span class="tt">angle_kinds&lt;measurement_dim&gt;</span> saying which components are bearings or elevations (so residuals wrap);</li>
 <li><span class="tt">measure(x)</span>: the noise-free measurement <span class="tt">h(x)</span>;</li>
-<li><span class="tt">jacobian(x)</span>: <span class="tt">∂h/∂x</span>, analytic;</li>
+<li><span class="tt">h&lt;U&gt;(x)</span>: the same formula, written once, generic in the number: <span class="tt">measure</span> is <span class="tt">h</span> in T, and <span class="tt">h</span> in <span class="tt">math::dual</span> is what <span class="tt"><a class="el" href="generated_8hpp.html" title="snicholls::tracking::generated&lt;Model&gt;: a measurement or transition model whose Jacobian is generated ...">tracking/generated.hpp</a></span> differentiates (bit for bit <span class="tt">measure</span>'s values in T);</li>
+<li><span class="tt">jacobian(x)</span>: <span class="tt">∂h/∂x</span>, analytic (hand-written, the fast path; the tests hold it equal to the generated one);</li>
 <li><span class="tt">covariance()</span>: the measurement noise <span class="tt">R</span>.</li>
 </ul>
 <p>Which state components are the position (and velocity) is a template argument, a <span class="tt">std::array</span> of indices (Stone Soup's <span class="tt">mapping</span>), so the gather is resolved at compile time. A sensor's pose is a translation and a rotation (<span class="tt">geometry::sensor_rotation</span>, identity by default) applied as <span class="tt">R (x - t)</span>.</p>
@@ -178,9 +180,9 @@ Concepts</h2></td></tr>
 <p><b>Errors.</b> None.</p>
 <p><b>Performance.</b> Not benchmarked on their own: a gather (linear) or a rotation, a square root and an <span class="tt">atan2</span>.</p>
 <p><b>Tests and demos.</b> <span class="tt">tests/tracking/measurement_test.cpp</span>, <span class="tt">demos/tracking/measurement_demo.cpp</span>.</p>
-<p><b>Dependencies.</b> <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;concepts&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt"><a class="el" href="fixed_8hpp.html" title="snicholls::linalg::fixed_matrix&lt;T, R, C&gt;: a matrix whose size is part of its type,...">linalg/fixed.hpp</a></span>, <span class="tt"><a class="el" href="angle_8hpp.html" title="snicholls::geometry::wrap_pi, wrap_elevation, angle_kind and angle-aware residuals and means: arithme...">geometry/angle.hpp</a></span>, <span class="tt"><a class="el" href="coordinates_8hpp.html" title="snicholls::geometry::cart_to_polar, cart_to_sphere, rotation_z and friends: Cartesian,...">geometry/coordinates.hpp</a></span>, <span class="tt"><a class="el" href="constexpr__math_8hpp.html" title="snicholls::math: exp, log, log10, expm1, log1p, sqrt, pow, the trigonometric and hyperbolic functions...">math/constexpr_math.hpp</a></span>.</p>
+<p><b>Dependencies.</b> <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;concepts&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt"><a class="el" href="fixed_8hpp.html" title="snicholls::linalg::fixed_matrix&lt;T, R, C&gt;: a matrix whose size is part of its type,...">linalg/fixed.hpp</a></span>, <span class="tt"><a class="el" href="angle_8hpp.html" title="snicholls::geometry::wrap_pi, wrap_elevation, angle_kind and angle-aware residuals and means: arithme...">geometry/angle.hpp</a></span>, <span class="tt"><a class="el" href="coordinates_8hpp.html" title="snicholls::geometry::cart_to_polar, cart_to_sphere, rotation_z and friends: Cartesian,...">geometry/coordinates.hpp</a></span>, <span class="tt"><a class="el" href="constexpr__math_8hpp.html" title="snicholls::math: exp, log, log10, expm1, log1p, sqrt, pow, the trigonometric and hyperbolic functions...">math/constexpr_math.hpp</a></span>, <span class="tt"><a class="el" href="scalar_8hpp.html" title="math::scalar and math::op: one formula, written once, for double, float, long double,...">math/scalar.hpp</a></span>.</p>
 <p><b>Known issues.</b> The 2-D models use the upper-left 2 x 2 block of the rotation, as Stone Soup does (a roll or pitch is ignored in the plane).</p>
-<p><b>Status.</b> Experimental, new in 0.19.0. </p>
+<p><b>Status.</b> Experimental, new in 0.19.0; the generic <span class="tt">h</span> in 0.29.0. </p>
 
 <p class="definition">Definition in file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
 </div></div><!-- contents -->

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -155,20 +155,20 @@ requires linalg::blas_backend&lt;B, T&gt;</td></tr>
 <div class="line">    <span class="comment">// Fitting W to a target by Muon steps on the gradient of 1/2 |W - target|^2, which is W - target</span></div>
 <div class="line">    <span class="keyword">const</span> std::vector&lt;float&gt; target{1.0f, -1.0f, 0.5f, 0.0f, 2.0f, -0.5f};</div>
 <div class="line">    std::vector&lt;float&gt; w(6, 0.0f), momentum(6, 0.0f), grad(6);</div>
-<div class="line">    <span class="keyword">auto</span> distance = [&amp;] {</div>
+<div class="line">    <span class="keyword">auto</span> <a class="code hl_function" href="group__core.html#gab23cb94712e4b8924e760954e2254a17">distance</a> = [&amp;] {</div>
 <div class="line">        <span class="keywordtype">float</span> dist = 0.0f;</div>
 <div class="line">        <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; w.size(); ++i)</div>
 <div class="line">            dist += (w[i] - target[i]) * (w[i] - target[i]);</div>
 <div class="line">        <span class="keywordflow">return</span> std::sqrt(dist);</div>
 <div class="line">    };</div>
-<div class="line">    <span class="keyword">const</span> <span class="keywordtype">float</span> before = distance();</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">float</span> before = <a class="code hl_function" href="group__core.html#gab23cb94712e4b8924e760954e2254a17">distance</a>();</div>
 <div class="line">    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> step = 0; <a class="code hl_function" href="activations_8hpp.html#a915a3289564e16b60f8689a66ad9e786">step</a> &lt; 30; ++<a class="code hl_function" href="activations_8hpp.html#a915a3289564e16b60f8689a66ad9e786">step</a>) {</div>
 <div class="line">        <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; w.size(); ++i)</div>
 <div class="line">            grad[i] = w[i] - target[i];</div>
 <div class="line">        ml::muon_step(la::reference, std::span&lt;float&gt;(w), std::span&lt;const float&gt;(grad), std::span&lt;float&gt;(momentum), 2, 3,</div>
 <div class="line">                      ml::muon_config&lt;float&gt;{.lr = 0.1f, .momentum = 0.9f}, std::span&lt;float&gt;(work));</div>
 <div class="line">    }</div>
-<div class="line">    <span class="keyword">const</span> <span class="keywordtype">float</span> after = distance();</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">float</span> after = <a class="code hl_function" href="group__core.html#gab23cb94712e4b8924e760954e2254a17">distance</a>();</div>
 </div><!-- fragment --><p>A tiny GPT-2 trained end to end with both: token and position embeddings, two blocks (<span class="tt">block_forward_sequence</span>, <span class="tt">block_backward</span>), the final norm, a tied head (<span class="tt">lm_head_loss</span>), Muon on the blocks' matrices and AdamW on the rest. It learns a 17-token sequence (loss 2.81, a uniform guess, to 0.01 in 30 steps), with the same bits on a second run:</p>
 <div class="fragment"><div class="line"><span class="comment">// GPT-2 in miniature: 32 channels, 2 heads of 16, an MLP of 128, layer norm, tanh GELU, biases</span></div>
 <div class="line"><span class="keyword">constexpr</span> ml::transformer_config tiny{.d_model = 32, .n_heads = 2, .n_kv_heads = 2, .head_dim = 16, .d_ff = 128,</div>
@@ -176,11 +176,11 @@ requires linalg::blas_backend&lt;B, T&gt;</td></tr>
 <div class="line"><span class="keyword">constexpr</span> std::size_t vocab = 16, d = tiny.d_model, f = tiny.d_ff, n = 16, layers = 2;</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// One parameter tensor with its gradient and its optimiser&#39;s state: Muon&#39;s momentum, or AdamW&#39;s two moments</span></div>
-<div class="line"><span class="keyword">struct </span>tensor {</div>
+<div class="line"><span class="keyword">struct </span><a class="code hl_enumvalue" href="group__core.html#gga5ebfe35566a7752ee3755df0211f4422a2af2584abc1418fcc1098807a7129ddb">tensor</a> {</div>
 <div class="line">    std::size_t rows, cols;</div>
 <div class="line">    <span class="keywordtype">bool</span> muon;   <span class="comment">// a matrix inside a block</span></div>
 <div class="line">    std::vector&lt;float&gt; w, g, m, v;</div>
-<div class="line">    tensor(std::size_t r, std::size_t c, <span class="keywordtype">bool</span> matrix, <span class="keywordtype">float</span> scale, <span class="keywordtype">float</span> offset, snicholls::stats::wyrand&amp; rng)</div>
+<div class="line">    <a class="code hl_enumvalue" href="group__core.html#gga5ebfe35566a7752ee3755df0211f4422a2af2584abc1418fcc1098807a7129ddb">tensor</a>(std::size_t r, std::size_t c, <span class="keywordtype">bool</span> matrix, <span class="keywordtype">float</span> scale, <span class="keywordtype">float</span> offset, snicholls::stats::wyrand&amp; rng)</div>
 <div class="line">        : rows(r), cols(c), muon(matrix), w(r * c), g(r * c), m(r * c), v(r * c)</div>
 <div class="line">    {</div>
 <div class="line">        <span class="keywordflow">for</span> (<span class="keywordtype">float</span>&amp; e : w)</div>
@@ -190,7 +190,7 @@ requires linalg::blas_backend&lt;B, T&gt;</td></tr>
 <div class="line">};</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">struct </span>block {</div>
-<div class="line">    tensor n1w, n1b, wq, wk, wv, wo, bq, bk, bv, bo, n2w, n2b, up, bup, down, bdown;</div>
+<div class="line">    <a class="code hl_enumvalue" href="group__core.html#gga5ebfe35566a7752ee3755df0211f4422a2af2584abc1418fcc1098807a7129ddb">tensor</a> n1w, n1b, wq, wk, wv, wo, bq, bk, bv, bo, n2w, n2b, up, bup, down, bdown;</div>
 <div class="line">    <span class="keyword">explicit</span> block(snicholls::stats::wyrand&amp; r)</div>
 <div class="line">        : n1w(1, d, false, 0, 1, r), n1b(1, d, false, 0, 0, r), wq(d, d, true, 0.3f, 0, r), wk(d, d, true, 0.3f, 0, r),</div>
 <div class="line">          wv(d, d, true, 0.3f, 0, r), wo(d, d, true, 0.1f, 0, r), bq(1, d, false, 0, 0, r), bk(1, d, false, 0, 0, r),</div>
@@ -215,7 +215,7 @@ requires linalg::blas_backend&lt;B, T&gt;</td></tr>
 <div class="line"> </div>
 <div class="line"><span class="keyword">struct </span>model {</div>
 <div class="line">    snicholls::stats::wyrand rng{2026};</div>
-<div class="line">    tensor wte{vocab, d, <span class="keyword">false</span>, 0.05f, 0, rng}, wpe{n, d, <span class="keyword">false</span>, 0.1f, 0, rng}, lnfw{1, d, <span class="keyword">false</span>, 0, 1, rng}, lnfb{1, d, <span class="keyword">false</span>, 0, 0, rng};</div>
+<div class="line">    <a class="code hl_enumvalue" href="group__core.html#gga5ebfe35566a7752ee3755df0211f4422a2af2584abc1418fcc1098807a7129ddb">tensor</a> wte{vocab, d, <span class="keyword">false</span>, 0.05f, 0, rng}, wpe{n, d, <span class="keyword">false</span>, 0.1f, 0, rng}, lnfw{1, d, <span class="keyword">false</span>, 0, 1, rng}, lnfb{1, d, <span class="keyword">false</span>, 0, 0, rng};</div>
 <div class="line">    std::vector&lt;block&gt; blocks = [<span class="keyword">this</span>] {</div>
 <div class="line">        std::vector&lt;block&gt; b;</div>
 <div class="line">        <span class="keywordflow">for</span> (std::size_t l = 0; l &lt; layers; ++l)</div>

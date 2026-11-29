@@ -15,5 +15,8 @@ var searchData=
   ['kv_5fcache_5fquant_2ehpp_12',['kv_cache_quant.hpp',['../kv__cache__quant_8hpp.html',1,'']]],
   ['kv_5fcas_2ehpp_13',['kv_cas.hpp',['../concepts_2kv__cas_8hpp.html',1,'(Global Namespace)'],['../interfaces_2kv__cas_8hpp.html',1,'(Global Namespace)']]],
   ['kv_5fcells_2ehpp_14',['kv_cells.hpp',['../kv__cells_8hpp.html',1,'']]],
-  ['kv_5fhealth_2ehpp_15',['kv_health.hpp',['../concepts_2kv__health_8hpp.html',1,'(Global Namespace)'],['../interfaces_2kv__health_8hpp.html',1,'(Global Namespace)']]]
+  ['kv_5fhealth_2ehpp_15',['kv_health.hpp',['../concepts_2kv__health_8hpp.html',1,'(Global Namespace)'],['../interfaces_2kv__health_8hpp.html',1,'(Global Namespace)']]],
+  ['kv_5fhistory_2ehpp_16',['kv_history.hpp',['../concepts_2kv__history_8hpp.html',1,'(Global Namespace)'],['../interfaces_2kv__history_8hpp.html',1,'(Global Namespace)']]],
+  ['kv_5fhistory_5fconformance_2ehpp_17',['kv_history_conformance.hpp',['../kv__history__conformance_8hpp.html',1,'']]],
+  ['kv_5fhistory_5freference_2ehpp_18',['kv_history_reference.hpp',['../kv__history__reference_8hpp.html',1,'']]]
 ];

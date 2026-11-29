@@ -7,8 +7,9 @@ var searchData=
   ['onramp_5fprovider_5fconformance_2ehpp_4',['onramp_provider_conformance.hpp',['../onramp__provider__conformance_8hpp.html',1,'']]],
   ['onramp_5fprovider_5freference_2ehpp_5',['onramp_provider_reference.hpp',['../onramp__provider__reference_8hpp.html',1,'']]],
   ['optim_2ehpp_6',['optim.hpp',['../optim_8hpp.html',1,'']]],
-  ['option_5fpricing_2ehpp_7',['option_pricing.hpp',['../option__pricing_8hpp.html',1,'']]],
-  ['ordering_2ehpp_8',['ordering.hpp',['../ordering_8hpp.html',1,'']]],
-  ['overloaded_2ehpp_9',['overloaded.hpp',['../overloaded_8hpp.html',1,'']]],
-  ['owen_2ehpp_10',['owen.hpp',['../owen_8hpp.html',1,'']]]
+  ['option_5fkind_2ehpp_7',['option_kind.hpp',['../option__kind_8hpp.html',1,'']]],
+  ['option_5fpricing_2ehpp_8',['option_pricing.hpp',['../option__pricing_8hpp.html',1,'']]],
+  ['ordering_2ehpp_9',['ordering.hpp',['../ordering_8hpp.html',1,'']]],
+  ['overloaded_2ehpp_10',['overloaded.hpp',['../overloaded_8hpp.html',1,'']]],
+  ['owen_2ehpp_11',['owen.hpp',['../owen_8hpp.html',1,'']]]
 ];

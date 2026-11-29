@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -265,9 +265,9 @@ Variables</h2></td></tr>
 <div class="line"><span class="keyword">struct </span><a class="code hl_function" href="namespacesnicholls.html#adddab30c989f446c373aa1031ae4e0e2">fill</a> {</div>
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">char</span>* symbol;</div>
 <div class="line">    <span class="keywordtype">int</span> quantity;</div>
-<div class="line">    <span class="keywordtype">double</span> price;</div>
+<div class="line">    <span class="keywordtype">double</span> <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>;</div>
 <div class="line"> </div>
-<div class="line">    <span class="keywordtype">void</span> <a class="code hl_function" href="group__core.html#ga4d5765970652fa087401b85451916240">print</a>(std::ostream&amp; os)<span class="keyword"> const </span>{ os &lt;&lt; symbol &lt;&lt; <span class="stringliteral">&quot; x&quot;</span> &lt;&lt; quantity &lt;&lt; <span class="stringliteral">&quot; @ &quot;</span> &lt;&lt; std::fixed &lt;&lt; std::setprecision(2) &lt;&lt; price; }</div>
+<div class="line">    <span class="keywordtype">void</span> <a class="code hl_function" href="group__core.html#ga4d5765970652fa087401b85451916240">print</a>(std::ostream&amp; os)<span class="keyword"> const </span>{ os &lt;&lt; symbol &lt;&lt; <span class="stringliteral">&quot; x&quot;</span> &lt;&lt; quantity &lt;&lt; <span class="stringliteral">&quot; @ &quot;</span> &lt;&lt; std::fixed &lt;&lt; std::setprecision(2) &lt;&lt; <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>; }</div>
 <div class="line">};</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// ... and the better form takes the message: format strings inside, and the whole object is</span></div>

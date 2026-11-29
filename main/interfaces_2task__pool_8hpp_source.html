@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -139,7 +139,7 @@ $(function(){initNavTree('interfaces_2task__pool_8hpp_source.html','',''); });
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span>... Args, std::enable_if_t&lt;std::is_constructible_v&lt;Impl, Args...&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
 <div class="foldopen" id="foldopen00095" data-start="{" data-end="}">
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classsnicholls_1_1task__pool__adapter.html#a2d8277cfab607637df5f5d64dfb06bdd">   95</a></span>        <span class="keyword">explicit</span> <a class="code hl_function" href="classsnicholls_1_1task__pool__adapter.html#a2d8277cfab607637df5f5d64dfb06bdd">task_pool_adapter</a>(Args&amp;&amp;... args) <span class="keyword">noexcept</span>(std::is_nothrow_constructible_v&lt;Impl, Args...&gt;)</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>            : impl_(std::forward&lt;Args&gt;(args)...)</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>            : impl_(<a class="code hl_namespace" href="namespacestd.html">std</a>::forward&lt;Args&gt;(args)...)</div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        {</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        }</div>
 </div>
@@ -210,6 +210,7 @@ $(function(){initNavTree('interfaces_2task__pool_8hpp_source.html','',''); });
 <div class="ttc" id="agroup__core_html_gaac13da4de3577fcfd4d9831f0152638f"><div class="ttname"><a href="group__core.html#gaac13da4de3577fcfd4d9831f0152638f">snicholls::pool_task_function</a></div><div class="ttdeci">std::function&lt; void()&gt; pool_task_function</div><div class="ttdoc">A task: what a pool runs (task_pool_interface::task).</div><div class="ttdef"><b>Definition</b> <a href="concepts_2task__pool_8hpp_source.html#l00090">task_pool.hpp:90</a></div></div>
 <div class="ttc" id="agroup__core_html_gae4a616d076ac9b3ddd9070b144353d7d"><div class="ttname"><a href="group__core.html#gae4a616d076ac9b3ddd9070b144353d7d">snicholls::is_pool_task_v</a></div><div class="ttdeci">constexpr bool is_pool_task_v</div><div class="ttdoc">Whether F can be submitted as a task: callable with no arguments (a result is discarded) and movable ...</div><div class="ttdef"><b>Definition</b> <a href="concepts_2task__pool_8hpp_source.html#l00110">task_pool.hpp:110</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 <div class="ttc" id="astructsnicholls_1_1task__pool__interface_html"><div class="ttname"><a href="structsnicholls_1_1task__pool__interface.html">snicholls::task_pool_interface</a></div><div class="ttdoc">Somewhere to submit work: the pure virtual twin of task_pool_like (ts-moveables&#39; task_pool).</div><div class="ttdef"><b>Definition</b> <a href="#l00061">task_pool.hpp:61</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1task__pool__interface_html_a17bbd3292af5813afc3de7bc19d9b7f9"><div class="ttname"><a href="structsnicholls_1_1task__pool__interface.html#a17bbd3292af5813afc3de7bc19d9b7f9">snicholls::task_pool_interface::task</a></div><div class="ttdeci">pool_task_function task</div><div class="ttdoc">A task.</div><div class="ttdef"><b>Definition</b> <a href="#l00063">task_pool.hpp:63</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1task__pool__interface_html_a359b45015da3f279892fcdf6f547701f"><div class="ttname"><a href="structsnicholls_1_1task__pool__interface.html#a359b45015da3f279892fcdf6f547701f">snicholls::task_pool_interface::worker_count</a></div><div class="ttdeci">virtual std::size_t worker_count() const noexcept=0</div><div class="ttdoc">The parallelism the algorithms may assume.</div></div>

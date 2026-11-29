@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -227,7 +227,7 @@ Variables</h2></td></tr>
 <div class="line">    <span class="keyword">const</span> std::array&lt;fill, 4&gt; <a class="code hl_enumvalue" href="group__core.html#gga315226356b911c3adfb29a2f8378463eab3b8c36b183ca5767c7df7a16e194d92">fills</a>{{{<span class="stringliteral">&quot;XLON&quot;</span>, 100.2, 300}, {<span class="stringliteral">&quot;XPAR&quot;</span>, 100.1, 0}, {<span class="stringliteral">&quot;XAMS&quot;</span>, 100.1, 200}, {<span class="stringliteral">&quot;XETR&quot;</span>, 100.3, 100}}};</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> cheapest = iter::min_by_key(fills, [](<span class="keyword">const</span> fill&amp; f) { <span class="keywordflow">return</span> f.price; });   <span class="comment">// the first of equal prices</span></div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> first_live = iter::find_map(fills, [](<span class="keyword">const</span> fill&amp; f) {</div>
-<div class="line">        <span class="keywordflow">return</span> f.quantity &gt; 0 ? std::optional&lt;std::string_view&gt;(f.venue) : std::nullopt;</div>
+<div class="line">        <span class="keywordflow">return</span> f.quantity &gt; 0 ? std::optional&lt;std::string_view&gt;(f.venue) : <a class="code hl_namespace" href="namespacestd.html">std</a>::nullopt;</div>
 <div class="line">    });</div>
 <div class="line">    <span class="keywordtype">int</span> every_other = 0;</div>
 <div class="line">    <span class="keywordflow">for</span> (<span class="keyword">const</span> fill&amp; f : iter::step_by(fills, 2)) every_other += f.quantity;</div>

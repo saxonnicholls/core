@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -479,12 +479,12 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="line"><a id="l00495" name="l00495"></a><span class="lineno">  495</span>    <span class="comment">// rmse_type is not 0, weighted by qw (or by x^2, 1, |x|, sqrt|x| for rmse_type 1 to 4 when qw is null)</span></div>
 <div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span>    <span class="keyword">constexpr</span> <span class="keywordtype">float</span> make_qx_quants(<span class="keywordtype">int</span> n, <span class="keywordtype">int</span> nmax, <span class="keyword">const</span> <span class="keywordtype">float</span>* x, std::int8_t* L, <span class="keywordtype">int</span> rmse_type, <span class="keyword">const</span> <span class="keywordtype">float</span>* qw)</div>
 <div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span>    {</div>
-<div class="line"><a id="l00498" name="l00498"></a><span class="lineno">  498</span>        <span class="keywordtype">float</span> <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = 0, amax = 0;</div>
+<div class="line"><a id="l00498" name="l00498"></a><span class="lineno">  498</span>        <span class="keywordtype">float</span> max = 0, amax = 0;</div>
 <div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; ++i) {</div>
 <div class="line"><a id="l00500" name="l00500"></a><span class="lineno">  500</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> ax = abs(x[i]);</div>
 <div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span>            <span class="keywordflow">if</span> (ax &gt; amax) {</div>
 <div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span>                amax = ax;</div>
-<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>                <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = x[i];</div>
+<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>                max = x[i];</div>
 <div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>            }</div>
 <div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span>        }</div>
 <div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span>        <span class="keywordflow">if</span> (amax &lt; group_max_eps) {</div>
@@ -492,7 +492,7 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="line"><a id="l00508" name="l00508"></a><span class="lineno">  508</span>                L[i] = 0;</div>
 <div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span>            <span class="keywordflow">return</span> 0.0f;</div>
 <div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span>        }</div>
-<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>        <span class="keywordtype">float</span> iscale = float(-nmax) / <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a>;</div>
+<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>        <span class="keywordtype">float</span> iscale = float(-nmax) / max;</div>
 <div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span>        <span class="keywordflow">if</span> (rmse_type == 0) {</div>
 <div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; ++i) {</div>
 <div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>                <span class="keyword">const</span> <span class="keywordtype">float</span> v = iscale * x[i];</div>
@@ -539,7 +539,7 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span>                <span class="keywordflow">continue</span>;</div>
 <div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> <a class="code hl_function" href="activations_8hpp.html#a915a3289564e16b60f8689a66ad9e786">step</a> = 0.1f * float(is);</div>
 <div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> top = float(nmax) + <a class="code hl_function" href="activations_8hpp.html#a915a3289564e16b60f8689a66ad9e786">step</a>;</div>
-<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span>            iscale = -top / <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a>;</div>
+<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span>            iscale = -top / max;</div>
 <div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span>            sumlx = suml2 = 0;</div>
 <div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; ++i) {</div>
 <div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span>                <span class="keyword">const</span> <span class="keywordtype">float</span> v = iscale * x[i];</div>
@@ -578,14 +578,14 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="line"><a id="l00594" name="l00594"></a><span class="lineno">  594</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> w = x[i] * x[i];</div>
 <div class="line"><a id="l00595" name="l00595"></a><span class="lineno">  595</span>            <span class="keywordflow">return</span> w;</div>
 <div class="line"><a id="l00596" name="l00596"></a><span class="lineno">  596</span>        };</div>
-<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span>        <span class="keywordtype">float</span> min = x[0], <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = x[0];</div>
+<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span>        <span class="keywordtype">float</span> min = x[0], max = x[0];</div>
 <div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>        <span class="keywordtype">float</span> sum_w = weight(0);</div>
 <div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span>        <span class="keywordtype">float</span> sum_x = sum_w * x[0];</div>
 <div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 1; i &lt; n; ++i) {</div>
 <div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span>            <span class="keywordflow">if</span> (x[i] &lt; min)</div>
 <div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span>                min = x[i];</div>
-<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>            <span class="keywordflow">if</span> (x[i] &gt; <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a>)</div>
-<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>                <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = x[i];</div>
+<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>            <span class="keywordflow">if</span> (x[i] &gt; max)</div>
+<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>                max = x[i];</div>
 <div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> w = weight(i);</div>
 <div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>            sum_w += w;</div>
 <div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> wx = w * x[i];</div>
@@ -593,13 +593,13 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span>        }</div>
 <div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span>        <span class="keywordflow">if</span> (min &gt; 0)</div>
 <div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>            min = 0;</div>
-<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span>        <span class="keywordflow">if</span> (Qkx3 ? <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> &lt;= min : <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> == min) {</div>
+<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span>        <span class="keywordflow">if</span> (Qkx3 ? max &lt;= min : max == min) {</div>
 <div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; ++i)</div>
 <div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span>                L[i] = 0;</div>
 <div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span>            *the_min = -min;</div>
 <div class="line"><a id="l00616" name="l00616"></a><span class="lineno">  616</span>            <span class="keywordflow">return</span> 0.0f;</div>
 <div class="line"><a id="l00617" name="l00617"></a><span class="lineno">  617</span>        }</div>
-<div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>        <span class="keywordtype">float</span> iscale = float(nmax) / (<a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> - min);</div>
+<div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>        <span class="keywordtype">float</span> iscale = float(nmax) / (max - min);</div>
 <div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span>        <span class="keywordtype">float</span> <a class="code hl_struct" href="structsnicholls_1_1scale.html">scale</a> = 1 / iscale;</div>
 <div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span>        <span class="keywordtype">float</span> best_error = 0;</div>
 <div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>        <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#gga05ce5db02909d4d9bfc0fb741a19b8f0acb5e100e5a9a3e7f6d1fd97512215282">error</a> = [&amp;](<span class="keywordtype">float</span> s, <span class="keywordtype">float</span> m, <span class="keyword">const</span> std::uint8_t* codes) {</div>
@@ -632,7 +632,7 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> <a class="code hl_function" href="activations_8hpp.html#a915a3289564e16b60f8689a66ad9e786">step</a> = rdelta * float(is);</div>
 <div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> top = rmin + <a class="code hl_function" href="activations_8hpp.html#a915a3289564e16b60f8689a66ad9e786">step</a>;</div>
 <div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> top2 = top + float(nmax);</div>
-<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>            iscale = top2 / (<a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> - min);   <span class="comment">// min is the best fit so far, which moves</span></div>
+<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>            iscale = top2 / (max - min);   <span class="comment">// min is the best fit so far, which moves</span></div>
 <div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>            <span class="keywordtype">float</span> sum_l = 0, sum_l2 = 0, sum_xl = 0;</div>
 <div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; ++i) {</div>
 <div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>                <span class="keyword">const</span> <span class="keywordtype">float</span> v = iscale * (x[i] - min);</div>
@@ -682,15 +682,15 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="line"><a id="l00698" name="l00698"></a><span class="lineno">  698</span>    <span class="comment">// weighted by quant_weights</span></div>
 <div class="line"><a id="l00699" name="l00699"></a><span class="lineno">  699</span>    <span class="keyword">constexpr</span> <span class="keywordtype">float</span> make_qp_quants(<span class="keywordtype">int</span> n, <span class="keywordtype">int</span> nmax, <span class="keyword">const</span> <span class="keywordtype">float</span>* x, std::uint8_t* L, <span class="keyword">const</span> <span class="keywordtype">float</span>* quant_weights)</div>
 <div class="line"><a id="l00700" name="l00700"></a><span class="lineno">  700</span>    {</div>
-<div class="line"><a id="l00701" name="l00701"></a><span class="lineno">  701</span>        <span class="keywordtype">float</span> <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = 0;</div>
+<div class="line"><a id="l00701" name="l00701"></a><span class="lineno">  701</span>        <span class="keywordtype">float</span> max = 0;</div>
 <div class="line"><a id="l00702" name="l00702"></a><span class="lineno">  702</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; ++i)</div>
-<div class="line"><a id="l00703" name="l00703"></a><span class="lineno">  703</span>            <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = fmax(<a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a>, x[i]);</div>
-<div class="line"><a id="l00704" name="l00704"></a><span class="lineno">  704</span>        <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> &lt; group_max_eps) {</div>
+<div class="line"><a id="l00703" name="l00703"></a><span class="lineno">  703</span>            max = fmax(max, x[i]);</div>
+<div class="line"><a id="l00704" name="l00704"></a><span class="lineno">  704</span>        <span class="keywordflow">if</span> (max &lt; group_max_eps) {</div>
 <div class="line"><a id="l00705" name="l00705"></a><span class="lineno">  705</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; ++i)</div>
 <div class="line"><a id="l00706" name="l00706"></a><span class="lineno">  706</span>                L[i] = 0;</div>
 <div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span>            <span class="keywordflow">return</span> 0.0f;</div>
 <div class="line"><a id="l00708" name="l00708"></a><span class="lineno">  708</span>        }</div>
-<div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span>        <span class="keywordtype">float</span> iscale = float(nmax) / <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a>;</div>
+<div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span>        <span class="keywordtype">float</span> iscale = float(nmax) / max;</div>
 <div class="line"><a id="l00710" name="l00710"></a><span class="lineno">  710</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; ++i) {</div>
 <div class="line"><a id="l00711" name="l00711"></a><span class="lineno">  711</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> v = iscale * x[i];</div>
 <div class="line"><a id="l00712" name="l00712"></a><span class="lineno">  712</span>            L[i] = <span class="keyword">static_cast&lt;</span>std::uint8_t<span class="keyword">&gt;</span>(nearest_int(v));</div>
@@ -713,7 +713,7 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="line"><a id="l00729" name="l00729"></a><span class="lineno">  729</span>                <span class="keywordflow">continue</span>;</div>
 <div class="line"><a id="l00730" name="l00730"></a><span class="lineno">  730</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> <a class="code hl_function" href="activations_8hpp.html#a915a3289564e16b60f8689a66ad9e786">step</a> = 0.1f * float(is);</div>
 <div class="line"><a id="l00731" name="l00731"></a><span class="lineno">  731</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> top = <a class="code hl_function" href="activations_8hpp.html#a915a3289564e16b60f8689a66ad9e786">step</a> + float(nmax);</div>
-<div class="line"><a id="l00732" name="l00732"></a><span class="lineno">  732</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> iscale_is = top / <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a>;</div>
+<div class="line"><a id="l00732" name="l00732"></a><span class="lineno">  732</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> iscale_is = top / max;</div>
 <div class="line"><a id="l00733" name="l00733"></a><span class="lineno">  733</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> scale_is = 1 / iscale_is;</div>
 <div class="line"><a id="l00734" name="l00734"></a><span class="lineno">  734</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> mse = mse_of(scale_is, [&amp;](<span class="keywordtype">int</span> i) {</div>
 <div class="line"><a id="l00735" name="l00735"></a><span class="lineno">  735</span>                <span class="keyword">const</span> <span class="keywordtype">float</span> v = iscale_is * x[i];</div>
@@ -945,13 +945,13 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span>                y[i].qs[j] = <span class="keyword">static_cast&lt;</span>std::uint8_t<span class="keyword">&gt;</span>(L[j] | (L[j + 16] &lt;&lt; 4));</div>
 <div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span>            <span class="keywordflow">continue</span>;</div>
 <div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span>        }</div>
-<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span>        <span class="keywordtype">float</span> amax = 0.0f, <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = 0.0f;</div>
+<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span>        <span class="keywordtype">float</span> amax = 0.0f, max = 0.0f;</div>
 <div class="line"><a id="l00972" name="l00972"></a><span class="lineno">  972</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">float</span> v : b)</div>
 <div class="line"><a id="l00973" name="l00973"></a><span class="lineno">  973</span>            <span class="keywordflow">if</span> (amax &lt; abs(v)) {</div>
 <div class="line"><a id="l00974" name="l00974"></a><span class="lineno">  974</span>                amax = abs(v);</div>
-<div class="line"><a id="l00975" name="l00975"></a><span class="lineno">  975</span>                <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = v;</div>
+<div class="line"><a id="l00975" name="l00975"></a><span class="lineno">  975</span>                max = v;</div>
 <div class="line"><a id="l00976" name="l00976"></a><span class="lineno">  976</span>            }</div>
-<div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> d = <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> / -8.0f;</div>
+<div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> d = max / -8.0f;</div>
 <div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> <span class="keywordtype">id</span> = d != 0.0f ? 1.0f / d : 0.0f;</div>
 <div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span>        y[i].d = fp16(d);</div>
 <div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span>        <span class="keywordflow">for</span> (std::size_t j = 0; j &lt; 16; ++j)</div>
@@ -981,12 +981,12 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>                y[i].qs[j] = <span class="keyword">static_cast&lt;</span>std::uint8_t<span class="keyword">&gt;</span>(L[j] | (L[j + 16] &lt;&lt; 4));</div>
 <div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>            <span class="keywordflow">continue</span>;</div>
 <div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>        }</div>
-<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>        <span class="keywordtype">float</span> min = std::numeric_limits&lt;float&gt;::max(), <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = -std::numeric_limits&lt;float&gt;::max();</div>
+<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>        <span class="keywordtype">float</span> min = std::numeric_limits&lt;float&gt;::max(), max = -std::numeric_limits&lt;float&gt;::max();</div>
 <div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">float</span> v : b) {</div>
 <div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>            min = v &lt; min ? v : min;</div>
-<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>            <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = v &gt; <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> ? v : <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a>;</div>
+<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>            max = v &gt; max ? v : max;</div>
 <div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>        }</div>
-<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> d = (<a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> - min) / 15.0f;</div>
+<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> d = (max - min) / 15.0f;</div>
 <div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> <span class="keywordtype">id</span> = d != 0.0f ? 1.0f / d : 0.0f;</div>
 <div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>        y[i].d = fp16(d);</div>
 <div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>        y[i].m = fp16(min);</div>
@@ -1014,13 +1014,13 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="line"><a id="l01041" name="l01041"></a><span class="lineno"> 1041</span>            <span class="keywordflow">for</span> (std::size_t j = 0; j &lt; 32; ++j)</div>
 <div class="line"><a id="l01042" name="l01042"></a><span class="lineno"> 1042</span>                q[j] = <span class="keyword">static_cast&lt;</span>std::uint8_t<span class="keyword">&gt;</span>(L[j]);</div>
 <div class="line"><a id="l01043" name="l01043"></a><span class="lineno"> 1043</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span>            <span class="keywordtype">float</span> amax = 0.0f, <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = 0.0f;</div>
+<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span>            <span class="keywordtype">float</span> amax = 0.0f, max = 0.0f;</div>
 <div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span>            <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">float</span> v : b)</div>
 <div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span>                <span class="keywordflow">if</span> (amax &lt; abs(v)) {</div>
 <div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span>                    amax = abs(v);</div>
-<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span>                    <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = v;</div>
+<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span>                    max = v;</div>
 <div class="line"><a id="l01049" name="l01049"></a><span class="lineno"> 1049</span>                }</div>
-<div class="line"><a id="l01050" name="l01050"></a><span class="lineno"> 1050</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> d = <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> / -16.0f;</div>
+<div class="line"><a id="l01050" name="l01050"></a><span class="lineno"> 1050</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> d = max / -16.0f;</div>
 <div class="line"><a id="l01051" name="l01051"></a><span class="lineno"> 1051</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> <span class="keywordtype">id</span> = d != 0.0f ? 1.0f / d : 0.0f;</div>
 <div class="line"><a id="l01052" name="l01052"></a><span class="lineno"> 1052</span>            y[i].d = fp16(d);</div>
 <div class="line"><a id="l01053" name="l01053"></a><span class="lineno"> 1053</span>            <span class="keywordflow">for</span> (std::size_t j = 0; j &lt; 32; ++j)</div>
@@ -1057,12 +1057,12 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="line"><a id="l01086" name="l01086"></a><span class="lineno"> 1086</span>            y[i].d = fp16(d);</div>
 <div class="line"><a id="l01087" name="l01087"></a><span class="lineno"> 1087</span>            y[i].m = fp16(-the_min);</div>
 <div class="line"><a id="l01088" name="l01088"></a><span class="lineno"> 1088</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01089" name="l01089"></a><span class="lineno"> 1089</span>            <span class="keywordtype">float</span> min = std::numeric_limits&lt;float&gt;::max(), <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = -std::numeric_limits&lt;float&gt;::max();</div>
+<div class="line"><a id="l01089" name="l01089"></a><span class="lineno"> 1089</span>            <span class="keywordtype">float</span> min = std::numeric_limits&lt;float&gt;::max(), max = -std::numeric_limits&lt;float&gt;::max();</div>
 <div class="line"><a id="l01090" name="l01090"></a><span class="lineno"> 1090</span>            <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">float</span> v : b) {</div>
 <div class="line"><a id="l01091" name="l01091"></a><span class="lineno"> 1091</span>                min = v &lt; min ? v : min;</div>
-<div class="line"><a id="l01092" name="l01092"></a><span class="lineno"> 1092</span>                <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = v &gt; <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> ? v : <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a>;</div>
+<div class="line"><a id="l01092" name="l01092"></a><span class="lineno"> 1092</span>                max = v &gt; max ? v : max;</div>
 <div class="line"><a id="l01093" name="l01093"></a><span class="lineno"> 1093</span>            }</div>
-<div class="line"><a id="l01094" name="l01094"></a><span class="lineno"> 1094</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> d = (<a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> - min) / 31.0f;</div>
+<div class="line"><a id="l01094" name="l01094"></a><span class="lineno"> 1094</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> d = (max - min) / 31.0f;</div>
 <div class="line"><a id="l01095" name="l01095"></a><span class="lineno"> 1095</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> <span class="keywordtype">id</span> = d != 0.0f ? 1.0f / d : 0.0f;</div>
 <div class="line"><a id="l01096" name="l01096"></a><span class="lineno"> 1096</span>            y[i].d = fp16(d);</div>
 <div class="line"><a id="l01097" name="l01097"></a><span class="lineno"> 1097</span>            y[i].m = fp16(min);</div>
@@ -1172,11 +1172,11 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="line"><a id="l01211" name="l01211"></a><span class="lineno"> 1211</span>    check(256, y.size(), x.size(), importance.size());</div>
 <div class="line"><a id="l01212" name="l01212"></a><span class="lineno"> 1212</span>    <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; y.size(); ++i) {</div>
 <div class="line"><a id="l01213" name="l01213"></a><span class="lineno"> 1213</span>        <span class="keyword">const</span> <span class="keyword">auto</span> b = x.subspan(i * 256, 256);</div>
-<div class="line"><a id="l01214" name="l01214"></a><span class="lineno"> 1214</span>        <span class="keywordtype">float</span> <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = 0, amax = 0;</div>
+<div class="line"><a id="l01214" name="l01214"></a><span class="lineno"> 1214</span>        <span class="keywordtype">float</span> max = 0, amax = 0;</div>
 <div class="line"><a id="l01215" name="l01215"></a><span class="lineno"> 1215</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">float</span> v : b)</div>
 <div class="line"><a id="l01216" name="l01216"></a><span class="lineno"> 1216</span>            <span class="keywordflow">if</span> (abs(v) &gt; amax) {</div>
 <div class="line"><a id="l01217" name="l01217"></a><span class="lineno"> 1217</span>                amax = abs(v);</div>
-<div class="line"><a id="l01218" name="l01218"></a><span class="lineno"> 1218</span>                <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a> = v;</div>
+<div class="line"><a id="l01218" name="l01218"></a><span class="lineno"> 1218</span>                max = v;</div>
 <div class="line"><a id="l01219" name="l01219"></a><span class="lineno"> 1219</span>            }</div>
 <div class="line"><a id="l01220" name="l01220"></a><span class="lineno"> 1220</span>        y[i].qs = {};</div>
 <div class="line"><a id="l01221" name="l01221"></a><span class="lineno"> 1221</span>        y[i].bsums = {};</div>
@@ -1184,7 +1184,7 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="line"><a id="l01223" name="l01223"></a><span class="lineno"> 1223</span>            y[i].d = 0.0f;</div>
 <div class="line"><a id="l01224" name="l01224"></a><span class="lineno"> 1224</span>            <span class="keywordflow">continue</span>;</div>
 <div class="line"><a id="l01225" name="l01225"></a><span class="lineno"> 1225</span>        }</div>
-<div class="line"><a id="l01226" name="l01226"></a><span class="lineno"> 1226</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> iscale = -127.0f / <a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a>;</div>
+<div class="line"><a id="l01226" name="l01226"></a><span class="lineno"> 1226</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> iscale = -127.0f / max;</div>
 <div class="line"><a id="l01227" name="l01227"></a><span class="lineno"> 1227</span>        <span class="keywordflow">for</span> (std::size_t j = 0; j &lt; 256; ++j) {</div>
 <div class="line"><a id="l01228" name="l01228"></a><span class="lineno"> 1228</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> v = iscale * b[j];</div>
 <div class="line"><a id="l01229" name="l01229"></a><span class="lineno"> 1229</span>            y[i].qs[j] = <span class="keyword">static_cast&lt;</span>std::int8_t<span class="keyword">&gt;</span>(imin(127, nearest_int(v)));</div>
@@ -1656,7 +1656,7 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="ttc" id="aconceptsnicholls_1_1ml_1_1quant__block_html"><div class="ttname"><a href="conceptsnicholls_1_1ml_1_1quant__block.html">snicholls::ml::quant_block</a></div><div class="ttdoc">Whether B is a 32-element block paired with Q8_0 activations, as quantized_weights (ml/linear....</div><div class="ttdef"><b>Definition</b> <a href="#l00429">quantize.hpp:429</a></div></div>
 <div class="ttc" id="aconceptsnicholls_1_1ml_1_1quantized__block_html"><div class="ttname"><a href="conceptsnicholls_1_1ml_1_1quantized__block.html">snicholls::ml::quantized_block</a></div><div class="ttdoc">Whether B is a ggml block: trivially copyable, with type, elements and the size ggml_type_traits give...</div><div class="ttdef"><b>Definition</b> <a href="#l00242">quantize.hpp:242</a></div></div>
 <div class="ttc" id="aconstexpr__math_8hpp_html"><div class="ttname"><a href="constexpr__math_8hpp.html">constexpr_math.hpp</a></div><div class="ttdoc">snicholls::math: exp, log, log10, expm1, log1p, sqrt, pow, the trigonometric and hyperbolic functions...</div></div>
-<div class="ttc" id="aconstexpr__math_8hpp_html_a0b16773df7354cfaf804d91b977b7b69"><div class="ttname"><a href="constexpr__math_8hpp.html#a0b16773df7354cfaf804d91b977b7b69">snicholls::math::sqrt</a></div><div class="ttdeci">constexpr real_t&lt; X &gt; sqrt(X x)</div><div class="ttdoc">The square root.</div><div class="ttdef"><b>Definition</b> <a href="constexpr__math_8hpp_source.html#l00767">constexpr_math.hpp:767</a></div></div>
+<div class="ttc" id="aconstexpr__math_8hpp_html_a0b16773df7354cfaf804d91b977b7b69"><div class="ttname"><a href="constexpr__math_8hpp.html#a0b16773df7354cfaf804d91b977b7b69">snicholls::math::sqrt</a></div><div class="ttdeci">constexpr real_t&lt; X &gt; sqrt(X x)</div><div class="ttdoc">The square root.</div><div class="ttdef"><b>Definition</b> <a href="constexpr__math_8hpp_source.html#l00771">constexpr_math.hpp:771</a></div></div>
 <div class="ttc" id="agroup__core_html_ga8d76a562dc7f8e33e85297d6ea8406f2"><div class="ttname"><a href="group__core.html#ga8d76a562dc7f8e33e85297d6ea8406f2">snicholls::err</a></div><div class="ttdeci">constexpr err_t&lt; std::decay_t&lt; E &gt; &gt; err(E &amp;&amp;e) noexcept(std::is_nothrow_constructible_v&lt; std::decay_t&lt; E &gt;, E &gt;)</div><div class="ttdoc">Rust&#39;s Err(e): an error tag holding e (decayed, moved or copied).</div><div class="ttdef"><b>Definition</b> <a href="result_8hpp_source.html#l00221">result.hpp:221</a></div></div>
 <div class="ttc" id="agroup__core_html_ga9e0478b5793b0458c05dd05fe1c501ff"><div class="ttname"><a href="group__core.html#ga9e0478b5793b0458c05dd05fe1c501ff">snicholls::ml::ggml_type</a></div><div class="ttdeci">ggml_type</div><div class="ttdoc">ggml&#39;s tensor types, with the ids a GGUF file stores; ids ggml removed are absent.</div><div class="ttdef"><b>Definition</b> <a href="#l00117">quantize.hpp:118</a></div></div>
 <div class="ttc" id="agroup__core_html_gga05ce5db02909d4d9bfc0fb741a19b8f0acaf9b6b99962bf5c2264824231d7a40c"><div class="ttname"><a href="group__core.html#gga05ce5db02909d4d9bfc0fb741a19b8f0acaf9b6b99962bf5c2264824231d7a40c">snicholls::error_level::info</a></div><div class="ttdeci">@ info</div><div class="ttdoc">INFO</div><div class="ttdef"><b>Definition</b> <a href="traced_8hpp_source.html#l00051">traced.hpp:51</a></div></div>
@@ -1719,7 +1719,6 @@ $(function(){initNavTree('quantize_8hpp_source.html','',''); });
 <div class="ttc" id="arow_8hpp_html"><div class="ttname"><a href="row_8hpp.html">row.hpp</a></div><div class="ttdoc">snicholls::ml::row and mutable_row: what the ml functions accept as a row of numbers,...</div></div>
 <div class="ttc" id="arow_8hpp_html_a06d4ba4fcee0cd46cc8d405bceff1414"><div class="ttname"><a href="row_8hpp.html#a06d4ba4fcee0cd46cc8d405bceff1414">snicholls::ml::as_row</a></div><div class="ttdeci">constexpr std::span&lt; const row_value_t&lt; R &gt; &gt; as_row(const R &amp;r) noexcept</div><div class="ttdoc">A row as a span of its elements, read-only.</div><div class="ttdef"><b>Definition</b> <a href="row_8hpp_source.html#l00070">row.hpp:70</a></div></div>
 <div class="ttc" id="arow_8hpp_html_a6c30d636b5bd442012078fe17fc8489b"><div class="ttname"><a href="row_8hpp.html#a6c30d636b5bd442012078fe17fc8489b">snicholls::ml::as_mutable_row</a></div><div class="ttdeci">constexpr std::span&lt; row_value_t&lt; R &gt; &gt; as_mutable_row(R &amp;&amp;r) noexcept</div><div class="ttdoc">A row as a span of its elements, writable.</div><div class="ttdef"><b>Definition</b> <a href="row_8hpp_source.html#l00080">row.hpp:80</a></div></div>
-<div class="ttc" id="aspatial_8hpp_html_a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114"><div class="ttname"><a href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">snicholls::ml::pool_kind::max</a></div><div class="ttdeci">@ max</div><div class="ttdoc">The largest tap inside the input.</div><div class="ttdef"><b>Definition</b> <a href="spatial_8hpp_source.html#l00089">spatial.hpp:89</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1ml_1_1block__mxfp4_html"><div class="ttname"><a href="structsnicholls_1_1ml_1_1block__mxfp4.html">snicholls::ml::block_mxfp4</a></div><div class="ttdoc">The OCP MXFP4 block as ggml stores it: an E8M0 exponent and 32 FP4 (E2M1) numbers,...</div><div class="ttdef"><b>Definition</b> <a href="#l00353">quantize.hpp:354</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1ml_1_1block__mxfp4_html_a3f562d18f790c895878bb969bf2670e5"><div class="ttname"><a href="structsnicholls_1_1ml_1_1block__mxfp4.html#a3f562d18f790c895878bb969bf2670e5">snicholls::ml::block_mxfp4::e</a></div><div class="ttdeci">std::uint8_t e</div><div class="ttdoc">The shared exponent, biased by 127.</div><div class="ttdef"><b>Definition</b> <a href="#l00360">quantize.hpp:360</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1ml_1_1block__mxfp4_html_a6ca2fabdd74c2054d7aff1d12c7007db"><div class="ttname"><a href="structsnicholls_1_1ml_1_1block__mxfp4.html#a6ca2fabdd74c2054d7aff1d12c7007db">snicholls::ml::block_mxfp4::dot_block</a></div><div class="ttdeci">block_q8_0 dot_block</div><div class="ttdoc">ggml&#39;s vec_dot_type.</div><div class="ttdef"><b>Definition</b> <a href="#l00358">quantize.hpp:358</a></div></div>

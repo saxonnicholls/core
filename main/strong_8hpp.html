@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -116,7 +116,7 @@ Namespaces</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><span class="tt">strong&lt;T, Tag&gt;</span>: a value with its own type, so prices, quantities and notionals cannot be mixed. </p>
 <p><b>Overview.</b> <span class="tt">using price = strong&lt;double, struct price_tag&gt;;</span> gives a type that holds a <span class="tt">double</span> and is nothing else: it compares and adds with another <span class="tt">price</span>, scales by a plain number, and refuses a <span class="tt">quantity</span> or a bare <span class="tt">double</span> where a <span class="tt">price</span> is expected. It costs nothing: the same size and the same code as the <span class="tt">double</span>.</p>
-<div class="fragment"><div class="line"><span class="keyword">using </span>price = <a class="code hl_struct" href="structsnicholls_1_1strong.html">snicholls::strong&lt;double, struct price_tag&gt;</a>;</div>
+<div class="fragment"><div class="line"><span class="keyword">using </span><a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a> = <a class="code hl_struct" href="structsnicholls_1_1strong.html">snicholls::strong&lt;double, struct price_tag&gt;</a>;</div>
 <div class="line"><span class="keyword">using </span>quantity = <a class="code hl_struct" href="structsnicholls_1_1strong.html">snicholls::strong&lt;double, struct quantity_tag&gt;</a>;</div>
 <div class="line"><span class="keyword">using </span>notional = <a class="code hl_struct" href="structsnicholls_1_1strong.html">snicholls::strong&lt;double, struct notional_tag&gt;</a>;</div>
 <div class="line"> </div>

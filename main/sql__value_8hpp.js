@@ -53,6 +53,7 @@ var sql__value_8hpp =
     [ "snicholls::money_from_sql", "group__core.html#ga17ba05b984c8a78c6ba255e4a76a444d", null ],
     [ "snicholls::money_text", "group__core.html#ga10b7912c66652877bb2166d4ad36b309", null ],
     [ "snicholls::sql_blob", "group__core.html#gaa1e98a720d77e070317d4fec90e54060", null ],
+    [ "snicholls::sql_check_text", "group__core.html#gaa9c2ecfb1ce1bf30fdecf35ae986a72d", null ],
     [ "snicholls::sql_fail", "group__core.html#ga3bc8ca9a28178855c203e444ad6a97e5", null ],
     [ "snicholls::sql_text", "group__core.html#ga07f096e135cfeba654798e853f1eaf0f", null ],
     [ "snicholls::storage_of", "group__core.html#gae45d31f8201612dd4c252a841b85b73d", null ],

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -132,7 +132,7 @@ $(function(){initNavTree('interfaces_2token__verifier_8hpp_source.html','',''); 
 <div class="foldopen" id="foldopen00083" data-start="{" data-end="};">
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="classsnicholls_1_1token__verifier__adapter.html">   83</a></span>    <span class="keyword">class </span><a class="code hl_function" href="classsnicholls_1_1token__verifier__adapter.html#a7b154087e2767f9fb1665902adb2067f">token_verifier_adapter</a> final : <span class="keyword">public</span> <a class="code hl_function" href="classsnicholls_1_1token__verifier__interface.html#a453bf005947c707a4f8e3ef4a0cbfd7d">token_verifier_interface</a> {</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classsnicholls_1_1token__verifier__adapter.html#a7b154087e2767f9fb1665902adb2067f">   87</a></span>        <span class="keyword">explicit</span> <a class="code hl_function" href="classsnicholls_1_1token__verifier__adapter.html#a7b154087e2767f9fb1665902adb2067f">token_verifier_adapter</a>(V impl) <span class="keyword">noexcept</span>(std::is_nothrow_constructible_v&lt;V, V&amp;&amp;&gt;) : impl_(std::forward&lt;V&gt;(impl)) {}</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classsnicholls_1_1token__verifier__adapter.html#a7b154087e2767f9fb1665902adb2067f">   87</a></span>        <span class="keyword">explicit</span> <a class="code hl_function" href="classsnicholls_1_1token__verifier__adapter.html#a7b154087e2767f9fb1665902adb2067f">token_verifier_adapter</a>(V impl) <span class="keyword">noexcept</span>(std::is_nothrow_constructible_v&lt;V, V&amp;&amp;&gt;) : impl_(<a class="code hl_namespace" href="namespacestd.html">std</a>::forward&lt;V&gt;(impl)) {}</div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classsnicholls_1_1token__verifier__adapter.html#a8d6649d78c5e338c62b94955acab65ab">   91</a></span>        [[nodiscard]] <a class="code hl_typedef" href="group__core.html#ga2a89bcb050e9fe9a48f6678e83cd99b2">capability_result&lt;token_claims&gt;</a> <a class="code hl_function" href="classsnicholls_1_1token__verifier__adapter.html#a8d6649d78c5e338c62b94955acab65ab">verify</a>(std::string_view token)<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> impl_.verify(token); }</div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classsnicholls_1_1token__verifier__adapter.html#aa203239a9ba0a704fed234a7307e833a">   94</a></span>        [[nodiscard]] std::remove_reference_t&lt;V&gt;&amp; <a class="code hl_function" href="classsnicholls_1_1token__verifier__adapter.html#aa203239a9ba0a704fed234a7307e833a">get</a>() noexcept { <span class="keywordflow">return</span> impl_; }</div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
@@ -177,6 +177,7 @@ $(function(){initNavTree('interfaces_2token__verifier_8hpp_source.html','',''); 
 <div class="ttc" id="agroup__core_html_ga2a89bcb050e9fe9a48f6678e83cd99b2"><div class="ttname"><a href="group__core.html#ga2a89bcb050e9fe9a48f6678e83cd99b2">snicholls::capability_result</a></div><div class="ttdeci">result&lt; V, capability_error &gt; capability_result</div><div class="ttdoc">The result of every capability operation.</div><div class="ttdef"><b>Definition</b> <a href="capability__error_8hpp_source.html#l00248">capability_error.hpp:248</a></div></div>
 <div class="ttc" id="agroup__core_html_ga43b5d1925e4d0aa70b0ddd0cfac691e6"><div class="ttname"><a href="group__core.html#ga43b5d1925e4d0aa70b0ddd0cfac691e6">snicholls::token_verifier_adapter</a></div><div class="ttdeci">token_verifier_adapter(V) -&gt; token_verifier_adapter&lt; V &gt;</div><div class="ttdoc">Deduces an owning adapter: token_verifier_adapter(std::move(impl)).</div></div>
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -89,85 +89,85 @@ $(function(){initNavTree('structsnicholls_1_1ml_1_1utf8__decoded.html','','struc
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">snicholls::ml::utf8_decoded Struct Reference<div class="ingroups"><a class="el" href="group__core.html">snicholls-core</a></div></div></div>
+  <div class="headertitle"><div class="title">snicholls::ml::utf8_decoded Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
 <p>One decoded code point: its value, the bytes it took, and whether those bytes were valid UTF-8.  
  <a href="#details">More...</a></p>
 
-<p><code>#include &lt;<a class="el" href="unicode_8hpp_source.html">snicholls/core/ml/unicode.hpp</a>&gt;</code></p>
+<p><code>#include &lt;<a class="el" href="utf8_8hpp_source.html">snicholls/core/strings/utf8.hpp</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:aefd98797f0e6dcad1159e8b495dcce29" id="r_aefd98797f0e6dcad1159e8b495dcce29"><td class="memItemLeft" align="right" valign="top">char32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aefd98797f0e6dcad1159e8b495dcce29">code_point</a></td></tr>
-<tr class="memdesc:aefd98797f0e6dcad1159e8b495dcce29"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code point, or U+FFFD for an invalid byte.  <br /></td></tr>
-<tr class="memitem:ad70d65c271963609bacd412b6e31ac37" id="r_ad70d65c271963609bacd412b6e31ac37"><td class="memItemLeft" align="right" valign="top">std::uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad70d65c271963609bacd412b6e31ac37">length</a></td></tr>
-<tr class="memdesc:ad70d65c271963609bacd412b6e31ac37"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bytes consumed: 1 to 4, and 1 for an invalid byte; 0 only at the end of the text.  <br /></td></tr>
-<tr class="memitem:a54bcd6a5198b0a46d4b0392fcb1ab59d" id="r_a54bcd6a5198b0a46d4b0392fcb1ab59d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54bcd6a5198b0a46d4b0392fcb1ab59d">valid</a></td></tr>
-<tr class="memdesc:a54bcd6a5198b0a46d4b0392fcb1ab59d"><td class="mdescLeft">&#160;</td><td class="mdescRight">False when the byte at the offset does not start a well-formed sequence.  <br /></td></tr>
+<tr class="memitem:ac51011868bea749b94b76686220469fb" id="r_ac51011868bea749b94b76686220469fb"><td class="memItemLeft" align="right" valign="top">char32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac51011868bea749b94b76686220469fb">code_point</a></td></tr>
+<tr class="memdesc:ac51011868bea749b94b76686220469fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code point, or U+FFFD for an invalid byte.  <br /></td></tr>
+<tr class="memitem:acb41e45f12183034da10fe43de84f2d9" id="r_acb41e45f12183034da10fe43de84f2d9"><td class="memItemLeft" align="right" valign="top">std::uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb41e45f12183034da10fe43de84f2d9">length</a></td></tr>
+<tr class="memdesc:acb41e45f12183034da10fe43de84f2d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bytes consumed: 1 to 4, and 1 for an invalid byte; 0 only at the end of the text.  <br /></td></tr>
+<tr class="memitem:a1f9369fabc58079c3c19b52e1a2c88a6" id="r_a1f9369fabc58079c3c19b52e1a2c88a6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f9369fabc58079c3c19b52e1a2c88a6">valid</a></td></tr>
+<tr class="memdesc:a1f9369fabc58079c3c19b52e1a2c88a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">False when the byte at the offset does not start a well-formed sequence.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>One decoded code point: its value, the bytes it took, and whether those bytes were valid UTF-8. </p>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00120">120</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utf8_8hpp_source.html#l00096">96</a> of file <a class="el" href="utf8_8hpp_source.html">utf8.hpp</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="aefd98797f0e6dcad1159e8b495dcce29" name="aefd98797f0e6dcad1159e8b495dcce29"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aefd98797f0e6dcad1159e8b495dcce29">&#9670;&#160;</a></span>code_point</h2>
+<a id="ac51011868bea749b94b76686220469fb" name="ac51011868bea749b94b76686220469fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac51011868bea749b94b76686220469fb">&#9670;&#160;</a></span>code_point</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">char32_t snicholls::ml::utf8_decoded::code_point</td>
+          <td class="memname">char32_t <a class="el" href="structsnicholls_1_1strings_1_1utf8__decoded.html#ac51011868bea749b94b76686220469fb">snicholls::strings::utf8_decoded::code_point</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>The code point, or U+FFFD for an invalid byte. </p>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00122">122</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utf8_8hpp_source.html#l00097">97</a> of file <a class="el" href="utf8_8hpp_source.html">utf8.hpp</a>.</p>
 
 </div>
 </div>
-<a id="ad70d65c271963609bacd412b6e31ac37" name="ad70d65c271963609bacd412b6e31ac37"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad70d65c271963609bacd412b6e31ac37">&#9670;&#160;</a></span>length</h2>
+<a id="acb41e45f12183034da10fe43de84f2d9" name="acb41e45f12183034da10fe43de84f2d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb41e45f12183034da10fe43de84f2d9">&#9670;&#160;</a></span>length</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::uint8_t snicholls::ml::utf8_decoded::length</td>
+          <td class="memname">std::uint8_t <a class="el" href="structsnicholls_1_1strings_1_1utf8__decoded.html#acb41e45f12183034da10fe43de84f2d9">snicholls::strings::utf8_decoded::length</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>The bytes consumed: 1 to 4, and 1 for an invalid byte; 0 only at the end of the text. </p>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00123">123</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utf8_8hpp_source.html#l00098">98</a> of file <a class="el" href="utf8_8hpp_source.html">utf8.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a54bcd6a5198b0a46d4b0392fcb1ab59d" name="a54bcd6a5198b0a46d4b0392fcb1ab59d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a54bcd6a5198b0a46d4b0392fcb1ab59d">&#9670;&#160;</a></span>valid</h2>
+<a id="a1f9369fabc58079c3c19b52e1a2c88a6" name="a1f9369fabc58079c3c19b52e1a2c88a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f9369fabc58079c3c19b52e1a2c88a6">&#9670;&#160;</a></span>valid</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool snicholls::ml::utf8_decoded::valid</td>
+          <td class="memname">bool <a class="el" href="structsnicholls_1_1strings_1_1utf8__decoded.html#a1f9369fabc58079c3c19b52e1a2c88a6">snicholls::strings::utf8_decoded::valid</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>False when the byte at the offset does not start a well-formed sequence. </p>
 
-<p class="definition">Definition at line <a class="el" href="unicode_8hpp_source.html#l00124">124</a> of file <a class="el" href="unicode_8hpp_source.html">unicode.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="utf8_8hpp_source.html#l00099">99</a> of file <a class="el" href="utf8_8hpp_source.html">utf8.hpp</a>.</p>
 
 </div>
 </div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
-<li>snicholls/core/ml/<a class="el" href="unicode_8hpp_source.html">unicode.hpp</a></li>
+<li>snicholls/core/strings/<a class="el" href="utf8_8hpp_source.html">utf8.hpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

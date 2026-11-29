@@ -21,6 +21,8 @@ var constexpr__math_8hpp =
     [ "snicholls::math::expm1", "constexpr__math_8hpp.html#a8617fbc26295edb7d1d91b5fe60689e7", null ],
     [ "snicholls::math::floor", "constexpr__math_8hpp.html#a543d2dddf4be3af0e891a0618029fa21", null ],
     [ "snicholls::math::gamma_p", "constexpr__math_8hpp.html#a621220d1ccf89f40177f820ddf68ddc1", null ],
+    [ "snicholls::math::in_range", "constexpr__math_8hpp.html#a445350d38b4b2fd4bfc6817861a5a8da", null ],
+    [ "snicholls::math::in_range", "constexpr__math_8hpp.html#a08a12298892194e3184fe46f71ea6385", null ],
     [ "snicholls::math::is_inf", "constexpr__math_8hpp.html#a4642935df26bbf8b758819ab151e1856", null ],
     [ "snicholls::math::is_integral", "constexpr__math_8hpp.html#a3e8bda2186060eb9bd89327f5468c5ff", null ],
     [ "snicholls::math::is_nan", "constexpr__math_8hpp.html#a5ac28d54f4aab012d206622043d6d9e8", null ],

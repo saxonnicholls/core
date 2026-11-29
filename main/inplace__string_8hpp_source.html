@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -144,7 +144,7 @@ $(function(){initNavTree('inplace__string_8hpp_source.html','',''); });
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span></div>
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="structsnicholls_1_1inplace__string.html#a97325b5dfef73384af224bf47b0662d6">  113</a></span>        <span class="keyword">constexpr</span> <a class="code hl_function" href="structsnicholls_1_1inplace__string.html#a97325b5dfef73384af224bf47b0662d6">inplace_string</a>() noexcept = default;</div>
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        template &lt;std::<span class="keywordtype">size_t</span> M&gt;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        template &lt;<a class="code hl_namespace" href="namespacestd.html">std</a>::<span class="keywordtype">size_t</span> M&gt;</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>            requires(M &lt;= N + 1)</div>
 <div class="foldopen" id="foldopen00120" data-start="{" data-end="}">
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="structsnicholls_1_1inplace__string.html#a3cbcbb5d4ec170bf1dc85203e870fdea">  120</a></span>        consteval <a class="code hl_function" href="structsnicholls_1_1inplace__string.html#a97325b5dfef73384af224bf47b0662d6">inplace_string</a>(const <span class="keywordtype">char</span> (&amp;literal)[M]) noexcept   <span class="comment">// NOLINT(google-explicit-constructor)</span></div>
@@ -222,6 +222,7 @@ $(function(){initNavTree('inplace__string_8hpp_source.html','',''); });
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_a030e6ffbce86be4fc9d818732e8fbdb4"><div class="ttname"><a href="namespacesnicholls.html#a030e6ffbce86be4fc9d818732e8fbdb4">snicholls::fnv1a_64</a></div><div class="ttdeci">constexpr std::uint64_t fnv1a_64(std::string_view s, std::uint64_t h=fnv1a_64_basis) noexcept</div><div class="ttdoc">64-bit FNV-1a of the bytes of s, continuing from h.</div><div class="ttdef"><b>Definition</b> <a href="fnv_8hpp_source.html#l00076">fnv.hpp:76</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_a1233e9897a17b596f4838b5d21e92d74a1cb251ec0d568de6a929b520c4aed8d1"><div class="ttname"><a href="namespacesnicholls.html#a1233e9897a17b596f4838b5d21e92d74a1cb251ec0d568de6a929b520c4aed8d1">snicholls::code_unit_category::text</a></div><div class="ttdeci">@ text</div><div class="ttdef"><b>Definition</b> <a href="string__traits_8hpp_source.html#l00092">string_traits.hpp:92</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 <div class="ttc" id="aresult_8hpp_html"><div class="ttname"><a href="result_8hpp.html">result.hpp</a></div><div class="ttdoc">snicholls::result&lt;V, E&gt;: Rust&#39;s Result, zero overhead, rethrowable, with SNICHOLLS_TRY as ?...</div></div>
 <div class="ttc" id="astructsnicholls_1_1inplace__string_html_a24cd689c37fa8a1279109739f105676d"><div class="ttname"><a href="structsnicholls_1_1inplace__string.html#a24cd689c37fa8a1279109739f105676d">snicholls::inplace_string::operator==</a></div><div class="ttdeci">friend constexpr bool operator==(const inplace_string &amp;a, const inplace_string&lt; M &gt; &amp;b) noexcept</div><div class="ttdoc">Equality of the text, across capacities.</div><div class="ttdef"><b>Definition</b> <a href="#l00176">inplace_string.hpp:176</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1inplace__string_html_a3018dfd9a251141ea2cba34af5c747b9"><div class="ttname"><a href="structsnicholls_1_1inplace__string.html#a3018dfd9a251141ea2cba34af5c747b9">snicholls::inplace_string::operator==</a></div><div class="ttdeci">friend constexpr bool operator==(const inplace_string &amp;a, std::string_view b) noexcept</div><div class="ttdoc">Equality with a view.</div><div class="ttdef"><b>Definition</b> <a href="#l00194">inplace_string.hpp:194</a></div></div>

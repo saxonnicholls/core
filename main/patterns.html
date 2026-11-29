@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -283,7 +283,7 @@ Machines, functionally</h2>
 <div class="line"><span class="keyword">struct </span>snapshot {</div>
 <div class="line">    account_state <a class="code hl_variable" href="group__core.html#gae75e00b6fc9a2e79e7741ae131fe4178">state</a>;</div>
 <div class="line">    <span class="keywordtype">long</span> balance;</div>
-<div class="line">    <span class="keywordtype">int</span> refused;</div>
+<div class="line">    <span class="keywordtype">int</span> <a class="code hl_enumvalue" href="group__core.html#gga9ca000cd99f01ec1ebf1aeb98ed6336da723634aa8cde73188d4661bb3fe81ce4">refused</a>;</div>
 <div class="line">};</div>
 <div class="line"><span class="keyword">constexpr</span> snapshot <a class="code hl_variable" href="namespacesnicholls_1_1fn_1_1rust_1_1option.html#adae6268ba1771dad07c8392d78eaf0ac">take</a>(<span class="keyword">const</span> account&amp; a) { <span class="keywordflow">return</span> {a.life.current(), a.balance, a.refused}; }</div>
 <div class="line"><span class="keyword">constexpr</span> account resume(<span class="keyword">const</span> snapshot&amp; s)</div>
@@ -471,9 +471,9 @@ A type that prints itself</h2>
 <div class="line"><span class="keyword">struct </span><a class="code hl_function" href="namespacesnicholls.html#adddab30c989f446c373aa1031ae4e0e2">fill</a> {</div>
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">char</span>* symbol;</div>
 <div class="line">    <span class="keywordtype">int</span> quantity;</div>
-<div class="line">    <span class="keywordtype">double</span> price;</div>
+<div class="line">    <span class="keywordtype">double</span> <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>;</div>
 <div class="line"> </div>
-<div class="line">    <span class="keywordtype">void</span> <a class="code hl_function" href="group__core.html#ga4d5765970652fa087401b85451916240">print</a>(std::ostream&amp; os)<span class="keyword"> const </span>{ os &lt;&lt; symbol &lt;&lt; <span class="stringliteral">&quot; x&quot;</span> &lt;&lt; quantity &lt;&lt; <span class="stringliteral">&quot; @ &quot;</span> &lt;&lt; std::fixed &lt;&lt; std::setprecision(2) &lt;&lt; price; }</div>
+<div class="line">    <span class="keywordtype">void</span> <a class="code hl_function" href="group__core.html#ga4d5765970652fa087401b85451916240">print</a>(std::ostream&amp; os)<span class="keyword"> const </span>{ os &lt;&lt; symbol &lt;&lt; <span class="stringliteral">&quot; x&quot;</span> &lt;&lt; quantity &lt;&lt; <span class="stringliteral">&quot; @ &quot;</span> &lt;&lt; std::fixed &lt;&lt; std::setprecision(2) &lt;&lt; <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>; }</div>
 <div class="line">};</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// ... and the better form takes the message: format strings inside, and the whole object is</span></div>
@@ -607,10 +607,10 @@ Values with <span class="tt">constexpr_for</span>, types with <span class="tt">t
 <div class="line">    <span class="keyword">static_assert</span>(<a class="code hl_function" href="group__core.html#ga968ca0f4473bef80d4a8db236c9a6673">snicholls::thread_apply</a>(add, std::tuple{1, 2}, 10) == std::tuple{11, 12});</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// One overload per element&#39;s type, chosen at compile time.</span></div>
-<div class="line">    std::string <a class="code hl_function" href="constexpr__math_8hpp.html#ac4e139fa17377290ae3a108f550d2b29">log</a>;</div>
+<div class="line">    std::string <a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#aa05fbfaf496d2af94360452594bf43a2">log</a>;</div>
 <div class="line">    <a class="code hl_function" href="group__core.html#ga968ca0f4473bef80d4a8db236c9a6673">snicholls::thread_apply</a>(<a class="code hl_struct" href="structsnicholls_1_1overloaded.html">snicholls::overloaded</a>{</div>
-<div class="line">                                [&amp;<a class="code hl_function" href="constexpr__math_8hpp.html#ac4e139fa17377290ae3a108f550d2b29">log</a>](<span class="keywordtype">int</span> qty, <span class="keyword">const</span> <span class="keywordtype">char</span>* venue) { <a class="code hl_function" href="constexpr__math_8hpp.html#ac4e139fa17377290ae3a108f550d2b29">log</a> += std::string(venue) + <span class="stringliteral">&quot; qty &quot;</span> + std::to_string(qty) + <span class="stringliteral">&quot;; &quot;</span>; },</div>
-<div class="line">                                [&amp;<a class="code hl_function" href="constexpr__math_8hpp.html#ac4e139fa17377290ae3a108f550d2b29">log</a>](<span class="keywordtype">double</span> px, <span class="keyword">const</span> <span class="keywordtype">char</span>* venue) { <a class="code hl_function" href="constexpr__math_8hpp.html#ac4e139fa17377290ae3a108f550d2b29">log</a> += std::string(venue) + <span class="stringliteral">&quot; px &quot;</span> + std::to_string(px) + <span class="stringliteral">&quot;; &quot;</span>; },</div>
+<div class="line">                                [&amp;<a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#aa05fbfaf496d2af94360452594bf43a2">log</a>](<span class="keywordtype">int</span> qty, <span class="keyword">const</span> <span class="keywordtype">char</span>* venue) { <a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#aa05fbfaf496d2af94360452594bf43a2">log</a> += std::string(venue) + <span class="stringliteral">&quot; qty &quot;</span> + std::to_string(qty) + <span class="stringliteral">&quot;; &quot;</span>; },</div>
+<div class="line">                                [&amp;<a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#aa05fbfaf496d2af94360452594bf43a2">log</a>](<span class="keywordtype">double</span> px, <span class="keyword">const</span> <span class="keywordtype">char</span>* venue) { <a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#aa05fbfaf496d2af94360452594bf43a2">log</a> += std::string(venue) + <span class="stringliteral">&quot; px &quot;</span> + std::to_string(px) + <span class="stringliteral">&quot;; &quot;</span>; },</div>
 <div class="line">                            },</div>
 <div class="line">                            std::tuple{100, 189.25}, <span class="stringliteral">&quot;NYSE&quot;</span>);</div>
 <div class="line"> </div>
@@ -775,7 +775,7 @@ Time is explicit</h2>
 <div class="line">    <span class="comment">// Construction: the epoch by default; now(); from std::chrono; from Unix numbers (market data is Unix ms).</span></div>
 <div class="line">    <span class="keyword">const</span> utc&lt;&gt; now = utc&lt;&gt;::now();</div>
 <div class="line">    <span class="keyword">const</span> utc&lt;&gt; massive = demo::opaque(utc&lt;&gt;::from_unix_millis(1714486985123));</div>
-<div class="line">    <span class="keyword">const</span> utc&lt;&gt; from_calendar = sys_days{2024y / April / 30} + 14h + 23min + 5s + 123ms;</div>
+<div class="line">    <span class="keyword">const</span> utc&lt;&gt; from_calendar = sys_days{2024y / April / 30} + 14h + 23<a class="code hl_function" href="namespacesnicholls_1_1math_1_1op.html#a3edf586c7927ee4f9776053ecabf1e40">min</a> + 5s + 123ms;</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;now = &quot;</span> &lt;&lt; now &lt;&lt; <span class="stringliteral">&quot;\nMassive 1714486985123 ms = &quot;</span> &lt;&lt; massive &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">    check(<span class="stringliteral">&quot;default is the epoch, never now&quot;</span>, demo::opaque(utc&lt;&gt;{}) == utc&lt;&gt;::epoch() &amp;&amp; utc&lt;&gt;{}.unix_nanos() == 0);</div>
 <div class="line">    check(<span class="stringliteral">&quot;now() is after 2024&quot;</span>, now &gt; massive);</div>
@@ -903,7 +903,7 @@ Identity is a type</h2>
 <div class="line">    <span class="keywordflow">return</span> failures == 0 ? 0 : 1;</div>
 <div class="line">}</div>
 <div class="line"> </div>
-</div><!-- fragment --><div class="fragment"><div class="line"><span class="keyword">using </span>price = <a class="code hl_struct" href="structsnicholls_1_1strong.html">snicholls::strong&lt;double, struct price_tag&gt;</a>;</div>
+</div><!-- fragment --><div class="fragment"><div class="line"><span class="keyword">using </span><a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a> = <a class="code hl_struct" href="structsnicholls_1_1strong.html">snicholls::strong&lt;double, struct price_tag&gt;</a>;</div>
 <div class="line"><span class="keyword">using </span>quantity = <a class="code hl_struct" href="structsnicholls_1_1strong.html">snicholls::strong&lt;double, struct quantity_tag&gt;</a>;</div>
 <div class="line"><span class="keyword">using </span>notional = <a class="code hl_struct" href="structsnicholls_1_1strong.html">snicholls::strong&lt;double, struct notional_tag&gt;</a>;</div>
 <div class="line"> </div>
@@ -995,8 +995,8 @@ Statistics that merge</h1>
 <div class="line">    currency ccy;</div>
 <div class="line">    equity_index index;</div>
 <div class="line">    <span class="keywordtype">double</span> pnl;</div>
-<div class="line">    <span class="keywordtype">double</span> quantity, price;</div>
-<div class="line">    <span class="keywordtype">double</span> notional()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> quantity * price; }   <span class="comment">// a const member function reads as a member too</span></div>
+<div class="line">    <span class="keywordtype">double</span> quantity, <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>;</div>
+<div class="line">    <span class="keywordtype">double</span> notional()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> quantity * <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>; }   <span class="comment">// a const member function reads as a member too</span></div>
 <div class="line">};</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__core.html#ga57cc099815c21facc446e0c1c92fd5fe">attributes</a>(<span class="keyword">const</span> snicholls::stats::member&lt;&amp;trade::pnl&gt;&amp;)</div>
 <div class="line">{</div>
@@ -1087,19 +1087,131 @@ Attribution: who moved the number</h1>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> by_group = game::shapley&lt;3&gt;(game::quotient_game(pnl, groups));</div>
 </div><!-- fragment --><div class="fragment"><div class="line">    <span class="comment">// A book of two positions in one underlying: greeks add, scaled by quantity.</span></div>
 <div class="line">    <span class="keyword">constexpr</span> finance::greeks&lt;&gt; <a class="code hl_variable" href="group__core.html#ga0cd6ebb794bd41d3835f0392e5df5f6e">call</a>{.delta = 0.55, .gamma = 0.04, .vega = 0.20, .vanna = 0.01, .volga = 0.30, .theta = -0.02, .rho = 0.25};</div>
-<div class="line">    <span class="keyword">constexpr</span> finance::greeks&lt;&gt; <a class="code hl_enumvalue" href="group__core.html#ggaf656d96853bb5b22c8bdf16bb58e73d4a8e13ffc9fd9d6a6761231a764bdf106b">put</a>{.delta = -0.45, .gamma = 0.04, .vega = 0.20, .vanna = 0.01, .volga = 0.30, .theta = -0.015, .rho = -0.24};</div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> straddle = <a class="code hl_variable" href="group__core.html#ga0cd6ebb794bd41d3835f0392e5df5f6e">call</a> * 100.0 + <a class="code hl_enumvalue" href="group__core.html#ggaf656d96853bb5b22c8bdf16bb58e73d4a8e13ffc9fd9d6a6761231a764bdf106b">put</a> * 100.0;</div>
+<div class="line">    <span class="keyword">constexpr</span> finance::greeks&lt;&gt; put{.delta = -0.45, .gamma = 0.04, .vega = 0.20, .vanna = 0.01, .volga = 0.30, .theta = -0.015, .rho = -0.24};</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> straddle = <a class="code hl_variable" href="group__core.html#ga0cd6ebb794bd41d3835f0392e5df5f6e">call</a> * 100.0 + put * 100.0;</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// Spot up 2, implied volatility up 1.5 points, one day, rates flat; the P&amp;L from full revaluation.</span></div>
 <div class="line">    <span class="keyword">constexpr</span> finance::market_move&lt;&gt; today{.spot = 2.0, .vol = 1.5, .time = 1.0, .rate = 0.0};</div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> why = finance::explain(straddle, today, 162.4);</div>
 </div><!-- fragment --><hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md65"></a>
+One formula for every number: <span class="tt">math::op</span>, duals and the symbolic tier</h1>
+<p><b>Problem.</b> A formula written for <span class="tt">double</span> has to be written again to get its derivatives, again for <span class="tt">float</span> on a device, and once more for a symbolic library; hand-written greeks and Jacobians drift from the price they describe.</p>
+<p><b>Pieces.</b> A formula is a template that calls <span class="tt">math::op::exp</span>, <span class="tt">op::log</span>, ..., writes constants as <span class="tt">op::lit&lt;V&gt;(x)</span> and branches as <span class="tt">op::select</span> (<span class="tt"><a class="el" href="scalar_8hpp.html" title="math::scalar and math::op: one formula, written once, for double, float, long double,...">math/scalar.hpp</a></span>). For <span class="tt">double</span> it is the <span class="tt">math::</span> kernels to the bit; with <span class="tt">math::dual&lt;T, N&gt;</span> (<span class="tt"><a class="el" href="dual_8hpp.html" title="Forward-mode dual numbers: math::dual&lt;T, N&gt;, seeding, the derivative of a scalar function,...">math/dual.hpp</a></span>) the same call returns exact derivatives, and <span class="tt">math::gradient</span>, <span class="tt">jacobian</span>, <span class="tt">linearise</span> and <span class="tt">hessian</span> seed and read them. A root found in <span class="tt">T</span> gets its derivatives from <span class="tt">math::solve_tangent</span>, never by differentiating the iterations. Closed forms (tier A: <span class="tt">black76</span>, <span class="tt">bachelier</span>, the flat <span class="tt">black_scholes</span>, <span class="tt">discount_factor</span>) also compile for a symbolic value through <span class="tt">scalar_traits</span>; anything over run-time data or a solver (tier B: bonds, swaps, implied volatilities) takes closed scalars only.</p>
+<div class="fragment"><div class="line"><span class="comment">// A formula, once: every function an op:: object, every constant lit&lt;V&gt;, every branch select. It compiles for any</span></div>
+<div class="line"><span class="comment">// closed scalar (double, float, a dual) and for symbolic values; the result type is whatever the arguments make.</span></div>
+<div class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span> X, <span class="keyword">typename</span> K&gt;</div>
+<div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> soft_call(<span class="keyword">const</span> X&amp; x, <span class="keyword">const</span> K&amp; k)</div>
+<div class="line">{</div>
+<div class="line">    <span class="keyword">namespace </span>op = math::op;</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> excess = x - k;</div>
+<div class="line">    <span class="comment">// max(x - k, 0) smoothed near the strike: log(1 + e^z) for z below 30, z itself above, both branches finite</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> z = op::select(op::less(excess, op::lit&lt;30.0&gt;(x)), excess, op::lit&lt;0.0&gt;(x));</div>
+<div class="line">    <span class="keywordflow">return</span> op::select(op::less(excess, op::lit&lt;30.0&gt;(x)), op::log1p(op::exp(z)), excess);</div>
+<div class="line">}</div>
+<div class="line"><span class="keyword">static_assert</span>(math::scalar&lt;double&gt; &amp;&amp; math::scalar&lt;float&gt; &amp;&amp; !math::scalar&lt;int&gt;);</div>
+<div class="line"><span class="keyword">static_assert</span>(soft_call(100.0, 100.0) == math::log1p(1.0));   <span class="comment">// the kernels&#39; result, to the bit</span></div>
+<div class="line"><span class="keyword">static_assert</span>(soft_call(200.0, 100.0) == 100.0);</div>
+</div><!-- fragment --><div class="fragment"><div class="line">    <span class="comment">// One generic function; its gradient and Hessian by the compiler, exact, in one pass each</span></div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> f = [](<span class="keyword">const</span> <span class="keyword">auto</span>&amp; x) { <span class="keywordflow">return</span> op::exp(x[0]) * op::sin(x[1]) + x[0] * x[1] * x[1]; };</div>
+<div class="line">    <span class="keyword">constexpr</span> linalg::fixed_vector&lt;double, 2&gt; at{{0.5, 1.0}};</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> g = math::gradient(f, at);</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> h = math::hessian(f, at);</div>
+<div class="line">    <span class="keyword">static_assert</span>(g[0] == math::exp(0.5) * math::sin(1.0) + 1.0);</div>
+<div class="line">    <span class="keyword">static_assert</span>(math::near(h(0, 1), math::exp(0.5) * math::cos(1.0) + 2.0) &amp;&amp; h(0, 1) == h(1, 0));</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// A measurement model: range and bearing of a point; its value and Jacobian together</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> range_bearing = [](<span class="keyword">const</span> <span class="keyword">auto</span>&amp; p) { <span class="keywordflow">return</span> linalg::make_vector(op::hypot(p[0], p[1]), op::atan2(p[1], p[0])); };</div>
+<div class="line">    <span class="keyword">const</span> linalg::fixed_vector&lt;double, 2&gt; target{{300.0, 400.0}};</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> lin = math::linearise(range_bearing, target);</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> fd = math::jacobian_fd(range_bearing, target, 1e-4);   <span class="comment">// to check a hand-written Jacobian</span></div>
+</div><!-- fragment --><div class="fragment"><div class="line">    <span class="comment">// The root of x^3 + a x - b, found in double; its sensitivities to a and b exactly, by one Newton step in dual</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> cubic = [](<span class="keyword">const</span> <span class="keyword">auto</span>&amp; r, <span class="keyword">const</span> <span class="keyword">auto</span>&amp; a, <span class="keyword">const</span> <span class="keyword">auto</span>&amp; b) { <span class="keywordflow">return</span> r * r * r + a * r - b; };</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> root = math::brent([&amp;](<span class="keywordtype">double</span> r) { <span class="keywordflow">return</span> cubic(r, 2.0, 5.0); }, 0.0, 3.0);</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> sensitive = math::solve_tangent&lt;2&gt;(cubic, root.x, math::variable&lt;0, 2&gt;(2.0), math::variable&lt;1, 2&gt;(5.0));</div>
+</div><!-- fragment --><div class="fragment"><div class="line">    <span class="comment">// The volatility back from the price; with a dual price and forward, its sensitivities to both</span></div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> vol = finance::black76_implied_vol(option_kind::call, call, 100.0, 105.0, 1.0, 0.96);</div>
+<div class="line">    <span class="keyword">static_assert</span>(vol.is_ok() &amp;&amp; math::near(*vol, 0.2, 1e-13));</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> dvol = finance::black76_implied_vol(option_kind::call, math::variable&lt;0, 2&gt;(call), math::variable&lt;1, 2&gt;(100.0), 105.0, 1.0, 0.96);</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md67"></a>
+Jacobians from the model, metrics that differentiate</h1>
+<p><b>Problem.</b> A filter's Jacobian, an optimiser's gradient and a distance's derivative are typed in by hand next to the formula they describe, and drift from it.</p>
+<p><b>Pieces.</b> A tracking model writes its formula once, generic in the number (<span class="tt">h(x)</span>, <span class="tt">f(x, dt)</span>); <span class="tt">tracking::generated&lt;Model&gt;</span> takes its Jacobian from that formula by dual numbers and drops into <span class="tt">predict</span> and <span class="tt">update</span>. Inner products are types by their metric tensor (<span class="tt"><a class="el" href="inner__product_8hpp.html" title="Inner products as types, each defined by its metric tensor G: euclidean, weighted,...">linalg/inner_product.hpp</a></span>: <span class="tt">euclidean</span>, <span class="tt">weighted</span>, <span class="tt">spd</span>, <span class="tt">minkowski_eta</span>, <span class="tt">metric_field</span>), and every <span class="tt">metric/</span> distance computes in its points' number type, so <span class="tt">math::gradient</span> of a distance is one pass; optimise the squared forms, which have no kink. The coordinate conversions have closed-form Jacobians and covariance transforms beside them, checked against the dual ones. An objective without a gradient goes to <span class="tt">optim::lbfgs_minimize</span> as it is.</p>
+<div class="fragment"><div class="line">    <span class="comment">// A turning target (x, vx, y, vy, ω) and a range-bearing radar at the origin</span></div>
+<div class="line">    <span class="keyword">const</span> tr::constant_turn&lt;double&gt; motion{0.5, 0.5, 1e-4};</div>
+<div class="line">    <span class="keyword">const</span> tr::bearing_range&lt;double, 5, std::array&lt;std::size_t, 2&gt;{0, 2}&gt; radar{{{1e-4, 0, 0, 4}}};</div>
+<div class="line">    <span class="comment">// The same models, their Jacobians generated from f and h by dual numbers: a drop-in for the EKF</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> auto_motion = tr::generate_jacobians(motion);</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> auto_radar = tr::generate_jacobians(radar);</div>
+<div class="line"> </div>
+<div class="line">    tr::gaussian&lt;double, 5&gt; prior{{{1000.0, -10.0, 500.0, 20.0, 0.01}}, la::fixed_matrix&lt;double, 5, 5&gt;::identity() * 25.0};</div>
+<div class="line">    prior.covariance(4, 4) = 1e-4;</div>
+<div class="line">    <span class="keyword">auto</span> by_hand = prior, generated = prior;</div>
+<div class="line">    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; 20; ++k) {</div>
+<div class="line">        <span class="keyword">const</span> <span class="keyword">auto</span> z = radar.measure(motion.apply(by_hand.mean, 1.0));</div>
+<div class="line">        by_hand = tr::update(tr::predict(by_hand, motion, 1.0), z, radar)-&gt;posterior;</div>
+<div class="line">        generated = tr::update(tr::predict(generated, auto_motion, 1.0), z, auto_radar)-&gt;posterior;</div>
+<div class="line">    }</div>
+</div><!-- fragment --><div class="fragment"><div class="line">    <span class="keyword">using </span>v2 = la::fixed_vector&lt;double, 2&gt;;</div>
+<div class="line">    <span class="keyword">const</span> v2 a{{3.0, 4.0}}, b{{1.0, -1.0}};</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// the metric is a type: identity, diagonal, a full SPD tensor, or a covariance&#39;s inverse (Mahalanobis)</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> w = la::make_weighted(v2{{1.0, 4.0}});</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> g = la::make_spd(la::fixed_matrix&lt;double, 2, 2&gt;{{2.0, 1.0, 1.0, 2.0}});</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> maha = *la::spd_from_covariance(la::fixed_matrix&lt;double, 2, 2&gt;{{4.0, 0.0, 0.0, 1.0}});</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> e_ab = la::inner(la::euclidean{}, a, b), w_ab = la::inner(w, a, b), g_ab = la::inner(g, a, b);</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> d_maha = la::distance(maha, a, b);   <span class="comment">// √((2/2)² + (5/1)²)</span></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// spacetime: the interval of an event, time first, η = diag(-1, 1, 1, 1)</span></div>
+<div class="line">    <span class="keyword">const</span> la::fixed_vector&lt;double, 4&gt; <span class="keyword">event</span>{{2.0, 1.0, 1.0, 1.0}};</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> interval = la::squared_norm(la::minkowski_eta&lt;&gt;{}, <a class="code hl_variable" href="group__core.html#gad0fb86ecb11ea09f8afd940283946eca">event</a>);   <span class="comment">// -4 + 3: timelike</span></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// a metric that depends on the position: the plane in polar coordinates, g = diag(1, r²)</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacesnicholls_1_1signal.html#a6ff2d6e2b010f32570cefdbc94153d32">polar</a> = la::make_metric_field([](<span class="keyword">const</span> <span class="keyword">auto</span>&amp; x) {</div>
+<div class="line">        <span class="keyword">using </span>U = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(x[0])&gt;;</div>
+<div class="line">        <span class="keywordflow">return</span> la::fixed_matrix&lt;U, 2, 2&gt;{{U(1), U(0), U(0), x[0] * x[0]}};</div>
+<div class="line">    });</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> arc = la::norm(polar, v2{{2.0, 0.0}}, v2{{0.0, 1.0}});   <span class="comment">// r dθ per radian at r = 2</span></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// differentiate a distance: d‖x - b‖_S⁻¹ / dx, by one dual pass</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> grad = math::gradient([&amp;](<span class="keyword">const</span> <span class="keyword">auto</span>&amp; x) { <span class="keywordflow">return</span> la::distance(maha, x, la::element_cast&lt;std::remove_cvref_t&lt;<span class="keyword">decltype</span>(x[0])&gt;&gt;(b)); }, a);</div>
+</div><!-- fragment --><div class="fragment"><div class="line">    <span class="comment">// A radar measures range 1 km ± 5 m and bearing 30° ± 1 mrad: the Cartesian covariance, to first order</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> range = 1000, <a class="code hl_enumvalue" href="group__core.html#ggabb4d6a8e3668a23eb8e6fb402480a8e5aa27a44054389922d45f09f048d132926">bearing</a> = <a class="code hl_variable" href="group__core.html#gacec13418b9c2329422df006bcb3b9c5e">pi</a> / 6;</div>
+<div class="line">    <span class="keyword">const</span> la::fixed_matrix&lt;double, 2, 2&gt; p_polar{{25, 0, 0, 1e-6}};</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> p_cart = geo::polar_to_cart_covariance(range, bearing, p_polar);   <span class="comment">// J P Jᵀ, J closed form</span></div>
+<div class="line">    <span class="comment">// the same Jacobian by one dual pass of the conversion itself</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> j_dual = <a class="code hl_function" href="group__core.html#ga91941b0d1c8009ed3df39d1cca5b1a9e">snicholls::math::jacobian</a>([](<span class="keyword">const</span> <span class="keyword">auto</span>&amp; v) { <span class="keywordflow">return</span> geo::polar_to_cart(v[0], v[1]); }, la::make_vector(range, bearing));</div>
+</div><!-- fragment --><div class="fragment"><div class="line"><span class="comment">// No gradient written: a smooth fit, f(x) only, generic in its number; the gradient comes from dual numbers</span></div>
+<div class="line"><span class="keywordtype">bool</span> gradient_free_example()</div>
+<div class="line">{</div>
+<div class="line">    <span class="keyword">namespace </span>op = <a class="code hl_namespace" href="namespacesnicholls_1_1math_1_1op.html">snicholls::math::op</a>;</div>
+<div class="line">    <span class="comment">// least squares of y = a e^(b t) through four points: (a, b) = (2, -0.5) fits exactly</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> loss = [](<span class="keyword">const</span> <span class="keyword">auto</span>&amp; p) {</div>
+<div class="line">        <span class="keyword">auto</span> s = p[0] * 0.0;</div>
+<div class="line">        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 4; ++i) {</div>
+<div class="line">            <span class="keyword">const</span> <span class="keywordtype">double</span> t = i, y = 2.0 * std::exp(-0.5 * t);</div>
+<div class="line">            <span class="keyword">const</span> <span class="keyword">auto</span> r = p[0] * op::exp(p[1] * t) - y;</div>
+<div class="line">            s += r * r;</div>
+<div class="line">        }</div>
+<div class="line">        <span class="keywordflow">return</span> s;</div>
+<div class="line">    };</div>
+<div class="line">    std::array&lt;double, 2&gt; p{1.0, 0.0};</div>
+<div class="line">    std::vector&lt;double&gt; work(<a class="code hl_function" href="group__core.html#gaf4e20d835d6d18237ca3f6f94686d02a">snicholls::optim::lbfgs_workspace</a>(2, 4));</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> r = <a class="code hl_function" href="group__core.html#gac09136ff2c4d78e6cb7475c983aeb866">snicholls::optim::lbfgs_minimize&lt;4&gt;</a>(loss, std::span(p), {1e-10}, work);</div>
+<div class="line">    std::printf(<span class="stringliteral">&quot;  fitted a = %.6f, b = %.6f in %zu iterations, from f alone\n&quot;</span>, p[0], p[1], r.iterations);</div>
+<div class="line">    <span class="comment">// the objective-with-gradient it builds, for the span form</span></div>
+<div class="line">    std::array&lt;double, 2&gt; g{};</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> at_fit = <a class="code hl_function" href="group__core.html#ga33d28592eea148f5da31cd6c987278c5">snicholls::optim::with_gradient&lt;2&gt;</a>(loss)(std::span&lt;const double&gt;(p), std::span&lt;double&gt;(g));</div>
+<div class="line">    <span class="keywordflow">return</span> r.converged() &amp;&amp; std::abs(p[0] - 2) &lt; 1e-6 &amp;&amp; std::abs(p[1] + 0.5) &lt; 1e-6 &amp;&amp; at_fit &lt; 1e-12 &amp;&amp; std::abs(g[0]) &lt; 1e-8;</div>
+<div class="line">}</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
 Functional programming, at compile time</h1>
 <p><span class="tt">functional/</span> (namespace <span class="tt">snicholls::fn</span>) brings the vocabulary of Haskell, OCaml and Rust to C++20, every piece <span class="tt">constexpr</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md66"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
 Functions that return functions</h2>
-<div class="fragment"><div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__core.html#gacbb2177ad645771fa5caceaa82637989">volume</a> = [](<span class="keywordtype">double</span> price, <span class="keywordtype">int</span> lots, <span class="keywordtype">int</span> lot_size) { <span class="keywordflow">return</span> price * lots * lot_size; };</div>
+<div class="fragment"><div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__core.html#gacbb2177ad645771fa5caceaa82637989">volume</a> = [](<span class="keywordtype">double</span> <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>, <span class="keywordtype">int</span> lots, <span class="keywordtype">int</span> lot_size) { <span class="keywordflow">return</span> <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a> * lots * lot_size; };</div>
 <div class="line">    <span class="comment">// One argument at a time, several at a time, or all at once: the same call.</span></div>
 <div class="line">    <span class="keyword">static_assert</span>(fn::curry(volume)(2.0)(3)(100) == 600.0);</div>
 <div class="line">    <span class="keyword">static_assert</span>(fn::curry(volume)(2.0, 3)(100) == 600.0);</div>
@@ -1111,7 +1223,7 @@ Functions that return functions</h2>
 <div class="line">    <span class="keyword">static_assert</span>(at_100(1.5) == 150.0);</div>
 <div class="line">    <span class="keyword">static_assert</span>(floor_only(5.0) == 5.0);</div>
 <div class="line">    <span class="comment">// uncurry: a hand-curried chain called as one function.</span></div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> chained = [](<span class="keywordtype">double</span> rate) { <span class="keywordflow">return</span> [rate](<span class="keywordtype">double</span> price) { <span class="keywordflow">return</span> price * rate; }; };</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> chained = [](<span class="keywordtype">double</span> rate) { <span class="keywordflow">return</span> [rate](<span class="keywordtype">double</span> <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>) { <span class="keywordflow">return</span> <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a> * rate; }; };</div>
 <div class="line">    <span class="keyword">static_assert</span>(fn::uncurry(chained)(2.0, 3.0) == 6.0);</div>
 </div><!-- fragment --><div class="fragment"><div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> to_bp = [](<span class="keywordtype">double</span> r) { <span class="keywordflow">return</span> r * 10&#39;000.0; };</div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> spread = [](<span class="keywordtype">double</span> bid, <span class="keywordtype">double</span> <a class="code hl_variable" href="group__core.html#gae7ebf3b1ba4ee26a56e519092f8ee06f">ask</a>) { <span class="keywordflow">return</span> <a class="code hl_variable" href="group__core.html#gae7ebf3b1ba4ee26a56e519092f8ee06f">ask</a> - bid; };</div>
@@ -1135,7 +1247,7 @@ Functions that return functions</h2>
 <div class="line">    <span class="comment">// A value in the middle: one lot of 100.</span></div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> per_lot = <a class="code hl_variable" href="group__core.html#ga079b6d0632ad0f5fdf0c62bc735c7257">fn::bind</a>(pnl, <a class="code hl_variable" href="namespacesnicholls_1_1fn_1_1placeholders.html#a80bbdde9d17a5bf85213b9da8eb914c4">_1</a>, <a class="code hl_variable" href="namespacesnicholls_1_1fn_1_1placeholders.html#adfd12668226608842f93eed5736a32ba">_2</a>, 100.0);</div>
 <div class="line">    <span class="keyword">static_assert</span>(per_lot(1.10, 1.12) &gt; 1.99 &amp;&amp; per_lot(1.10, 1.12) &lt; 2.01);</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md67"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
 Folds, unfolds and laziness</h2>
 <div class="fragment"><div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> plus = [](<span class="keyword">auto</span> a, <span class="keyword">auto</span> b) { <span class="keywordflow">return</span> a + b; };</div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> minus = [](<span class="keyword">auto</span> a, <span class="keyword">auto</span> b) { <span class="keywordflow">return</span> a - b; };</div>
@@ -1173,11 +1285,11 @@ Folds, unfolds and laziness</h2>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> schedule = fn::ana&lt;16&gt;(flows, 4);</div>
 <div class="line">    <span class="keyword">static_assert</span>(schedule.size() == 4 &amp;&amp; schedule[3] == 1025.0);</div>
 <div class="line">    <span class="comment">// cata: priced from the last flow back, each discounted one period.</span></div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keywordtype">double</span> price = fn::cata([](<span class="keywordtype">double</span> cf, <span class="keywordtype">double</span> later) { <span class="keywordflow">return</span> (cf + later) / 1.025; }, 0.0, schedule);</div>
-<div class="line">    <span class="keyword">static_assert</span>(price &gt; 999.99 &amp;&amp; price &lt; 1000.01);</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keywordtype">double</span> <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a> = fn::cata([](<span class="keywordtype">double</span> cf, <span class="keywordtype">double</span> later) { <span class="keywordflow">return</span> (cf + later) / 1.025; }, 0.0, schedule);</div>
+<div class="line">    <span class="keyword">static_assert</span>(<a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a> &gt; 999.99 &amp;&amp; <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a> &lt; 1000.01);</div>
 <div class="line">    <span class="comment">// hylo: the undiscounted total, unfolded and folded in one pass, with no schedule in between.</span></div>
 <div class="line">    <span class="keyword">static_assert</span>(fn::hylo([](<span class="keywordtype">double</span> acc, <span class="keywordtype">double</span> cf) { <span class="keywordflow">return</span> acc + cf; }, 0.0, flows, 4) == 1100.0);</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md68"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
 Type classes and effects</h2>
 <div class="fragment"><div class="line">    <span class="comment">// One pass over the fills, three summaries at once: a tuple of monoids is a monoid.</span></div>
 <div class="line">    <span class="keyword">constexpr</span> std::array <a class="code hl_enumvalue" href="group__core.html#gga315226356b911c3adfb29a2f8378463eab3b8c36b183ca5767c7df7a16e194d92">fills</a>{120.0, -40.0, 15.0, 60.0};</div>
@@ -1194,7 +1306,7 @@ Type classes and effects</h2>
 <div class="line">                                       std::tuple{std::pair{1.0, 1.2}, std::pair{2.2, 2.0}});</div>
 <div class="line">    <span class="keyword">static_assert</span>(mids.unwrap_err_unchecked() == feed_error::crossed);</div>
 </div><!-- fragment --><div class="fragment"><div class="line">    <span class="comment">// A fill costs cash; it reports whether the cash covered it. The state is the cash balance.</span></div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacesnicholls.html#adddab30c989f446c373aa1031ae4e0e2">fill</a> = [](<span class="keywordtype">double</span> cost) {</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacesnicholls.html#adddab30c989f446c373aa1031ae4e0e2">fill</a> = [](<span class="keywordtype">double</span> <a class="code hl_variable" href="group__core.html#gaefe59985d3b21e08256d943934f7f478">cost</a>) {</div>
 <div class="line">        <span class="keywordflow">return</span> fn::mbind(fn::get_state, [cost](<span class="keywordtype">double</span> cash) {</div>
 <div class="line">            <span class="keywordflow">return</span> fn::mthen(fn::put_state(cash - cost), fn::pure&lt;fn::state&lt;&gt;&gt;(cash &gt;= cost));</div>
 <div class="line">        });</div>
@@ -1221,7 +1333,7 @@ Type classes and effects</h2>
 <div class="line">    <span class="keyword">static_assert</span>(notional(event{<a class="code hl_function" href="namespacesnicholls.html#adddab30c989f446c373aa1031ae4e0e2">fill</a>{1.25, 1000}}) == 1250.0);</div>
 <div class="line">    <span class="keyword">static_assert</span>(notional(event{<a class="code hl_function" href="namespacesnicholls.html#adddab30c989f446c373aa1031ae4e0e2">fill</a>{1.25, 5&#39;000&#39;000}}) == -1.0);</div>
 <div class="line">    <span class="keyword">static_assert</span>(notional(event{<a class="code hl_enumvalue" href="group__core.html#gga74585c62c5ed106f8834093a12064c52a6bfaf02d9f3b165809fb7f056665a6bd">reject</a>{42}}) == 0.0);</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
 OCaml's pipes and functors</h2>
 <div class="fragment"><div class="line">    <span class="comment">// OCaml: [1.0850; 1.0852; 1.0849] |&gt; List.map to_bp |&gt; List.filter wide |&gt; List.length</span></div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> to_bp = [](<span class="keywordtype">double</span> x) { <span class="keywordflow">return</span> x * 10&#39;000.0; };</div>
@@ -1248,7 +1360,7 @@ OCaml's pipes and functors</h2>
 <div class="line">};</div>
 <div class="line"><span class="comment">// Two modules of the module type, and the functor applied to each.</span></div>
 <div class="line"><span class="keyword">struct </span>by_price {</div>
-<div class="line">    <span class="keyword">struct </span>t { <span class="keywordtype">double</span> price; <span class="keywordtype">int</span> size; };</div>
+<div class="line">    <span class="keyword">struct </span>t { <span class="keywordtype">double</span> <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>; <span class="keywordtype">int</span> size; };</div>
 <div class="line">    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">int</span> <a class="code hl_function" href="namespacesnicholls.html#afd5cd3c02228f17f7de36355e3423b06">compare</a>(<span class="keyword">const</span> t&amp; a, <span class="keyword">const</span> t&amp; b) { <span class="keywordflow">return</span> a.price &lt; b.price ? -1 : (b.price &lt; a.price ? 1 : 0); }</div>
 <div class="line">};</div>
 <div class="line"><span class="keyword">struct </span>by_size {</div>
@@ -1257,7 +1369,7 @@ OCaml's pipes and functors</h2>
 <div class="line">};</div>
 <div class="line"><span class="keyword">using </span>best_price = make_best&lt;by_price&gt;;</div>
 <div class="line"><span class="keyword">using </span>best_size = make_best&lt;by_size&gt;;</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
 Parsers from combinators</h2>
 <div class="fragment"><div class="line"><span class="comment">// A parser is a function from the input to a value and the rest, or nothing.</span></div>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keyword">class</span> F = <span class="keywordtype">void</span>&gt;</div>
@@ -1326,12 +1438,12 @@ Parsers from combinators</h2>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> literal(std::string_view word)</div>
 <div class="line">{</div>
 <div class="line">    <span class="keywordflow">return</span> parser{[word](std::string_view s) {</div>
-<div class="line">        <span class="keywordflow">return</span> s.starts_with(word) ? parsed&lt;std::string_view&gt;(std::pair{word, s.substr(word.size())}) : parsed&lt;std::string_view&gt;();</div>
+<div class="line">        <span class="keywordflow">return</span> s.starts_with(word) ? parsed&lt;std::string_view&gt;(std::pair{word, s.substr(word.size())}) : parsed&lt;<a class="code hl_namespace" href="namespacestd.html">std</a>::string_view&gt;();</div>
 <div class="line">    }};</div>
 <div class="line">}</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> currency = parser{[](std::string_view s) {</div>
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="group__core.html#gab1366a52fc6758364b5de782e34cab51">ok</a> = s.size() &gt;= 3 &amp;&amp; s[0] &gt;= <span class="charliteral">&#39;A&#39;</span> &amp;&amp; s[0] &lt;= <span class="charliteral">&#39;Z&#39;</span> &amp;&amp; s[1] &gt;= <span class="charliteral">&#39;A&#39;</span> &amp;&amp; s[1] &lt;= <span class="charliteral">&#39;Z&#39;</span> &amp;&amp; s[2] &gt;= <span class="charliteral">&#39;A&#39;</span> &amp;&amp; s[2] &lt;= <span class="charliteral">&#39;Z&#39;</span>;</div>
-<div class="line">    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core.html#gab1366a52fc6758364b5de782e34cab51">ok</a> ? parsed&lt;std::string_view&gt;(std::pair{s.substr(0, 3), s.substr(3)}) : parsed&lt;std::string_view&gt;();</div>
+<div class="line">    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core.html#gab1366a52fc6758364b5de782e34cab51">ok</a> ? parsed&lt;std::string_view&gt;(std::pair{s.substr(0, 3), s.substr(3)}) : parsed&lt;<a class="code hl_namespace" href="namespacestd.html">std</a>::string_view&gt;();</div>
 <div class="line">}};</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> quantity = parser{[](std::string_view s) {</div>
 <div class="line">    <span class="keywordtype">long</span> n = 0;</div>
@@ -1361,7 +1473,7 @@ Parsers from combinators</h2>
 <div class="line">                                     };</div>
 <div class="line">                                 }, side, keep_left(quantity, literal(<span class="stringliteral">&quot; &quot;</span>))),</div>
 <div class="line">                                 pair_p);</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
 Classics, written in C++</h2>
 <p>The showcases are the programs a functional programmer reaches for first, each checked by <span class="tt">static_assert</span> as well as at run time.</p>
 <div class="fragment"><div class="line">    <span class="comment">// primes = filter isPrime [2..]; take 10 primes; primes !! 999</span></div>
@@ -1396,12 +1508,12 @@ Classics, written in C++</h2>
 <div class="line">{</div>
 <div class="line">    <span class="keywordflow">return</span> fn::fmap([s](square j) {</div>
 <div class="line">        <span class="keyword">const</span> square t{s.file + j.file, s.rank + j.rank};</div>
-<div class="line">        <span class="keywordflow">return</span> t.file &gt;= 0 &amp;&amp; t.file &lt; 8 &amp;&amp; t.rank &gt;= 0 &amp;&amp; t.rank &lt; 8 ? std::optional&lt;square&gt;(t) : std::nullopt;</div>
+<div class="line">        <span class="keywordflow">return</span> t.file &gt;= 0 &amp;&amp; t.file &lt; 8 &amp;&amp; t.rank &gt;= 0 &amp;&amp; t.rank &lt; 8 ? std::optional&lt;square&gt;(t) : <a class="code hl_namespace" href="namespacestd.html">std</a>::nullopt;</div>
 <div class="line">    }, jumps);</div>
 <div class="line">}</div>
 <div class="line"><span class="comment">// optional squares: a move off the board stays off.</span></div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="activations_8hpp.html#a915a3289564e16b60f8689a66ad9e786">step</a> = [](std::optional&lt;square&gt; s) {</div>
-<div class="line">    <span class="keywordflow">return</span> s.has_value() ? moves(*s) : std::array&lt;std::optional&lt;square&gt;, 8&gt;{};</div>
+<div class="line">    <span class="keywordflow">return</span> s.has_value() ? moves(*s) : <a class="code hl_namespace" href="namespacestd.html">std</a>::array&lt;<a class="code hl_namespace" href="namespacestd.html">std</a>::optional&lt;square&gt;, 8&gt;{};</div>
 <div class="line">};</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> two_moves = fn::cat_maybes(fn::mbind(moves(square{0, 0}), <a class="code hl_function" href="activations_8hpp.html#a915a3289564e16b60f8689a66ad9e786">step</a>));</div>
 <div class="line"><span class="keyword">constexpr</span> std::size_t distinct(<span class="keyword">const</span> <span class="keyword">auto</span>&amp; squares)</div>
@@ -1440,11 +1552,11 @@ Classics, written in C++</h2>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> minus_one = fn::rsection(std::minus&lt;&gt;{}, 1);</div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> hundred_over = fn::lsection(std::divides&lt;&gt;{}, 100);</div>
 <div class="line">    <span class="keyword">static_assert</span>(fn::pipe(twice, minus_one, hundred_over)(3) == 20);   <span class="comment">// 100 / (2 * 3 - 1)</span></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
 An interpreter: algebraic data types and pattern matching</h2>
 <div class="fragment"><div class="line"><span class="comment">// data Expr = Lit Int | Var Char | Neg Expr | Bin Op Expr Expr  -- children are indices into one arena.</span></div>
 <div class="line"><span class="keyword">enum class</span> op { <a class="code hl_function" href="group__core.html#ga0f4eff8eed4b1a4e037f5b15086f43c7">add</a>, sub, mul, div };</div>
-<div class="line"><span class="keyword">struct </span>lit {</div>
+<div class="line"><span class="keyword">struct </span><a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#a56d62b2c9d92176a126872a605aaf85d">lit</a> {</div>
 <div class="line">    <span class="keywordtype">long</span> v;</div>
 <div class="line">};</div>
 <div class="line"><span class="keyword">struct </span>var {</div>
@@ -1500,7 +1612,7 @@ An interpreter: algebraic data types and pattern matching</h2>
 <div class="line">    <span class="keyword">static_assert</span>(<a class="code hl_variable" href="group__core.html#ga43c72d9b4acf627549096a0ff1388100">eval</a>(program, root, env).unwrap_unchecked() == (4 + 3) * -(10 / 2));</div>
 <div class="line">    <span class="keyword">static_assert</span>(<a class="code hl_variable" href="group__core.html#ga43c72d9b4acf627549096a0ff1388100">eval</a>(program, root, std::array&lt;binding, 1&gt;{{{<span class="charliteral">&#39;x&#39;</span>, 4}}}).unwrap_err_unchecked() == eval_error::unbound_variable);</div>
 <div class="line">    <span class="keyword">static_assert</span>(depth(program, root) == 4);</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
 Effects: railway, state, reader and writer</h2>
 <div class="fragment"><div class="line">    <span class="keyword">static_assert</span>(ticket(<span class="stringliteral">&quot;400&quot;</span>).unwrap_unchecked() == 500);</div>
 <div class="line">    <span class="keyword">static_assert</span>(ticket(<span class="stringliteral">&quot;4x0&quot;</span>).unwrap_err_unchecked() == reject::not_a_number);   <span class="comment">// stops at parse</span></div>
@@ -1585,7 +1697,7 @@ Effects: railway, state, reader and writer</h2>
 <div class="line">                                 | fn::then(fn::partial(List::map, square))</div>
 <div class="line">                                 | fn::then(fn::partial(List::filter, odd))</div>
 <div class="line">                                 | fn::then(fn::partial(List::fold_left, plus, 0L));</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
 Rust's vocabulary</h2>
 <p><span class="tt">std::optional</span> with Rust's Option methods, orderings that chain, slices in windows and chunks, iterator searches with Rust's tie rules. <span class="tt">result</span> already carries Result's methods as members.</p>
 <div class="fragment"><div class="line">    <span class="comment">// A quote that may be missing, checked for freshness, turned into a mid price or an error.</span></div>
@@ -1618,13 +1730,13 @@ Rust's vocabulary</h2>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// The first Paris fill&#39;s price: find_map.</span></div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> paris =</div>
-<div class="line">        iter::find_map(fills, [](<span class="keyword">const</span> fill&amp; f) { <span class="keywordflow">return</span> f.venue == <span class="stringliteral">&quot;XPAR&quot;</span> ? std::optional&lt;long&gt;(f.price) : std::nullopt; });</div>
+<div class="line">        iter::find_map(fills, [](<span class="keyword">const</span> fill&amp; f) { <span class="keywordflow">return</span> f.venue == <span class="stringliteral">&quot;XPAR&quot;</span> ? std::optional&lt;long&gt;(f.price) : <a class="code hl_namespace" href="namespacestd.html">std</a>::nullopt; });</div>
 <div class="line">    <span class="keyword">static_assert</span>(paris == std::optional&lt;long&gt;(10020));</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// The largest fill (the last of equals, as Rust) and a moving VWAP over three fills.</span></div>
 <div class="line">    <span class="keyword">static_assert</span>(iter::max_by_key(fills, [](<span class="keyword">const</span> fill&amp; f) { <span class="keywordflow">return</span> f.qty; })-&gt;venue == <span class="stringliteral">&quot;XAMS&quot;</span>);</div>
 <div class="line">    <span class="keyword">static_assert</span>(vwap(slice::windows(fills, 3)[0]) == (10025 * 300 + 10020 * 100 + 10030 * 500) / 900);</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
 Rewriting and point-wise functions</h2>
 <p>Rules applied once (<span class="tt">/.</span>) or to a fixed point (<span class="tt">//.</span>) over any tree whose children the caller can map; functions combined point by point with ordinary operators.</p>
 <div class="fragment"><div class="line">    <span class="comment">// ((x * 1) + (0 * y)) * (2 + 3)  -&gt;  x * 5</span></div>
@@ -1638,7 +1750,7 @@ Rewriting and point-wise functions</h2>
 <div class="line">    <span class="keyword">static_assert</span>(spread(90) == 0 &amp;&amp; spread(105) == 10 &amp;&amp; spread(130) == 20);</div>
 </div><!-- fragment --><p><b>Not for</b> a hot inner loop the compiler cannot see through: measure, then write the loop.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
 Signals at compile time</h1>
 <p>Coefficients, windows and whole transforms evaluate in the compiler when their input is known, and the same code runs at run time.</p>
 <div class="fragment"><div class="line">    <span class="comment">// A 1 kHz pilot tone at 8 kHz over blocks of 64: bin 8, the coefficient 2 cos(pi / 4) computed by the compiler.</span></div>
@@ -1684,7 +1796,7 @@ Signals at compile time</h1>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="group__core.html#gabf4bd97f5161c5ad18e5b83759d0ad9b">H</a> = s::rfft(std::array&lt;double, 8&gt;{1, 1, 1, 1, 0, 0, 0, 0});</div>
 <div class="line">    <span class="keyword">static_assert</span>(<a class="code hl_variable" href="group__core.html#gabf4bd97f5161c5ad18e5b83759d0ad9b">H</a>.size() == 5 &amp;&amp; H[0].re == 4.0);</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
 Fixed sizes for the device</h1>
 <p>Sizes known at compile time, bounded loops, no allocation: the forms an FPGA can synthesize and a GPU kernel can call.</p>
 <div class="fragment"><div class="line">    <span class="comment">// At most four legs per order, held inside the order: no allocation on the hot path.</span></div>
@@ -1725,7 +1837,7 @@ Fixed sizes for the device</h1>
 <div class="line">    <span class="keyword">const</span> ct::kd_tree&lt;xy, 2, mt::manhattan&gt; by_blocks(detections, order_l1);</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> closest_l1 = by_blocks.nearest(track);</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
 Containers keyed by identity</h1>
 <p><b>Problem.</b> Pointers into a growing vector dangle, and a <span class="tt">std::unordered_map</span> from id to object is slow and wasteful.</p>
 <p><b>Pieces.</b> <span class="tt">index_pool</span> hands out dense indices and recycles them; <span class="tt">dense_id_map</span> / <span class="tt">flat_id_map</span> hold objects by id contiguously; <span class="tt">object_pool</span> reuses storage; <span class="tt">bloom_filter</span> sits in front of an authoritative set when nearly every query misses.</p>
@@ -1768,7 +1880,7 @@ Containers keyed by identity</h1>
 <div class="line">            ++rejected_by_map;   <span class="comment">// a false positive: one wasted lookup</span></div>
 <div class="line">    }</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
 Hashing: the right hash for the job</h1>
 <p><span class="tt">fnv1a_64</span> when a tiny hash must agree across machines or be a <span class="tt">switch</span> label; <span class="tt">wyhash</span> for speed over longer keys; <span class="tt">hash_combine</span> only for <span class="tt">std::hash</span> values that never leave the process; SHA-2, SHA-3, BLAKE2/3, HMAC and the KDFs when it must be cryptographic. All <span class="tt">constexpr</span>.</p>
 <div class="fragment"><div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacesnicholls_1_1literals.html">snicholls::literals</a>;</div>
@@ -1799,11 +1911,11 @@ Hashing: the right hash for the job</h1>
 <div class="line"><span class="keyword">struct </span>quote_key_hash {</div>
 <div class="line">    std::size_t operator()(<span class="keyword">const</span> quote_key&amp; k) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
 <div class="line">    {</div>
-<div class="line">        std::size_t seed = 0;   <span class="comment">// every member, in declaration order, from seed 0</span></div>
-<div class="line">        seed = <a class="code hl_function" href="group__core.html#gace89d770a926ae46bba7e0481738a6fb">snicholls::hash_combine</a>(seed, std::hash&lt;std::string&gt;{}(k.symbol));</div>
-<div class="line">        seed = <a class="code hl_function" href="group__core.html#gace89d770a926ae46bba7e0481738a6fb">snicholls::hash_combine</a>(seed, std::hash&lt;char&gt;{}(k.side));</div>
-<div class="line">        seed = <a class="code hl_function" href="group__core.html#gace89d770a926ae46bba7e0481738a6fb">snicholls::hash_combine</a>(seed, std::hash&lt;long&gt;{}(k.level));</div>
-<div class="line">        <span class="keywordflow">return</span> seed;</div>
+<div class="line">        std::size_t <a class="code hl_function" href="group__core.html#gabad533c9a220ce5823fe2bf8e9cea4cc">seed</a> = 0;   <span class="comment">// every member, in declaration order, from seed 0</span></div>
+<div class="line">        <a class="code hl_function" href="group__core.html#gabad533c9a220ce5823fe2bf8e9cea4cc">seed</a> = <a class="code hl_function" href="group__core.html#gace89d770a926ae46bba7e0481738a6fb">snicholls::hash_combine</a>(seed, std::hash&lt;std::string&gt;{}(k.symbol));</div>
+<div class="line">        <a class="code hl_function" href="group__core.html#gabad533c9a220ce5823fe2bf8e9cea4cc">seed</a> = <a class="code hl_function" href="group__core.html#gace89d770a926ae46bba7e0481738a6fb">snicholls::hash_combine</a>(seed, std::hash&lt;char&gt;{}(k.side));</div>
+<div class="line">        <a class="code hl_function" href="group__core.html#gabad533c9a220ce5823fe2bf8e9cea4cc">seed</a> = <a class="code hl_function" href="group__core.html#gace89d770a926ae46bba7e0481738a6fb">snicholls::hash_combine</a>(seed, std::hash&lt;long&gt;{}(k.level));</div>
+<div class="line">        <span class="keywordflow">return</span> <a class="code hl_function" href="group__core.html#gabad533c9a220ce5823fe2bf8e9cea4cc">seed</a>;</div>
 <div class="line">    }</div>
 <div class="line">};</div>
 <div class="line"> </div>
@@ -1820,7 +1932,7 @@ Hashing: the right hash for the job</h1>
 <div class="line">    <span class="keywordflow">return</span> std::string(h.<a class="code hl_function" href="classsnicholls_1_1md__hash.html#a2b4fbac26976e03366122aee60e89c84">finish</a>().<a class="code hl_function" href="structsnicholls_1_1digest.html#a4c991efe92fac9dbb88178287fbdd1e7">hex</a>().view());</div>
 <div class="line">}</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
 Linear algebra: one interface, a backend chosen by type</h1>
 <p><b>Problem.</b> The same numerics must run on a reference CPU path, a tuned library and an accelerator, without a copy of each algorithm per target.</p>
 <p><b>Pieces.</b> <span class="tt">linalg/</span> operates on views of plain data, with the backend a template parameter (or chosen at run time where it must be); fixed-size forms for the device; batched execution for many small problems; Krylov solvers and randomized SVD built on the same operations.</p>
@@ -1878,7 +1990,7 @@ Linear algebra: one interface, a backend chosen by type</h1>
 <div class="line">        <span class="keywordflow">if</span> (status[b] != la::status::ok)</div>
 <div class="line">            std::printf(<span class="stringliteral">&quot;  block %zu: %s, falls back\n&quot;</span>, b, status[b] == la::status::singular ? <span class="stringliteral">&quot;singular&quot;</span> : <span class="stringliteral">&quot;failed&quot;</span>);</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
 Machine learning as small, composable kernels</h1>
 <p><span class="tt">ml/</span> is a transformer, its training and its inference, built from pure functions over rows of plain data: each layer has a forward and a backward, the backend is a template parameter, and a configuration composes the blocks.</p>
 <div class="fragment"><div class="line"><span class="comment">// Grouped-query attention: 8 query heads share 2 key-value heads; RMS norm, SwiGLU, RoPE, a sliding window of 512</span></div>
@@ -2015,11 +2127,11 @@ Machine learning as small, composable kernels</h1>
 <div class="line"><span class="keyword">constexpr</span> std::size_t vocab = 16, d = tiny.d_model, f = tiny.d_ff, n = 16, layers = 2;</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// One parameter tensor with its gradient and its optimiser&#39;s state: Muon&#39;s momentum, or AdamW&#39;s two moments</span></div>
-<div class="line"><span class="keyword">struct </span>tensor {</div>
+<div class="line"><span class="keyword">struct </span><a class="code hl_enumvalue" href="group__core.html#gga5ebfe35566a7752ee3755df0211f4422a2af2584abc1418fcc1098807a7129ddb">tensor</a> {</div>
 <div class="line">    std::size_t rows, cols;</div>
 <div class="line">    <span class="keywordtype">bool</span> muon;   <span class="comment">// a matrix inside a block</span></div>
 <div class="line">    std::vector&lt;float&gt; w, g, m, v;</div>
-<div class="line">    tensor(std::size_t r, std::size_t c, <span class="keywordtype">bool</span> matrix, <span class="keywordtype">float</span> scale, <span class="keywordtype">float</span> offset, snicholls::stats::wyrand&amp; rng)</div>
+<div class="line">    <a class="code hl_enumvalue" href="group__core.html#gga5ebfe35566a7752ee3755df0211f4422a2af2584abc1418fcc1098807a7129ddb">tensor</a>(std::size_t r, std::size_t c, <span class="keywordtype">bool</span> matrix, <span class="keywordtype">float</span> scale, <span class="keywordtype">float</span> offset, snicholls::stats::wyrand&amp; rng)</div>
 <div class="line">        : rows(r), cols(c), muon(matrix), w(r * c), g(r * c), m(r * c), v(r * c)</div>
 <div class="line">    {</div>
 <div class="line">        <span class="keywordflow">for</span> (<span class="keywordtype">float</span>&amp; e : w)</div>
@@ -2029,7 +2141,7 @@ Machine learning as small, composable kernels</h1>
 <div class="line">};</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">struct </span>block {</div>
-<div class="line">    tensor n1w, n1b, wq, wk, wv, wo, bq, bk, bv, bo, n2w, n2b, up, bup, down, bdown;</div>
+<div class="line">    <a class="code hl_enumvalue" href="group__core.html#gga5ebfe35566a7752ee3755df0211f4422a2af2584abc1418fcc1098807a7129ddb">tensor</a> n1w, n1b, wq, wk, wv, wo, bq, bk, bv, bo, n2w, n2b, up, bup, down, bdown;</div>
 <div class="line">    <span class="keyword">explicit</span> block(snicholls::stats::wyrand&amp; r)</div>
 <div class="line">        : n1w(1, d, false, 0, 1, r), n1b(1, d, false, 0, 0, r), wq(d, d, true, 0.3f, 0, r), wk(d, d, true, 0.3f, 0, r),</div>
 <div class="line">          wv(d, d, true, 0.3f, 0, r), wo(d, d, true, 0.1f, 0, r), bq(1, d, false, 0, 0, r), bk(1, d, false, 0, 0, r),</div>
@@ -2054,7 +2166,7 @@ Machine learning as small, composable kernels</h1>
 <div class="line"> </div>
 <div class="line"><span class="keyword">struct </span>model {</div>
 <div class="line">    snicholls::stats::wyrand rng{2026};</div>
-<div class="line">    tensor wte{vocab, d, <span class="keyword">false</span>, 0.05f, 0, rng}, wpe{n, d, <span class="keyword">false</span>, 0.1f, 0, rng}, lnfw{1, d, <span class="keyword">false</span>, 0, 1, rng}, lnfb{1, d, <span class="keyword">false</span>, 0, 0, rng};</div>
+<div class="line">    <a class="code hl_enumvalue" href="group__core.html#gga5ebfe35566a7752ee3755df0211f4422a2af2584abc1418fcc1098807a7129ddb">tensor</a> wte{vocab, d, <span class="keyword">false</span>, 0.05f, 0, rng}, wpe{n, d, <span class="keyword">false</span>, 0.1f, 0, rng}, lnfw{1, d, <span class="keyword">false</span>, 0, 1, rng}, lnfb{1, d, <span class="keyword">false</span>, 0, 0, rng};</div>
 <div class="line">    std::vector&lt;block&gt; blocks = [<span class="keyword">this</span>] {</div>
 <div class="line">        std::vector&lt;block&gt; b;</div>
 <div class="line">        <span class="keywordflow">for</span> (std::size_t l = 0; l &lt; layers; ++l)</div>
@@ -2121,7 +2233,7 @@ Machine learning as small, composable kernels</h1>
 <div class="line">    <span class="keywordflow">return</span> losses;</div>
 <div class="line">}</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
 Optimisation, sparse systems and distances</h1>
 <div class="fragment"><div class="line"><span class="comment">// The extended Rosenbrock function: independent pairs, minimum 0 at all ones</span></div>
 <div class="line"><span class="keywordtype">double</span> rosenbrock(cspan x, std::span&lt;double&gt; g)</div>
@@ -2183,7 +2295,7 @@ Optimisation, sparse systems and distances</h1>
 <div class="line">    std::array&lt;double, n&gt; x{};</div>
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> t = 0.2;</div>
 <div class="line">    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; iterations; ++k) {</div>
-<div class="line">        <span class="keyword">const</span> <span class="keyword">auto</span> g = gradient(x);</div>
+<div class="line">        <span class="keyword">const</span> <span class="keyword">auto</span> g = <a class="code hl_function" href="group__core.html#ga6212faf1f400526ff8483890116d4976">gradient</a>(x);</div>
 <div class="line">        <span class="keywordflow">for</span> (std::size_t j = 0; j &lt; n; ++j)</div>
 <div class="line">            x[j] -= t * g[j];</div>
 <div class="line">        op::prox_l1(std::span&lt;double&gt;(x), t * mu);</div>
@@ -2194,10 +2306,10 @@ Optimisation, sparse systems and distances</h1>
 <div class="line"><span class="comment">// KKT for the LASSO: -∇ᵢ = μ sign(xᵢ) where xᵢ ≠ 0, |∇ᵢ| ≤ μ where xᵢ = 0</span></div>
 <div class="line"><span class="keywordtype">double</span> kkt_violation(<span class="keyword">const</span> std::array&lt;double, n&gt;&amp; x)</div>
 <div class="line">{</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> g = gradient(x);</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> g = <a class="code hl_function" href="group__core.html#ga6212faf1f400526ff8483890116d4976">gradient</a>(x);</div>
 <div class="line">    <span class="keywordtype">double</span> worst = 0;</div>
 <div class="line">    <span class="keywordflow">for</span> (std::size_t j = 0; j &lt; n; ++j) {</div>
-<div class="line">        <span class="keyword">const</span> <span class="keywordtype">double</span> v = x[j] != 0 ? std::abs(g[j] + mu * (x[j] &gt; 0 ? 1 : -1)) : std::<a class="code hl_enumvalue" href="spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9a2ffe4e77325d9a7152f7086ea7aa5114">max</a>(0.0, std::abs(g[j]) - mu);</div>
+<div class="line">        <span class="keyword">const</span> <span class="keywordtype">double</span> v = x[j] != 0 ? std::abs(g[j] + mu * (x[j] &gt; 0 ? 1 : -1)) : <a class="code hl_namespace" href="namespacestd.html">std</a>::<a class="code hl_function" href="namespacesnicholls_1_1math_1_1op.html#a44959704c89085276bea3899bbbf0e51">max</a>(0.0, <a class="code hl_namespace" href="namespacestd.html">std</a>::<a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#af46400dc2b3e07f3c4fa1e477fb2c0e1">abs</a>(g[j]) - mu);</div>
 <div class="line">        worst = std::max(worst, v);</div>
 <div class="line">    }</div>
 <div class="line">    <span class="keywordflow">return</span> worst;</div>
@@ -2359,7 +2471,7 @@ Optimisation, sparse systems and distances</h1>
 <div class="line"> </div>
 <div class="line">} <span class="comment">// namespace</span></div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
 Estimation: tracking a moving thing</h1>
 <p>Gaussian state, transition and measurement models, Kalman and unscented filters, association and fusion, each a <span class="tt">constexpr</span> step over trivially copyable state.</p>
 <div class="fragment"><div class="line">    <span class="comment">// The target moves at (3, -1) m/s from (0, 100); a sensor reports its position every second with 5 m of noise</span></div>
@@ -2407,7 +2519,7 @@ Estimation: tracking a moving thing</h1>
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="group__core.html#gac17e0437fcabde744a091db1bee41c68">weighted</a> = tr::fast_ci_weights&lt;double, 2&gt;(sources, weights, {}, at_most);</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> fused3 = tr::covariance_intersection&lt;double, 2&gt;(sources, weights);</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
 Stochastic control and pricing</h1>
 <p>The Snell envelope prices the right to stop (an American option) over a fixed-size lattice; martingale checks keep a model honest.</p>
 <div class="fragment"><div class="line">    <span class="comment">// A spread in five states, -2 .. 2, drifting back towards 0. Closing in state s pays s; ten days to go.</span></div>
@@ -2427,14 +2539,14 @@ Stochastic control and pricing</h1>
 <div class="line">    <span class="keyword">constexpr</span> std::size_t steps = 64;</div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keywordtype">double</span> dt = 1.0 / steps, up = <a class="code hl_function" href="constexpr__math_8hpp.html#ad99fda7fb4e2e932987e71e3e3652619">snicholls::math::exp</a>(0.2 * <a class="code hl_function" href="constexpr__math_8hpp.html#a0b16773df7354cfaf804d91b977b7b69">snicholls::math::sqrt</a>(dt));</div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keywordtype">double</span> p = (<a class="code hl_function" href="constexpr__math_8hpp.html#ad99fda7fb4e2e932987e71e3e3652619">snicholls::math::exp</a>(0.04 * dt) - 1 / up) / (up - 1 / up);</div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#ggaf656d96853bb5b22c8bdf16bb58e73d4a8e13ffc9fd9d6a6761231a764bdf106b">put</a> = [](std::size_t t, std::size_t j) {</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> put = [](std::size_t t, std::size_t j) {</div>
 <div class="line">        <span class="keyword">const</span> <span class="keywordtype">double</span> s = 100 * <a class="code hl_function" href="constexpr__math_8hpp.html#af33ef14ecb69bb601afaa55d2a00ba27">snicholls::math::pow</a>(up, 2 * <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(j) - <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(t));</div>
 <div class="line">        <span class="keywordflow">return</span> s &lt; 100 ? 100 - s : 0.0;</div>
 <div class="line">    };</div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> tree = st::lattice_envelope&lt;steps&gt;(std::array{1 - p, p}, <a class="code hl_enumvalue" href="group__core.html#ggaf656d96853bb5b22c8bdf16bb58e73d4a8e13ffc9fd9d6a6761231a764bdf106b">put</a>, <a class="code hl_function" href="constexpr__math_8hpp.html#ad99fda7fb4e2e932987e71e3e3652619">snicholls::math::exp</a>(-0.04 * dt));</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> tree = st::lattice_envelope&lt;steps&gt;(std::array{1 - p, p}, put, <a class="code hl_function" href="constexpr__math_8hpp.html#ad99fda7fb4e2e932987e71e3e3652619">snicholls::math::exp</a>(-0.04 * dt));</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// Computed by the compiler: worth more than exercising now, and exercised early near expiry from the bottom node up</span></div>
-<div class="line">    <span class="keyword">static_assert</span>(tree.value &gt; <a class="code hl_enumvalue" href="group__core.html#ggaf656d96853bb5b22c8bdf16bb58e73d4a8e13ffc9fd9d6a6761231a764bdf106b">put</a>(0, 0) &amp;&amp; !tree.exercises(0) &amp;&amp; tree.exercises(steps - 1) &amp;&amp; tree.first_exercise[steps - 1] == 0);</div>
+<div class="line">    <span class="keyword">static_assert</span>(tree.value &gt; put(0, 0) &amp;&amp; !tree.exercises(0) &amp;&amp; tree.exercises(steps - 1) &amp;&amp; tree.first_exercise[steps - 1] == 0);</div>
 </div><!-- fragment --><p>A vanilla option is priced by <span class="tt">finance::black_scholes</span> and its greeks by <span class="tt">finance::black_scholes_greeks</span>, in closed form and in the option's floating type, never a hand-written formula or greeks by finite differences; <span class="tt">finance::binomial</span> prices American exercise on a CRR tree solved by that lattice envelope.</p>
 <div class="fragment"><div class="line">    <span class="comment">// A three-month call on an index yielding 2%: S 100, K 105, r 4%, vol 25%. Designated members, any floating type.</span></div>
 <div class="line">    <span class="keyword">constexpr</span> finance::vanilla_option&lt;double&gt; <a class="code hl_variable" href="group__core.html#ga0cd6ebb794bd41d3835f0392e5df5f6e">call</a>{.kind = finance::option_kind::call, .spot = 100, .strike = 105, .expiry = 0.25,</div>
@@ -2443,7 +2555,7 @@ Stochastic control and pricing</h1>
 <div class="line">    <span class="keyword">constexpr</span> finance::greeks&lt;&gt; risk = finance::black_scholes_greeks(call);   <span class="comment">// delta, gamma, vega, vanna, volga, theta, rho</span></div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// The put on the same terms, and put-call parity, proved by the compiler</span></div>
-<div class="line">    <span class="keyword">constexpr</span> finance::vanilla_option&lt;double&gt; <a class="code hl_enumvalue" href="group__core.html#ggaf656d96853bb5b22c8bdf16bb58e73d4a8e13ffc9fd9d6a6761231a764bdf106b">put</a>{.kind = finance::option_kind::put, .spot = 100, .strike = 105, .expiry = 0.25,</div>
+<div class="line">    <span class="keyword">constexpr</span> finance::vanilla_option&lt;double&gt; put{.kind = finance::option_kind::put, .spot = 100, .strike = 105, .expiry = 0.25,</div>
 <div class="line">                                                  .rate = 0.04, .yield = 0.02, .vol = 0.25};</div>
 <div class="line">    <span class="keyword">static_assert</span>(math::near(premium - finance::black_scholes(put), 100 * math::exp(-0.02 * 0.25) - 105 * math::exp(-0.04 * 0.25), 1e-12));</div>
 <div class="line">    <span class="keyword">static_assert</span>(risk.delta &gt; 0 &amp;&amp; risk.delta &lt; 1 &amp;&amp; risk.gamma &gt; 0 &amp;&amp; risk.vega &gt; 0 &amp;&amp; risk.theta &lt; 0);</div>
@@ -2453,7 +2565,7 @@ Stochastic control and pricing</h1>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> european = finance::binomial&lt;100&gt;(put, finance::exercise_style::european);</div>
 <div class="line">    <span class="keyword">static_assert</span>(american.value &gt; european.value, <span class="stringliteral">&quot;the right to exercise early is worth something&quot;</span>);</div>
 <div class="line">    <span class="keyword">static_assert</span>(math::abs(european.value - finance::black_scholes(put)) &lt; 0.02, <span class="stringliteral">&quot;100 steps are within 2 cents of the closed form&quot;</span>);</div>
-<div class="line">    <span class="keyword">static_assert</span>(american.boundary[99] &gt; american.boundary[50] &amp;&amp; american.boundary[99] &lt; <a class="code hl_enumvalue" href="group__core.html#ggaf656d96853bb5b22c8bdf16bb58e73d4a8e13ffc9fd9d6a6761231a764bdf106b">put</a>.strike, <span class="stringliteral">&quot;the boundary rises to the strike&quot;</span>);</div>
+<div class="line">    <span class="keyword">static_assert</span>(american.boundary[99] &gt; american.boundary[50] &amp;&amp; american.boundary[99] &lt; put.strike, <span class="stringliteral">&quot;the boundary rises to the strike&quot;</span>);</div>
 </div><!-- fragment --><div class="fragment"><div class="line">    <span class="comment">// The model&#39;s forecast of each next value; the Doob decomposition splits the path into what it</span></div>
 <div class="line">    <span class="comment">// predicted (the compensator: the reversion a strategy can harvest) and what it could not.</span></div>
 <div class="line">    std::vector&lt;double&gt; forecast;</div>
@@ -2473,7 +2585,7 @@ Stochastic control and pricing</h1>
 <div class="line">        moves.push_back(spread[t] - spread[t - 1]);</div>
 <div class="line">    <span class="keyword">const</span> st::test_result memory = st::ljung_box(moves, 5);</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
 Orderings, subsets and assignments</h1>
 <p>Orderings come from <span class="tt">index_permutations</span> / <span class="tt">for_each_permutation</span>, never a hand-rolled table.</p>
 <div class="fragment"><div class="line">    <span class="comment">// The table, built at compile time: the first row is the identity, the last is reversed.</span></div>
@@ -2491,13 +2603,13 @@ Orderings, subsets and assignments</h1>
 </div><!-- fragment --><div class="fragment"><div class="line">    <span class="comment">// Three tracks (rows) against two detections (columns 0, 1), costs from the gating distance. Columns 2..4 are</span></div>
 <div class="line">    <span class="comment">// one dummy per track: the price of a missed detection on its own row, +inf (forbidden) elsewhere</span></div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keywordtype">double</span> miss = 4.0;</div>
-<div class="line">    <span class="keyword">const</span> la::fixed_matrix&lt;double, 3, 5&gt; cost{{1.0, 6.0, miss, <a class="code hl_variable" href="constexpr__math_8hpp.html#ac2980853f4e52228cb12331cf8f24b0c">inf</a>, <a class="code hl_variable" href="constexpr__math_8hpp.html#ac2980853f4e52228cb12331cf8f24b0c">inf</a>,</div>
+<div class="line">    <span class="keyword">const</span> la::fixed_matrix&lt;double, 3, 5&gt; <a class="code hl_variable" href="group__core.html#gaefe59985d3b21e08256d943934f7f478">cost</a>{{1.0, 6.0, miss, <a class="code hl_variable" href="constexpr__math_8hpp.html#ac2980853f4e52228cb12331cf8f24b0c">inf</a>, <a class="code hl_variable" href="constexpr__math_8hpp.html#ac2980853f4e52228cb12331cf8f24b0c">inf</a>,</div>
 <div class="line">                                               <a class="code hl_variable" href="constexpr__math_8hpp.html#ac2980853f4e52228cb12331cf8f24b0c">inf</a>, 2.5, <a class="code hl_variable" href="constexpr__math_8hpp.html#ac2980853f4e52228cb12331cf8f24b0c">inf</a>, miss, <a class="code hl_variable" href="constexpr__math_8hpp.html#ac2980853f4e52228cb12331cf8f24b0c">inf</a>,      <span class="comment">// track 1 is outside detection 0&#39;s gate</span></div>
 <div class="line">                                               2.0, 3.0, <a class="code hl_variable" href="constexpr__math_8hpp.html#ac2980853f4e52228cb12331cf8f24b0c">inf</a>, <a class="code hl_variable" href="constexpr__math_8hpp.html#ac2980853f4e52228cb12331cf8f24b0c">inf</a>, miss}};</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> a = cb::linear_assignment(cost);</div>
 <div class="line">    <span class="comment">// Track 0 takes detection 0, track 1 detection 1, track 2 is missed: 1 + 2.5 + 4</span></div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
 Pipelines of stages</h1>
 <div class="fragment"><div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
@@ -2533,7 +2645,7 @@ Pipelines of stages</h1>
 <div class="line">    <span class="keywordflow">return</span> demo::result();</div>
 <div class="line">}</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
 Retrying</h1>
 <p><span class="tt">backoff_policy</span> with <span class="tt">backoff_delay</span> / <span class="tt">next_attempt</span>: the caller owns the clock, the randomness and the sleep.</p>
 <div class="fragment"><div class="line">    <span class="keyword">constexpr</span> <a class="code hl_struct" href="structsnicholls_1_1backoff__policy.html">snicholls::backoff_policy</a> policy{.min = 100ms, .max = 5s, .session_grace = 30s};</div>
@@ -2544,13 +2656,146 @@ Retrying</h1>
 <div class="line">    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> connection = 0; connection &lt; 7; ++connection) {</div>
 <div class="line">        <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="namespacesnicholls.html#a910d3f54886f387dee39fc21ad61a1fca246b2dd56164e25c82ee79e7bd631090">ceiling</a> = <a class="code hl_function" href="group__core.html#ga3c586978c2822a884b577601ab19dfa8">snicholls::backoff_ceiling</a>(policy, attempt);</div>
 <div class="line">        <span class="keyword">const</span> <span class="keyword">auto</span> delay = <a class="code hl_function" href="group__core.html#ga7e2785ae288572d14b9b94bff8e5a02f">snicholls::backoff_delay</a>(policy, attempt, rng);   <span class="comment">// uniform in [0, ceiling]</span></div>
-<div class="line">        <span class="keyword">const</span> <span class="keyword">auto</span> session = connection &lt; 6 ? 50ms : 2min;                  <span class="comment">// how long it then stayed up</span></div>
+<div class="line">        <span class="keyword">const</span> <span class="keyword">auto</span> session = connection &lt; 6 ? 50ms : 2<a class="code hl_function" href="namespacesnicholls_1_1math_1_1op.html#a3edf586c7927ee4f9776053ecabf1e40">min</a>;                  <span class="comment">// how long it then stayed up</span></div>
 <div class="line">        std::printf(<span class="stringliteral">&quot;  attempt %u: ceiling %5lld ms, sleep %5lld ms, session %6lld ms\n&quot;</span>, attempt,</div>
 <div class="line">                    <span class="keyword">static_cast&lt;</span><span class="keywordtype">long</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(<a class="code hl_enumvalue" href="namespacesnicholls.html#a910d3f54886f387dee39fc21ad61a1fca246b2dd56164e25c82ee79e7bd631090">ceiling</a>.count()), <span class="keyword">static_cast&lt;</span><span class="keywordtype">long</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(delay.count()),</div>
 <div class="line">                    <span class="keyword">static_cast&lt;</span><span class="keywordtype">long</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(std::chrono::duration_cast&lt;std::chrono::milliseconds&gt;(session).count()));</div>
 <div class="line">        <a class="code hl_function" href="group__core.html#gab1366a52fc6758364b5de782e34cab51">ok</a> &amp;= delay &gt;= 0ms &amp;&amp; delay &lt;= <a class="code hl_enumvalue" href="namespacesnicholls.html#a910d3f54886f387dee39fc21ad61a1fca246b2dd56164e25c82ee79e7bd631090">ceiling</a>;</div>
 <div class="line">        attempt = <a class="code hl_function" href="group__core.html#gaf46fef5836400f678bd2b686b8ff6aec">snicholls::next_attempt</a>(policy, attempt, session);</div>
 <div class="line">    }</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
+Preferences tried in order: a waterfall</h1>
+<p>"Try the first preference; if it fails, the next; if all fail, do this": <span class="tt">wf::waterfall</span> (<span class="tt"><a class="el" href="waterfall_8hpp.html" title="snicholls::wf: a waterfall, preferences tried in order, each behind a guard and its caps,...">waterfall.hpp</a></span>). Each <span class="tt">tier</span> has a guard (<span class="tt">.when</span>, fsm's <span class="tt">&amp;&amp;</span>, <span class="tt">||</span>, <span class="tt">!</span>, a reason for every refusal), caps (<span class="tt">.cap</span>, the tightest named in the outcome), a cost (<span class="tt">.cost</span>, for <span class="tt">order_by(cost, then_written_order)</span> and an exact <span class="tt">blended(cost)</span>), an action (<span class="tt">.take</span>) and its decorators (<span class="tt">.min_fill</span>, <span class="tt">.retry</span> with a <span class="tt">backoff_policy</span>, <span class="tt">.undo</span>); a tier can be a waterfall. The need spills down past partial fills and failures and is re-planned at each step; <span class="tt">until(...)</span> says when to stop and <span class="tt">otherwise(...)</span> what to do when the tiers run out. One definition gives <span class="tt">plan</span> (no action called, <span class="tt">constexpr</span> for a ladder fixed in code) and <span class="tt">run</span>. Never a hand-written loop of <span class="tt">if (tier_a_ok) ... else if (tier_b_ok) ...</span> with its own bookkeeping of what was taken.</p>
+<div class="fragment"><div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> cexs = <a class="code hl_function" href="group__core.html#ga10c20c405142d87f855afd20ad2a2983">waterfall</a>(</div>
+<div class="line">        <a class="code hl_function" href="group__core.html#gaa7c63273bf95a856337e396eac395545">tier</a>(<span class="stringliteral">&quot;okx&quot;</span>).<a class="code hl_variable" href="group__core.html#ga9b0d1ebdf02dee809d917b785ad8e6ec">when</a>(<a class="code hl_struct" href="structsnicholls_1_1named.html">named</a>(<span class="stringliteral">&quot;OKX adapter not wired&quot;</span>, [](<span class="keyword">const</span> desk&amp; d) { <span class="keywordflow">return</span> d.okx_wired; }))</div>
+<div class="line">            .cost([](<span class="keyword">const</span> desk&amp;) { <span class="keywordflow">return</span> bps(6); })</div>
+<div class="line">            .take([](<span class="keyword">const</span> usdc&amp; q, desk&amp; d) { <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="group__core.html#ggaf012a44bad56cf52754d2093ba36943ba0461ebd2b773878eac9f78a891912d65">buy</a>(d, <span class="stringliteral">&quot;okx&quot;</span>, q); }),</div>
+<div class="line">        <a class="code hl_function" href="group__core.html#gaa7c63273bf95a856337e396eac395545">tier</a>(<span class="stringliteral">&quot;kraken&quot;</span>).cost([](<span class="keyword">const</span> desk&amp;) { <span class="keywordflow">return</span> bps(7); })</div>
+<div class="line">            .<a class="code hl_variable" href="namespacesnicholls_1_1fn_1_1rust_1_1option.html#adae6268ba1771dad07c8392d78eaf0ac">take</a>([](<span class="keyword">const</span> usdc&amp; q, desk&amp; d) { <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="group__core.html#ggaf012a44bad56cf52754d2093ba36943ba0461ebd2b773878eac9f78a891912d65">buy</a>(d, <span class="stringliteral">&quot;kraken&quot;</span>, q); }))</div>
+<div class="line">        .order_by(<a class="code hl_variable" href="group__core.html#gaefe59985d3b21e08256d943934f7f478">cost</a>, <a class="code hl_variable" href="group__core.html#ga254062148efa3bb6a1f20cff854b3d2d">then_written_order</a>);   <span class="comment">// cheapest first, ties by the order written</span></div>
+<div class="line"> </div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> source_usdc = <a class="code hl_function" href="group__core.html#ga10c20c405142d87f855afd20ad2a2983">waterfall</a>(</div>
+<div class="line">        <a class="code hl_function" href="group__core.html#gaa7c63273bf95a856337e396eac395545">tier</a>(<span class="stringliteral">&quot;broker&quot;</span>).cap(<a class="code hl_struct" href="structsnicholls_1_1named.html">named</a>(<span class="stringliteral">&quot;quote&quot;</span>, [](<span class="keyword">const</span> desk&amp; d) { <span class="keywordflow">return</span> d.broker_quote; }))</div>
+<div class="line">            .cost([](<span class="keyword">const</span> desk&amp;) { <span class="keywordflow">return</span> bps(2); })</div>
+<div class="line">            .take([](<span class="keyword">const</span> usdc&amp; q, desk&amp; d) {   <span class="comment">// fills what it has, not what it quoted: a partial</span></div>
+<div class="line">                <span class="keyword">const</span> usdc got = q &lt; d.broker_stock ? q : d.broker_stock;</div>
+<div class="line">                d.broker_stock = *<a class="code hl_function" href="namespacesnicholls.html#aeb84e418ba912e9402a54c0ac1289ee7">subtract</a>(d.broker_stock, got);</div>
+<div class="line">                d.broker_quote = d.broker_stock;</div>
+<div class="line">                <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="group__core.html#ggaf012a44bad56cf52754d2093ba36943ba0461ebd2b773878eac9f78a891912d65">buy</a>(d, <span class="stringliteral">&quot;broker&quot;</span>, got);</div>
+<div class="line">            }),</div>
+<div class="line">        <a class="code hl_function" href="group__core.html#gaa7c63273bf95a856337e396eac395545">tier</a>(<span class="stringliteral">&quot;deposit&quot;</span>).when(<a class="code hl_struct" href="structsnicholls_1_1named.html">named</a>(<span class="stringliteral">&quot;deposit product closed&quot;</span>, [](<span class="keyword">const</span> desk&amp; d) { <span class="keywordflow">return</span> d.deposit_open; }))</div>
+<div class="line">            .cap(<a class="code hl_struct" href="structsnicholls_1_1named.html">named</a>(<span class="stringliteral">&quot;deposit limit&quot;</span>, [](<span class="keyword">const</span> desk&amp; d) { <span class="keywordflow">return</span> d.deposit_limit; }))</div>
+<div class="line">            .<a class="code hl_variable" href="group__core.html#gaefe59985d3b21e08256d943934f7f478">cost</a>([](<span class="keyword">const</span> desk&amp;) { <span class="keywordflow">return</span> bps(3); })</div>
+<div class="line">            .<a class="code hl_variable" href="namespacesnicholls_1_1fn_1_1rust_1_1option.html#adae6268ba1771dad07c8392d78eaf0ac">take</a>([](<span class="keyword">const</span> usdc&amp; q, desk&amp; d) { <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="group__core.html#ggaf012a44bad56cf52754d2093ba36943ba0461ebd2b773878eac9f78a891912d65">buy</a>(d, <span class="stringliteral">&quot;deposit&quot;</span>, q); }),</div>
+<div class="line">        <a class="code hl_function" href="group__core.html#gaa7c63273bf95a856337e396eac395545">tier</a>(<span class="stringliteral">&quot;uniswap&quot;</span>).when(within_peg(50))</div>
+<div class="line">            .cap(<a class="code hl_struct" href="structsnicholls_1_1named.html">named</a>(<span class="stringliteral">&quot;peg band&quot;</span>, [](<span class="keyword">const</span> desk&amp; d) {   <span class="comment">// 50 bps of band, 40 left: 1 USDC per bps of depth/100</span></div>
+<div class="line">                     <span class="keywordflow">return</span> usdc::from_units(<a class="code hl_class" href="classsnicholls_1_1uint256.html">uint256</a>{<span class="keyword">static_cast&lt;</span>std::uint64_t<span class="keyword">&gt;</span>(50 - d.pool_off_peg_bps)} *</div>
+<div class="line">                                             <a class="code hl_class" href="classsnicholls_1_1uint256.html">uint256</a>{625&#39;000});</div>
+<div class="line">                 }),</div>
+<div class="line">                 <a class="code hl_struct" href="structsnicholls_1_1named.html">named</a>(<span class="stringliteral">&quot;depth fraction&quot;</span>, [](<span class="keyword">const</span> desk&amp; d) { <span class="keywordflow">return</span> usdc::from_units(d.pool_depth.magnitude() / <a class="code hl_class" href="classsnicholls_1_1uint256.html">uint256</a>{5}); }),</div>
+<div class="line">                 <a class="code hl_struct" href="structsnicholls_1_1named.html">named</a>(<span class="stringliteral">&quot;LP balance&quot;</span>, [](<span class="keyword">const</span> desk&amp; d) { <span class="keywordflow">return</span> d.lp_balance; }))</div>
+<div class="line">            .cost([](<span class="keyword">const</span> desk&amp;) { <span class="keywordflow">return</span> bps(5); })</div>
+<div class="line">            .<a class="code hl_variable" href="namespacesnicholls_1_1fn_1_1rust_1_1option.html#adae6268ba1771dad07c8392d78eaf0ac">take</a>([](<span class="keyword">const</span> usdc&amp; q, desk&amp; d) { <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="group__core.html#ggaf012a44bad56cf52754d2093ba36943ba0461ebd2b773878eac9f78a891912d65">buy</a>(d, <span class="stringliteral">&quot;uniswap&quot;</span>, q); }),</div>
+<div class="line">        <a class="code hl_function" href="group__core.html#gaa7c63273bf95a856337e396eac395545">tier</a>(<span class="stringliteral">&quot;morpho&quot;</span>).cap([](<span class="keyword">const</span> desk&amp;) { <span class="keywordflow">return</span> 15_usdc; })</div>
+<div class="line">            .<a class="code hl_variable" href="group__core.html#gaefe59985d3b21e08256d943934f7f478">cost</a>([](<span class="keyword">const</span> desk&amp;) { <span class="keywordflow">return</span> bps(8); })</div>
+<div class="line">            .<a class="code hl_variable" href="namespacesnicholls_1_1fn_1_1rust_1_1option.html#adae6268ba1771dad07c8392d78eaf0ac">take</a>([](<span class="keyword">const</span> usdc&amp; q, desk&amp; d) -&gt; step_result {</div>
+<div class="line">                <span class="keywordflow">if</span> (d.morpho_timeouts-- &gt; 0)</div>
+<div class="line">                    <span class="keywordflow">return</span> <a class="code hl_function" href="group__core.html#ga8d76a562dc7f8e33e85297d6ea8406f2">err</a>(venue_error::timeout);</div>
+<div class="line">                <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="group__core.html#ggaf012a44bad56cf52754d2093ba36943ba0461ebd2b773878eac9f78a891912d65">buy</a>(d, <span class="stringliteral">&quot;morpho&quot;</span>, q);</div>
+<div class="line">            })</div>
+<div class="line">            .retry(<a class="code hl_struct" href="structsnicholls_1_1backoff__policy.html">backoff_policy</a>{}, 3, [](<span class="keyword">const</span> <a class="code hl_struct" href="structsnicholls_1_1backoff__policy.html">backoff_policy</a>&amp; p, std::uint32_t retry) {</div>
+<div class="line">                (void)<a class="code hl_function" href="group__core.html#ga7e2785ae288572d14b9b94bff8e5a02f">backoff_delay</a>(p, retry, 0.5);   <span class="comment">// the caller&#39;s own sleep goes here</span></div>
+<div class="line">            }),</div>
+<div class="line">        <a class="code hl_function" href="group__core.html#gaa7c63273bf95a856337e396eac395545">tier</a>(<span class="stringliteral">&quot;cex&quot;</span>).take(cexs));   <span class="comment">// a tier can be a waterfall</span></div>
+<div class="line"> </div>
+<div class="line">    desk today;</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> out = source_usdc(100_usdc, today);   <span class="comment">// run: the actions are called, the rest re-planned after each</span></div>
+<div class="line">    <a class="code hl_class" href="classsnicholls_1_1acout.html">acout</a>{} &lt;&lt; out &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+</div><!-- fragment --><p><b>Reading an outcome.</b> <span class="tt">status</span> first: <span class="tt">ok()</span> says whether the policy accepted it (complete, an accepted partial, or a fallback). Then the steps, in the order tried, one line each when printed (<span class="tt">acout{} &lt;&lt; out</span>): <span class="tt">taken</span> and <span class="tt">partial</span> say what the tier gave of what it was asked and which cap bound (<span class="tt">binding_cap</span>; <span class="tt">cap_index</span> 0 when the need itself did); <span class="tt">refused</span> and <span class="tt">empty</span> give the guard's reason or the cap that was zero; <span class="tt">failed</span> holds the action's error and its attempts; <span class="tt">undo</span> says what <span class="tt">all_or_nothing</span> did; <span class="tt">not_reached</span> tiers were never asked. <span class="tt">from("name")</span> (a tier or a nested group), <span class="tt">excluded()</span> and the exact <span class="tt">blended(cost)</span> are the sums; <span class="tt">shortfall_reason()</span> is the one sentence a log wants.</p>
+<p><b>A ladder from configuration.</b> The same tiers, type-erased as <span class="tt">any_tier</span>, in an order read at run time; a nested waterfall stays one entry:</p>
+<div class="fragment"><div class="line">    <span class="keyword">using </span>configured_tier = <a class="code hl_class" href="classsnicholls_1_1wf_1_1any__tier.html">any_tier&lt;usdc, desk, ticket, venue_error&gt;</a>;</div>
+<div class="line">    <span class="keyword">const</span> std::map&lt;std::string_view, configured_tier&gt; venues{</div>
+<div class="line">        {<span class="stringliteral">&quot;kraken&quot;</span>, <a class="code hl_function" href="group__core.html#gaa7c63273bf95a856337e396eac395545">tier</a>(<span class="stringliteral">&quot;kraken&quot;</span>).take([](<span class="keyword">const</span> usdc&amp; q, desk&amp; d) { <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="group__core.html#ggaf012a44bad56cf52754d2093ba36943ba0461ebd2b773878eac9f78a891912d65">buy</a>(d, <span class="stringliteral">&quot;kraken&quot;</span>, q); })},</div>
+<div class="line">        {<span class="stringliteral">&quot;deposit&quot;</span>, <a class="code hl_function" href="group__core.html#gaa7c63273bf95a856337e396eac395545">tier</a>(<span class="stringliteral">&quot;deposit&quot;</span>).cap([](<span class="keyword">const</span> desk&amp; d) { <span class="keywordflow">return</span> d.deposit_limit; })</div>
+<div class="line">                        .<a class="code hl_variable" href="namespacesnicholls_1_1fn_1_1rust_1_1option.html#adae6268ba1771dad07c8392d78eaf0ac">take</a>([](<span class="keyword">const</span> usdc&amp; q, desk&amp; d) { <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="group__core.html#ggaf012a44bad56cf52754d2093ba36943ba0461ebd2b773878eac9f78a891912d65">buy</a>(d, <span class="stringliteral">&quot;deposit&quot;</span>, q); })},</div>
+<div class="line">        {<span class="stringliteral">&quot;cexs&quot;</span>, <a class="code hl_function" href="group__core.html#gaa7c63273bf95a856337e396eac395545">tier</a>(<span class="stringliteral">&quot;cexs&quot;</span>).take(cexs)}};</div>
+<div class="line">    std::vector&lt;configured_tier&gt; chosen;</div>
+<div class="line">    <span class="keywordflow">for</span> (std::string_view name : {<span class="stringliteral">&quot;deposit&quot;</span>, <span class="stringliteral">&quot;cexs&quot;</span>})   <span class="comment">// the order from a config file</span></div>
+<div class="line">        chosen.push_back(venues.at(name));</div>
+<div class="line">    desk config_desk;</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> configured = <a class="code hl_function" href="group__core.html#ga10c20c405142d87f855afd20ad2a2983">waterfall</a>(chosen).otherwise(<a class="code hl_function" href="group__core.html#ga88572fe3a692b6611d2764c539f92b08">fail_with</a>(venue_error::rejected))(70_usdc, config_desk);</div>
+</div><!-- fragment --><p>The guards are fsm's algebra, also usable alone (<span class="tt"><a class="el" href="guards_8hpp.html" title="snicholls::fsm&#39;s guard algebra on its own: g1 &amp;&amp; g2, g1 || g2, !g and wrap(f) over callables,...">fsm/guards.hpp</a></span>):</p>
+<div class="fragment"><div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#ggabedb3d1a4c8697539579f11c79d82974a7cef8a734855777c2a9d0caf42666e69">open</a> = [](<span class="keyword">const</span> request&amp; r) { <span class="keywordflow">return</span> r.hour &gt;= 9 &amp;&amp; r.hour &lt; 17; };</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> weekend = [](<span class="keyword">const</span> request&amp; r) { <span class="keywordflow">return</span> r.weekend; };</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> can_pay = <a class="code hl_enumvalue" href="group__core.html#ggabedb3d1a4c8697539579f11c79d82974a7cef8a734855777c2a9d0caf42666e69">open</a> &amp;&amp; !weekend &amp;&amp; <a class="code hl_function" href="group__core.html#ga6e147e91faf4037da5163ee411682e43">wrap</a>(&amp;within_limit);   <span class="comment">// a value: nothing is called yet</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> manual = !<a class="code hl_enumvalue" href="group__core.html#ggabedb3d1a4c8697539579f11c79d82974a7cef8a734855777c2a9d0caf42666e69">open</a> || weekend;</div>
+<div class="line"> </div>
+<div class="line">    <span class="keyword">const</span> request <a class="code hl_enumvalue" href="group__core.html#ggaebe9b203bc36d752130e3306d6683dc7a1a31a6f65cc993ff6bd9a5b85f0520b0">tuesday</a>{11, <span class="keyword">false</span>, 2&#39;500}, <a class="code hl_enumvalue" href="group__core.html#ggaebe9b203bc36d752130e3306d6683dc7a6036c3d913f49f28f35d734589840310">saturday</a>{11, <span class="keyword">true</span>, 2&#39;500}, large{11, <span class="keyword">false</span>, 50&#39;000};</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code hl_enumvalue" href="group__core.html#ggac1200c968a115a591ae01747a033d0c5a76e084771e78c194efd0e2d5b8920bea">paid</a> = <a class="code hl_function" href="group__core.html#gaa0efbf72ec0c24c5ff65b52d533bff52">holds</a>(can_pay, tuesday);   <span class="comment">// every leaf called with the same request, short-circuiting</span></div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
+Debouncing and throttling</h1>
+<p><span class="tt">debouncer&lt;Duration&gt;</span> and <span class="tt">throttler&lt;Duration&gt;</span> (<span class="tt"><a class="el" href="debounce_8hpp.html" title="debouncer&lt;Duration&gt; and throttler&lt;Duration&gt;: lodash&#39;s debounce and throttle as pure state machines ov...">debounce.hpp</a></span>) are lodash's <span class="tt">debounce</span> and <span class="tt">throttle</span> with the timers taken out: <span class="tt">call(now)</span> for an event, <span class="tt">should_fire(now)</span> when polled, <span class="tt">deadline()</span> for how long to sleep. The same contract as backoff: the caller owns the clock and the sleep.</p>
+<div class="fragment"><div class="line">    <span class="comment">// Recalculate risk at most once a second while fills arrive every 300 ms, and once after the last.</span></div>
+<div class="line">    <a class="code hl_class" href="classsnicholls_1_1throttler.html">snicholls::throttler&lt;ms&gt;</a> risk(1000ms);</div>
+<div class="line">    <span class="keywordtype">int</span> recalcs = 0;</div>
+<div class="line">    <span class="keywordflow">for</span> (ms t = 0ms; t &lt;= 3000ms; t += 100ms) {</div>
+<div class="line">        <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="namespacesnicholls.html#adddab30c989f446c373aa1031ae4e0e2">fill</a> = t.count() % 300 == 0;</div>
+<div class="line">        <span class="keywordflow">if</span> ((fill &amp;&amp; risk.call(t)) || risk.should_fire(t)) ++recalcs;   <span class="comment">// at 0, 1000, 2000, 3000 ms</span></div>
+<div class="line">    }</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
+Text: one writer, three outputs</h1>
+<p>A transformation of text in <span class="tt">strings/</span> (<span class="tt">snake_case</span>, <span class="tt">pad_start</span>, <span class="tt">escape_html</span>, ...) is written once, as a writer of characters, and taken out as a <span class="tt">std::string</span> at run time, an <span class="tt">inplace_string&lt;N&gt;</span> with no allocation (<span class="tt">strings::into&lt;N&gt;</span>, <span class="tt"><a class="el" href="inplace_8hpp.html" title="strings::into&lt;N&gt;(f, s, args...): any strings/ transformation written into an inplace_string&lt;N&gt;,...">strings/inplace.hpp</a></span>), or a <span class="tt">fixed_string</span> of exactly the right length made by the compiler (<span class="tt"><a class="el" href="text_8hpp.html" title="strings::text_fn, the one shape of every strings/ transformation: any char string in,...">strings/text.hpp</a></span>). Comparisons ignoring case are <span class="tt">strings::iequals</span> / <span class="tt">icompare</span>, ASCII and locale-free. Coming from lodash, <a class="el" href="lodash.html">lodash to snicholls-core</a> maps every function.</p>
+<div class="fragment"><div class="line">    <span class="comment">// A JSON field name, converted by the compiler: a fixed_string of exactly 15 characters.</span></div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> column = strings::fixed_v&lt;strings::snake_case, <span class="stringliteral">&quot;clientOrderId&quot;</span>&gt;;</div>
+<div class="line">    <span class="keyword">static_assert</span>(column == <span class="stringliteral">&quot;client_order_id&quot;</span> &amp;&amp; column.size() == 15);</div>
+<div class="line">    <span class="comment">// With parameters: into&lt;N&gt; by the compiler, then its exact fixed_string.</span></div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> account = strings::fixed_from_v&lt;strings::into&lt;8&gt;(strings::pad_start, <span class="stringliteral">&quot;4711&quot;</span>, 8, <span class="stringliteral">&quot;0&quot;</span>).unwrap()&gt;;</div>
+<div class="line">    <span class="keyword">static_assert</span>(account == <span class="stringliteral">&quot;00004711&quot;</span>);</div>
+<div class="line">    <span class="comment">// At run time: a std::string, or an inplace_string&lt;N&gt; with no allocation, refused when too long.</span></div>
+<div class="line">    <span class="keyword">const</span> std::string field = strings::snake_case(std::string(<span class="stringliteral">&quot;venueSymbol&quot;</span>));</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> fits = strings::into&lt;16&gt;(strings::snake_case, std::string_view(<span class="stringliteral">&quot;venueSymbol&quot;</span>));</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#gga5da4ade106232b27cee67f164b53dbd5a7900eea4c53fb2d1db1dc2ffa23b3daf">too_long</a> = strings::into&lt;4&gt;(strings::snake_case, std::string_view(<span class="stringliteral">&quot;venueSymbol&quot;</span>));</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
+Escaping and encoding</h1>
+<p>Text placed inside another language is escaped for the place it goes, and the place is a type (<span class="tt"><a class="el" href="escape_8hpp.html" title="Escaping in one place, the context a type: strings::escape&lt;html_text&gt;, &lt;html_attribute&gt;,...">strings/escape.hpp</a></span>). The formats that require UTF-8 check it first (<span class="tt"><a class="el" href="utf8_8hpp.html" title="UTF-8 in one place: strict validation with the byte offset of the first error, decoding (one code poi...">strings/utf8.hpp</a></span>) and refuse invalid text with its offset; nothing is passed through or replaced.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">context  </th><th class="markdownTableHeadNone">function  </th><th class="markdownTableHeadNone">standard  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">HTML element text  </td><td class="markdownTableBodyNone"><span class="tt">escape&lt;html_text&gt;</span> (<span class="tt">escape_html</span>), <span class="tt">unescape&lt;html_text&gt;</span>  </td><td class="markdownTableBodyNone">HTML  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">HTML attribute, quoted  </td><td class="markdownTableBodyNone"><span class="tt">escape&lt;html_attribute&gt;</span>, <span class="tt">unescape&lt;html_attribute&gt;</span>  </td><td class="markdownTableBodyNone">HTML  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">XML character data  </td><td class="markdownTableBodyNone"><span class="tt">escape&lt;xml_text&gt;</span>  </td><td class="markdownTableBodyNone">XML 1.0, 2.2 and 2.4  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">XML attribute, quoted  </td><td class="markdownTableBodyNone"><span class="tt">escape&lt;xml_attribute&gt;</span>  </td><td class="markdownTableBodyNone">XML 1.0, 3.3.3  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">JSON string body  </td><td class="markdownTableBodyNone"><span class="tt">escape&lt;json_string&gt;</span>, <span class="tt">unescape&lt;json_string&gt;</span>  </td><td class="markdownTableBodyNone">RFC 8259, 7  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">URL component  </td><td class="markdownTableBodyNone"><span class="tt">escape&lt;url_component&gt;</span>, <span class="tt">unescape&lt;url_component&gt;</span>  </td><td class="markdownTableBodyNone">RFC 3986, 2.1 and 2.3  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CSV field  </td><td class="markdownTableBodyNone"><span class="tt">escape&lt;csv_field&gt;</span>, <span class="tt">unescape&lt;csv_field&gt;</span>  </td><td class="markdownTableBodyNone">RFC 4180, 2  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">SQL identifier  </td><td class="markdownTableBodyNone"><span class="tt">quote_identifier(id, open, close)</span>  </td><td class="markdownTableBodyNone">SQL (<span class="tt">"a""b"</span>)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">SQL value  </td><td class="markdownTableBodyNone">none: a bound parameter (<span class="tt">sql_param</span>); connections are UTF-8 (<span class="tt">utf8mb4</span>)  </td><td class="markdownTableBodyNone"></td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">UTF-8  </td><td class="markdownTableBodyNone"><span class="tt">validate_utf8</span>, <span class="tt">decode_utf8</span>, <span class="tt">for_each_code_point</span>, <span class="tt">encode_utf8_to</span>  </td><td class="markdownTableBodyNone">Unicode, Table 3-7  </td></tr>
+</table>
+<div class="fragment"><div class="line">    <span class="comment">// One counterparty name, into each place it is written. The place is a type.</span></div>
+<div class="line">    <span class="keyword">const</span> std::string name = <span class="stringliteral">&quot;Smith &amp; Sons &lt;\&quot;Prime\&quot;&gt;&quot;</span>;</div>
+<div class="line">    <span class="keyword">const</span> std::string cell = <span class="stringliteral">&quot;&lt;td&gt;&quot;</span> + strings::escape_html(name) + <span class="stringliteral">&quot;&lt;/td&gt;&quot;</span>;           <span class="comment">// escape&lt;html_text&gt;</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> json = strings::escape&lt;strings::json_string&gt;(name);                     <span class="comment">// result: checked UTF-8</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> query = strings::escape&lt;strings::url_component&gt;(std::string_view(<span class="stringliteral">&quot;Smith &amp; Sons&quot;</span>));</div>
+<div class="line">    <span class="keyword">const</span> std::string csv = strings::escape&lt;strings::csv_field&gt;(std::string_view(<span class="stringliteral">&quot;Smith, Sons&quot;</span>));</div>
+<div class="line">    <span class="comment">// &lt;td&gt;Smith &amp;amp; Sons &amp;lt;&amp;quot;Prime&amp;quot;&amp;gt;&lt;/td&gt;, Smith &amp; Sons &lt;\&quot;Prime\&quot;&gt;, Smith%20%26%20Sons, &quot;Smith, Sons&quot;</span></div>
+<div class="line">    <span class="keyword">static_assert</span>(strings::unescape_html(<span class="stringliteral">&quot;O&amp;#39;Brien &amp;amp; Co&quot;</span>) == <span class="stringliteral">&quot;O&#39;Brien &amp; Co&quot;</span>);</div>
+<div class="line">    <span class="comment">// Made by the compiler: an XML attribute constant.</span></div>
+<div class="line">    <span class="keyword">static_assert</span>(strings::fixed_v&lt;strings::escape&lt;strings::xml_attribute&gt;, <span class="stringliteral">&quot;a \&quot;quoted\&quot; value&quot;</span>&gt; == <span class="stringliteral">&quot;a &amp;quot;quoted&amp;quot; value&quot;</span>);</div>
 </div><!-- fragment --><hr  />
 <h1 class="doxsection"><a class="anchor" id="patterns_showcase"></a>
 Showcase: the whole library at work</h1>

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -249,7 +249,7 @@ class snicholls::utc&lt; Duration &gt;</div><p>A UTC instant: exactly one <span 
 <div class="line">    <span class="comment">// Construction: the epoch by default; now(); from std::chrono; from Unix numbers (market data is Unix ms).</span></div>
 <div class="line">    <span class="keyword">const</span> utc&lt;&gt; now = utc&lt;&gt;::now();</div>
 <div class="line">    <span class="keyword">const</span> utc&lt;&gt; massive = demo::opaque(utc&lt;&gt;::from_unix_millis(1714486985123));</div>
-<div class="line">    <span class="keyword">const</span> utc&lt;&gt; from_calendar = sys_days{2024y / April / 30} + 14h + 23min + 5s + 123ms;</div>
+<div class="line">    <span class="keyword">const</span> utc&lt;&gt; from_calendar = sys_days{2024y / April / 30} + 14h + 23<a class="code hl_function" href="namespacesnicholls_1_1math_1_1op.html#a3edf586c7927ee4f9776053ecabf1e40">min</a> + 5s + 123ms;</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;now = &quot;</span> &lt;&lt; now &lt;&lt; <span class="stringliteral">&quot;\nMassive 1714486985123 ms = &quot;</span> &lt;&lt; massive &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">    check(<span class="stringliteral">&quot;default is the epoch, never now&quot;</span>, demo::opaque(utc&lt;&gt;{}) == utc&lt;&gt;::epoch() &amp;&amp; utc&lt;&gt;{}.unix_nanos() == 0);</div>
 <div class="line">    check(<span class="stringliteral">&quot;now() is after 2024&quot;</span>, now &gt; massive);</div>

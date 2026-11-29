@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -143,7 +143,7 @@ $(function(){initNavTree('combinators_8hpp_source.html','',''); });
 <div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        <span class="keyword">struct </span>slots_impl;</div>
 <div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
 <div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        <span class="keyword">template</span> &lt;std::size_t... Is, <span class="keyword">class</span>... Ts&gt;</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        <span class="keyword">struct </span><a class="code hl_define" href="group__core.html#ga319e82230bb6a245e3aef1e0371873b6">SNICHOLLS_EMPTY_BASES</a> slots_impl&lt;std::index_sequence&lt;Is...&gt;, Ts...&gt; : slot&lt;owner_tag&lt;Ts...&gt;, Is, Ts&gt;... {};</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        <span class="keyword">struct </span><a class="code hl_define" href="group__core.html#ga319e82230bb6a245e3aef1e0371873b6">SNICHOLLS_EMPTY_BASES</a> slots_impl&lt;<a class="code hl_namespace" href="namespacestd.html">std</a>::index_sequence&lt;Is...&gt;, Ts...&gt; : slot&lt;owner_tag&lt;Ts...&gt;, Is, Ts&gt;... {};</div>
 <div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span> </div>
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        <span class="comment">// The parts of a closure: an aggregate, trivially copyable when every part is.</span></div>
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        <span class="keyword">template</span> &lt;<span class="keyword">class</span>... Ts&gt;</div>
@@ -551,6 +551,7 @@ $(function(){initNavTree('combinators_8hpp_source.html','',''); });
 <div class="ttc" id="agroup__core_html_gae706dab954495d34cf6f41318cbea3ea"><div class="ttname"><a href="group__core.html#gae706dab954495d34cf6f41318cbea3ea">snicholls::fn::identity</a></div><div class="ttdeci">constexpr detail::identity_fn identity</div><div class="ttdoc">id: returns its argument, an lvalue as the same lvalue and an rvalue as a value moved from it.</div><div class="ttdef"><b>Definition</b> <a href="#l00498">combinators.hpp:498</a></div></div>
 <div class="ttc" id="agroup__core_html_gaeb03b0ade6e6852588e5165bd4a87798"><div class="ttname"><a href="group__core.html#gaeb03b0ade6e6852588e5165bd4a87798">snicholls::fn::until</a></div><div class="ttdeci">constexpr detail::binary_maker&lt; detail::until_op &gt; until</div><div class="ttdoc">Haskell&#39;s until: until(p, f)(x) applies f to x until p holds, x itself if it already does.</div><div class="ttdef"><b>Definition</b> <a href="#l00585">combinators.hpp:585</a></div></div>
 <div class="ttc" id="agroup__core_html_gafa22553a219e47ecdc04c02053fde2b1"><div class="ttname"><a href="group__core.html#gafa22553a219e47ecdc04c02053fde2b1">snicholls::fn::rotate_args</a></div><div class="ttdeci">constexpr detail::unary_maker&lt; detail::rotate_op &gt; rotate_args</div><div class="ttdoc">rotate_args(f)(a, b, c) is f(b, c, a): the first argument moved to the end (OCaml&#39;s argument reorderi...</div><div class="ttdef"><b>Definition</b> <a href="#l00599">combinators.hpp:599</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 <div class="ttc" id="aoverloaded_8hpp_html"><div class="ttname"><a href="overloaded_8hpp.html">overloaded.hpp</a></div><div class="ttdoc">snicholls::overloaded and snicholls::first_match: several callables as one, resolved at compile time.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

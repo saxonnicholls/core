@@ -10,6 +10,7 @@ var fixed_8hpp =
     [ "snicholls::linalg::diagonal_matrix", "group__core.html#gad25998f485ec415e4e6ed4d88dc5b317", null ],
     [ "snicholls::linalg::diagonal_of", "group__core.html#gaa27ef5f1d6b00a62c4a3a4f5cf507707", null ],
     [ "snicholls::linalg::dot", "group__core.html#gacacf6cb068af06388fc858baef9fddf5", null ],
+    [ "snicholls::linalg::element_cast", "group__core.html#gabff9735faed418943341c20e3cd8db63", null ],
     [ "snicholls::linalg::inverse", "group__core.html#ga97ca375a51546c86f0cb32997de55b18", null ],
     [ "snicholls::linalg::lower_solve", "group__core.html#ga049b4e5d1e7c00e6f901a98d566a6680", null ],
     [ "snicholls::linalg::lower_transpose_solve", "group__core.html#ga97be6b9ee7b16b3ae3296bf824937245", null ],

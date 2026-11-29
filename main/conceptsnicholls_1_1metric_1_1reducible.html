@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -104,8 +104,8 @@ $(function(){initNavTree('conceptsnicholls_1_1metric_1_1reducible.html','',''); 
 <div class="line">        { m.expand(d) } -&gt; std::convertible_to&lt;<span class="keyword">decltype</span>(d)&gt;;</div>
 <div class="line">        { m.contract(d) } -&gt; std::convertible_to&lt;<span class="keyword">decltype</span>(d)&gt;;</div>
 <div class="line">    }</div>
-<div class="ttc" id="aconceptsnicholls_1_1metric_1_1distance__for_html"><div class="ttname"><a href="conceptsnicholls_1_1metric_1_1distance__for.html">snicholls::metric::distance_for</a></div><div class="ttdoc">A distance between an A and a B: m(a, b) returns an arithmetic value.</div><div class="ttdef"><b>Definition</b> <a href="metric_2concepts_8hpp_source.html#l00229">concepts.hpp:229</a></div></div>
-<div class="ttc" id="aconceptsnicholls_1_1metric_1_1reducible_html"><div class="ttname"><a href="conceptsnicholls_1_1metric_1_1reducible.html">snicholls::metric::reducible</a></div><div class="ttdoc">A metric with a cheaper monotone form: m.reduced(a, b) (such as the squared Euclidean distance),...</div><div class="ttdef"><b>Definition</b> <a href="metric_2concepts_8hpp_source.html#l00238">concepts.hpp:238</a></div></div>
+<div class="ttc" id="aconceptsnicholls_1_1metric_1_1distance__for_html"><div class="ttname"><a href="conceptsnicholls_1_1metric_1_1distance__for.html">snicholls::metric::distance_for</a></div><div class="ttdoc">A distance between an A and a B: m(a, b) returns an arithmetic value, or a closed scalar (a dual).</div><div class="ttdef"><b>Definition</b> <a href="metric_2concepts_8hpp_source.html#l00266">concepts.hpp:266</a></div></div>
+<div class="ttc" id="aconceptsnicholls_1_1metric_1_1reducible_html"><div class="ttname"><a href="conceptsnicholls_1_1metric_1_1reducible.html">snicholls::metric::reducible</a></div><div class="ttdoc">A metric with a cheaper monotone form: m.reduced(a, b) (such as the squared Euclidean distance),...</div><div class="ttdef"><b>Definition</b> <a href="metric_2concepts_8hpp_source.html#l00277">concepts.hpp:277</a></div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A metric with a cheaper monotone form: <span class="tt">m.reduced(a, b)</span> (such as the squared Euclidean distance), <span class="tt">m.expand(r)</span> back to the distance and <span class="tt">m.contract(d)</span> from it. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
@@ -117,7 +117,7 @@ $(function(){initNavTree('conceptsnicholls_1_1metric_1_1reducible.html','',''); 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="metric_2concepts_8hpp_source.html#l00238">238</a> of file <a class="el" href="metric_2concepts_8hpp_source.html">concepts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="metric_2concepts_8hpp_source.html#l00277">277</a> of file <a class="el" href="metric_2concepts_8hpp_source.html">concepts.hpp</a>.</p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -193,8 +193,8 @@ Functions</h2></td></tr>
 <div class="line">    currency ccy;</div>
 <div class="line">    equity_index index;</div>
 <div class="line">    <span class="keywordtype">double</span> pnl;</div>
-<div class="line">    <span class="keywordtype">double</span> quantity, price;</div>
-<div class="line">    <span class="keywordtype">double</span> notional()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> quantity * price; }   <span class="comment">// a const member function reads as a member too</span></div>
+<div class="line">    <span class="keywordtype">double</span> quantity, <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>;</div>
+<div class="line">    <span class="keywordtype">double</span> notional()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> quantity * <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>; }   <span class="comment">// a const member function reads as a member too</span></div>
 <div class="line">};</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__core.html#ga57cc099815c21facc446e0c1c92fd5fe">attributes</a>(<span class="keyword">const</span> snicholls::stats::member&lt;&amp;trade::pnl&gt;&amp;)</div>
 <div class="line">{</div>

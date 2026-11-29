@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -238,7 +238,7 @@ Variables</h2></td></tr>
 <div class="line">};</div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keywordtype">double</span> quote(<span class="keyword">const</span> quote_args&amp; a, <span class="keywordtype">double</span> price)</div>
 <div class="line">{</div>
-<div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> q = price * a.rate * (1 + a.spread_bp / 1e4);</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> q = <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a> * a.rate * (1 + a.spread_bp / 1e4);</div>
 <div class="line">    <span class="keywordflow">return</span> q &lt; a.floor ? a.floor : q;</div>
 <div class="line">}</div>
 </div><!-- fragment --><p><b>Functors.</b> An OCaml functor is a module parameterised by a module: <span class="tt">module Make (Ord : ORDERED) = struct ... end</span>. In C++ the module type is a concept, the module a struct of static functions and types, and the functor a class template constrained by the concept: <span class="tt">template &lt;ordered Ord&gt; struct make_set { ... };</span>, applied as <span class="tt">make_set&lt;by_price&gt;</span>. The demo works one through:</p>
@@ -258,7 +258,7 @@ Variables</h2></td></tr>
 <div class="line">};</div>
 <div class="line"><span class="comment">// Two modules of the module type, and the functor applied to each.</span></div>
 <div class="line"><span class="keyword">struct </span>by_price {</div>
-<div class="line">    <span class="keyword">struct </span>t { <span class="keywordtype">double</span> price; <span class="keywordtype">int</span> size; };</div>
+<div class="line">    <span class="keyword">struct </span>t { <span class="keywordtype">double</span> <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>; <span class="keywordtype">int</span> size; };</div>
 <div class="line">    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">int</span> <a class="code hl_function" href="namespacesnicholls.html#afd5cd3c02228f17f7de36355e3423b06">compare</a>(<span class="keyword">const</span> t&amp; a, <span class="keyword">const</span> t&amp; b) { <span class="keywordflow">return</span> a.price &lt; b.price ? -1 : (b.price &lt; a.price ? 1 : 0); }</div>
 <div class="line">};</div>
 <div class="line"><span class="keyword">struct </span>by_size {</div>

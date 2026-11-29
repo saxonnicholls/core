@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -129,7 +129,7 @@ $(function(){initNavTree('object__pool_8hpp_source.html','',''); });
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
 <div class="foldopen" id="foldopen00113" data-start="{" data-end="}">
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="classsnicholls_1_1containers_1_1object__pool.html#aa06789d5549fe4d0f49d240c6bd3a0ff">  113</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classsnicholls_1_1containers_1_1object__pool.html#aa06789d5549fe4d0f49d240c6bd3a0ff">object_pool</a>(std::pmr::memory_resource* <a class="code hl_function" href="classsnicholls_1_1containers_1_1object__pool.html#ab22e5d91dba346c05ca148f182111535">resource</a> = std::pmr::new_delete_resource()) noexcept</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        : resource_(<a class="code hl_function" href="classsnicholls_1_1containers_1_1object__pool.html#ab22e5d91dba346c05ca148f182111535">resource</a> ? <a class="code hl_function" href="classsnicholls_1_1containers_1_1object__pool.html#ab22e5d91dba346c05ca148f182111535">resource</a> : std::pmr::new_delete_resource())</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        : resource_(<a class="code hl_function" href="classsnicholls_1_1containers_1_1object__pool.html#ab22e5d91dba346c05ca148f182111535">resource</a> ? <a class="code hl_function" href="classsnicholls_1_1containers_1_1object__pool.html#ab22e5d91dba346c05ca148f182111535">resource</a> : <a class="code hl_namespace" href="namespacestd.html">std</a>::pmr::new_delete_resource())</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    {</div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    }</div>
 </div>
@@ -297,6 +297,7 @@ $(function(){initNavTree('object__pool_8hpp_source.html','',''); });
 <div class="ttc" id="aclasssnicholls_1_1containers_1_1object__pool_html_ab611d7b850da043d0da69171863125b3"><div class="ttname"><a href="classsnicholls_1_1containers_1_1object__pool.html#ab611d7b850da043d0da69171863125b3">snicholls::containers::object_pool::operator=</a></div><div class="ttdeci">object_pool &amp; operator=(object_pool &amp;&amp;other) noexcept</div><div class="ttdoc">Take over other&#39;s chunks.</div><div class="ttdef"><b>Definition</b> <a href="#l00131">object_pool.hpp:131</a></div></div>
 <div class="ttc" id="aclasssnicholls_1_1containers_1_1object__pool_html_ad9a7bef09d801cf70c0a4124d86b0810"><div class="ttname"><a href="classsnicholls_1_1containers_1_1object__pool.html#ad9a7bef09d801cf70c0a4124d86b0810">snicholls::containers::object_pool::reserve</a></div><div class="ttdeci">void reserve(std::size_t n)</div><div class="ttdoc">Pre-allocate chunks for at least n objects in total.</div><div class="ttdef"><b>Definition</b> <a href="#l00203">object_pool.hpp:203</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_ac738eb3fbb88b7a0c120bf0474ad8876a795f3202b17cb6bc3d4b771d8c6c9eaf"><div class="ttname"><a href="namespacesnicholls.html#ac738eb3fbb88b7a0c120bf0474ad8876a795f3202b17cb6bc3d4b771d8c6c9eaf">snicholls::chain_kind::other</a></div><div class="ttdeci">@ other</div><div class="ttdoc">anything else</div><div class="ttdef"><b>Definition</b> <a href="concepts_2chain_8hpp_source.html#l00060">chain.hpp:60</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

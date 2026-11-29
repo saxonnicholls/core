@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -118,7 +118,7 @@ $(function(){initNavTree('interfaces_2asset_8hpp_source.html','',''); });
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keyword">public</span>:</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classsnicholls_1_1asset__interface.html#a5141031fe853d88e6f6babf844aac0a9">   57</a></span>        <span class="keyword">constexpr</span> <span class="keyword">virtual</span> <a class="code hl_function" href="classsnicholls_1_1asset__interface.html#a5141031fe853d88e6f6babf844aac0a9">~asset_interface</a>() = <span class="keywordflow">default</span>;</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="classsnicholls_1_1asset__interface.html#a920e9ec405db6f637af08851b4cf6fa0">   60</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">virtual</span> std::string_view <a class="code hl_function" href="classsnicholls_1_1asset__interface.html#a920e9ec405db6f637af08851b4cf6fa0">code</a>() const noexcept = 0;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classsnicholls_1_1asset__interface.html#ad2d7fa6cdd3e58f6289727f86054de38">   63</a></span>        [[nodiscard]] constexpr virtual std::uint8_t <a class="code hl_function" href="classsnicholls_1_1asset__interface.html#ad2d7fa6cdd3e58f6289727f86054de38">scale</a>() const noexcept = 0;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classsnicholls_1_1asset__interface.html#ad2d7fa6cdd3e58f6289727f86054de38">   63</a></span>        [[nodiscard]] constexpr virtual <a class="code hl_namespace" href="namespacestd.html">std</a>::uint8_t <a class="code hl_function" href="classsnicholls_1_1asset__interface.html#ad2d7fa6cdd3e58f6289727f86054de38">scale</a>() const noexcept = 0;</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    };</div>
 </div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
@@ -126,7 +126,7 @@ $(function(){initNavTree('interfaces_2asset_8hpp_source.html','',''); });
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="classsnicholls_1_1currency__interface.html">   71</a></span>    class <a class="code hl_class" href="classsnicholls_1_1currency__interface.html">currency_interface</a> : public <a class="code hl_class" href="classsnicholls_1_1asset__interface.html">asset_interface</a> {</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keyword">public</span>:</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classsnicholls_1_1currency__interface.html#ac10c5ca0c50becb08c1614affc3e0b72">   75</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">virtual</span> std::string_view <a class="code hl_function" href="classsnicholls_1_1currency__interface.html#ac10c5ca0c50becb08c1614affc3e0b72">name</a>() const noexcept = 0;</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classsnicholls_1_1currency__interface.html#a6e6436b7ec617b2e09e97f3017ef397c">   78</a></span>        [[nodiscard]] constexpr virtual std::uint16_t <a class="code hl_function" href="classsnicholls_1_1currency__interface.html#a6e6436b7ec617b2e09e97f3017ef397c">numeric</a>() const noexcept = 0;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classsnicholls_1_1currency__interface.html#a6e6436b7ec617b2e09e97f3017ef397c">   78</a></span>        [[nodiscard]] constexpr virtual <a class="code hl_namespace" href="namespacestd.html">std</a>::uint16_t <a class="code hl_function" href="classsnicholls_1_1currency__interface.html#a6e6436b7ec617b2e09e97f3017ef397c">numeric</a>() const noexcept = 0;</div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    };</div>
 </div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
@@ -193,6 +193,7 @@ $(function(){initNavTree('interfaces_2asset_8hpp_source.html','',''); });
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_a8bf6c4246f5068ee085c9e0b9895c62c"><div class="ttname"><a href="namespacesnicholls.html#a8bf6c4246f5068ee085c9e0b9895c62c">snicholls::make_asset</a></div><div class="ttdeci">constexpr std::optional&lt; asset &gt; make_asset(std::string_view code, unsigned scale) noexcept</div><div class="ttdoc">The asset with this code and scale, if both are valid.</div><div class="ttdef"><b>Definition</b> <a href="money_2asset_8hpp_source.html#l00131">asset.hpp:131</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_ac13385fb8ad674d8f136e703417cd95c"><div class="ttname"><a href="namespacesnicholls.html#ac13385fb8ad674d8f136e703417cd95c">snicholls::to_asset</a></div><div class="ttdeci">constexpr std::optional&lt; asset &gt; to_asset(const T &amp;x) noexcept</div><div class="ttdoc">The value of any asset, a type or an object behind the interface.</div><div class="ttdef"><b>Definition</b> <a href="#l00127">asset.hpp:127</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -123,16 +123,16 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a2a249a3fc982c15bf35030deb334abf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The volatility, per square root of a year.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;std::floating_point T = double&gt;<br />
+<div class="textblock"><div class="compoundTemplParams">template&lt;math::scalar T = double&gt;<br />
 struct snicholls::finance::vanilla_option&lt; T &gt;</div><p>A vanilla option and its market: the inputs of Black-Scholes-Merton. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">T</td><td>The floating type everything is computed in. </td></tr>
+    <tr><td class="paramname">T</td><td>The number type everything is computed in: <span class="tt">double</span>, <span class="tt">float</span>, a <span class="tt"><a class="el" href="structsnicholls_1_1math_1_1dual.html" title="A value and N tangents: forward-mode automatic differentiation.">math::dual</a></span>. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00084">84</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00086">86</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="ae60003a36c277b2f79a849679bbac1c7" name="ae60003a36c277b2f79a849679bbac1c7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae60003a36c277b2f79a849679bbac1c7">&#9670;&#160;</a></span>intrinsic()</h2>
@@ -140,7 +140,7 @@ struct snicholls::finance::vanilla_option&lt; T &gt;</div><p>A vanilla option an
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;std::floating_point T = double&gt; </div>
+template&lt;math::scalar T = double&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -168,7 +168,7 @@ template&lt;std::floating_point T = double&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">max(s - K, 0)</span> for a call, <span class="tt">max(K - s, 0)</span> for a put. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00100">100</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00102">102</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
 
 </div>
 </div>
@@ -178,7 +178,7 @@ template&lt;std::floating_point T = double&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;std::floating_point T = double&gt; </div>
+template&lt;math::scalar T = double&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -200,7 +200,7 @@ template&lt;std::floating_point T = double&gt; </div>
 <p><span class="tt">+1</span> for a call, <span class="tt">-1</span> for a put: the sign that turns one formula into the other. </p>
 <dl class="section return"><dt>Returns</dt><dd>The sign. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00095">95</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00097">97</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
 
 </div>
 </div>
@@ -211,7 +211,7 @@ template&lt;std::floating_point T = double&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;std::floating_point T = double&gt; </div>
+template&lt;math::scalar T = double&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname">T <a class="el" href="structsnicholls_1_1finance_1_1vanilla__option.html">snicholls::finance::vanilla_option</a>&lt; T &gt;::expiry {}</td>
@@ -221,7 +221,7 @@ template&lt;std::floating_point T = double&gt; </div>
 
 <p>Years to expiry. </p>
 
-<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00088">88</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00090">90</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
 
 </div>
 </div>
@@ -231,7 +231,7 @@ template&lt;std::floating_point T = double&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;std::floating_point T = double&gt; </div>
+template&lt;math::scalar T = double&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="group__core.html#gaf470dc4989996d28fba6103b5cadf2a4">option_kind</a> <a class="el" href="structsnicholls_1_1finance_1_1vanilla__option.html">snicholls::finance::vanilla_option</a>&lt; T &gt;::kind = option_kind::call</td>
@@ -241,7 +241,7 @@ template&lt;std::floating_point T = double&gt; </div>
 
 <p>Call or put. </p>
 
-<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00085">85</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00087">87</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
 
 </div>
 </div>
@@ -251,7 +251,7 @@ template&lt;std::floating_point T = double&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;std::floating_point T = double&gt; </div>
+template&lt;math::scalar T = double&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname">T <a class="el" href="structsnicholls_1_1finance_1_1vanilla__option.html">snicholls::finance::vanilla_option</a>&lt; T &gt;::rate {}</td>
@@ -261,7 +261,7 @@ template&lt;std::floating_point T = double&gt; </div>
 
 <p>The continuously compounded risk-free rate. </p>
 
-<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00089">89</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00091">91</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
 
 </div>
 </div>
@@ -271,7 +271,7 @@ template&lt;std::floating_point T = double&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;std::floating_point T = double&gt; </div>
+template&lt;math::scalar T = double&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname">T <a class="el" href="structsnicholls_1_1finance_1_1vanilla__option.html">snicholls::finance::vanilla_option</a>&lt; T &gt;::spot {}</td>
@@ -281,7 +281,7 @@ template&lt;std::floating_point T = double&gt; </div>
 
 <p>The underlying's price. </p>
 
-<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00086">86</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00088">88</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
 
 </div>
 </div>
@@ -291,7 +291,7 @@ template&lt;std::floating_point T = double&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;std::floating_point T = double&gt; </div>
+template&lt;math::scalar T = double&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname">T <a class="el" href="structsnicholls_1_1finance_1_1vanilla__option.html">snicholls::finance::vanilla_option</a>&lt; T &gt;::strike {}</td>
@@ -301,7 +301,7 @@ template&lt;std::floating_point T = double&gt; </div>
 
 <p>The strike. </p>
 
-<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00087">87</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00089">89</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
 
 </div>
 </div>
@@ -311,7 +311,7 @@ template&lt;std::floating_point T = double&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;std::floating_point T = double&gt; </div>
+template&lt;math::scalar T = double&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname">T <a class="el" href="structsnicholls_1_1finance_1_1vanilla__option.html">snicholls::finance::vanilla_option</a>&lt; T &gt;::vol {}</td>
@@ -321,7 +321,7 @@ template&lt;std::floating_point T = double&gt; </div>
 
 <p>The volatility, per square root of a year. </p>
 
-<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00091">91</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00093">93</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
 
 </div>
 </div>
@@ -331,7 +331,7 @@ template&lt;std::floating_point T = double&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;std::floating_point T = double&gt; </div>
+template&lt;math::scalar T = double&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname">T <a class="el" href="structsnicholls_1_1finance_1_1vanilla__option.html">snicholls::finance::vanilla_option</a>&lt; T &gt;::yield {}</td>
@@ -341,7 +341,7 @@ template&lt;std::floating_point T = double&gt; </div>
 
 <p>The continuous dividend yield (or foreign rate); zero for a non-dividend stock. </p>
 
-<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00090">90</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="option__pricing_8hpp_source.html#l00092">92</a> of file <a class="el" href="option__pricing_8hpp_source.html">option_pricing.hpp</a>.</p>
 
 </div>
 </div>

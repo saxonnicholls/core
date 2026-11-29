@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -114,11 +114,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ac424a571460354194a93d33caf73bd8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The identity.  <br /></td></tr>
 <tr class="memitem:ad82243eed8fa154937640bb57a8e8a40" id="r_ad82243eed8fa154937640bb57a8e8a40"><td class="memTemplParams" colspan="2">template&lt;point A, point B&gt; <br />
 requires compatible_points&lt;A, B&gt;</td></tr>
-<tr class="memitem:ad82243eed8fa154937640bb57a8e8a40 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="group__core.html#ga2f2c7bf268c1068722de31537cbe713d">distance_t</a>&lt; A, B &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad82243eed8fa154937640bb57a8e8a40">reduced</a> (const A &amp;a, const B &amp;b) const noexcept(noexcept(<a class="el" href="group__core.html#gace450d8b8afadd13bc3b52c420a72c01">coordinate</a>(a, 0)) &amp;&amp;noexcept(<a class="el" href="group__core.html#gace450d8b8afadd13bc3b52c420a72c01">coordinate</a>(b, 0)))</td></tr>
+<tr class="memitem:ad82243eed8fa154937640bb57a8e8a40 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="group__core.html#ga89ea90d4a7209e65312c7a5d627cf98d">distance_t</a>&lt; A, B &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad82243eed8fa154937640bb57a8e8a40">reduced</a> (const A &amp;a, const B &amp;b) const noexcept(noexcept(<a class="el" href="group__core.html#gace450d8b8afadd13bc3b52c420a72c01">coordinate</a>(a, 0)) &amp;&amp;noexcept(<a class="el" href="group__core.html#gace450d8b8afadd13bc3b52c420a72c01">coordinate</a>(b, 0)))</td></tr>
 <tr class="memdesc:ad82243eed8fa154937640bb57a8e8a40"><td class="mdescLeft">&#160;</td><td class="mdescRight">The reduced distance, the value itself.  <br /></td></tr>
 <tr class="memitem:aa9fd2a82b8eca4fb69c8664ae0dc3b47" id="r_aa9fd2a82b8eca4fb69c8664ae0dc3b47"><td class="memTemplParams" colspan="2">template&lt;point A, point B&gt; <br />
 requires compatible_points&lt;A, B&gt;</td></tr>
-<tr class="memitem:aa9fd2a82b8eca4fb69c8664ae0dc3b47 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="group__core.html#ga2f2c7bf268c1068722de31537cbe713d">distance_t</a>&lt; A, B &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9fd2a82b8eca4fb69c8664ae0dc3b47">operator()</a> (const A &amp;a, const B &amp;b) const noexcept(noexcept(<a class="el" href="group__core.html#gace450d8b8afadd13bc3b52c420a72c01">coordinate</a>(a, 0)) &amp;&amp;noexcept(<a class="el" href="group__core.html#gace450d8b8afadd13bc3b52c420a72c01">coordinate</a>(b, 0)))</td></tr>
+<tr class="memitem:aa9fd2a82b8eca4fb69c8664ae0dc3b47 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="group__core.html#ga89ea90d4a7209e65312c7a5d627cf98d">distance_t</a>&lt; A, B &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9fd2a82b8eca4fb69c8664ae0dc3b47">operator()</a> (const A &amp;a, const B &amp;b) const noexcept(noexcept(<a class="el" href="group__core.html#gace450d8b8afadd13bc3b52c420a72c01">coordinate</a>(a, 0)) &amp;&amp;noexcept(<a class="el" href="group__core.html#gace450d8b8afadd13bc3b52c420a72c01">coordinate</a>(b, 0)))</td></tr>
 <tr class="memdesc:aa9fd2a82b8eca4fb69c8664ae0dc3b47"><td class="mdescLeft">&#160;</td><td class="mdescRight">The value.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
@@ -129,7 +129,7 @@ Static Public Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The squared Euclidean distance, <span class="tt">Σ (aᵢ - bᵢ)²</span>: cheaper than <span class="tt"><a class="el" href="group__core.html#ga95efe6e6d33779e6a50cd6c5d70b8660" title="The Euclidean distance, √Σ (aᵢ - bᵢ)²; its reduced form is the squared distance.">euclidean</a></span> and orders points the same way, but not a metric (no triangle inequality), so not for trees that prune by it. </p>
 
-<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00197">197</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00204">204</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a34ebbc5299fc8e991fb4a968bcae7189" name="a34ebbc5299fc8e991fb4a968bcae7189"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a34ebbc5299fc8e991fb4a968bcae7189">&#9670;&#160;</a></span>combine()</h2>
@@ -176,7 +176,7 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">acc + t</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00211">211</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00218">218</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
 
 </div>
 </div>
@@ -220,7 +220,7 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">d</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00223">223</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00230">230</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
 
 </div>
 </div>
@@ -264,7 +264,7 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">r</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00217">217</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00224">224</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
 
 </div>
 </div>
@@ -281,7 +281,7 @@ requires compatible_points&lt;A, B&gt;</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group__core.html#ga2f2c7bf268c1068722de31537cbe713d">distance_t</a>&lt; A, B &gt; snicholls::metric::squared_euclidean::operator() </td>
+          <td class="memname"><a class="el" href="group__core.html#ga89ea90d4a7209e65312c7a5d627cf98d">distance_t</a>&lt; A, B &gt; snicholls::metric::squared_euclidean::operator() </td>
           <td>(</td>
           <td class="paramtype">const A &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
         </tr>
@@ -315,7 +315,7 @@ requires compatible_points&lt;A, B&gt;</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">Σ (aᵢ - bᵢ)²</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00239">239</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00246">246</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
 
 </div>
 </div>
@@ -332,7 +332,7 @@ requires compatible_points&lt;A, B&gt;</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group__core.html#ga2f2c7bf268c1068722de31537cbe713d">distance_t</a>&lt; A, B &gt; snicholls::metric::squared_euclidean::reduced </td>
+          <td class="memname"><a class="el" href="group__core.html#ga89ea90d4a7209e65312c7a5d627cf98d">distance_t</a>&lt; A, B &gt; snicholls::metric::squared_euclidean::reduced </td>
           <td>(</td>
           <td class="paramtype">const A &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
         </tr>
@@ -366,7 +366,7 @@ requires compatible_points&lt;A, B&gt;</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">Σ (aᵢ - bᵢ)²</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00231">231</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00238">238</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
 
 </div>
 </div>
@@ -415,7 +415,7 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">d²</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00203">203</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00210">210</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
 
 </div>
 </div>
@@ -442,7 +442,7 @@ template&lt;typename T&gt; </div>
 
 <p>The triangle inequality fails. </p>
 
-<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00198">198</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="minkowski_8hpp_source.html#l00205">205</a> of file <a class="el" href="minkowski_8hpp_source.html">minkowski.hpp</a>.</p>
 
 </div>
 </div>

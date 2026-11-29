@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -107,6 +107,9 @@ Public Types</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aa7d1d2fed783f5513dc1d1d0ee39da32" id="r_aa7d1d2fed783f5513dc1d1d0ee39da32"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="group__core.html#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 2 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7d1d2fed783f5513dc1d1d0ee39da32">measure</a> (const <a class="el" href="group__core.html#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &amp;x) const noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
 <tr class="memdesc:aa7d1d2fed783f5513dc1d1d0ee39da32"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">(φ, ρ)</span>.  <br /></td></tr>
+<tr class="memitem:a373e9554d5cc214aeb4e2111bc4cf027" id="r_a373e9554d5cc214aeb4e2111bc4cf027"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar U&gt; </td></tr>
+<tr class="memitem:a373e9554d5cc214aeb4e2111bc4cf027 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="group__core.html#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; U, 2 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a373e9554d5cc214aeb4e2111bc4cf027">h</a> (const <a class="el" href="group__core.html#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; U, N &gt; &amp;x) const noexcept(linalg::detail::nothrow_scalar&lt; U &gt;)</td></tr>
+<tr class="memdesc:a373e9554d5cc214aeb4e2111bc4cf027"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">h(x)</span> generic in the number, which <span class="tt"><a class="el" href="#aa7d1d2fed783f5513dc1d1d0ee39da32" title="(φ, ρ).">measure</a></span> calls with T: a state of duals gives the Jacobian.  <br /></td></tr>
 <tr class="memitem:a0a8271ec38f07045b890f327b5564089" id="r_a0a8271ec38f07045b890f327b5564089"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 2, N &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a8271ec38f07045b890f327b5564089">jacobian</a> (const <a class="el" href="group__core.html#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &amp;x) const noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
 <tr class="memdesc:a0a8271ec38f07045b890f327b5564089"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">∂(φ, ρ)/∂x</span>.  <br /></td></tr>
 <tr class="memitem:a5df9063dd87f6f309d67706950845187" id="r_a5df9063dd87f6f309d67706950845187"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 2, 2 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5df9063dd87f6f309d67706950845187">covariance</a> () const noexcept</td></tr>
@@ -144,7 +147,7 @@ struct snicholls::tracking::bearing_range&lt; T, N, Map &gt;</div><p>The bearing
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00262">262</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00315">315</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a85aa678350a305e8a9851746c5360560" name="a85aa678350a305e8a9851746c5360560"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a85aa678350a305e8a9851746c5360560">&#9670;&#160;</a></span>value_type</h2>
@@ -162,7 +165,7 @@ template&lt;linalg::scalar T, std::size_t N, std::array Map&gt; </div>
 
 <p>The number type. </p>
 
-<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00264">264</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00317">317</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
 
 </div>
 </div>
@@ -195,7 +198,53 @@ template&lt;linalg::scalar T, std::size_t N, std::array Map&gt; </div>
 <p><span class="tt">R</span>. </p>
 <dl class="section return"><dt>Returns</dt><dd>The noise covariance. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00286">286</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00345">345</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a373e9554d5cc214aeb4e2111bc4cf027" name="a373e9554d5cc214aeb4e2111bc4cf027"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a373e9554d5cc214aeb4e2111bc4cf027">&#9670;&#160;</a></span>h()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T, std::size_t N, std::array Map&gt; </div>
+<div class="memtemplate">
+template&lt;linalg::scalar U&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__core.html#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; U, 2 &gt; <a class="el" href="structsnicholls_1_1tracking_1_1bearing__range.html">snicholls::tracking::bearing_range</a>&lt; T, N, Map &gt;::h </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group__core.html#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; U, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">h(x)</span> generic in the number, which <span class="tt"><a class="el" href="#aa7d1d2fed783f5513dc1d1d0ee39da32" title="(φ, ρ).">measure</a></span> calls with T: a state of duals gives the Jacobian. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">U</td><td>The state's number type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>The state. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>(bearing, range). </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00333">333</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
 
 </div>
 </div>
@@ -233,7 +282,7 @@ template&lt;linalg::scalar T, std::size_t N, std::array Map&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The state. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00288">288</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00347">347</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
 
 </div>
 </div>
@@ -271,7 +320,7 @@ template&lt;linalg::scalar T, std::size_t N, std::array Map&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The Jacobian. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00279">279</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00338">338</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
 
 </div>
 </div>
@@ -309,7 +358,7 @@ template&lt;linalg::scalar T, std::size_t N, std::array Map&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The measurement. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00273">273</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00326">326</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
 
 </div>
 </div>
@@ -338,7 +387,7 @@ template&lt;linalg::scalar T, std::size_t N, std::array Map&gt; </div>
 
 <p>Bearing, range. </p>
 
-<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00267">267</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00320">320</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
 
 </div>
 </div>
@@ -366,7 +415,7 @@ template&lt;linalg::scalar T, std::size_t N, std::array Map&gt; </div>
 
 <p>The measurement dimension. </p>
 
-<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00266">266</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00319">319</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
 
 </div>
 </div>
@@ -386,7 +435,7 @@ template&lt;linalg::scalar T, std::size_t N, std::array Map&gt; </div>
 
 <p><span class="tt">R</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00268">268</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00321">321</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
 
 </div>
 </div>
@@ -406,7 +455,7 @@ template&lt;linalg::scalar T, std::size_t N, std::array Map&gt; </div>
 
 <p>World to sensor. </p>
 
-<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00270">270</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00323">323</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
 
 </div>
 </div>
@@ -434,7 +483,7 @@ template&lt;linalg::scalar T, std::size_t N, std::array Map&gt; </div>
 
 <p>The state dimension. </p>
 
-<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00265">265</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00318">318</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
 
 </div>
 </div>
@@ -454,7 +503,7 @@ template&lt;linalg::scalar T, std::size_t N, std::array Map&gt; </div>
 
 <p>The sensor's position. </p>
 
-<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00269">269</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="measurement_8hpp_source.html#l00322">322</a> of file <a class="el" href="measurement_8hpp_source.html">measurement.hpp</a>.</p>
 
 </div>
 </div>

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -97,6 +97,7 @@ $(function(){initNavTree('transition_8hpp.html','',''); });
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="fixed_8hpp_source.html">snicholls/core/linalg/fixed.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="constexpr__math_8hpp_source.html">snicholls/core/math/constexpr_math.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="scalar_8hpp_source.html">snicholls/core/math/scalar.hpp</a>&gt;</code><br />
 <code>#include &lt;array&gt;</code><br />
 <code>#include &lt;concepts&gt;</code><br />
 <code>#include &lt;cstddef&gt;</code><br />
@@ -163,6 +164,7 @@ Functions</h2></td></tr>
 <ul>
 <li><span class="tt">static constexpr std::size_t dim</span>, and <span class="tt">value_type</span>;</li>
 <li><span class="tt">apply(x, dt)</span>: the predicted state;</li>
+<li><span class="tt">f&lt;U&gt;(x, dt)</span>: the same formula, written once, generic in the state's number (<span class="tt">dt</span> stays T): <span class="tt">apply</span> is <span class="tt">f</span> in T, and <span class="tt">f</span> in <span class="tt">math::dual</span> is what <span class="tt"><a class="el" href="generated_8hpp.html" title="snicholls::tracking::generated&lt;Model&gt;: a measurement or transition model whose Jacobian is generated ...">tracking/generated.hpp</a></span> differentiates (<span class="tt">combined</span> has it when every model does);</li>
 <li><span class="tt">jacobian(x, dt)</span>: <span class="tt">∂apply/∂x</span> (the matrix <span class="tt">F(dt)</span> itself for a linear model);</li>
 <li><span class="tt">covariance(dt)</span>: the process noise <span class="tt">Q(dt)</span>.</li>
 </ul>
@@ -208,9 +210,9 @@ Functions</h2></td></tr>
 <p><b>Errors.</b> None: parameters are the caller's to choose (a decay rate <span class="tt">k &gt; 0</span>).</p>
 <p><b>Performance.</b> Not benchmarked on their own. Form <span class="tt">matrix(dt)</span> and <span class="tt">covariance(dt)</span> once for many targets stepped over the same <span class="tt">dt</span>, and use <span class="tt">predict(prior, F, Q)</span> (<span class="tt"><a class="el" href="kalman_8hpp.html" title="snicholls::tracking::predict, update, predict_measurement and friends: the Kalman and extended Kalman...">tracking/kalman.hpp</a></span>, whose benchmark does so).</p>
 <p><b>Tests and demos.</b> <span class="tt">tests/tracking/transition_test.cpp</span>, <span class="tt">demos/tracking/transition_demo.cpp</span>.</p>
-<p><b>Dependencies.</b> <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;concepts&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;tuple&gt;</span>, <span class="tt">&lt;type_traits&gt;</span>, <span class="tt">&lt;utility&gt;</span>, <span class="tt"><a class="el" href="fixed_8hpp.html" title="snicholls::linalg::fixed_matrix&lt;T, R, C&gt;: a matrix whose size is part of its type,...">linalg/fixed.hpp</a></span>, <span class="tt"><a class="el" href="constexpr__math_8hpp.html" title="snicholls::math: exp, log, log10, expm1, log1p, sqrt, pow, the trigonometric and hyperbolic functions...">math/constexpr_math.hpp</a></span>.</p>
+<p><b>Dependencies.</b> <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;concepts&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;tuple&gt;</span>, <span class="tt">&lt;type_traits&gt;</span>, <span class="tt">&lt;utility&gt;</span>, <span class="tt"><a class="el" href="fixed_8hpp.html" title="snicholls::linalg::fixed_matrix&lt;T, R, C&gt;: a matrix whose size is part of its type,...">linalg/fixed.hpp</a></span>, <span class="tt"><a class="el" href="constexpr__math_8hpp.html" title="snicholls::math: exp, log, log10, expm1, log1p, sqrt, pow, the trigonometric and hyperbolic functions...">math/constexpr_math.hpp</a></span>, <span class="tt"><a class="el" href="scalar_8hpp.html" title="math::scalar and math::op: one formula, written once, for double, float, long double,...">math/scalar.hpp</a></span>.</p>
 <p><b>Known issues.</b> Stone Soup integrates <span class="tt">nth_derivative_decay</span>'s noise with QUADPACK; the two agree to about 1e-12 relative.</p>
-<p><b>Status.</b> Experimental, new in 0.19.0. </p>
+<p><b>Status.</b> Experimental, new in 0.19.0; the generic <span class="tt">f</span> in 0.29.0. </p>
 
 <p class="definition">Definition in file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 </div></div><!-- contents -->

@@ -15,10 +15,11 @@ var searchData=
   ['float6_5fe3m2_12',['float6_e3m2',['../minifloat_8hpp.html#a2940dfba2d4aa8831410fff2b247aaf9',1,'snicholls::ml']]],
   ['float8_5fe4m3_13',['float8_e4m3',['../minifloat_8hpp.html#ae5539227054eba880829f1420b173011',1,'snicholls::ml']]],
   ['float8_5fe5m2_14',['float8_e5m2',['../minifloat_8hpp.html#a2975c7117d3926ead29dcf5a637222d2',1,'snicholls::ml']]],
-  ['fold_5fleft_5ft_15',['fold_left_t',['../group__core.html#ga2da0ff8b3c29a4fbd1a1494637fc3e20',1,'snicholls::meta']]],
-  ['fold_5flist_5ft_16',['fold_list_t',['../group__core.html#gab6e9d0e9d3c3c1f84e6319d761de3659',1,'snicholls::meta']]],
-  ['fold_5fright_5ft_17',['fold_right_t',['../group__core.html#gade00ebcf13fc3a53a000bda15c4bba91',1,'snicholls::meta']]],
-  ['foldl_5ft_18',['foldl_t',['../namespacesnicholls_1_1fn_1_1types.html#af50624560ddab1bb56c49ab876c7f747',1,'snicholls::fn::types']]],
-  ['foldr_5ft_19',['foldr_t',['../namespacesnicholls_1_1fn_1_1types.html#a63eb689cc26fcd1ec5c3da7d7b37be5b',1,'snicholls::fn::types']]],
-  ['front_5ft_20',['front_t',['../type__list_8hpp.html#a0d67849e7e5d3595f4764bd0df482e49',1,'snicholls::meta']]]
+  ['flow_5fvalue_5ft_15',['flow_value_t',['../group__core.html#gadc08b9cd8947842b086af89c244490e1',1,'snicholls::finance']]],
+  ['fold_5fleft_5ft_16',['fold_left_t',['../group__core.html#ga2da0ff8b3c29a4fbd1a1494637fc3e20',1,'snicholls::meta']]],
+  ['fold_5flist_5ft_17',['fold_list_t',['../group__core.html#gab6e9d0e9d3c3c1f84e6319d761de3659',1,'snicholls::meta']]],
+  ['fold_5fright_5ft_18',['fold_right_t',['../group__core.html#gade00ebcf13fc3a53a000bda15c4bba91',1,'snicholls::meta']]],
+  ['foldl_5ft_19',['foldl_t',['../namespacesnicholls_1_1fn_1_1types.html#af50624560ddab1bb56c49ab876c7f747',1,'snicholls::fn::types']]],
+  ['foldr_5ft_20',['foldr_t',['../namespacesnicholls_1_1fn_1_1types.html#a63eb689cc26fcd1ec5c3da7d7b37be5b',1,'snicholls::fn::types']]],
+  ['front_5ft_21',['front_t',['../type__list_8hpp.html#a0d67849e7e5d3595f4764bd0df482e49',1,'snicholls::meta']]]
 ];

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -100,9 +100,9 @@ $(function(){initNavTree('structsnicholls_1_1metric_1_1haversine.html','','struc
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a77fe5c51408be2aeb7e6581b696c4d57" id="r_a77fe5c51408be2aeb7e6581b696c4d57"><td class="memTemplParams" colspan="2">template&lt;point A, point B&gt; </td></tr>
-<tr class="memitem:a77fe5c51408be2aeb7e6581b696c4d57 template"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77fe5c51408be2aeb7e6581b696c4d57">operator()</a> (const A &amp;a, const B &amp;b) const noexcept(noexcept(<a class="el" href="group__core.html#gace450d8b8afadd13bc3b52c420a72c01">coordinate</a>(a, 0)) &amp;&amp;noexcept(<a class="el" href="group__core.html#gace450d8b8afadd13bc3b52c420a72c01">coordinate</a>(b, 0)))</td></tr>
-<tr class="memdesc:a77fe5c51408be2aeb7e6581b696c4d57"><td class="mdescLeft">&#160;</td><td class="mdescRight">The distance.  <br /></td></tr>
+<tr class="memitem:aedac6f6c4cf869682d369ad79f6b562c" id="r_aedac6f6c4cf869682d369ad79f6b562c"><td class="memTemplParams" colspan="2">template&lt;point A, point B&gt; </td></tr>
+<tr class="memitem:aedac6f6c4cf869682d369ad79f6b562c template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aedac6f6c4cf869682d369ad79f6b562c">operator()</a> (const A &amp;a, const B &amp;b) const noexcept(noexcept(<a class="el" href="group__core.html#gace450d8b8afadd13bc3b52c420a72c01">coordinate</a>(a, 0)) &amp;&amp;noexcept(<a class="el" href="group__core.html#gace450d8b8afadd13bc3b52c420a72c01">coordinate</a>(b, 0)))</td></tr>
+<tr class="memdesc:aedac6f6c4cf869682d369ad79f6b562c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The distance.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -117,10 +117,10 @@ Static Public Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The great-circle distance on a sphere of radius <span class="tt"><a class="el" href="#a1631fe628f7066372a7afb68e691db91" title="The sphere&#39;s radius; the Earth&#39;s mean radius in metres by default.">radius</a></span>, between <span class="tt">(latitude, longitude)</span> points in radians. </p>
 
-<p class="definition">Definition at line <a class="el" href="geodesic_8hpp_source.html#l00052">52</a> of file <a class="el" href="geodesic_8hpp_source.html">geodesic.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="geodesic_8hpp_source.html#l00057">57</a> of file <a class="el" href="geodesic_8hpp_source.html">geodesic.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a77fe5c51408be2aeb7e6581b696c4d57" name="a77fe5c51408be2aeb7e6581b696c4d57"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a77fe5c51408be2aeb7e6581b696c4d57">&#9670;&#160;</a></span>operator()()</h2>
+<a id="aedac6f6c4cf869682d369ad79f6b562c" name="aedac6f6c4cf869682d369ad79f6b562c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedac6f6c4cf869682d369ad79f6b562c">&#9670;&#160;</a></span>operator()()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -131,7 +131,7 @@ template&lt;point A, point B&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">double snicholls::metric::haversine::operator() </td>
+          <td class="memname">auto snicholls::metric::haversine::operator() </td>
           <td>(</td>
           <td class="paramtype">const A &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
         </tr>
@@ -165,7 +165,7 @@ template&lt;point A, point B&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The distance along the sphere, in the units of <span class="tt"><a class="el" href="#a1631fe628f7066372a7afb68e691db91" title="The sphere&#39;s radius; the Earth&#39;s mean radius in metres by default.">radius</a></span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="geodesic_8hpp_source.html#l00059">59</a> of file <a class="el" href="geodesic_8hpp_source.html">geodesic.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="geodesic_8hpp_source.html#l00064">64</a> of file <a class="el" href="geodesic_8hpp_source.html">geodesic.hpp</a>.</p>
 
 </div>
 </div>
@@ -192,7 +192,7 @@ template&lt;point A, point B&gt; </div>
 
 <p>It is a metric on the sphere. </p>
 
-<p class="definition">Definition at line <a class="el" href="geodesic_8hpp_source.html#l00053">53</a> of file <a class="el" href="geodesic_8hpp_source.html">geodesic.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="geodesic_8hpp_source.html#l00058">58</a> of file <a class="el" href="geodesic_8hpp_source.html">geodesic.hpp</a>.</p>
 
 </div>
 </div>
@@ -210,7 +210,7 @@ template&lt;point A, point B&gt; </div>
 
 <p>The sphere's radius; the Earth's mean radius in metres by default. </p>
 
-<p class="definition">Definition at line <a class="el" href="geodesic_8hpp_source.html#l00054">54</a> of file <a class="el" href="geodesic_8hpp_source.html">geodesic.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="geodesic_8hpp_source.html#l00059">59</a> of file <a class="el" href="geodesic_8hpp_source.html">geodesic.hpp</a>.</p>
 
 </div>
 </div>

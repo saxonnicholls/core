@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.28.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -195,10 +195,10 @@ requires detail::pointwise_operands&lt;L, R&gt;</td></tr>
 <p><b>Guarantees.</b> <span class="tt">constexpr</span>. A call's <span class="tt">noexcept</span> and type are exactly those of the expression it evaluates. Each operand is called once per call with the same arguments, as lvalues (so an argument is never moved from twice); <span class="tt">&amp;&amp;</span> and <span class="tt">||</span> call the right operand only when needed.</p>
 <p><b>Errors.</b> None of their own.</p>
 <p><b>Examples.</b> </p><div class="fragment"><div class="line">    <span class="comment">// A screen built from predicates: liquid and tight, or simply cheap.</span></div>
-<div class="line">    <span class="keyword">constexpr</span> fn::pointwise price{[](<span class="keyword">const</span> instrument&amp; i) { <span class="keywordflow">return</span> i.price; }};</div>
+<div class="line">    <span class="keyword">constexpr</span> fn::pointwise <a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a>{[](<span class="keyword">const</span> instrument&amp; i) { <span class="keywordflow">return</span> i.price; }};</div>
 <div class="line">    <span class="keyword">constexpr</span> fn::pointwise <a class="code hl_function" href="group__core.html#gacbb2177ad645771fa5caceaa82637989">volume</a>{[](<span class="keyword">const</span> instrument&amp; i) { <span class="keywordflow">return</span> i.volume; }};</div>
 <div class="line">    <span class="keyword">constexpr</span> fn::pointwise spread_bp{[](<span class="keyword">const</span> instrument&amp; i) { <span class="keywordflow">return</span> i.spread_bp; }};</div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> screen = ((price * <a class="code hl_function" href="group__core.html#gacbb2177ad645771fa5caceaa82637989">volume</a> &gt;= 1e6) &amp;&amp; (spread_bp &lt; 5.0)) || (price &lt;= 1.0);</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> screen = ((<a class="code hl_function" href="group__core.html#gae4ec3416c17d8263878a511e72195b04">price</a> * <a class="code hl_function" href="group__core.html#gacbb2177ad645771fa5caceaa82637989">volume</a> &gt;= 1e6) &amp;&amp; (spread_bp &lt; 5.0)) || (price &lt;= 1.0);</div>
 <div class="line">    <span class="keyword">static_assert</span>(screen(instrument{50, 30&#39;000, 2}) &amp;&amp; !screen(instrument{50, 30&#39;000, 8}) &amp;&amp; screen(instrument{0.5, 10, 50}));</div>
 </div><!-- fragment --><p><b>Performance.</b> The calls inline to the hand-written expression; not benchmarked separately (see <span class="tt">benchmarks/functional/combinators_benchmark.cpp</span> for the composition of closures).</p>
 <p><b>Tests and demos.</b> <span class="tt">tests/functional/pointwise_test.cpp</span>, <span class="tt">demos/functional/pointwise_demo.cpp</span>.</p>
