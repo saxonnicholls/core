@@ -57,6 +57,8 @@
 #include <utility>
 #include <version>
 
+#include <snicholls/core/first_match.hpp>
+
 #if defined(__cpp_lib_source_location)
 #include <source_location>
 #endif
@@ -366,42 +368,37 @@ using traced_t = typename result_detail::traced_of<std::remove_cvref_t<E>>::type
 template <class E>
 [[nodiscard]] std::string error_text(const E& e)
 {
-    using T = std::remove_cvref_t<E>;
-    if constexpr (result_detail::adl_error_text<T>)
-        return std::string(snicholls_error_text(e));
-    else if constexpr (result_detail::has_what<T>)
-        return std::string(e.what());
-    else if constexpr (std::is_same_v<T, std::exception_ptr>)
-    {
-        if (!e)
-            return "null exception_ptr";
+    // the cases overlap (an exception may be formattable, an enum too), so the order is the rule
+    return first_match{
+        [](const result_detail::adl_error_text auto& x) { return std::string(snicholls_error_text(x)); },
+        [](const result_detail::has_what auto& x) { return std::string(x.what()); },
+        []<std::same_as<std::exception_ptr> P>(const P& p) -> std::string {
+            if (!p)
+                return "null exception_ptr";
 #if SNICHOLLS_RESULT_HAS_EXCEPTIONS
-        try
-        {
-            std::rethrow_exception(e);
-        }
-        catch (const std::exception& x)
-        {
-            return std::string(x.what());
-        }
-        catch (...)
-        {
-            return "unknown exception";
-        }
+            try
+            {
+                std::rethrow_exception(p);
+            }
+            catch (const std::exception& x)
+            {
+                return std::string(x.what());
+            }
+            catch (...)
+            {
+                return "unknown exception";
+            }
 #else
-        return "exception";
+            return "exception";
 #endif
-    }
-    else if constexpr (result_detail::string_viewable<T>)
-        return std::string(std::string_view(e));
-    else if constexpr (result_detail::has_message<T>)
-        return std::string(e.message());
-    else if constexpr (result_detail::std_formattable<T>)
-        return std::format("{}", e);
-    else if constexpr (std::is_enum_v<T>)
-        return "error " + std::to_string(static_cast<std::underlying_type_t<T>>(e));
-    else
-        return "error";
+        },
+        [](const result_detail::string_viewable auto& x) { return std::string(std::string_view(x)); },
+        [](const result_detail::has_message auto& x) { return std::string(x.message()); },
+        [](const result_detail::std_formattable auto& x) { return std::format("{}", x); },
+        []<class X>(const X& x) -> std::string requires std::is_enum_v<X>
+        { return "error " + std::to_string(static_cast<std::underlying_type_t<X>>(x)); },
+        [](const auto&) { return std::string("error"); },
+    }(e);
 }
 
 // -------------------------------------------------------------------------------------------------------------------
@@ -469,31 +466,28 @@ private:
 template <class E>
 [[noreturn]] void throw_error(const E& e)
 {
-    using T = std::remove_cvref_t<E>;
 #if SNICHOLLS_RESULT_HAS_EXCEPTIONS
-    if constexpr (result_detail::has_custom_raise<T>)
-        error_exception<T>::raise(e);
-    else if constexpr (std::is_same_v<T, std::exception_ptr>)
-    {
-        if (e)
-            std::rethrow_exception(e);
-        throw bad_result_access<void>("snicholls::result: rethrow of a null exception_ptr");
-    }
-    else if constexpr (std::is_base_of_v<std::exception, T> && std::is_copy_constructible_v<T>)
-        throw e;
-    else if constexpr (std::is_same_v<T, std::error_code>)
-        throw std::system_error(e);
-    else if constexpr (std::is_copy_constructible_v<T>)
-        throw bad_result_access<T>("snicholls::result: error: " + error_text(e), e);
-    else
-        throw bad_result_access<void>("snicholls::result: error: " + error_text(e));
+    first_match{
+        []<class X>(const X& x) requires result_detail::has_custom_raise<X> { error_exception<X>::raise(x); },
+        []<std::same_as<std::exception_ptr> P>(const P& p) {
+            if (p)
+                std::rethrow_exception(p);
+            throw bad_result_access<void>("snicholls::result: rethrow of a null exception_ptr");
+        },
+        []<class X>(const X& x) requires(std::is_base_of_v<std::exception, X> && std::is_copy_constructible_v<X>)
+        { throw x; },
+        []<std::same_as<std::error_code> C>(const C& c) { throw std::system_error(c); },
+        []<class X>(const X& x) requires std::is_copy_constructible_v<X>
+        { throw bad_result_access<X>("snicholls::result: error: " + error_text(x), x); },
+        [](const auto& x) { throw bad_result_access<void>("snicholls::result: error: " + error_text(x)); },
+    }(e);
 #else
     std::fputs("snicholls::result: error: ", stderr);
     std::fputs(error_text(e).c_str(), stderr);
     std::fputs("\n", stderr);
     std::terminate();
 #endif
-    // Every branch above either throws or terminates; this keeps [[noreturn]] honest for the compiler.
+    // Every case above either throws or terminates; this keeps [[noreturn]] honest for the compiler.
     std::terminate();
 }
 #if defined(_MSC_VER) && !defined(__clang__)

@@ -26,6 +26,7 @@
 #define snicholls_core_traced_hpp
 
 #include <atomic>
+#include <concepts>
 #include <cstdint>
 #include <format>
 #include <functional>
@@ -37,6 +38,7 @@
 #include <utility>
 #include <vector>
 
+#include <snicholls/core/first_match.hpp>
 #include <snicholls/core/meta/concepts.hpp>
 #include <snicholls/core/result.hpp>
 
@@ -183,22 +185,21 @@ inline void set_stack_trace_hook(stack_trace_hook hook) noexcept
 template <class T>
 [[nodiscard]] std::string error_field_text(const T& value)
 {
-    if constexpr (traced_detail::masked_value<T>)
-        return std::string(masked_field_text);
-    else if constexpr (std::is_same_v<T, bool>)
-        return value ? "true" : "false";
-    else if constexpr (std::is_convertible_v<const T&, std::string_view>)
-    {
-        if constexpr (std::is_pointer_v<T>)
-            if (value == nullptr)
-                return std::string("(null)");   // std::string_view(nullptr) is undefined behaviour
-        return std::string(std::string_view(value));
-    }
-    else if constexpr (result_detail::std_formattable<T>)
-        return std::format("{}", value);
-    else
-        static_assert(snicholls::always_false_v<T>,
-                      "snicholls::traced: a field value must be a secret, string-like or std::format-able");
+    // first_match: the cases overlap (bool and strings are formattable too), so the order is the rule
+    return first_match{
+        [](const traced_detail::masked_value auto&) { return std::string(masked_field_text); },
+        [](std::same_as<bool> auto b) { return std::string(b ? "true" : "false"); },
+        // std::string_view(nullptr) is undefined behaviour
+        []<class C>(C* s) -> std::string requires std::convertible_to<C*, std::string_view>
+        { return s ? std::string(std::string_view(s)) : "(null)"; },
+        [](const std::convertible_to<std::string_view> auto& s) { return std::string(std::string_view(s)); },
+        [](const result_detail::std_formattable auto& v) { return std::format("{}", v); },
+        []<class U>(const U&) -> std::string {
+            static_assert(always_false_v<U>,
+                          "snicholls::traced: a field value must be a secret, string-like or std::format-able");
+            return {};   // never reached: GCC warns without it
+        },
+    }(value);
 }
 
 /// \brief An error E with the `source_location` where it was created, a chain of context frames, key-value

@@ -38,6 +38,7 @@
 #include <string_view>
 #include <type_traits>
 
+#include <snicholls/core/first_match.hpp>
 #include <snicholls/core/reflect/string_traits.hpp>
 
 namespace snicholls {
@@ -66,17 +67,15 @@ template <code_unit_sequence S>
 constexpr const code_unit_t<S>* data_of(const S& s) noexcept
 {
     using unit = code_unit_t<S>;
-    constexpr carrier kind = classify<S>::kind;
-    if constexpr (kind == carrier::pointer) {
-        return s;
-    }
-    else if constexpr (kind == carrier::array) {
-        if constexpr (is_text_code_unit_v<unit>) check_string_literal(s);
-        return s;
-    }
-    else {
-        return s.data();
-    }
+    return first_match{
+        // the array first: it would decay into the pointer case
+        []<class C, std::size_t N>(const C (&a)[N]) noexcept -> const unit* {
+            if constexpr (is_text_code_unit_v<unit>) check_string_literal(a);
+            return a;
+        },
+        []<class C>(C* p) noexcept -> const unit* { return p; },
+        [](const auto& c) noexcept -> const unit* { return c.data(); },
+    }(s);
 }
 
 } // namespace detail
@@ -90,17 +89,19 @@ constexpr const code_unit_t<S>* data_of(const S& s) noexcept
 template <code_unit_sequence S>
 constexpr std::size_t length_of(const S& s) noexcept
 {
-    constexpr detail::carrier kind = detail::classify<S>::kind;
-    if constexpr (kind == detail::carrier::pointer) {
-        return s == nullptr ? 0 : std::char_traits<code_unit_t<S>>::length(s);
-    }
-    else if constexpr (length_kind_v<S> == length_kind::compile_time) {
-        if constexpr (kind == detail::carrier::array && string_like<S>) detail::check_string_literal(s);
-        return static_length_v<S>;
-    }
-    else {
-        return s.size();
-    }
+    return first_match{
+        // compile-time lengths first: a character array would decay into the pointer case
+        []<class Q>(const Q& q) noexcept -> std::size_t requires(length_kind_v<Q> == length_kind::compile_time) {
+            if constexpr (detail::classify<Q>::kind == detail::carrier::array && string_like<Q>)
+                detail::check_string_literal(q);
+            return static_length_v<Q>;
+        },
+        // char_traits of the case's own pointee: naming S's would instantiate it for byte strings too
+        []<class C>(C* p) noexcept -> std::size_t {
+            return p == nullptr ? 0 : std::char_traits<std::remove_cv_t<C>>::length(p);
+        },
+        [](const auto& c) noexcept -> std::size_t { return c.size(); },
+    }(s);
 }
 
 /// \brief The string view type of `S` (keeps its character traits).

@@ -17,6 +17,7 @@
 #include <cstddef>
 #include <string>
 #include <string_view>
+#include <type_traits>
 #include <vector>
 
 namespace {
@@ -72,6 +73,22 @@ static_assert(strings::fixed_v<strings::snake_case, "clientOrderId"> == "client_
 static_assert(strings::fixed_v<strings::camel_case, "client_order_id">.size() == 13);
 static_assert(strings::into<8>(strings::camel_case, "client_order_id").is_err() && strings::into<13>(strings::camel_case, "client_order_id").is_ok());
 static_assert(strings::snake_case.size("clientOrderId") == 15);
+
+// the compile-time forms, each the run-time conversion of the same literal
+namespace ct = strings::ct;
+static_assert(ct::camel_case<"hello_Saxon"> == "helloSaxon" && ct::pascal_case<"hello_Saxon"> == "HelloSaxon");
+static_assert(ct::kebab_case<"hello_Saxon"> == "hello-saxon" && ct::snake_case<"hello_Saxon"> == "hello_saxon");
+static_assert(ct::constant_case<"hello_Saxon"> == "HELLO_SAXON" && ct::start_case<"hello_Saxon"> == "Hello Saxon");
+static_assert(ct::lower_case<"hello_Saxon"> == "hello saxon" && ct::upper_case<"hello_Saxon"> == "HELLO SAXON");
+static_assert(ct::to_lower<"hello_Saxon"> == "hello_saxon" && ct::to_upper<"hello_Saxon"> == "HELLO_SAXON");
+static_assert(ct::capitalize<"eTH"> == "Eth" && ct::upper_first<"eTH"> == "ETH" && ct::lower_first<"ETH"> == "eTH");
+static_assert(ct::snake_case<""> == "" && ct::snake_case<"___">.size() == 0);
+
+template <snicholls::basic_fixed_string Name>
+struct named {};
+static_assert(std::is_same_v<named<ct::snake_case<"helloSaxon">>, named<ct::snake_case<"hello_Saxon">>>);
+static_assert(std::is_same_v<named<ct::snake_case<"helloSaxon">>, named<"hello_saxon">>);
+static_assert(!std::is_same_v<named<ct::snake_case<"helloSaxon">>, named<ct::camel_case<"helloSaxon">>>);
 static_assert(noexcept(strings::into<4>(strings::snake_case, "a")) && noexcept(strings::word_count("a")));
 
 TEST(StringsCase, WordsAreViewsIntoTheInput)

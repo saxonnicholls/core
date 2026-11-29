@@ -60,6 +60,7 @@
 #include <type_traits>
 #include <vector>
 
+#include <snicholls/core/first_match.hpp>
 #include <snicholls/core/fixed_string.hpp>
 
 namespace snicholls {
@@ -296,12 +297,14 @@ struct classify<S, Shape>
 
     static constexpr auto traits_tag() noexcept
     {
-        if constexpr (has_traits<Shape>)
-            return std::type_identity<typename Shape::traits>{};
-        else if constexpr (is_text_code_unit_v<unit>)
-            return std::type_identity<std::char_traits<unit>>{};
-        else
-            return std::type_identity<void>{}; // never name char_traits of a byte unit (deprecated in libc++)
+        return first_match{
+            []<class Sh, class U>(std::type_identity<Sh>, std::type_identity<U>) requires has_traits<Sh>
+            { return std::type_identity<typename Sh::traits>{}; },
+            []<class Sh, class U>(std::type_identity<Sh>, std::type_identity<U>) requires is_text_code_unit_v<U>
+            { return std::type_identity<std::char_traits<U>>{}; },
+            // never name char_traits of a byte unit (deprecated in libc++)
+            [](auto, auto) { return std::type_identity<void>{}; },
+        }(std::type_identity<Shape>{}, std::type_identity<unit>{});
     }
 };
 

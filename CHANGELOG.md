@@ -3,6 +3,21 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.29.1 - 2026-11-29
+
+### Added
+
+- `strings::ct`: the case conversions of a literal as template arguments, `object<strings::ct::snake_case<"hello_Saxon">>`,
+  the same thirteen names as in `strings`.
+
+### Changed
+
+- The `if constexpr` chains that dispatched on a type are now `first_match` over constrained lambdas, one case each,
+  with unchanged behaviour: `error_field_text`, `error_text`, `throw_error`, `length_of` (and its data pointer) and
+  `string_traits`' traits type.
+- `first_match.hpp`: `first_match` and `fn_ptr` on their own, for a header that should not take `overloaded.hpp`'s
+  concepts. `overloaded.hpp` includes it, so nothing changes for its users.
+
 ## 0.29.0 - 2026-11-29
 
 Also `waterfall.hpp` (preferences tried in order, with guards, caps and partial fills), `kv_history`,

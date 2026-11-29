@@ -14,6 +14,7 @@
 #include <cstdio>
 #include <string>
 #include <string_view>
+#include <type_traits>
 
 namespace {
 int failures = 0;
@@ -22,6 +23,17 @@ void check(bool ok, const char* what)
     std::printf("  [%s] %s\n", ok ? "ok" : "FAIL", what);
     if (!ok) ++failures;
 }
+
+//! [ct]
+// A column known by its name at compile time: each name is a type of its own, whatever convention it was written in.
+template <snicholls::basic_fixed_string Name>
+struct column_of {
+    static constexpr std::string_view name = Name.view();
+};
+using settlement = column_of<snicholls::strings::ct::snake_case<"settlementDate">>;
+static_assert(settlement::name == "settlement_date");
+static_assert(std::is_same_v<settlement, column_of<snicholls::strings::ct::snake_case<"Settlement-Date">>>);
+//! [ct]
 } // namespace
 
 int main()
@@ -48,6 +60,17 @@ int main()
     check(strings::to_lower(wire) == "xmlhttp request_id" && strings::to_upper(wire) == "XMLHTTP REQUEST_ID", "to_lower and to_upper");
     check(strings::capitalize("eTH") == "Eth" && strings::upper_first("eTH") == "ETH" && strings::lower_first("ETH") == "eTH",
           "capitalize, upper_first, lower_first");
+
+    std::printf("  column %s\n", std::string(settlement::name).c_str());
+    check(settlement::name == "settlement_date", "a converted name as a template argument");
+    namespace ct = strings::ct;
+    check(ct::camel_case<"user_id"> == "userId" && ct::pascal_case<"user_id"> == "UserId" && ct::kebab_case<"userId"> == "user-id" &&
+              ct::constant_case<"userId"> == "USER_ID" && ct::start_case<"userId"> == "User Id",
+          "ct: camel, pascal, kebab, constant, start");
+    check(ct::lower_case<"userId"> == "user id" && ct::upper_case<"userId"> == "USER ID" && ct::to_lower<"Id"> == "id" &&
+              ct::to_upper<"Id"> == "ID" && ct::capitalize<"eTH"> == "Eth" && ct::upper_first<"eTH"> == "ETH" &&
+              ct::lower_first<"ETH"> == "eTH",
+          "ct: lower, upper and the letter changes");
 
     //! [words]
     // The words under every conversion: letters and digits, split where the case or the kind changes.

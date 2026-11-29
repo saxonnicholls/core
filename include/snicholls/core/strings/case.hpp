@@ -39,6 +39,11 @@
 ///
 /// \snippet strings/case_demo.cpp case
 ///
+/// `strings::ct` has the same thirteen names for a literal, each a `fixed_string` that can be a template argument.
+/// The type is named by the converted text, so two spellings of one name give one type:
+///
+/// \snippet strings/case_demo.cpp ct
+///
 /// **Relationships.** `strings/text.hpp` (the three outputs), `strings/ascii.hpp` (classes and folding),
 /// `reflect/string_access.hpp` (any `char` string in). Group: \ref core.
 ///
@@ -63,7 +68,7 @@
 /// (lodash's Unicode word rules and `deburr` are not here). Ordinals split (`1st` is `1`, `st`), where lodash keeps
 /// them whole. `words(s)` returns views into `s`, so it refuses a temporary owning string.
 ///
-/// **Status.** Experimental, new in 0.29.0.
+/// **Status.** Experimental, new in 0.29.0; `strings::ct` in 0.29.1.
 
 #ifndef snicholls_core_strings_case_hpp
 #define snicholls_core_strings_case_hpp
@@ -247,6 +252,63 @@ namespace snicholls::strings {
     /// \brief `lower_first(s)`: the first character in small letters, the rest as it was.
     /// \ingroup core
     inline constexpr text_fn<detail::letters_writer<detail::letters::lower_first>> lower_first{};
+
+    /// \brief The conversions of a literal, as template arguments: `ct::snake_case<"userId">` is the `fixed_string`
+    /// `user_id`, made by the compiler.
+    namespace ct {
+        /// \brief `strings::camel_case` of the literal `S`, a `fixed_string`.
+        /// \ingroup core
+        template <basic_fixed_string S>
+        inline constexpr auto camel_case = fixed_v<strings::camel_case, S>;
+        /// \brief `strings::pascal_case` of the literal `S`, a `fixed_string`.
+        /// \ingroup core
+        template <basic_fixed_string S>
+        inline constexpr auto pascal_case = fixed_v<strings::pascal_case, S>;
+        /// \brief `strings::kebab_case` of the literal `S`, a `fixed_string`.
+        /// \ingroup core
+        template <basic_fixed_string S>
+        inline constexpr auto kebab_case = fixed_v<strings::kebab_case, S>;
+        /// \brief `strings::snake_case` of the literal `S`, a `fixed_string`.
+        /// \ingroup core
+        template <basic_fixed_string S>
+        inline constexpr auto snake_case = fixed_v<strings::snake_case, S>;
+        /// \brief `strings::constant_case` of the literal `S`, a `fixed_string`.
+        /// \ingroup core
+        template <basic_fixed_string S>
+        inline constexpr auto constant_case = fixed_v<strings::constant_case, S>;
+        /// \brief `strings::lower_case` of the literal `S`, a `fixed_string`.
+        /// \ingroup core
+        template <basic_fixed_string S>
+        inline constexpr auto lower_case = fixed_v<strings::lower_case, S>;
+        /// \brief `strings::upper_case` of the literal `S`, a `fixed_string`.
+        /// \ingroup core
+        template <basic_fixed_string S>
+        inline constexpr auto upper_case = fixed_v<strings::upper_case, S>;
+        /// \brief `strings::start_case` of the literal `S`, a `fixed_string`.
+        /// \ingroup core
+        template <basic_fixed_string S>
+        inline constexpr auto start_case = fixed_v<strings::start_case, S>;
+        /// \brief `strings::to_lower` of the literal `S`, a `fixed_string`.
+        /// \ingroup core
+        template <basic_fixed_string S>
+        inline constexpr auto to_lower = fixed_v<strings::to_lower, S>;
+        /// \brief `strings::to_upper` of the literal `S`, a `fixed_string`.
+        /// \ingroup core
+        template <basic_fixed_string S>
+        inline constexpr auto to_upper = fixed_v<strings::to_upper, S>;
+        /// \brief `strings::capitalize` of the literal `S`, a `fixed_string`.
+        /// \ingroup core
+        template <basic_fixed_string S>
+        inline constexpr auto capitalize = fixed_v<strings::capitalize, S>;
+        /// \brief `strings::upper_first` of the literal `S`, a `fixed_string`.
+        /// \ingroup core
+        template <basic_fixed_string S>
+        inline constexpr auto upper_first = fixed_v<strings::upper_first, S>;
+        /// \brief `strings::lower_first` of the literal `S`, a `fixed_string`.
+        /// \ingroup core
+        template <basic_fixed_string S>
+        inline constexpr auto lower_first = fixed_v<strings::lower_first, S>;
+    } // namespace ct
 
 } // namespace snicholls::strings
 

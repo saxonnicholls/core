@@ -17,6 +17,7 @@ add_executable(snicholls_core_tests
     decimal_test.cpp
     display_test.cpp
     endian_test.cpp
+    first_match_test.cpp
     fixed_string_test.cpp
     function_ref_test.cpp
     http_header_test.cpp

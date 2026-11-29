@@ -369,6 +369,23 @@ TEST(TracedSink, TextSinkFormatAndThreshold)
 
 // ---- review regressions (fix/pre-0.1.0-review) -----------------------------------------------------------------------
 
+TEST(TracedFields, EachKindOfValueIsWrittenByItsOwnCase)
+{
+    // The cases overlap (bool, char and strings are all formattable), so this pins which one wins
+    char buffer[] = "ab";
+    const char* pointer = "x";
+    EXPECT_EQ(snicholls::error_field_text(true), "true");
+    EXPECT_EQ(snicholls::error_field_text(false), "false");
+    EXPECT_EQ(snicholls::error_field_text(1), "1");
+    EXPECT_EQ(snicholls::error_field_text(2.5), "2.5");
+    EXPECT_EQ(snicholls::error_field_text('c'), "c");
+    EXPECT_EQ(snicholls::error_field_text("literal"), "literal");
+    EXPECT_EQ(snicholls::error_field_text(buffer), "ab");
+    EXPECT_EQ(snicholls::error_field_text(pointer), "x");
+    EXPECT_EQ(snicholls::error_field_text(std::string("s")), "s");
+    EXPECT_EQ(snicholls::error_field_text(std::string_view("v")), "v");
+}
+
 TEST(TracedReview, NullCStringFieldIsWrittenAsNull)
 {
     const char* nothing = nullptr;   // std::string_view(nullptr) was undefined behaviour (UBSan: null pointer)

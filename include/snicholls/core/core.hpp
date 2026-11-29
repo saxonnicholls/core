@@ -43,6 +43,7 @@
 #include <snicholls/core/decimal.hpp>
 #include <snicholls/core/display.hpp>
 #include <snicholls/core/endian.hpp>
+#include <snicholls/core/first_match.hpp>
 #include <snicholls/core/fixed_string.hpp>
 #include <snicholls/core/function_ref.hpp>
 #include <snicholls/core/http_header.hpp>
