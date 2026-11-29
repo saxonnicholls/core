@@ -26,3 +26,27 @@ int main()
     std::printf("compose(inc,dbl) %zu  compose(inc,dbl,neg) %zu\n", sizeof(fn::compose(inc, dbl)), sizeof(fn::compose(inc, dbl, neg)));
     std::printf("two_empty %zu  one_member %zu  one_member_after %zu\n", sizeof(two_empty), sizeof(one_member), sizeof(one_member_after));
 }
+// Candidate layouts for MSVC
+namespace probe {
+struct L { int operator()(int a, int b) const noexcept { return a - b; } };
+struct A {};
+template <class T> struct nested : T {};
+template <class T> struct __declspec(empty_bases) nested_eb : T {};
+struct holder { int value; };
+struct __declspec(empty_bases) v1 : nested<L>, nested<A>, holder {};
+struct __declspec(empty_bases) v2 : L, A, holder {};
+struct v3 { [[msvc::no_unique_address]] L a; [[msvc::no_unique_address]] A b; int v; };
+struct __declspec(empty_bases) v4 : nested_eb<L>, nested_eb<A>, holder {};
+struct __declspec(empty_bases) v5 : holder, nested<L>, nested<A> {};
+template <class T> struct mem { [[msvc::no_unique_address]] T value; };
+struct v6 { [[msvc::no_unique_address]] mem<L> a; [[msvc::no_unique_address]] mem<A> b; mem<int> c; };
+struct __declspec(empty_bases) v7 : mem<L>, mem<A>, mem<int> {};
+} // namespace probe
+struct report {
+    report()
+    {
+        std::printf("v1 nested bases %zu, v2 flat bases %zu, v3 nua members %zu, v4 nested empty_bases %zu, v5 holder first %zu, v6 nua mem %zu, v7 mem bases %zu\n",
+                    sizeof(probe::v1), sizeof(probe::v2), sizeof(probe::v3), sizeof(probe::v4), sizeof(probe::v5), sizeof(probe::v6), sizeof(probe::v7));
+        std::printf("is_empty nested<L> %d, mem<L> %d\n", (int)std::is_empty_v<probe::nested<probe::L>>, (int)std::is_empty_v<probe::mem<probe::L>>);
+    }
+} report_now;
