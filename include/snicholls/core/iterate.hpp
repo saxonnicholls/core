@@ -66,10 +66,11 @@ namespace snicholls {
         std::is_nothrow_invocable_v<F&, std::size_t> &&
         std::is_nothrow_move_constructible_v<std::remove_cvref_t<std::invoke_result_t<F&, std::size_t>>>)
     {
-        return [&]<std::size_t... Is>(std::index_sequence<Is...>) {
+        // f is an argument, not a capture: MSVC cannot read a captured reference to a function at compile time
+        return []<std::size_t... Is>(std::index_sequence<Is...>, F& g) {
             using R = std::remove_cvref_t<std::invoke_result_t<F&, std::size_t>>;
-            return std::array<R, N>{std::invoke(f, Is)...};
-        }(std::make_index_sequence<N>{});
+            return std::array<R, N>{std::invoke(g, Is)...};
+        }(std::make_index_sequence<N>{}, f);
     }
 
     /// \brief `Nest[f, x, n]`: `f` applied `n` times to `x`.

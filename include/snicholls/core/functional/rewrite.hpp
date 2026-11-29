@@ -147,11 +147,12 @@ namespace snicholls::fn {
             }
         };
 
+        // The function is captured by pointer: MSVC cannot read a captured reference to a function at compile time
         struct transform_up_fn {
             template <class C, class F, class T>
             constexpr T operator()(const C& children, const F& f, const T& x) const
             {
-                return std::invoke(f, std::invoke(children, [&](const T& c) -> T { return (*this)(children, f, c); }, x));
+                return std::invoke(f, std::invoke(children, [this, &children, fp = &f](const T& c) -> T { return (*this)(children, *fp, c); }, x));
             }
         };
 
@@ -159,7 +160,7 @@ namespace snicholls::fn {
             template <class C, class F, class T>
             constexpr T operator()(const C& children, const F& f, const T& x) const
             {
-                return std::invoke(children, [&](const T& c) -> T { return (*this)(children, f, c); }, T(std::invoke(f, x)));
+                return std::invoke(children, [this, &children, fp = &f](const T& c) -> T { return (*this)(children, *fp, c); }, T(std::invoke(f, x)));
             }
         };
 
@@ -167,7 +168,7 @@ namespace snicholls::fn {
             template <class C, class R, class T>
             constexpr T operator()(const C& children, const R& r, const T& x) const
             {
-                T y = std::invoke(children, [&](const T& c) -> T { return (*this)(children, r, c); }, x);
+                T y = std::invoke(children, [this, &children, rp = &r](const T& c) -> T { return (*this)(children, *rp, c); }, x);
                 std::optional<T> z = std::invoke(r, std::as_const(y));
                 return z.has_value() ? (*this)(children, r, *z) : y;
             }

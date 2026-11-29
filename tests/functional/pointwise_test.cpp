@@ -14,6 +14,7 @@
 #include <stdexcept>
 #include <string>
 #include <type_traits>
+#include <utility>
 
 namespace {
 
@@ -54,7 +55,7 @@ constexpr auto nothrow_sum = nothrow_sq + nothrow_sq;
 constexpr auto nothrow_test = (nothrow_sq > 1) && !(nothrow_sq > 50);
 constexpr auto mixed_sum = sq + nothrow_sq;
 static_assert(noexcept(nothrow_sum(1)) && noexcept(nothrow_test(1)));
-static_assert(!noexcept(mixed_sum(1)));
+static_assert(!noexcept(mixed_sum(std::declval<int>())));   // not mixed_sum(1): MSVC calls any constant expression noexcept
 static_assert(!std::is_invocable_v<decltype(sq + id), const char*>);   // the expression decides what a call accepts
 
 // `==` is not lifted: comparing two pointwise functions is not a new function.

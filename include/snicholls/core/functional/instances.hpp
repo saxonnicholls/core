@@ -352,9 +352,10 @@ namespace snicholls::fn {
         static constexpr std::array<R, N> fmap(F&& f, M&& m) noexcept(std::is_nothrow_invocable_v<F&, decltype(std::declval<M>()[0])> &&
                                                                        std::is_nothrow_move_constructible_v<R>)
         {
-            return [&]<std::size_t... J>(std::index_sequence<J...>) {
-                return std::array<R, N>{{std::invoke(f, std::forward<M>(m)[J])...}};
-            }(std::make_index_sequence<N>{});
+            // f is an argument, not a capture: MSVC cannot read a captured reference to a function at compile time
+            return [&m]<std::size_t... J>(std::index_sequence<J...>, F& g) {
+                return std::array<R, N>{{std::invoke(g, std::forward<M>(m)[J])...}};
+            }(std::make_index_sequence<N>{}, f);
         }
     };
     template <class T, std::size_t N>
