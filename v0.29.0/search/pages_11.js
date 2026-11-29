@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['s_20pipes_20and_20functors_0',['OCaml&apos;s pipes and functors',['../patterns.html#autotoc_md73',1,'']]],
+  ['s_20result_20lt_20v_20e_20gt_20zero_20overhead_20rethrowable_20with_20traced_20errors_1',['snicholls::result - Rust&apos;s &lt;span class=&quot;tt&quot;&gt;Result&amp;lt;V, E&amp;gt;&lt;/span&gt;, zero overhead, rethrowable, with traced errors',['../md__2home_2runner_2work_2core_2core_2RESULT__PLAN.html',1,'']]],
+  ['s_20vocabulary_2',['Rust&apos;s vocabulary',['../patterns.html#autotoc_md78',1,'']]],
+  ['save_20load_20and_20draw_20it_3',['Save, load and draw it',['../patterns.html#autotoc_md33',1,'']]],
+  ['secrets_20do_20not_20leak_4',['Secrets do not leak',['../patterns.html#autotoc_md56',1,'']]],
+  ['seq_5',['Seq',['../lodash.html#autotoc_md121',1,'']]],
+  ['sets_20never_20if_20constexpr_20chains_6',['Overload sets, never &lt;span class=&quot;tt&quot;&gt;if constexpr&lt;/span&gt; chains',['../patterns.html#autotoc_md44',1,'']]],
+  ['showcase_3a_20the_20whole_20library_20at_20work_7',['Showcase: the whole library at work',['../patterns.html#patterns_showcase',1,'']]],
+  ['signals_20at_20compile_20time_8',['Signals at compile time',['../patterns.html#autotoc_md81',1,'']]],
+  ['sizes_20for_20the_20device_9',['Fixed sizes for the device',['../patterns.html#autotoc_md83',1,'']]],
+  ['small_20composable_20kernels_10',['Machine learning as small, composable kernels',['../patterns.html#autotoc_md91',1,'']]],
+  ['snicholls_20core_11',['snicholls core',['../lodash.html',1,'lodash to snicholls-core'],['../index.html',1,'snicholls-core']]],
+  ['snicholls_3a_3aresult_20rust_20s_20result_20lt_20v_20e_20gt_20zero_20overhead_20rethrowable_20with_20traced_20errors_12',['snicholls::result - Rust&apos;s &lt;span class=&quot;tt&quot;&gt;Result&amp;lt;V, E&amp;gt;&lt;/span&gt;, zero overhead, rethrowable, with traced errors',['../md__2home_2runner_2work_2core_2core_2RESULT__PLAN.html',1,'']]],
+  ['sparse_20systems_20and_20distances_13',['Optimisation, sparse systems and distances',['../patterns.html#autotoc_md93',1,'']]],
+  ['stages_14',['Pipelines of stages',['../patterns.html#autotoc_md101',1,'']]],
+  ['state_20machines_15',['State machines',['../patterns.html#autotoc_md31',1,'']]],
+  ['state_20machines_20and_20functional_20programming_16',['State machines and functional programming',['../index.html#autotoc_md5',1,'']]],
+  ['state_20reader_20and_20writer_17',['Effects: railway, state, reader and writer',['../patterns.html#autotoc_md77',1,'']]],
+  ['statistics_20that_20merge_18',['Statistics that merge',['../patterns.html#autotoc_md60',1,'']]],
+  ['stochastic_20control_20and_20pricing_19',['Stochastic control and pricing',['../patterns.html#autotoc_md97',1,'']]],
+  ['string_20',['String',['../lodash.html#autotoc_md122',1,'']]],
+  ['subsets_20and_20assignments_21',['Orderings, subsets and assignments',['../patterns.html#autotoc_md99',1,'']]],
+  ['symbolic_20tier_22',['One formula for every number: &lt;span class=&quot;tt&quot;&gt;math::op&lt;/span&gt;, duals and the symbolic tier',['../patterns.html#autotoc_md65',1,'']]],
+  ['systems_20and_20distances_23',['Optimisation, sparse systems and distances',['../patterns.html#autotoc_md93',1,'']]]
+];
