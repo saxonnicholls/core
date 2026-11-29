@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -286,6 +286,8 @@ Files</h2></td></tr>
 <tr class="memdesc:variance__swap_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Variance and volatility swaps: realised variance, the fair variance strike by replication, the value of a seasoned swap, and the volatility swap's convexity correction. <br /></td></tr>
 <tr class="memitem:year_5Ffraction_2Ehpp" id="r_year_5Ffraction_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="year__fraction_8hpp.html">year_fraction.hpp</a></td></tr>
 <tr class="memdesc:year__fraction_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">finance::year_fraction</span>: a fraction of a year as an exact ratio of two integers; the name day counts return, for <span class="tt">finance::ratio</span>. <br /></td></tr>
+<tr class="memitem:first_5Fmatch_2Ehpp" id="r_first_5Fmatch_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="first__match_8hpp.html">first_match.hpp</a></td></tr>
+<tr class="memdesc:first__match_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1first__match.html" title="An ordered set of callables: a call goes to the first one, in the order written, that accepts the arg...">snicholls::first_match</a></span>: an ordered set of callables, the <span class="tt">if constexpr</span> chain without the chain. <br /></td></tr>
 <tr class="memitem:fixed_5Fstring_2Ehpp" id="r_fixed_5Fstring_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fixed__string_8hpp.html">fixed_string.hpp</a></td></tr>
 <tr class="memdesc:fixed__string_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1basic__fixed__string.html" title="A compile-time string of exactly N characters, usable as a non-type template parameter.">snicholls::basic_fixed_string</a></span> and <span class="tt">snicholls::fixed_string</span>: compile-time strings usable as template parameters. <br /></td></tr>
 <tr class="memitem:diagram_2Ehpp" id="r_diagram_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="diagram_8hpp.html">diagram.hpp</a></td></tr>
@@ -1641,6 +1643,10 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A flow on a day, in <span class="tt">double</span>, for <span class="tt"><a class="el" href="#gace0725d9fe4687e5cd65fcf207c217f5" title="The annual internal rate of return of dated flows (a spreadsheet&#39;s XIRR): the r &gt; -1 at which sum c_i...">xirr</a></span>: received positive, paid negative. <span class="tt"><a class="el" href="structsnicholls_1_1finance_1_1cash__flow.html" title="One dated cash flow, exact: positive in, negative out.">cash_flow</a></span> is the exact one.  <a href="structsnicholls_1_1finance_1_1xirr__flow.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Afinance_3A_3Aaccrual_5Fperiod_3C_20T_20_3E" id="r_snicholls_3A_3Afinance_3A_3Aaccrual_5Fperiod_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1finance_1_1accrual__period.html">snicholls::finance::accrual_period&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One period of a leg: times in years from the valuation date, and the accrual fraction.  <a href="structsnicholls_1_1finance_1_1accrual__period.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Afn_5Fptr_3C_20P_20_3E" id="r_snicholls_3A_3Afn_5Fptr_3C_20P_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1fn__ptr.html">snicholls::fn_ptr&lt; P &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A function pointer as a callable class, so that it can be an element of an overload set.  <a href="structsnicholls_1_1fn__ptr.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Afirst_5Fmatch_3C_20Fs_20_3E" id="r_snicholls_3A_3Afirst_5Fmatch_3C_20Fs_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1first__match.html">snicholls::first_match&lt; Fs &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An ordered set of callables: a call goes to the first one, in the order written, that accepts the arguments.  <a href="structsnicholls_1_1first__match.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Abasic_5Ffixed_5Fstring_3C_20CharT_2C_20N_20_3E" id="r_snicholls_3A_3Abasic_5Ffixed_5Fstring_3C_20CharT_2C_20N_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1basic__fixed__string.html">snicholls::basic_fixed_string&lt; CharT, N &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A compile-time string of exactly <span class="tt">N</span> characters, usable as a non-type template parameter.  <a href="structsnicholls_1_1basic__fixed__string.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Afsm_3A_3Alifecycle" id="r_snicholls_3A_3Afsm_3A_3Alifecycle"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1fsm_1_1lifecycle.html">snicholls::fsm::lifecycle</a></td></tr>
@@ -2654,12 +2660,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The outcome of <span class="tt"><a class="el" href="#ga2ac0d2e96d5517e6c3b65fa542a38d14" title="Line search for the strong Wolfe conditions, φ(α) ≤ φ(0) + c₁ α φ&#39;(0) and |φ&#39;(α)| ≤ c₂ |φ&#39;(0)|,...">strong_wolfe</a></span>.  <a href="structsnicholls_1_1optim_1_1wolfe__result.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aoptim_3A_3Aruiz_5Foptions_3C_20T_20_3E" id="r_snicholls_3A_3Aoptim_3A_3Aruiz_5Foptions_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1optim_1_1ruiz__options.html">snicholls::optim::ruiz_options&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The settings of Ruiz equilibration other than the iteration count.  <a href="structsnicholls_1_1optim_1_1ruiz__options.html#details">More...</a><br /></td></tr>
-<tr class="memitem:snicholls_3A_3Afn_5Fptr_3C_20P_20_3E" id="r_snicholls_3A_3Afn_5Fptr_3C_20P_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1fn__ptr.html">snicholls::fn_ptr&lt; P &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A function pointer as a callable class, so that it can be an element of an overload set.  <a href="structsnicholls_1_1fn__ptr.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aoverloaded_3C_20Fs_20_3E" id="r_snicholls_3A_3Aoverloaded_3C_20Fs_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1overloaded.html">snicholls::overloaded&lt; Fs &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An overload set built from several callables: <span class="tt"><a class="el" href="structsnicholls_1_1overloaded.html" title="An overload set built from several callables: overloaded{[](int) {...}, [](double) {....">overloaded</a>{[](int) {...}, [](double) {...}}</span>.  <a href="structsnicholls_1_1overloaded.html#details">More...</a><br /></td></tr>
-<tr class="memitem:snicholls_3A_3Afirst_5Fmatch_3C_20Fs_20_3E" id="r_snicholls_3A_3Afirst_5Fmatch_3C_20Fs_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1first__match.html">snicholls::first_match&lt; Fs &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An ordered set of callables: a call goes to the first one, in the order written, that accepts the arguments.  <a href="structsnicholls_1_1first__match.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aphone_5Fnumber_5Ftext" id="r_snicholls_3A_3Aphone_5Fnumber_5Ftext"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1phone__number__text.html">snicholls::phone_number_text</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The canonical text of a phone number, or of its national number, in a small value (no allocation).  <a href="structsnicholls_1_1phone__number__text.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aphone_5Fnumber" id="r_snicholls_3A_3Aphone_5Fnumber"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1phone__number.html">snicholls::phone_number</a></td></tr>
@@ -3033,12 +3035,12 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
+<tr class="memitem:ga319e82230bb6a245e3aef1e0371873b6" id="r_ga319e82230bb6a245e3aef1e0371873b6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga319e82230bb6a245e3aef1e0371873b6">SNICHOLLS_EMPTY_BASES</a></td></tr>
+<tr class="memdesc:ga319e82230bb6a245e3aef1e0371873b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes every empty base cost nothing on MSVC too (<span class="tt">__declspec(empty_bases)</span>); empty elsewhere.  <br /></td></tr>
 <tr class="memitem:ga1bd94b36047cb48a2fc73f8bef7aaffb" id="r_ga1bd94b36047cb48a2fc73f8bef7aaffb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1bd94b36047cb48a2fc73f8bef7aaffb">SNICHOLLS_FSM_NO_UNIQUE_ADDRESS</a>&#160;&#160;&#160;[[no_unique_address]]</td></tr>
 <tr class="memdesc:ga1bd94b36047cb48a2fc73f8bef7aaffb"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">[[no_unique_address]]</span> for the guard combinators' members, spelled so MSVC honours it too.  <br /></td></tr>
 <tr class="memitem:gada4838d0e440286a76270e89f4b98fcc" id="r_gada4838d0e440286a76270e89f4b98fcc"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gada4838d0e440286a76270e89f4b98fcc">SNICHOLLS_FN_RETURNS</a>(...)</td></tr>
 <tr class="memdesc:gada4838d0e440286a76270e89f4b98fcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">The body of a function that returns one expression, with the expression's exact <span class="tt">noexcept</span>, its exact type, and substitution failure (not a hard error) when it is ill-formed.  <br /></td></tr>
-<tr class="memitem:ga319e82230bb6a245e3aef1e0371873b6" id="r_ga319e82230bb6a245e3aef1e0371873b6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga319e82230bb6a245e3aef1e0371873b6">SNICHOLLS_EMPTY_BASES</a></td></tr>
-<tr class="memdesc:ga319e82230bb6a245e3aef1e0371873b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes every empty base cost nothing on MSVC too (<span class="tt">__declspec(empty_bases)</span>); empty elsewhere.  <br /></td></tr>
 <tr class="memitem:gac4298bfb045541ec90324e8a2741c2cd" id="r_gac4298bfb045541ec90324e8a2741c2cd"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gac4298bfb045541ec90324e8a2741c2cd">SNICHOLLS_RESULT_THROW</a>&#160;&#160;&#160;1</td></tr>
 <tr class="memdesc:gac4298bfb045541ec90324e8a2741c2cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unwrap-on-error policy: 1 throws <span class="tt"><a class="el" href="classsnicholls_1_1bad__result__access.html" title="Thrown by unwrap() / expect() on an error (SNICHOLLS_RESULT_THROW=1), carrying the error.">snicholls::bad_result_access</a></span>, 0 prints and calls <span class="tt">std::terminate</span>.  <br /></td></tr>
 <tr class="memitem:gacbe2c5c764f9c01c099b9e026e0559a2" id="r_gacbe2c5c764f9c01c099b9e026e0559a2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gacbe2c5c764f9c01c099b9e026e0559a2">SNICHOLLS_RESULT_HAS_EXCEPTIONS</a>&#160;&#160;&#160;0</td></tr>
@@ -3055,7 +3057,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:ga4402bc98a6b5059cc7188522bf2c869a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Major version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;29</td></tr>
 <tr class="memdesc:gadf931df5254614d71dc7949035714742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minor version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;1</td></tr>
 <tr class="memdesc:ga1c04de6f815f1793a0d304d63ec0ea57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patch version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:ga1e7069d6d9a404d68423cd8a030af191" id="r_ga1e7069d6d9a404d68423cd8a030af191"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1e7069d6d9a404d68423cd8a030af191">SNICHOLLS_CORE_VERSION_CHECK</a>(major,  minor,  patch)</td></tr>
 <tr class="memdesc:ga1e7069d6d9a404d68423cd8a030af191"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode a version as one integer the preprocessor can compare.  <br /></td></tr>
@@ -8116,6 +8118,45 @@ Variables</h2></td></tr>
 <tr class="memdesc:gaf166ed3602a4732c66a41a3e579a07b6"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gaf166ed3602a4732c66a41a3e579a07b6" title="upper_first(s): the first character a capital, the rest as it was.">upper_first(s)</a></span>: the first character a capital, the rest as it was.  <br /></td></tr>
 <tr class="memitem:ga0606c3aaa0ce7e964c20f99da4672a9e" id="r_ga0606c3aaa0ce7e964c20f99da4672a9e"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1strings_1_1text__fn.html">text_fn</a>&lt; detail::letters_writer&lt; detail::letters::lower_first &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0606c3aaa0ce7e964c20f99da4672a9e">snicholls::strings::lower_first</a> {}</td></tr>
 <tr class="memdesc:ga0606c3aaa0ce7e964c20f99da4672a9e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga0606c3aaa0ce7e964c20f99da4672a9e" title="lower_first(s): the first character in small letters, the rest as it was.">lower_first(s)</a></span>: the first character in small letters, the rest as it was.  <br /></td></tr>
+<tr class="memitem:ga0331b9c2556ef2f59a077e4f1a6f2a0c" id="r_ga0331b9c2556ef2f59a077e4f1a6f2a0c"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </td></tr>
+<tr class="memitem:ga0331b9c2556ef2f59a077e4f1a6f2a0c template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0331b9c2556ef2f59a077e4f1a6f2a0c">snicholls::strings::ct::camel_case</a> = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#gae73ab063230950a75aa7d68981f69226">strings::camel_case</a>, S&gt;</td></tr>
+<tr class="memdesc:ga0331b9c2556ef2f59a077e4f1a6f2a0c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gae73ab063230950a75aa7d68981f69226" title="camel_case(s): the words joined, the first in small letters, each other capitalised (userId).">strings::camel_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>.  <br /></td></tr>
+<tr class="memitem:ga42814881299f275f93d7443952084b6f" id="r_ga42814881299f275f93d7443952084b6f"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </td></tr>
+<tr class="memitem:ga42814881299f275f93d7443952084b6f template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga42814881299f275f93d7443952084b6f">snicholls::strings::ct::pascal_case</a> = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#gadfd541b13a57dfaefcd2c531f1a7d7e6">strings::pascal_case</a>, S&gt;</td></tr>
+<tr class="memdesc:ga42814881299f275f93d7443952084b6f"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gadfd541b13a57dfaefcd2c531f1a7d7e6" title="pascal_case(s): the words joined, each capitalised (UserId).">strings::pascal_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>.  <br /></td></tr>
+<tr class="memitem:ga2a092c7b0a4afd738e0e7a0ab9134221" id="r_ga2a092c7b0a4afd738e0e7a0ab9134221"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </td></tr>
+<tr class="memitem:ga2a092c7b0a4afd738e0e7a0ab9134221 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2a092c7b0a4afd738e0e7a0ab9134221">snicholls::strings::ct::kebab_case</a> = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga2402a2bf34ea2128747f50287b68772e">strings::kebab_case</a>, S&gt;</td></tr>
+<tr class="memdesc:ga2a092c7b0a4afd738e0e7a0ab9134221"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga2402a2bf34ea2128747f50287b68772e" title="kebab_case(s): the words in small letters joined by - (user-id).">strings::kebab_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>.  <br /></td></tr>
+<tr class="memitem:ga7b606f101147d70985067db361573337" id="r_ga7b606f101147d70985067db361573337"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </td></tr>
+<tr class="memitem:ga7b606f101147d70985067db361573337 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga7b606f101147d70985067db361573337">snicholls::strings::ct::snake_case</a> = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#gadb3a3db0688d0019764d72570de332f8">strings::snake_case</a>, S&gt;</td></tr>
+<tr class="memdesc:ga7b606f101147d70985067db361573337"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gadb3a3db0688d0019764d72570de332f8" title="snake_case(s): the words in small letters joined by _ (user_id).">strings::snake_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>.  <br /></td></tr>
+<tr class="memitem:gad7fefd025dd839ddc4787644d17493f5" id="r_gad7fefd025dd839ddc4787644d17493f5"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </td></tr>
+<tr class="memitem:gad7fefd025dd839ddc4787644d17493f5 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad7fefd025dd839ddc4787644d17493f5">snicholls::strings::ct::constant_case</a> = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga8c6b7fec9956144a90f84f78024ec0d2">strings::constant_case</a>, S&gt;</td></tr>
+<tr class="memdesc:gad7fefd025dd839ddc4787644d17493f5"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga8c6b7fec9956144a90f84f78024ec0d2" title="constant_case(s): the words in capitals joined by _ (USER_ID).">strings::constant_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>.  <br /></td></tr>
+<tr class="memitem:gae62ffbe8f7229b4669e02047c1d5ff33" id="r_gae62ffbe8f7229b4669e02047c1d5ff33"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </td></tr>
+<tr class="memitem:gae62ffbe8f7229b4669e02047c1d5ff33 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae62ffbe8f7229b4669e02047c1d5ff33">snicholls::strings::ct::lower_case</a> = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga06402bb605bc54e9c0d257d6636ca6b0">strings::lower_case</a>, S&gt;</td></tr>
+<tr class="memdesc:gae62ffbe8f7229b4669e02047c1d5ff33"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga06402bb605bc54e9c0d257d6636ca6b0" title="lower_case(s): the words in small letters joined by a space (user id).">strings::lower_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>.  <br /></td></tr>
+<tr class="memitem:gaaee88ec6bd14bc693ea623db7ba85f99" id="r_gaaee88ec6bd14bc693ea623db7ba85f99"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </td></tr>
+<tr class="memitem:gaaee88ec6bd14bc693ea623db7ba85f99 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaaee88ec6bd14bc693ea623db7ba85f99">snicholls::strings::ct::upper_case</a> = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga6d35d83f88412aec53630183367548d9">strings::upper_case</a>, S&gt;</td></tr>
+<tr class="memdesc:gaaee88ec6bd14bc693ea623db7ba85f99"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga6d35d83f88412aec53630183367548d9" title="upper_case(s): the words in capitals joined by a space (USER ID).">strings::upper_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>.  <br /></td></tr>
+<tr class="memitem:gacc5c69ee6de038b54b42b34c53437a9b" id="r_gacc5c69ee6de038b54b42b34c53437a9b"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </td></tr>
+<tr class="memitem:gacc5c69ee6de038b54b42b34c53437a9b template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gacc5c69ee6de038b54b42b34c53437a9b">snicholls::strings::ct::start_case</a> = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#gab6058c3b86df84b52fcefa77faa723f4">strings::start_case</a>, S&gt;</td></tr>
+<tr class="memdesc:gacc5c69ee6de038b54b42b34c53437a9b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gab6058c3b86df84b52fcefa77faa723f4" title="start_case(s): the words joined by a space, each first letter a capital, the rest as it was (User Id)...">strings::start_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>.  <br /></td></tr>
+<tr class="memitem:gaec26468fcc57798151d5256994ba727c" id="r_gaec26468fcc57798151d5256994ba727c"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </td></tr>
+<tr class="memitem:gaec26468fcc57798151d5256994ba727c template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaec26468fcc57798151d5256994ba727c">snicholls::strings::ct::to_lower</a> = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga780a8862c06d89754ab74e8844058c8b">strings::to_lower</a>, S&gt;</td></tr>
+<tr class="memdesc:gaec26468fcc57798151d5256994ba727c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga780a8862c06d89754ab74e8844058c8b" title="to_lower(s): every ASCII capital in small letters, every other character kept.">strings::to_lower</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>.  <br /></td></tr>
+<tr class="memitem:gac4b6258e56ee6483ef42fe31bd060f5a" id="r_gac4b6258e56ee6483ef42fe31bd060f5a"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </td></tr>
+<tr class="memitem:gac4b6258e56ee6483ef42fe31bd060f5a template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gac4b6258e56ee6483ef42fe31bd060f5a">snicholls::strings::ct::to_upper</a> = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga8e24222c96262854b32957eb1c45fc8e">strings::to_upper</a>, S&gt;</td></tr>
+<tr class="memdesc:gac4b6258e56ee6483ef42fe31bd060f5a"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga8e24222c96262854b32957eb1c45fc8e" title="to_upper(s): every ASCII small letter in capitals, every other character kept.">strings::to_upper</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>.  <br /></td></tr>
+<tr class="memitem:gad0482f16d766f67446a2994dfd9b7fca" id="r_gad0482f16d766f67446a2994dfd9b7fca"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </td></tr>
+<tr class="memitem:gad0482f16d766f67446a2994dfd9b7fca template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad0482f16d766f67446a2994dfd9b7fca">snicholls::strings::ct::capitalize</a> = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga39e565c404e5f79658b6fea70880f620">strings::capitalize</a>, S&gt;</td></tr>
+<tr class="memdesc:gad0482f16d766f67446a2994dfd9b7fca"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga39e565c404e5f79658b6fea70880f620" title="capitalize(s): the first character a capital, the rest in small letters.">strings::capitalize</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>.  <br /></td></tr>
+<tr class="memitem:ga821697d9abfe75bdff583102d7d24e34" id="r_ga821697d9abfe75bdff583102d7d24e34"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </td></tr>
+<tr class="memitem:ga821697d9abfe75bdff583102d7d24e34 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga821697d9abfe75bdff583102d7d24e34">snicholls::strings::ct::upper_first</a> = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#gaf166ed3602a4732c66a41a3e579a07b6">strings::upper_first</a>, S&gt;</td></tr>
+<tr class="memdesc:ga821697d9abfe75bdff583102d7d24e34"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gaf166ed3602a4732c66a41a3e579a07b6" title="upper_first(s): the first character a capital, the rest as it was.">strings::upper_first</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>.  <br /></td></tr>
+<tr class="memitem:ga1e2ee9d649933ce7c763e88809ff9f5c" id="r_ga1e2ee9d649933ce7c763e88809ff9f5c"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </td></tr>
+<tr class="memitem:ga1e2ee9d649933ce7c763e88809ff9f5c template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1e2ee9d649933ce7c763e88809ff9f5c">snicholls::strings::ct::lower_first</a> = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga0606c3aaa0ce7e964c20f99da4672a9e">strings::lower_first</a>, S&gt;</td></tr>
+<tr class="memdesc:ga1e2ee9d649933ce7c763e88809ff9f5c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga0606c3aaa0ce7e964c20f99da4672a9e" title="lower_first(s): the first character in small letters, the rest as it was.">strings::lower_first</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>.  <br /></td></tr>
 <tr class="memitem:gac9a6817ca85fb76df34627e8b0028e9f" id="r_gac9a6817ca85fb76df34627e8b0028e9f"><td class="memTemplParams" colspan="2">template&lt;class Context&gt; </td></tr>
 <tr class="memitem:gac9a6817ca85fb76df34627e8b0028e9f template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1strings_1_1escape__traits.html">escape_traits</a>&lt; Context &gt;::escaper&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gac9a6817ca85fb76df34627e8b0028e9f">snicholls::strings::escape</a> {}</td></tr>
 <tr class="memdesc:gac9a6817ca85fb76df34627e8b0028e9f"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gac9a6817ca85fb76df34627e8b0028e9f" title="escape&lt;C&gt;(s): s made safe inside the context C (html_text, json_string, ...).">escape</a>&lt;C&gt;(s)</span>: <span class="tt">s</span> made safe inside the context <span class="tt">C</span> (<span class="tt"><a class="el" href="structsnicholls_1_1strings_1_1html__text.html" title="Element content of an HTML document.">html_text</a></span>, <span class="tt"><a class="el" href="structsnicholls_1_1strings_1_1json__string.html" title="The characters between the quotes of a JSON string.">json_string</a></span>, ...).  <br /></td></tr>
@@ -8320,7 +8361,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_PATCH&#160;&#160;&#160;0</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_PATCH&#160;&#160;&#160;1</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -8428,7 +8469,7 @@ Variables</h2></td></tr>
 <p>Makes every empty base cost nothing on MSVC too (<span class="tt">__declspec(empty_bases)</span>); empty elsewhere. </p>
 <p>MSVC applies the empty-base optimisation to the first empty base only, so without this an <span class="tt">overloaded</span> of a function pointer and an empty lambda would be padded past the pointer. </p>
 
-<p class="definition">Definition at line <a class="el" href="overloaded_8hpp_source.html#l00105">105</a> of file <a class="el" href="overloaded_8hpp_source.html">overloaded.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="first__match_8hpp_source.html#l00052">52</a> of file <a class="el" href="first__match_8hpp_source.html">first_match.hpp</a>.</p>
 
 </div>
 </div>
@@ -8487,7 +8528,7 @@ Variables</h2></td></tr>
 
 <p>1 when the compiler has exceptions (<span class="tt">try_invoke</span> can catch, <span class="tt">rethrow()</span> can throw), else 0. </p>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00107">107</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00109">109</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -8505,7 +8546,7 @@ Variables</h2></td></tr>
 
 <p>1 when <span class="tt">SNICHOLLS_TRY(expr)</span> (a GNU statement expression) is available (GCC, Clang); 0 on MSVC. </p>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00115">115</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00117">117</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -8523,7 +8564,7 @@ Variables</h2></td></tr>
 
 <p><span class="tt">[[no_unique_address]]</span>, spelled so MSVC honours it too (it ignores the standard spelling). </p>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00123">123</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00125">125</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -8543,7 +8584,7 @@ Variables</h2></td></tr>
 <p>1 is the default when exceptions are on, 0 under <span class="tt">-fno-exceptions</span>. It is a whole-program switch: set it for the whole program (<span class="tt">-DSNICHOLLS_RESULT_THROW=0</span>), never per file. Per call site, <span class="tt">value_or_throw()</span> and <span class="tt">unwrap_or_terminate()</span> choose explicitly whatever the policy.</p>
 <p>The two policies put <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">snicholls::result</a></span> in different inline namespaces (<span class="tt">snicholls::result_throws</span> / <span class="tt">snicholls::result_terminates</span>). Mixing them is a link error wherever a result appears in a signature shared by translation units built with different policies; otherwise (a function that only uses results inside its body, an inline function, a template) it is an ODR violation that nothing diagnoses. On MSVC a <span class="tt">#pragma detect_mismatch("snicholls_result_throw", ...)</span> makes any mix a link error; GCC and Clang have no equivalent, so the whole-program rule stands. </p>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00083">83</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00085">85</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -8576,7 +8617,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02558">2558</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02552">2552</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -8604,7 +8645,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02572">2572</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02566">2566</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -8919,7 +8960,7 @@ template&lt;string_like S&gt; </div>
 <p>T of basic_string&lt;C, T, A&gt; / basic_string_view&lt;C, T&gt;, std::char_traits&lt;C&gt; for every other carrier.</p>
 <p>Views built by to_string_view keep them. </p>
 
-<p class="definition">Definition at line <a class="el" href="string__traits_8hpp_source.html#l00446">446</a> of file <a class="el" href="string__traits_8hpp_source.html">string_traits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="string__traits_8hpp_source.html#l00449">449</a> of file <a class="el" href="string__traits_8hpp_source.html">string_traits.hpp</a>.</p>
 
 </div>
 </div>
@@ -8975,7 +9016,7 @@ template&lt;typename S&gt; </div>
 
 <p>The cv-unqualified code unit: char for const char*, std::byte for span&lt;const std::byte&gt;. </p>
 
-<p class="definition">Definition at line <a class="el" href="string__traits_8hpp_source.html#l00379">379</a> of file <a class="el" href="string__traits_8hpp_source.html">string_traits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="string__traits_8hpp_source.html#l00382">382</a> of file <a class="el" href="string__traits_8hpp_source.html">string_traits.hpp</a>.</p>
 
 </div>
 </div>
@@ -10889,7 +10930,7 @@ template&lt;typename V&gt; </div>
 
 <p>A captured stack trace provider: returns the trace of the calling thread, skipping <span class="tt">skip</span> frames. </p>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00115">115</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00117">117</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -11112,7 +11153,7 @@ template&lt;class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00354">354</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00356">356</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -12366,7 +12407,7 @@ template&lt;template&lt; typename... &gt; class F, typename L1, typename L2&gt; 
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00047">47</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00049">49</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -12630,7 +12671,7 @@ template&lt;template&lt; typename... &gt; class F, typename L1, typename L2&gt; 
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00077">77</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00079">79</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -17587,7 +17628,7 @@ template&lt;byte_viewable S&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the code units as read-only bytes, zero-copy (no terminator included). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00187">187</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00188">188</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
 
 </div>
 </div>
@@ -20332,7 +20373,7 @@ template&lt;null_terminated_string S&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>a pointer suitable for a C API: s.c_str() / the array / the pointer itself; "" for a null C*. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00167">167</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00168">168</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
 
 </div>
 </div>
@@ -20488,7 +20529,7 @@ template&lt;<a class="el" href="#gaf470dc4989996d28fba6103b5cadf2a4">option_kind
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00169">169</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00171">171</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -25404,7 +25445,7 @@ template&lt;reflectable_enum E&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the result. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="string__traits_8hpp_source.html#l00116">116</a> of file <a class="el" href="string__traits_8hpp_source.html">string_traits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="string__traits_8hpp_source.html#l00117">117</a> of file <a class="el" href="string__traits_8hpp_source.html">string_traits.hpp</a>.</p>
 
 </div>
 </div>
@@ -25493,7 +25534,7 @@ template&lt;class E&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="structsnicholls_1_1err__t.html" title="The error tag returned by snicholls::err(e); converts to any result whose E it constructs.">snicholls::err_t</a>&lt;std::decay_t&lt;E&gt;&gt;{e}</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00221">221</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00223">223</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -25537,7 +25578,7 @@ template&lt;class T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00184">184</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00186">186</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -25579,7 +25620,7 @@ template&lt;class T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00717">717</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00718">718</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -25623,7 +25664,7 @@ template&lt;class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00367">367</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00369">369</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -26179,7 +26220,7 @@ template&lt;class... A&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00478">478</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00479">479</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -28160,7 +28201,7 @@ template&lt;char_text S, class F&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00180">180</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00185">185</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>
@@ -28197,9 +28238,9 @@ template&lt;char_text S, class F&gt; </div>
 <div class="line">    desk = desk-7</div>
 <div class="line">  stack:</div>
 <div class="line">    ...</div>
-<div class="ttc" id="agroup__core_html_gga05ce5db02909d4d9bfc0fb741a19b8f0acb5e100e5a9a3e7f6d1fd97512215282"><div class="ttname"><a href="#gga05ce5db02909d4d9bfc0fb741a19b8f0acb5e100e5a9a3e7f6d1fd97512215282">snicholls::error_level::error</a></div><div class="ttdeci">@ error</div><div class="ttdoc">ERROR (the default of log_err)</div><div class="ttdef"><b>Definition</b> <a href="traced_8hpp_source.html#l00053">traced.hpp:53</a></div></div>
-<div class="ttc" id="agroup__core_html_ggabf150838e94b74b80e34a2e727ab66c1a5c18ef72771564b7f43c497dc507aeab"><div class="ttname"><a href="#ggabf150838e94b74b80e34a2e727ab66c1a5c18ef72771564b7f43c497dc507aeab">snicholls::frame_kind::context</a></div><div class="ttdeci">@ context</div><div class="ttdoc">context(&quot;...&quot;): a sentence about what was being done.</div><div class="ttdef"><b>Definition</b> <a href="traced_8hpp_source.html#l00079">traced.hpp:79</a></div></div>
-<div class="ttc" id="agroup__core_html_ggabf150838e94b74b80e34a2e727ab66c1a77735406a7d7b36c2c1a0263212923ac"><div class="ttname"><a href="#ggabf150838e94b74b80e34a2e727ab66c1a77735406a7d7b36c2c1a0263212923ac">snicholls::frame_kind::propagated</a></div><div class="ttdeci">@ propagated</div><div class="ttdoc">SNICHOLLS_TRY(expr): the expression text, recorded automatically.</div><div class="ttdef"><b>Definition</b> <a href="traced_8hpp_source.html#l00080">traced.hpp:80</a></div></div>
+<div class="ttc" id="agroup__core_html_gga05ce5db02909d4d9bfc0fb741a19b8f0acb5e100e5a9a3e7f6d1fd97512215282"><div class="ttname"><a href="#gga05ce5db02909d4d9bfc0fb741a19b8f0acb5e100e5a9a3e7f6d1fd97512215282">snicholls::error_level::error</a></div><div class="ttdeci">@ error</div><div class="ttdoc">ERROR (the default of log_err)</div><div class="ttdef"><b>Definition</b> <a href="traced_8hpp_source.html#l00055">traced.hpp:55</a></div></div>
+<div class="ttc" id="agroup__core_html_ggabf150838e94b74b80e34a2e727ab66c1a5c18ef72771564b7f43c497dc507aeab"><div class="ttname"><a href="#ggabf150838e94b74b80e34a2e727ab66c1a5c18ef72771564b7f43c497dc507aeab">snicholls::frame_kind::context</a></div><div class="ttdeci">@ context</div><div class="ttdoc">context(&quot;...&quot;): a sentence about what was being done.</div><div class="ttdef"><b>Definition</b> <a href="traced_8hpp_source.html#l00081">traced.hpp:81</a></div></div>
+<div class="ttc" id="agroup__core_html_ggabf150838e94b74b80e34a2e727ab66c1a77735406a7d7b36c2c1a0263212923ac"><div class="ttname"><a href="#ggabf150838e94b74b80e34a2e727ab66c1a77735406a7d7b36c2c1a0263212923ac">snicholls::frame_kind::propagated</a></div><div class="ttdeci">@ propagated</div><div class="ttdoc">SNICHOLLS_TRY(expr): the expression text, recorded automatically.</div><div class="ttdef"><b>Definition</b> <a href="traced_8hpp_source.html#l00082">traced.hpp:82</a></div></div>
 </div><!-- fragment --><p> For an untraced error the second line is <span class="tt">logged at <a href="file:line">file:line</a></span>. Empty sections are omitted. Newlines, carriage returns and backslashes in the message, context frames, field keys and values are escaped (<span class="tt">\n</span>, <span class="tt">\r</span>, <span class="tt">\\</span>), so a value cannot forge a line; the stack is the only multi-line section. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">r</td><td>the report. </td></tr>
@@ -28214,7 +28255,7 @@ template&lt;char_text S, class F&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00638">638</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00639">639</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -34240,7 +34281,7 @@ template&lt;typename I = std::int32_t&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if reserved. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00701">701</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00702">702</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -37800,7 +37841,7 @@ template&lt;code_unit_sequence S&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the number of code units. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00091">91</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00090">90</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
 
 </div>
 </div>
@@ -39296,7 +39337,7 @@ template&lt;class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00590">590</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00591">591</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -42966,7 +43007,7 @@ template&lt;time_zone Z, utc_duration D&gt; </div>
 <p>Rust's <span class="tt">Ok(())</span>: the success of a <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">snicholls::result</a>&lt;void, E&gt;</span>. </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="structsnicholls_1_1ok__t.html" title="The success tag returned by snicholls::ok(v); converts to any result whose V it constructs.">snicholls::ok_t</a>&lt;void&gt;{}</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00214">214</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00216">216</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -43004,7 +43045,7 @@ template&lt;class V&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="structsnicholls_1_1ok__t.html" title="The success tag returned by snicholls::ok(v); converts to any result whose V it constructs.">snicholls::ok_t</a>&lt;std::decay_t&lt;V&gt;&gt;{v}</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00206">206</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00208">208</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -50691,7 +50732,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">snicholls::result</a>&lt;R, std::exception_ptr&gt;</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02423">2423</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02417">2417</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -50740,7 +50781,7 @@ template&lt;class F, class M&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02437">2437</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02431">2431</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -53727,7 +53768,7 @@ template&lt;std::size_t I, std::size_t J, scalar T, std::size_t R, std::size_t C
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00159">159</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00161">161</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -54769,7 +54810,7 @@ template&lt;std::size_t N, typename F, scalar T, typename... Theta&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the text. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00616">616</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00617">617</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -57985,7 +58026,7 @@ template&lt;class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00470">470</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00467">467</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -59582,7 +59623,7 @@ template&lt;class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00743">743</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00744">744</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -59662,7 +59703,7 @@ template&lt;utc_duration D&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the name (static storage). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00061">61</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00063">63</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -59822,7 +59863,7 @@ template&lt;string_like S&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>a view of its code units. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00153">153</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00154">154</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
 
 </div>
 </div>
@@ -60201,7 +60242,7 @@ template&lt;class E&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#ga8d76a562dc7f8e33e85297d6ea8406f2" title="Rust&#39;s Err(e): an error tag holding e (decayed, moved or copied).">snicholls::err</a>(<a class="el" href="classsnicholls_1_1traced.html" title="An error E with the source_location where it was created, a chain of context frames,...">snicholls::traced</a>&lt;E&gt;(e, where))</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00464">464</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00465">465</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -60920,7 +60961,7 @@ template&lt;class F, class... A&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">snicholls::result</a>&lt;R, std::exception_ptr&gt;</span>, R being f's decayed return type (void allowed). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02393">2393</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02387">2387</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -63972,7 +64013,7 @@ template&lt;char_text S&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>How many words <span class="tt"><a class="el" href="#gad4343a70a86115da71bb6d30f16c2e2f" title="f(word) for each word of s, in order, as views into s (lodash&#39;s words, ASCII).">for_each_word</a></span> would give. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00190">190</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00195">195</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>
@@ -64016,7 +64057,7 @@ template&lt;lasting_text S&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00203">203</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00208">208</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>
@@ -65920,7 +65961,7 @@ template&lt;single_signature_callable F&gt; </div>
 </div>
 </div>
 <a id="gae73ab063230950a75aa7d68981f69226" name="gae73ab063230950a75aa7d68981f69226"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gae73ab063230950a75aa7d68981f69226">&#9670;&#160;</a></span>camel_case</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gae73ab063230950a75aa7d68981f69226">&#9670;&#160;</a></span>camel_case <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -65941,7 +65982,35 @@ template&lt;single_signature_callable F&gt; </div>
 
 <p><span class="tt"><a class="el" href="#gae73ab063230950a75aa7d68981f69226" title="camel_case(s): the words joined, the first in small letters, each other capitalised (userId).">camel_case(s)</a></span>: the words joined, the first in small letters, each other capitalised (<span class="tt">userId</span>). </p>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00212">212</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00217">217</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga0331b9c2556ef2f59a077e4f1a6f2a0c" name="ga0331b9c2556ef2f59a077e4f1a6f2a0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0331b9c2556ef2f59a077e4f1a6f2a0c">&#9670;&#160;</a></span>camel_case <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::strings::ct::camel_case = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#gae73ab063230950a75aa7d68981f69226">strings::camel_case</a>, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#gae73ab063230950a75aa7d68981f69226" title="camel_case(s): the words joined, the first in small letters, each other capitalised (userId).">strings::camel_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00262">262</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>
@@ -66001,7 +66070,7 @@ template&lt;single_signature_callable F&gt; </div>
 </div>
 </div>
 <a id="ga39e565c404e5f79658b6fea70880f620" name="ga39e565c404e5f79658b6fea70880f620"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga39e565c404e5f79658b6fea70880f620">&#9670;&#160;</a></span>capitalize</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga39e565c404e5f79658b6fea70880f620">&#9670;&#160;</a></span>capitalize <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -66022,7 +66091,35 @@ template&lt;single_signature_callable F&gt; </div>
 
 <p><span class="tt"><a class="el" href="#ga39e565c404e5f79658b6fea70880f620" title="capitalize(s): the first character a capital, the rest in small letters.">capitalize(s)</a></span>: the first character a capital, the rest in small letters. </p>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00243">243</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00248">248</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gad0482f16d766f67446a2994dfd9b7fca" name="gad0482f16d766f67446a2994dfd9b7fca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad0482f16d766f67446a2994dfd9b7fca">&#9670;&#160;</a></span>capitalize <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::strings::ct::capitalize = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga39e565c404e5f79658b6fea70880f620">strings::capitalize</a>, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#ga39e565c404e5f79658b6fea70880f620" title="capitalize(s): the first character a capital, the rest in small letters.">strings::capitalize</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00302">302</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>
@@ -66297,7 +66394,7 @@ template&lt;std::size_t N, std::size_t K&gt; </div>
 </div>
 </div>
 <a id="ga8c6b7fec9956144a90f84f78024ec0d2" name="ga8c6b7fec9956144a90f84f78024ec0d2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga8c6b7fec9956144a90f84f78024ec0d2">&#9670;&#160;</a></span>constant_case</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8c6b7fec9956144a90f84f78024ec0d2">&#9670;&#160;</a></span>constant_case <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -66318,7 +66415,35 @@ template&lt;std::size_t N, std::size_t K&gt; </div>
 
 <p><span class="tt"><a class="el" href="#ga8c6b7fec9956144a90f84f78024ec0d2" title="constant_case(s): the words in capitals joined by _ (USER_ID).">constant_case(s)</a></span>: the words in capitals joined by <span class="tt">_</span> (<span class="tt">USER_ID</span>). </p>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00224">224</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00229">229</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gad7fefd025dd839ddc4787644d17493f5" name="gad7fefd025dd839ddc4787644d17493f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad7fefd025dd839ddc4787644d17493f5">&#9670;&#160;</a></span>constant_case <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::strings::ct::constant_case = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga8c6b7fec9956144a90f84f78024ec0d2">strings::constant_case</a>, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#ga8c6b7fec9956144a90f84f78024ec0d2" title="constant_case(s): the words in capitals joined by _ (USER_ID).">strings::constant_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00278">278</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>
@@ -66938,7 +67063,7 @@ template&lt;reflectable_enum E&gt; </div>
 
 <p>The <span class="tt"><a class="el" href="structsnicholls_1_1err__in__place__t.html" title="Tag to construct the error of a result in place: result&lt;V, E&gt;(snicholls::err_in_place,...">snicholls::err_in_place_t</a></span> value. (The value is constructed in place with <span class="tt">std::in_place</span>.). </p>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00199">199</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00201">201</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -68638,7 +68763,7 @@ template&lt;class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00303">303</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00305">305</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -68748,8 +68873,36 @@ template&lt;class E&gt; </div>
 
 </div>
 </div>
+<a id="ga2a092c7b0a4afd738e0e7a0ab9134221" name="ga2a092c7b0a4afd738e0e7a0ab9134221"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2a092c7b0a4afd738e0e7a0ab9134221">&#9670;&#160;</a></span>kebab_case <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::strings::ct::kebab_case = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga2402a2bf34ea2128747f50287b68772e">strings::kebab_case</a>, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#ga2402a2bf34ea2128747f50287b68772e" title="kebab_case(s): the words in small letters joined by - (user-id).">strings::kebab_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00270">270</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga2402a2bf34ea2128747f50287b68772e" name="ga2402a2bf34ea2128747f50287b68772e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga2402a2bf34ea2128747f50287b68772e">&#9670;&#160;</a></span>kebab_case</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2402a2bf34ea2128747f50287b68772e">&#9670;&#160;</a></span>kebab_case <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -68770,7 +68923,7 @@ template&lt;class E&gt; </div>
 
 <p><span class="tt"><a class="el" href="#ga2402a2bf34ea2128747f50287b68772e" title="kebab_case(s): the words in small letters joined by - (user-id).">kebab_case(s)</a></span>: the words in small letters joined by <span class="tt">-</span> (<span class="tt">user-id</span>). </p>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00218">218</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00223">223</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>
@@ -69068,8 +69221,36 @@ template&lt;class E&gt; </div>
 
 </div>
 </div>
+<a id="gae62ffbe8f7229b4669e02047c1d5ff33" name="gae62ffbe8f7229b4669e02047c1d5ff33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae62ffbe8f7229b4669e02047c1d5ff33">&#9670;&#160;</a></span>lower_case <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::strings::ct::lower_case = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga06402bb605bc54e9c0d257d6636ca6b0">strings::lower_case</a>, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#ga06402bb605bc54e9c0d257d6636ca6b0" title="lower_case(s): the words in small letters joined by a space (user id).">strings::lower_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00282">282</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga06402bb605bc54e9c0d257d6636ca6b0" name="ga06402bb605bc54e9c0d257d6636ca6b0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga06402bb605bc54e9c0d257d6636ca6b0">&#9670;&#160;</a></span>lower_case</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga06402bb605bc54e9c0d257d6636ca6b0">&#9670;&#160;</a></span>lower_case <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -69090,12 +69271,40 @@ template&lt;class E&gt; </div>
 
 <p><span class="tt"><a class="el" href="#ga06402bb605bc54e9c0d257d6636ca6b0" title="lower_case(s): the words in small letters joined by a space (user id).">lower_case(s)</a></span>: the words in small letters joined by a space (<span class="tt">user id</span>). </p>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00227">227</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00232">232</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga1e2ee9d649933ce7c763e88809ff9f5c" name="ga1e2ee9d649933ce7c763e88809ff9f5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1e2ee9d649933ce7c763e88809ff9f5c">&#9670;&#160;</a></span>lower_first <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::strings::ct::lower_first = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga0606c3aaa0ce7e964c20f99da4672a9e">strings::lower_first</a>, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#ga0606c3aaa0ce7e964c20f99da4672a9e" title="lower_first(s): the first character in small letters, the rest as it was.">strings::lower_first</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00310">310</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>
 <a id="ga0606c3aaa0ce7e964c20f99da4672a9e" name="ga0606c3aaa0ce7e964c20f99da4672a9e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga0606c3aaa0ce7e964c20f99da4672a9e">&#9670;&#160;</a></span>lower_first</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0606c3aaa0ce7e964c20f99da4672a9e">&#9670;&#160;</a></span>lower_first <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -69116,7 +69325,7 @@ template&lt;class E&gt; </div>
 
 <p><span class="tt"><a class="el" href="#ga0606c3aaa0ce7e964c20f99da4672a9e" title="lower_first(s): the first character in small letters, the rest as it was.">lower_first(s)</a></span>: the first character in small letters, the rest as it was. </p>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00249">249</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00254">254</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>
@@ -69298,7 +69507,7 @@ template&lt;class E&gt; </div>
 
 <p>What a masked value is written as: the same text as <span class="tt"><a class="el" href="namespacesnicholls.html#af2de4e8d14b18bc4009a83f6140c2730" title="The masked text.">snicholls::masked_text</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00111">111</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="traced_8hpp_source.html#l00113">113</a> of file <a class="el" href="traced_8hpp_source.html">traced.hpp</a>.</p>
 
 </div>
 </div>
@@ -70427,8 +70636,36 @@ template&lt;class T&gt; </div>
 
 </div>
 </div>
+<a id="ga42814881299f275f93d7443952084b6f" name="ga42814881299f275f93d7443952084b6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga42814881299f275f93d7443952084b6f">&#9670;&#160;</a></span>pascal_case <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::strings::ct::pascal_case = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#gadfd541b13a57dfaefcd2c531f1a7d7e6">strings::pascal_case</a>, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#gadfd541b13a57dfaefcd2c531f1a7d7e6" title="pascal_case(s): the words joined, each capitalised (UserId).">strings::pascal_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00266">266</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gadfd541b13a57dfaefcd2c531f1a7d7e6" name="gadfd541b13a57dfaefcd2c531f1a7d7e6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gadfd541b13a57dfaefcd2c531f1a7d7e6">&#9670;&#160;</a></span>pascal_case</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gadfd541b13a57dfaefcd2c531f1a7d7e6">&#9670;&#160;</a></span>pascal_case <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -70449,7 +70686,7 @@ template&lt;class T&gt; </div>
 
 <p><span class="tt"><a class="el" href="#gadfd541b13a57dfaefcd2c531f1a7d7e6" title="pascal_case(s): the words joined, each capitalised (UserId).">pascal_case(s)</a></span>: the words joined, each capitalised (<span class="tt">UserId</span>). </p>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00215">215</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00220">220</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>
@@ -71470,8 +71707,36 @@ template&lt;class M&gt; </div>
 
 </div>
 </div>
+<a id="ga7b606f101147d70985067db361573337" name="ga7b606f101147d70985067db361573337"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7b606f101147d70985067db361573337">&#9670;&#160;</a></span>snake_case <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::strings::ct::snake_case = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#gadb3a3db0688d0019764d72570de332f8">strings::snake_case</a>, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#gadb3a3db0688d0019764d72570de332f8" title="snake_case(s): the words in small letters joined by _ (user_id).">strings::snake_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00274">274</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gadb3a3db0688d0019764d72570de332f8" name="gadb3a3db0688d0019764d72570de332f8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gadb3a3db0688d0019764d72570de332f8">&#9670;&#160;</a></span>snake_case</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gadb3a3db0688d0019764d72570de332f8">&#9670;&#160;</a></span>snake_case <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -71492,7 +71757,7 @@ template&lt;class M&gt; </div>
 
 <p><span class="tt"><a class="el" href="#gadb3a3db0688d0019764d72570de332f8" title="snake_case(s): the words in small letters joined by _ (user_id).">snake_case(s)</a></span>: the words in small letters joined by <span class="tt">_</span> (<span class="tt">user_id</span>). </p>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00221">221</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00226">226</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>
@@ -71688,8 +71953,36 @@ template&lt;class M&gt; </div>
 
 </div>
 </div>
+<a id="gacc5c69ee6de038b54b42b34c53437a9b" name="gacc5c69ee6de038b54b42b34c53437a9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacc5c69ee6de038b54b42b34c53437a9b">&#9670;&#160;</a></span>start_case <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::strings::ct::start_case = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#gab6058c3b86df84b52fcefa77faa723f4">strings::start_case</a>, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#gab6058c3b86df84b52fcefa77faa723f4" title="start_case(s): the words joined by a space, each first letter a capital, the rest as it was (User Id)...">strings::start_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00290">290</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gab6058c3b86df84b52fcefa77faa723f4" name="gab6058c3b86df84b52fcefa77faa723f4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gab6058c3b86df84b52fcefa77faa723f4">&#9670;&#160;</a></span>start_case</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gab6058c3b86df84b52fcefa77faa723f4">&#9670;&#160;</a></span>start_case <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -71710,7 +72003,7 @@ template&lt;class M&gt; </div>
 
 <p><span class="tt"><a class="el" href="#gab6058c3b86df84b52fcefa77faa723f4" title="start_case(s): the words joined by a space, each first letter a capital, the rest as it was (User Id)...">start_case(s)</a></span>: the words joined by a space, each first letter a capital, the rest as it was (<span class="tt">User Id</span>). </p>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00233">233</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00238">238</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>
@@ -71802,7 +72095,7 @@ template&lt;code_unit_sequence S&gt; </div>
 <p>The length in code units when it is part of the type, else std::dynamic_extent. </p>
 <p>(like std::span::extent). </p>
 
-<p class="definition">Definition at line <a class="el" href="string__traits_8hpp_source.html#l00399">399</a> of file <a class="el" href="string__traits_8hpp_source.html">string_traits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="string__traits_8hpp_source.html#l00402">402</a> of file <a class="el" href="string__traits_8hpp_source.html">string_traits.hpp</a>.</p>
 
 </div>
 </div>
@@ -72186,8 +72479,36 @@ template&lt;auto... Vs&gt; </div>
 
 </div>
 </div>
+<a id="gaec26468fcc57798151d5256994ba727c" name="gaec26468fcc57798151d5256994ba727c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaec26468fcc57798151d5256994ba727c">&#9670;&#160;</a></span>to_lower <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::strings::ct::to_lower = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga780a8862c06d89754ab74e8844058c8b">strings::to_lower</a>, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#ga780a8862c06d89754ab74e8844058c8b" title="to_lower(s): every ASCII capital in small letters, every other character kept.">strings::to_lower</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00294">294</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga780a8862c06d89754ab74e8844058c8b" name="ga780a8862c06d89754ab74e8844058c8b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga780a8862c06d89754ab74e8844058c8b">&#9670;&#160;</a></span>to_lower</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga780a8862c06d89754ab74e8844058c8b">&#9670;&#160;</a></span>to_lower <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -72208,12 +72529,40 @@ template&lt;auto... Vs&gt; </div>
 
 <p><span class="tt"><a class="el" href="#ga780a8862c06d89754ab74e8844058c8b" title="to_lower(s): every ASCII capital in small letters, every other character kept.">to_lower(s)</a></span>: every ASCII capital in small letters, every other character kept. </p>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00237">237</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00242">242</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gac4b6258e56ee6483ef42fe31bd060f5a" name="gac4b6258e56ee6483ef42fe31bd060f5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac4b6258e56ee6483ef42fe31bd060f5a">&#9670;&#160;</a></span>to_upper <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::strings::ct::to_upper = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga8e24222c96262854b32957eb1c45fc8e">strings::to_upper</a>, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#ga8e24222c96262854b32957eb1c45fc8e" title="to_upper(s): every ASCII small letter in capitals, every other character kept.">strings::to_upper</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00298">298</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>
 <a id="ga8e24222c96262854b32957eb1c45fc8e" name="ga8e24222c96262854b32957eb1c45fc8e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga8e24222c96262854b32957eb1c45fc8e">&#9670;&#160;</a></span>to_upper</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8e24222c96262854b32957eb1c45fc8e">&#9670;&#160;</a></span>to_upper <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -72234,7 +72583,7 @@ template&lt;auto... Vs&gt; </div>
 
 <p><span class="tt"><a class="el" href="#ga8e24222c96262854b32957eb1c45fc8e" title="to_upper(s): every ASCII small letter in capitals, every other character kept.">to_upper(s)</a></span>: every ASCII small letter in capitals, every other character kept. </p>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00240">240</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00245">245</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>
@@ -72777,8 +73126,36 @@ template&lt;class T&gt; </div>
 
 </div>
 </div>
+<a id="gaaee88ec6bd14bc693ea623db7ba85f99" name="gaaee88ec6bd14bc693ea623db7ba85f99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaee88ec6bd14bc693ea623db7ba85f99">&#9670;&#160;</a></span>upper_case <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::strings::ct::upper_case = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#ga6d35d83f88412aec53630183367548d9">strings::upper_case</a>, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#ga6d35d83f88412aec53630183367548d9" title="upper_case(s): the words in capitals joined by a space (USER ID).">strings::upper_case</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00286">286</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga6d35d83f88412aec53630183367548d9" name="ga6d35d83f88412aec53630183367548d9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga6d35d83f88412aec53630183367548d9">&#9670;&#160;</a></span>upper_case</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6d35d83f88412aec53630183367548d9">&#9670;&#160;</a></span>upper_case <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -72799,12 +73176,40 @@ template&lt;class T&gt; </div>
 
 <p><span class="tt"><a class="el" href="#ga6d35d83f88412aec53630183367548d9" title="upper_case(s): the words in capitals joined by a space (USER ID).">upper_case(s)</a></span>: the words in capitals joined by a space (<span class="tt">USER ID</span>). </p>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00230">230</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00235">235</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga821697d9abfe75bdff583102d7d24e34" name="ga821697d9abfe75bdff583102d7d24e34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga821697d9abfe75bdff583102d7d24e34">&#9670;&#160;</a></span>upper_first <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">basic_fixed_string</a> S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::strings::ct::upper_first = <a class="el" href="#ga1d50248ebbc52860de01a31e76058d61">fixed_v</a>&lt;<a class="el" href="#gaf166ed3602a4732c66a41a3e579a07b6">strings::upper_first</a>, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#gaf166ed3602a4732c66a41a3e579a07b6" title="upper_first(s): the first character a capital, the rest as it was.">strings::upper_first</a></span> of the literal <span class="tt">S</span>, a <span class="tt">fixed_string</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00306">306</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>
 <a id="gaf166ed3602a4732c66a41a3e579a07b6" name="gaf166ed3602a4732c66a41a3e579a07b6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaf166ed3602a4732c66a41a3e579a07b6">&#9670;&#160;</a></span>upper_first</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf166ed3602a4732c66a41a3e579a07b6">&#9670;&#160;</a></span>upper_first <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -72825,7 +73230,7 @@ template&lt;class T&gt; </div>
 
 <p><span class="tt"><a class="el" href="#gaf166ed3602a4732c66a41a3e579a07b6" title="upper_first(s): the first character a capital, the rest as it was.">upper_first(s)</a></span>: the first character a capital, the rest as it was. </p>
 
-<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00246">246</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="case_8hpp_source.html#l00251">251</a> of file <a class="el" href="case_8hpp_source.html">case.hpp</a>.</p>
 
 </div>
 </div>

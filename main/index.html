@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -220,7 +220,7 @@ Tokenizer throughput</h2>
 Using it</h1>
 <p>As a git submodule, pinned to a release tag:</p>
 <div class="fragment"><div class="line">add_subdirectory(third_party/core EXCLUDE_FROM_ALL)</div>
-<div class="line">snicholls_core_require(0.29.0)</div>
+<div class="line">snicholls_core_require(0.29.1)</div>
 <div class="line">target_link_libraries(my_target PRIVATE snicholls::core)</div>
 <div class="line"> </div>
 <div class="line"># last line of the top-level CMakeLists.txt</div>
@@ -231,8 +231,8 @@ Using it</h1>
 </div><!-- fragment --><p>In code:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="version_8hpp.html">snicholls/core/version.hpp</a>&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__core.html#ga19ac2a1db45e45addb66f168c00dae9c">SNICHOLLS_CORE_REQUIRE_VERSION</a>(0, 29, 0);   <span class="comment">// fails to compile against an older core</span></div>
-<div class="line"><span class="keyword">static_assert</span>(<a class="code hl_function" href="group__core.html#ga3f96282a1da786108d1b05820da0cc71">snicholls::core::version</a>() &gt;= <a class="code hl_define" href="group__core.html#ga1e7069d6d9a404d68423cd8a030af191">SNICHOLLS_CORE_VERSION_CHECK</a>(0, 29, 0));</div>
+<div class="line"><a class="code hl_define" href="group__core.html#ga19ac2a1db45e45addb66f168c00dae9c">SNICHOLLS_CORE_REQUIRE_VERSION</a>(0, 29, 1);   <span class="comment">// fails to compile against an older core</span></div>
+<div class="line"><span class="keyword">static_assert</span>(<a class="code hl_function" href="group__core.html#ga3f96282a1da786108d1b05820da0cc71">snicholls::core::version</a>() &gt;= <a class="code hl_define" href="group__core.html#ga1e7069d6d9a404d68423cd8a030af191">SNICHOLLS_CORE_VERSION_CHECK</a>(0, 29, 1));</div>
 <div class="ttc" id="agroup__core_html_ga19ac2a1db45e45addb66f168c00dae9c"><div class="ttname"><a href="group__core.html#ga19ac2a1db45e45addb66f168c00dae9c">SNICHOLLS_CORE_REQUIRE_VERSION</a></div><div class="ttdeci">#define SNICHOLLS_CORE_REQUIRE_VERSION(major, minor, patch)</div><div class="ttdoc">Fail to compile unless snicholls-core is at least major.minor.patch.</div><div class="ttdef"><b>Definition</b> <a href="version_8hpp_source.html#l00100">version.hpp:100</a></div></div>
 <div class="ttc" id="agroup__core_html_ga1e7069d6d9a404d68423cd8a030af191"><div class="ttname"><a href="group__core.html#ga1e7069d6d9a404d68423cd8a030af191">SNICHOLLS_CORE_VERSION_CHECK</a></div><div class="ttdeci">#define SNICHOLLS_CORE_VERSION_CHECK(major, minor, patch)</div><div class="ttdoc">Encode a version as one integer the preprocessor can compare.</div><div class="ttdef"><b>Definition</b> <a href="version_8hpp_source.html#l00072">version.hpp:72</a></div></div>
 <div class="ttc" id="agroup__core_html_ga3f96282a1da786108d1b05820da0cc71"><div class="ttname"><a href="group__core.html#ga3f96282a1da786108d1b05820da0cc71">snicholls::core::version</a></div><div class="ttdeci">constexpr int version() noexcept</div><div class="ttdoc">The encoded version, the same as SNICHOLLS_CORE_VERSION.</div><div class="ttdef"><b>Definition</b> <a href="version_8hpp_source.html#l00126">version.hpp:126</a></div></div>

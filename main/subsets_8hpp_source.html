@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -285,7 +285,7 @@ $(function(){initNavTree('subsets_8hpp_source.html','',''); });
 <div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>} <span class="comment">// namespace snicholls</span></div>
 <div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span> </div>
 <div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span><span class="preprocessor">#endif </span><span class="comment">/* snicholls_core_combinatorics_subsets_hpp */</span><span class="preprocessor"></span></div>
-<div class="ttc" id="aclasssnicholls_1_1result__terminates_1_1result_html"><div class="ttname"><a href="classsnicholls_1_1result__terminates_1_1result.html">snicholls::result</a></div><div class="ttdoc">Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.</div><div class="ttdef"><b>Definition</b> <a href="result_8hpp_source.html#l01087">result.hpp:1088</a></div></div>
+<div class="ttc" id="aclasssnicholls_1_1result__terminates_1_1result_html"><div class="ttname"><a href="classsnicholls_1_1result__terminates_1_1result.html">snicholls::result</a></div><div class="ttdoc">Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.</div><div class="ttdef"><b>Definition</b> <a href="result_8hpp_source.html#l01081">result.hpp:1082</a></div></div>
 <div class="ttc" id="agroup__core_html_ga029ab6b7ee9a3069898f8867d97480f6"><div class="ttname"><a href="group__core.html#ga029ab6b7ee9a3069898f8867d97480f6">snicholls::tuple_count_v</a></div><div class="ttdeci">constexpr std::size_t tuple_count_v</div><div class="ttdoc">N^K as a constant; a compile error if it does not fit.</div><div class="ttdef"><b>Definition</b> <a href="#l00203">subsets.hpp:203</a></div></div>
 <div class="ttc" id="agroup__core_html_ga2e0a3a47ecf33576dafd424d8a3b7346"><div class="ttname"><a href="group__core.html#ga2e0a3a47ecf33576dafd424d8a3b7346">snicholls::for_each_combination</a></div><div class="ttdeci">constexpr void for_each_combination(F &amp;&amp;f) noexcept(noexcept(f(std::declval&lt; const std::array&lt; std::size_t, K &gt; &amp; &gt;())))</div><div class="ttdoc">Call f(row) for every combination of K of the positions 0 .. N-1, in lexicographic order.</div><div class="ttdef"><b>Definition</b> <a href="#l00104">subsets.hpp:104</a></div></div>
 <div class="ttc" id="agroup__core_html_ga58876fa4aed8c556d5ece13cd9725bde"><div class="ttname"><a href="group__core.html#ga58876fa4aed8c556d5ece13cd9725bde">snicholls::tuples</a></div><div class="ttdeci">constexpr std::array&lt; std::array&lt; T, K &gt;, tuple_count_v&lt; N, K &gt; &gt; tuples(const std::array&lt; T, N &gt; &amp;values)</div><div class="ttdoc">Tuples[list, K]: every K-tuple of the values, the last position varying fastest.</div><div class="ttdef"><b>Definition</b> <a href="#l00244">subsets.hpp:244</a></div></div>

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -100,10 +100,10 @@ $(function(){initNavTree('conceptsnicholls_1_1strings_1_1lasting__text.html','',
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">class</span> S&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptsnicholls_1_1strings_1_1lasting__text.html">snicholls::strings::lasting_text</a> =  <a class="code hl_concept" href="conceptsnicholls_1_1strings_1_1char__text.html">char_text&lt;S&gt;</a> &amp;&amp; (std::is_lvalue_reference_v&lt;S&gt; || (<a class="code hl_concept" href="conceptsnicholls_1_1string__like.html">string_like&lt;S&gt;</a> &amp;&amp; !<a class="code hl_variable" href="namespacesnicholls.html#a3e43668a25a7abbbba63e9e8624242dc">is_owning_sequence_v&lt;S&gt;</a>))</div>
-<div class="ttc" id="aconceptsnicholls_1_1string__like_html"><div class="ttname"><a href="conceptsnicholls_1_1string__like.html">snicholls::string_like</a></div><div class="ttdef"><b>Definition</b> <a href="string__traits_8hpp_source.html#l00405">string_traits.hpp:405</a></div></div>
+<div class="ttc" id="aconceptsnicholls_1_1string__like_html"><div class="ttname"><a href="conceptsnicholls_1_1string__like.html">snicholls::string_like</a></div><div class="ttdef"><b>Definition</b> <a href="string__traits_8hpp_source.html#l00408">string_traits.hpp:408</a></div></div>
 <div class="ttc" id="aconceptsnicholls_1_1strings_1_1char__text_html"><div class="ttname"><a href="conceptsnicholls_1_1strings_1_1char__text.html">snicholls::strings::char_text</a></div><div class="ttdoc">A char string of any carrier: what every strings/ transformation accepts. A sequence reflect/string_t...</div><div class="ttdef"><b>Definition</b> <a href="text_8hpp_source.html#l00083">text.hpp:83</a></div></div>
 <div class="ttc" id="aconceptsnicholls_1_1strings_1_1lasting__text_html"><div class="ttname"><a href="conceptsnicholls_1_1strings_1_1lasting__text.html">snicholls::strings::lasting_text</a></div><div class="ttdoc">A char string whose characters outlive the call: an lvalue, or a view, never a temporary that owns it...</div><div class="ttdef"><b>Definition</b> <a href="text_8hpp_source.html#l00091">text.hpp:91</a></div></div>
-<div class="ttc" id="anamespacesnicholls_html_a3e43668a25a7abbbba63e9e8624242dc"><div class="ttname"><a href="namespacesnicholls.html#a3e43668a25a7abbbba63e9e8624242dc">snicholls::is_owning_sequence_v</a></div><div class="ttdeci">constexpr bool is_owning_sequence_v</div><div class="ttdoc">Whether S owns its code units.</div><div class="ttdef"><b>Definition</b> <a href="string__traits_8hpp_source.html#l00344">string_traits.hpp:344</a></div></div>
+<div class="ttc" id="anamespacesnicholls_html_a3e43668a25a7abbbba63e9e8624242dc"><div class="ttname"><a href="namespacesnicholls.html#a3e43668a25a7abbbba63e9e8624242dc">snicholls::is_owning_sequence_v</a></div><div class="ttdeci">constexpr bool is_owning_sequence_v</div><div class="ttdoc">Whether S owns its code units.</div><div class="ttdef"><b>Definition</b> <a href="string__traits_8hpp_source.html#l00347">string_traits.hpp:347</a></div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A <span class="tt">char</span> string whose characters outlive the call: an lvalue, or a view, never a temporary that owns its characters (whose view would dangle). </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -95,45 +95,26 @@ $(function(){initNavTree('overloaded_8hpp.html','',''); });
 
 <p><span class="tt"><a class="el" href="structsnicholls_1_1overloaded.html" title="An overload set built from several callables: overloaded{[](int) {...}, [](double) {....">snicholls::overloaded</a></span> and <span class="tt"><a class="el" href="structsnicholls_1_1first__match.html" title="An ordered set of callables: a call goes to the first one, in the order written, that accepts the arg...">snicholls::first_match</a></span>: several callables as one, resolved at compile time.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;<a class="el" href="meta_2concepts_8hpp_source.html">snicholls/core/meta/concepts.hpp</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="type__list_8hpp_source.html">snicholls/core/meta/type_list.hpp</a>&gt;</code><br />
-<code>#include &lt;cstddef&gt;</code><br />
-<code>#include &lt;type_traits&gt;</code><br />
-<code>#include &lt;utility&gt;</code><br />
+<div class="textblock"><code>#include &lt;<a class="el" href="first__match_8hpp_source.html">snicholls/core/first_match.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="meta_2concepts_8hpp_source.html">snicholls/core/meta/concepts.hpp</a>&gt;</code><br />
 </div>
 <p><a href="overloaded_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:snicholls_3A_3Afn_5Fptr_3C_20P_20_3E" id="r_snicholls_3A_3Afn_5Fptr_3C_20P_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1fn__ptr.html">snicholls::fn_ptr&lt; P &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A function pointer as a callable class, so that it can be an element of an overload set.  <a href="structsnicholls_1_1fn__ptr.html#details">More...</a><br /></td></tr>
-<tr class="memitem:snicholls_3A_3Afn_5Fptr_3C_20R_28_2A_29_28Args_2E_2E_2E_29_3E" id="r_snicholls_3A_3Afn_5Fptr_3C_20R_28_2A_29_28Args_2E_2E_2E_29_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1fn__ptr_3_01R_07_5_08_07Args_8_8_8_08_4.html">snicholls::fn_ptr&lt; R(*)(Args...)&gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1fn__ptr.html" title="A function pointer as a callable class, so that it can be an element of an overload set.">snicholls::fn_ptr</a></span> for <span class="tt">R(*)(Args...)</span>.  <a href="structsnicholls_1_1fn__ptr_3_01R_07_5_08_07Args_8_8_8_08_4.html#details">More...</a><br /></td></tr>
-<tr class="memitem:snicholls_3A_3Afn_5Fptr_3C_20R_28_2A_29_28Args_2E_2E_2E_29_20noexcept_20_3E" id="r_snicholls_3A_3Afn_5Fptr_3C_20R_28_2A_29_28Args_2E_2E_2E_29_20noexcept_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1fn__ptr_3_01R_07_5_08_07Args_8_8_8_08_01noexcept_01_4.html">snicholls::fn_ptr&lt; R(*)(Args...) noexcept &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1fn__ptr.html" title="A function pointer as a callable class, so that it can be an element of an overload set.">snicholls::fn_ptr</a></span> for <span class="tt">R(*)(Args...) noexcept</span>.  <a href="structsnicholls_1_1fn__ptr_3_01R_07_5_08_07Args_8_8_8_08_01noexcept_01_4.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aoverloaded_3C_20Fs_20_3E" id="r_snicholls_3A_3Aoverloaded_3C_20Fs_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1overloaded.html">snicholls::overloaded&lt; Fs &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An overload set built from several callables: <span class="tt"><a class="el" href="structsnicholls_1_1overloaded.html" title="An overload set built from several callables: overloaded{[](int) {...}, [](double) {....">overloaded</a>{[](int) {...}, [](double) {...}}</span>.  <a href="structsnicholls_1_1overloaded.html#details">More...</a><br /></td></tr>
-<tr class="memitem:snicholls_3A_3Afirst_5Fmatch_3C_20Fs_20_3E" id="r_snicholls_3A_3Afirst_5Fmatch_3C_20Fs_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1first__match.html">snicholls::first_match&lt; Fs &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An ordered set of callables: a call goes to the first one, in the order written, that accepts the arguments.  <a href="structsnicholls_1_1first__match.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:snicholls" id="r_snicholls"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacesnicholls.html">snicholls</a></td></tr>
 <tr class="memdesc:namespacesnicholls"><td class="mdescLeft">&#160;</td><td class="mdescRight">Everything the snicholls libraries share, at the bottom of the stack. <br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
-Macros</h2></td></tr>
-<tr class="memitem:ga319e82230bb6a245e3aef1e0371873b6" id="r_ga319e82230bb6a245e3aef1e0371873b6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga319e82230bb6a245e3aef1e0371873b6">SNICHOLLS_EMPTY_BASES</a></td></tr>
-<tr class="memdesc:ga319e82230bb6a245e3aef1e0371873b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes every empty base cost nothing on MSVC too (<span class="tt">__declspec(empty_bases)</span>); empty elsewhere.  <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a1934e4cfb6d92785547ece03ec4674ee" id="r_a1934e4cfb6d92785547ece03ec4674ee"><td class="memTemplParams" colspan="2">template&lt;typename... Fs&gt; </td></tr>
 <tr class="memitem:a1934e4cfb6d92785547ece03ec4674ee template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacesnicholls.html#a1934e4cfb6d92785547ece03ec4674ee">snicholls::overloaded</a> (Fs...) -&gt; overloaded&lt; detail::set_element_t&lt; Fs &gt;... &gt;</td></tr>
 <tr class="memdesc:a1934e4cfb6d92785547ece03ec4674ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deduction guide: <span class="tt"><a class="el" href="structsnicholls_1_1overloaded.html" title="An overload set built from several callables: overloaded{[](int) {...}, [](double) {....">overloaded</a>{f, g}</span> deduces <span class="tt"><a class="el" href="structsnicholls_1_1overloaded.html" title="An overload set built from several callables: overloaded{[](int) {...}, [](double) {....">overloaded</a>&lt;F, G&gt;</span>, wrapping function pointers.  <br /></td></tr>
-<tr class="memitem:a02ee22f3627f7bcfcd2de4d3b2659c44" id="r_a02ee22f3627f7bcfcd2de4d3b2659c44"><td class="memTemplParams" colspan="2">template&lt;typename... Fs&gt; </td></tr>
-<tr class="memitem:a02ee22f3627f7bcfcd2de4d3b2659c44 template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacesnicholls.html#a02ee22f3627f7bcfcd2de4d3b2659c44">snicholls::first_match</a> (Fs...) -&gt; first_match&lt; detail::set_element_t&lt; Fs &gt;... &gt;</td></tr>
-<tr class="memdesc:a02ee22f3627f7bcfcd2de4d3b2659c44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deduction guide: <span class="tt"><a class="el" href="structsnicholls_1_1first__match.html" title="An ordered set of callables: a call goes to the first one, in the order written, that accepts the arg...">first_match</a>{f, g}</span> deduces <span class="tt"><a class="el" href="structsnicholls_1_1first__match.html" title="An ordered set of callables: a call goes to the first one, in the order written, that accepts the arg...">first_match</a>&lt;F, G&gt;</span>, wrapping function pointers.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><span class="tt"><a class="el" href="structsnicholls_1_1overloaded.html" title="An overload set built from several callables: overloaded{[](int) {...}, [](double) {....">snicholls::overloaded</a></span> and <span class="tt"><a class="el" href="structsnicholls_1_1first__match.html" title="An ordered set of callables: a call goes to the first one, in the order written, that accepts the arg...">snicholls::first_match</a></span>: several callables as one, resolved at compile time. </p>
@@ -192,7 +173,7 @@ Functions</h2></td></tr>
 <p><b>Errors.</b> None of their own. An ambiguous or missing <span class="tt">overloaded</span> overload, or a <span class="tt">first_match</span> that no callable accepts, is a compile error at the call site.</p>
 <p><b>Performance.</b> No run-time footprint: a call is the chosen callable's call, inlined. Not benchmarked. <span class="tt">benchmarks/invoke_with_benchmark.cpp</span> measures the run-time path against a direct call through an <span class="tt">overloaded</span>.</p>
 <p><b>Tests and demos.</b> <span class="tt">tests/overloaded_test.cpp</span>, <span class="tt">demos/overloaded_demo.cpp</span>.</p>
-<p><b>Dependencies.</b> <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;type_traits&gt;</span>, <span class="tt">&lt;utility&gt;</span> and <span class="tt"><a class="el" href="type__list_8hpp.html" title="snicholls::meta::type_list and the compile-time algorithms over type lists.">snicholls/core/meta/type_list.hpp</a></span> (for <span class="tt">first_match</span>'s choice).</p>
+<p><b>Dependencies.</b> <span class="tt"><a class="el" href="first__match_8hpp.html" title="snicholls::first_match: an ordered set of callables, the if constexpr chain without the chain.">snicholls/core/first_match.hpp</a></span> (<span class="tt">first_match</span> and <span class="tt">fn_ptr</span>, includable on its own) and <span class="tt"><a class="el" href="meta_2concepts_8hpp.html" title="The small concepts the family keeps re-declaring: streamable, printable, enumeration,...">snicholls/core/meta/concepts.hpp</a></span>.</p>
 <p><b>Known issues.</b></p><ul>
 <li><span class="tt">first_match</span> asks "does this callable accept these arguments?" (<span class="tt">std::is_invocable</span>), and implicit conversions count: <span class="tt">[](bool)</span> accepts an <span class="tt">int</span>, <span class="tt">[](double)</span> accepts an <span class="tt">int</span>, <span class="tt">[](const std::string&amp;)</span> accepts a string literal. Put the exact cases first, or constrain them: <span class="tt">[](std::same_as&lt;bool&gt; auto)</span>.</li>
 <li><span class="tt">overloaded</span> has the opposite trap: an exactly matching generic lambda beats a converting concrete one, so <span class="tt">overloaded{[](int) {...}, [](const auto&amp;) {...}}</span> called with a <span class="tt">short</span> takes the generic lambda. <span class="tt">first_match</span> takes the <span class="tt">int</span> one.</li>

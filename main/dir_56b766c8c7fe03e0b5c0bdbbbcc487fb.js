@@ -46,6 +46,7 @@ var dir_56b766c8c7fe03e0b5c0bdbbbcc487fb =
     [ "decimal.hpp", "decimal_8hpp.html", "decimal_8hpp" ],
     [ "display.hpp", "display_8hpp.html", "display_8hpp" ],
     [ "endian.hpp", "endian_8hpp.html", "endian_8hpp" ],
+    [ "first_match.hpp", "first__match_8hpp.html", "first__match_8hpp" ],
     [ "fixed_string.hpp", "fixed__string_8hpp.html", "fixed__string_8hpp" ],
     [ "function_ref.hpp", "function__ref_8hpp.html", null ],
     [ "http_header.hpp", "http__header_8hpp.html", "http__header_8hpp" ],

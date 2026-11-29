@@ -25,13 +25,14 @@ var searchData=
   ['snicholls_3a_3amath_3a_3aop_22',['op',['../namespacesnicholls_1_1math_1_1op.html',1,'snicholls::math']]],
   ['snicholls_3a_3aprint_5foperators_23',['print_operators',['../namespacesnicholls_1_1print__operators.html',1,'snicholls']]],
   ['snicholls_3a_3asignal_24',['signal',['../namespacesnicholls_1_1signal.html',1,'snicholls']]],
-  ['snicholls_3a_3atoken_3a_3aarbitrum_25',['arbitrum',['../namespacesnicholls_1_1token_1_1arbitrum.html',1,'snicholls::token']]],
-  ['snicholls_3a_3atoken_3a_3aavalanche_26',['avalanche',['../namespacesnicholls_1_1token_1_1avalanche.html',1,'snicholls::token']]],
-  ['snicholls_3a_3atoken_3a_3abase_27',['base',['../namespacesnicholls_1_1token_1_1base.html',1,'snicholls::token']]],
-  ['snicholls_3a_3atoken_3a_3absc_28',['bsc',['../namespacesnicholls_1_1token_1_1bsc.html',1,'snicholls::token']]],
-  ['snicholls_3a_3atoken_3a_3aethereum_29',['ethereum',['../namespacesnicholls_1_1token_1_1ethereum.html',1,'snicholls::token']]],
-  ['snicholls_3a_3atoken_3a_3aoptimism_30',['optimism',['../namespacesnicholls_1_1token_1_1optimism.html',1,'snicholls::token']]],
-  ['snicholls_3a_3atoken_3a_3apolygon_31',['polygon',['../namespacesnicholls_1_1token_1_1polygon.html',1,'snicholls::token']]],
-  ['snicholls_3a_3atoken_3a_3atron_32',['tron',['../namespacesnicholls_1_1token_1_1tron.html',1,'snicholls::token']]],
-  ['std_33',['std',['../namespacestd.html',1,'']]]
+  ['snicholls_3a_3astrings_3a_3act_25',['ct',['../namespacesnicholls_1_1strings_1_1ct.html',1,'snicholls::strings']]],
+  ['snicholls_3a_3atoken_3a_3aarbitrum_26',['arbitrum',['../namespacesnicholls_1_1token_1_1arbitrum.html',1,'snicholls::token']]],
+  ['snicholls_3a_3atoken_3a_3aavalanche_27',['avalanche',['../namespacesnicholls_1_1token_1_1avalanche.html',1,'snicholls::token']]],
+  ['snicholls_3a_3atoken_3a_3abase_28',['base',['../namespacesnicholls_1_1token_1_1base.html',1,'snicholls::token']]],
+  ['snicholls_3a_3atoken_3a_3absc_29',['bsc',['../namespacesnicholls_1_1token_1_1bsc.html',1,'snicholls::token']]],
+  ['snicholls_3a_3atoken_3a_3aethereum_30',['ethereum',['../namespacesnicholls_1_1token_1_1ethereum.html',1,'snicholls::token']]],
+  ['snicholls_3a_3atoken_3a_3aoptimism_31',['optimism',['../namespacesnicholls_1_1token_1_1optimism.html',1,'snicholls::token']]],
+  ['snicholls_3a_3atoken_3a_3apolygon_32',['polygon',['../namespacesnicholls_1_1token_1_1polygon.html',1,'snicholls::token']]],
+  ['snicholls_3a_3atoken_3a_3atron_33',['tron',['../namespacesnicholls_1_1token_1_1tron.html',1,'snicholls::token']]],
+  ['std_34',['std',['../namespacestd.html',1,'']]]
 ];

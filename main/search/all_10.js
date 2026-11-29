@@ -55,7 +55,7 @@ var searchData=
   ['partition_5foverhang_5fcount_52',['partition_overhang_count',['../group__core.html#ga10df166ec3f74951b53b56fff5d39b88',1,'snicholls']]],
   ['partition_5fpadded_53',['partition_padded',['../group__core.html#gafe3b2b558cc1f17aa87c61e15ce53349',1,'snicholls']]],
   ['party_54',['party',['../structsnicholls_1_1payment__fact.html#a5537944aa2f9c743093fd34cab6536b2',1,'snicholls::payment_fact::party'],['../structsnicholls_1_1security__fact.html#a1e8fe2868f895f6d09ee3d83562c67c4',1,'snicholls::security_fact::party']]],
-  ['pascal_5fcase_55',['pascal_case',['../group__core.html#gadfd541b13a57dfaefcd2c531f1a7d7e6',1,'snicholls::strings']]],
+  ['pascal_5fcase_55',['pascal_case',['../group__core.html#gadfd541b13a57dfaefcd2c531f1a7d7e6',1,'snicholls::strings::pascal_case'],['../group__core.html#ga42814881299f275f93d7443952084b6f',1,'snicholls::strings::ct::pascal_case']]],
   ['passes_56',['passes',['../structsnicholls_1_1signal_1_1fft__layout.html#a8b1cd0f7ccdf643bcd66baf908275d5d',1,'snicholls::signal::fft_layout']]],
   ['patch_57',['patch',['../group__core.html#ggaf656d96853bb5b22c8bdf16bb58e73d4ae5c5e6dae38b284e8cf0bd1fb0efac03',1,'snicholls']]],
   ['patch_2ehpp_58',['patch.hpp',['../patch_8hpp.html',1,'']]],

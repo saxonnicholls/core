@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -100,9 +100,9 @@ $(function(){initNavTree('conceptsnicholls_1_1hash__input.html','',''); });
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> S&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptsnicholls_1_1hash__input.html">snicholls::hash_input</a> =  (<a class="code hl_concept" href="conceptsnicholls_1_1code__unit__sequence.html">code_unit_sequence&lt;S&gt;</a> &amp;&amp; <span class="keyword">sizeof</span>(<a class="code hl_typedef" href="group__core.html#ga6d4904d03735012430f69815baed610c">code_unit_t&lt;S&gt;</a>) == 1) || <a class="code hl_variable" href="group__core.html#gaa57245e418571808d2b7f33c4f5663a1">is_digest_v</a>&lt;std::remove_cvref_t&lt;S&gt;&gt;</div>
-<div class="ttc" id="aconceptsnicholls_1_1code__unit__sequence_html"><div class="ttname"><a href="conceptsnicholls_1_1code__unit__sequence.html">snicholls::code_unit_sequence</a></div><div class="ttdef"><b>Definition</b> <a href="string__traits_8hpp_source.html#l00321">string_traits.hpp:321</a></div></div>
+<div class="ttc" id="aconceptsnicholls_1_1code__unit__sequence_html"><div class="ttname"><a href="conceptsnicholls_1_1code__unit__sequence.html">snicholls::code_unit_sequence</a></div><div class="ttdef"><b>Definition</b> <a href="string__traits_8hpp_source.html#l00324">string_traits.hpp:324</a></div></div>
 <div class="ttc" id="aconceptsnicholls_1_1hash__input_html"><div class="ttname"><a href="conceptsnicholls_1_1hash__input.html">snicholls::hash_input</a></div><div class="ttdoc">What a hash accepts: a sequence of one-byte code units under core&#39;s string rules, or a digest&lt;N&gt;.</div><div class="ttdef"><b>Definition</b> <a href="digest_8hpp_source.html#l00223">digest.hpp:223</a></div></div>
-<div class="ttc" id="agroup__core_html_ga6d4904d03735012430f69815baed610c"><div class="ttname"><a href="group__core.html#ga6d4904d03735012430f69815baed610c">snicholls::code_unit_t</a></div><div class="ttdeci">typename code_unit&lt; S &gt;::type code_unit_t</div><div class="ttdoc">The cv-unqualified code unit: char for const char*, std::byte for span&lt;const std::byte&gt;.</div><div class="ttdef"><b>Definition</b> <a href="string__traits_8hpp_source.html#l00379">string_traits.hpp:379</a></div></div>
+<div class="ttc" id="agroup__core_html_ga6d4904d03735012430f69815baed610c"><div class="ttname"><a href="group__core.html#ga6d4904d03735012430f69815baed610c">snicholls::code_unit_t</a></div><div class="ttdeci">typename code_unit&lt; S &gt;::type code_unit_t</div><div class="ttdoc">The cv-unqualified code unit: char for const char*, std::byte for span&lt;const std::byte&gt;.</div><div class="ttdef"><b>Definition</b> <a href="string__traits_8hpp_source.html#l00382">string_traits.hpp:382</a></div></div>
 <div class="ttc" id="agroup__core_html_gaa57245e418571808d2b7f33c4f5663a1"><div class="ttname"><a href="group__core.html#gaa57245e418571808d2b7f33c4f5663a1">snicholls::is_digest_v</a></div><div class="ttdeci">constexpr bool is_digest_v</div><div class="ttdoc">Whether T is a digest&lt;N&gt;.</div><div class="ttdef"><b>Definition</b> <a href="digest_8hpp_source.html#l00209">digest.hpp:209</a></div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>What a hash accepts: a sequence of one-byte code units under core's string rules, or a <span class="tt">digest&lt;N&gt;</span>. </p>

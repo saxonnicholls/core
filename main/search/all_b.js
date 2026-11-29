@@ -18,7 +18,7 @@ var searchData=
   ['kdf_2ehpp_15',['kdf.hpp',['../kdf_8hpp.html',1,'']]],
   ['kdf_5ferror_16',['kdf_error',['../group__core.html#ga5110b25e21e03b544ccffbc194fadb3f',1,'snicholls']]],
   ['ke_17',['KE',['../structsnicholls_1_1country_1_1KE.html',1,'snicholls::country']]],
-  ['kebab_5fcase_18',['kebab_case',['../group__core.html#ga2402a2bf34ea2128747f50287b68772e',1,'snicholls::strings']]],
+  ['kebab_5fcase_18',['kebab_case',['../group__core.html#ga2402a2bf34ea2128747f50287b68772e',1,'snicholls::strings::kebab_case'],['../group__core.html#ga2a092c7b0a4afd738e0e7a0ab9134221',1,'snicholls::strings::ct::kebab_case']]],
   ['keccak256_19',['keccak256',['../group__core.html#ga294a803939d99db91706e44958b2586d',1,'snicholls']]],
   ['keccak_5ff1600_20',['keccak_f1600',['../group__core.html#ga45cf6f4321304909754013d683496a2f',1,'snicholls']]],
   ['keccak_5fsponge_21',['keccak_sponge',['../classsnicholls_1_1keccak__sponge.html',1,'snicholls::keccak_sponge&lt; Rate, Pad, DigestSize &gt;'],['../classsnicholls_1_1keccak__sponge.html#af7b47a6449e5f41b87f8ec389be14851',1,'snicholls::keccak_sponge::keccak_sponge()']]],
