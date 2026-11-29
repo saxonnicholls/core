@@ -155,6 +155,15 @@ namespace snicholls::fn {
             }
         };
 
+        // std::logical_not<>, with the noexcept MSVC's standard library leaves off it
+        struct logical_not_fn {
+            template <class T>
+            constexpr auto operator()(T&& t) const noexcept(noexcept(!static_cast<T&&>(t))) -> decltype(!static_cast<T&&>(t))
+            {
+                return !static_cast<T&&>(t);
+            }
+        };
+
         template <class Op, class... P>
         constexpr auto lift(P&&... p)
         {
@@ -231,7 +240,7 @@ namespace snicholls::fn {
     /// \brief `(!p)(x...)`: `!p(x...)`.
     /// \param p The operand. \return A `pointwise` predicate.
     template <detail::pointwise_ P>
-    constexpr auto operator!(P&& p) { return detail::lift<detail::pointwise_unary_op<std::logical_not<>>>(std::forward<P>(p)); }
+    constexpr auto operator!(P&& p) { return detail::lift<detail::pointwise_unary_op<detail::logical_not_fn>>(std::forward<P>(p)); }
 
 } // namespace snicholls::fn
 
