@@ -50,3 +50,19 @@ struct report {
         std::printf("is_empty nested<L> %d, mem<L> %d\n", (int)std::is_empty_v<probe::nested<probe::L>>, (int)std::is_empty_v<probe::mem<probe::L>>);
     }
 } report_now;
+#include <snicholls/core/functional/pointwise.hpp>
+namespace pw {
+constexpr fn::pointwise sq{[](int x) { return x * x; }};
+constexpr fn::pointwise nothrow_sq{[](int x) noexcept { return x * x; }};
+constexpr auto mixed_sum = sq + nothrow_sq;
+using C = decltype(mixed_sum.f);
+struct report {
+    report()
+    {
+        std::printf("noexcept: lambda %d, invoke %d, is_nothrow_invocable lambda %d, closure op %d, is_nothrow_invocable closure %d, pointwise %d\n",
+                    (int)noexcept(sq.f(std::declval<int>())), (int)noexcept(std::invoke(sq.f, std::declval<int>())),
+                    (int)std::is_nothrow_invocable_v<const decltype(sq.f)&, int>, (int)noexcept(mixed_sum.f(std::declval<int>())),
+                    (int)std::is_nothrow_invocable_v<const C&, int>, (int)noexcept(mixed_sum(std::declval<int>())));
+    }
+} report_now;
+} // namespace pw
