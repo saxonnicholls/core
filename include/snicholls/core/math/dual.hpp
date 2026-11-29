@@ -355,6 +355,10 @@ namespace snicholls::math {
             return chain(b, p, p * op::log(base));
         }
         /// \brief The angle of `(x, y)`, y first: tangent `(x dy - y dx) / (x^2 + y^2)`. \return It.
+#if defined(_MSC_VER) && !defined(__clang__)
+#pragma warning(push)
+#pragma warning(disable : 4723)   // "potential divide by 0": MSVC warns on a branch its caller never takes (x = y = 0)
+#endif
         friend constexpr dual atan2(const dual& y, const dual& x)
         {
             const T r2 = x.v * x.v + y.v * y.v;
@@ -363,6 +367,9 @@ namespace snicholls::math {
             for (std::size_t i = 0; i < N; ++i) r.d[i] = (x.v * y.d[i] - y.v * x.d[i]) / r2;
             return r;
         }
+#if defined(_MSC_VER) && !defined(__clang__)
+#pragma warning(pop)
+#endif
         /// \brief `atan2` with a constant abscissa. \return It.
         template <typename U> requires(std::is_arithmetic_v<U> || std::same_as<U, T>)
         friend constexpr dual atan2(const dual& y, const U& x) { return atan2(y, dual(x)); }

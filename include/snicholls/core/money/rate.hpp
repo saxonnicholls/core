@@ -93,12 +93,7 @@ namespace snicholls {
         {
             if (denominator.is_zero())
                 return err(money_errc::malformed);
-            rate r;
-            r.from_ = from;
-            r.to_ = to;
-            r.numerator_ = numerator;
-            r.denominator_ = denominator;
-            return ok(r);
+            return ok(rate(from, to, numerator, denominator));   // not default-then-assign: MSVC refuses the private default here
         }
 
         /// \brief The rate written as a decimal: `"3000.123456789012345678"` is that many `to` per `from`.
@@ -173,6 +168,10 @@ namespace snicholls {
 
     private:
         constexpr rate() noexcept = default;
+        constexpr rate(const asset& from, const asset& to, const uint256& numerator, const uint256& denominator) noexcept
+            : from_(from), to_(to), numerator_(numerator), denominator_(denominator)
+        {
+        }
         asset from_{};
         asset to_{};
         uint256 numerator_{};

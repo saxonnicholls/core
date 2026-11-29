@@ -1,0 +1,21 @@
+# Temporary (fix/msvc only, removed before merge): MSVC on the files in .github/probe/files.txt, every error listed.
+name: MSVC probe
+on:
+  push:
+    branches: [ fix/msvc ]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+      - name: Compile with MSVC
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do set VS=%%i
+          call "%VS%\VC\Auxiliary\Build\vcvars64.bat" >nul
+          cl 2>&1 | findstr Version
+          python .github\probe\msvc_probe.py .github\probe\files.txt
