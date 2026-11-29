@@ -191,10 +191,22 @@ static_assert(applicative_laws(std::optional<int>{}, opt_f, std::optional<int (*
 static_assert(applicative_laws(std::optional<int>{1}, opt_f, opt_g, std::optional<int>{}, 0, eq));
 
 using fquote = result<int (*)(int), failure>;
+// MSVC cannot read, at compile time, a result holding an empty type (a captureless lambda, fn::identity) once it has
+// been copied, so there the checks below run only at run time, in the TEST that follows.
+#if !defined(_MSC_VER) || defined(__clang__)
 static_assert(applicative_laws(quote(ok(5)), fquote(ok(+[](int x) { return x * 3; })), fquote(ok(+[](int x) { return x - 2; })),
                                quote(ok(4)), 9, eq_res));
 static_assert(applicative_laws(quote(err(failure::stale)), fquote(ok(+[](int x) { return x * 3; })),
                                fquote(err(failure::crossed)), quote(ok(4)), 9, eq_res));
+#endif
+
+TEST(FunctionalTypeclassLaws, ApplicativeLawsHoldForAResultAtRunTime)
+{
+    EXPECT_TRUE(applicative_laws(quote(ok(5)), fquote(ok(+[](int x) { return x * 3; })), fquote(ok(+[](int x) { return x - 2; })),
+                                 quote(ok(4)), 9, eq_res));
+    EXPECT_TRUE(applicative_laws(quote(err(failure::stale)), fquote(ok(+[](int x) { return x * 3; })),
+                                 fquote(err(failure::crossed)), quote(ok(4)), 9, eq_res));
+}
 
 // The array (list) applicative: every function to every value, the laws up to the order of the cartesian product.
 constexpr std::array<int (*)(int), 2> arr_u{+[](int x) { return x + 1; }, +[](int x) { return x * 10; }};
