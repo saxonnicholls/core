@@ -19,4 +19,13 @@ struct report {
     }
 } report_now;
 } // namespace pw2
-int main() {}
+struct my_not {
+    template <class T>
+    constexpr auto operator()(T&& t) const noexcept(noexcept(!static_cast<T&&>(t))) -> decltype(!static_cast<T&&>(t)) { return !static_cast<T&&>(t); }
+};
+int main()
+{
+    std::printf("logical_not<> on bool %d, on bool&& %d, my_not %d, gt closure lvalue %d\n", (int)noexcept(std::logical_not<>{}(std::declval<bool>())),
+                (int)noexcept(std::logical_not<>{}(std::declval<bool&&>())), (int)noexcept(my_not{}(std::declval<bool>())),
+                (int)noexcept(pw2::nothrow_gt.f(std::declval<int&>())));
+}
