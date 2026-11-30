@@ -1,1 +1,6 @@
 tests/fixtures/hash/nist/*.rsp -text
+# Fixtures are read byte for byte: LF on every platform, whatever core.autocrlf says
+tests/fixtures/**/*.tsv text eol=lf
+tests/fixtures/**/*.txt text eol=lf
+tests/fixtures/**/*.csv text eol=lf
+tests/fixtures/**/*.json text eol=lf

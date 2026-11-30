@@ -677,3 +677,8 @@ foreach(_case_and_regex IN LISTS _compile_fail_cases)
         endif()
     endforeach()
 endforeach()
+# MSVC does not print the text a consteval function throws, only that it threw and where
+if(MSVC)
+    set_tests_properties(compile_fail.phone_number_literal_invalid PROPERTIES
+        PASS_REGULAR_EXPRESSION "while evaluating function '[^']*operator \"\"_e164")
+endif()
