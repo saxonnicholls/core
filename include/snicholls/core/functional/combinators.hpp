@@ -142,7 +142,7 @@ namespace snicholls::fn {
         struct slot<Tag, I, T, true> : T {};
 
         template <class Is, class... Ts>
-        struct slots_impl;
+        struct SNICHOLLS_EMPTY_BASES slots_impl;   // on the declaration too, or MSVC does not apply it
 
         template <std::size_t... Is, class... Ts>
         struct SNICHOLLS_EMPTY_BASES slots_impl<std::index_sequence<Is...>, Ts...> : slot<owner_tag<Ts...>, Is, Ts>... {};

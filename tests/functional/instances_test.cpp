@@ -57,7 +57,11 @@ static_assert(fn::replace(7, std::optional<int>{1}) == std::optional<int>{7});
 static_assert(fn::mthen(std::optional<int>{1}, std::optional<char>{'a'}) == std::optional<char>{'a'});
 static_assert(fn::semigroup<R> && !fn::monoid<R> && fn::monad<std::array<int, 2>> && !fn::functor<int>);
 static_assert(fn::alt(R(err(e::bad)), R(ok(1))).unwrap_unchecked() == 1);
+// MSVC cannot read, at compile time, a result holding an empty type (a captureless lambda, fn::identity) once it has
+// been copied, so there the checks below run only at run time, in the TEST that follows.
+#if !defined(_MSC_VER) || defined(__clang__)
 static_assert(fn::ap(fn::pure<R>(dbl), R(ok(2))).unwrap_unchecked() == 4);
+#endif
 
 static_assert(!fn::ap(std::optional{dbl}, std::optional<int>{}).has_value());
 static_assert(fn::ap(std::array{dbl, dbl}, std::array{1, 2}) == std::array{2, 4, 2, 4});
@@ -65,6 +69,11 @@ static_assert(fn::pure<std::array<int, 1>>(5) == std::array{5});
 static_assert(fn::ap(fn::pure<R>(dbl), R(err(e::bad))).unwrap_err_unchecked() == e::bad);
 static_assert(fn::combine(std::optional<fn::sum_of<int>>{{1}}, std::optional<fn::sum_of<int>>{}) == std::optional<fn::sum_of<int>>{{1}});
 static_assert(fn::combine(R(err(e::bad)), R(ok(2))).unwrap_unchecked() == 2);   // Either's semigroup: the first success
+
+TEST(FunctionalInstances, AResultOfAFunctionAppliesAtRunTime)
+{
+    EXPECT_EQ(fn::ap(fn::pure<R>(dbl), R(ok(2))).unwrap_unchecked(), 4);
+}
 
 TEST(FunctionalInstances, AnRvalueOptionalMovesItsValueIntoFmap)
 {

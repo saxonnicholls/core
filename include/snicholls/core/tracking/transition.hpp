@@ -493,6 +493,9 @@ namespace snicholls::tracking {
                 o[i + 1] = o[i] + d[i];
             return o;
         }
+        // A model with a generic f over U: a concept, because MSVC cannot fold a requires-expression over a pack
+        template <class M, class U, class T>
+        concept generic_f = requires(const M& m, const linalg::fixed_vector<U, M::dim>& xm, T t) { m.f(xm, t); };
     } // namespace detail::transition
 
     /// \brief Several models side by side, each over its own block of the state: block-diagonal `F` and `Q`
@@ -539,8 +542,7 @@ namespace snicholls::tracking {
         /// \tparam U The state's number type. \param x The state. \param dt The step. \return The predicted state.
         template <linalg::scalar U>
         [[nodiscard]] constexpr linalg::fixed_vector<U, dim> f(const linalg::fixed_vector<U, dim>& x, T dt) const
-            requires requires(const M& m, const linalg::fixed_vector<U, M::dim>& xm, T t) { m.f(xm, t); } &&
-                     (requires(const Ms& m, const linalg::fixed_vector<U, Ms::dim>& xm, T t) { m.f(xm, t); } && ...)
+            requires detail::transition::generic_f<M, U, T> && (detail::transition::generic_f<Ms, U, T> && ...)
         {
             linalg::fixed_vector<U, dim> y{};
             each([&](auto i, const auto& m) {

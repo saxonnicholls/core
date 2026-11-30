@@ -62,7 +62,7 @@
 /// **Tests and demos.** `tests/strings/escape_test.cpp` (each standard's examples, every byte round-tripped, every
 /// refusal and its offset), `demos/strings/escape_demo.cpp`.
 ///
-/// **Dependencies.** `<cstddef>`, `<cstdint>`, `<string_view>`, `strings/checked.hpp`,
+/// **Dependencies.** `<array>`, `<cstddef>`, `<cstdint>`, `<string_view>`, `strings/checked.hpp`,
 /// `strings/text.hpp`, `strings/utf8.hpp`.
 ///
 /// **Known issues and gotchas.** HTML escaping is for element text and quoted attribute values, not for a
@@ -80,6 +80,7 @@
 #include <snicholls/core/strings/text.hpp>
 #include <snicholls/core/strings/utf8.hpp>
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
@@ -116,19 +117,19 @@ namespace snicholls::strings {
             std::string_view text;
         };
 
-        inline constexpr entity html_text_entities[]{
+        inline constexpr auto html_text_entities = std::to_array<entity>({
             {'&', "&amp;"}, {'<', "&lt;"}, {'>', "&gt;"}, {'"', "&quot;"}, {'\'', "&#39;"},
-        };
-        inline constexpr entity html_attribute_entities[]{
+        });
+        inline constexpr auto html_attribute_entities = std::to_array<entity>({
             {'&', "&amp;"}, {'<', "&lt;"}, {'>', "&gt;"}, {'"', "&quot;"}, {'\'', "&#39;"}, {'`', "&#96;"},
-        };
-        inline constexpr entity xml_text_entities[]{
+        });
+        inline constexpr auto xml_text_entities = std::to_array<entity>({
             {'&', "&amp;"}, {'<', "&lt;"}, {'>', "&gt;"},
-        };
-        inline constexpr entity xml_attribute_entities[]{
+        });
+        inline constexpr auto xml_attribute_entities = std::to_array<entity>({
             {'&', "&amp;"}, {'<', "&lt;"}, {'>', "&gt;"}, {'"', "&quot;"}, {'\'', "&apos;"},
             {'\t', "&#9;"}, {'\n', "&#10;"}, {'\r', "&#13;"},
-        };
+        });
 
         template <class Put>
         constexpr void put_all(Put& put, std::string_view s) noexcept(noexcept(put('a')))

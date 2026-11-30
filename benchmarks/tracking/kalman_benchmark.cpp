@@ -14,6 +14,9 @@
 
 #include <snicholls/core/tracking/kalman.hpp>
 
+#include <snicholls/core/geometry/angle.hpp>
+#include <snicholls/core/math/constexpr_math.hpp>
+
 #include <snicholls/core/stats/random.hpp>
 
 #include <benchmark/benchmark.h>
@@ -24,7 +27,6 @@
 #include <cstdio>
 #include <cstring>
 #include <limits>
-#include <numbers>
 #include <vector>
 
 namespace {
@@ -80,7 +82,9 @@ void by_hand(std::vector<record>& out)
     // constant velocity's Q per axis, as the model forms it: q dt³/3, q dt²/2, q dt
     const double q00 = q * (dt * dt * dt) / (1.0 * 1.0 * 3.0), q01 = q * (dt * dt) / (1.0 * 1.0 * 2.0), q11 = q * dt / (1.0 * 1.0 * 1.0);
     const double qm[16] = {q00, q01, 0, 0, q01, q11, 0, 0, 0, 0, q00, q01, 0, 0, q01, q11};
-    const double log_2pi = std::log(2.0 * static_cast<double>(std::numbers::pi_v<long double>));
+    // log 2π exactly as the header forms it: MSVC folds std::log of a constant at compile time, a bit away from its
+    // run-time log, so the same expression on both sides keeps the pair identical there too
+    const double log_2pi = snicholls::math::log(2.0 * snicholls::geometry::pi<double>);
     for (std::size_t k = 0; k < n; ++k) {
         const double* x0 = d.priors[k].mean.elements.data();
         const double* p0 = d.priors[k].covariance.elements.data();

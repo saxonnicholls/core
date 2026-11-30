@@ -12,6 +12,7 @@
 #include <snicholls/core/functional/lazy.hpp>
 
 #include <array>
+#include <cstdint>
 #include <cstdio>
 #include <functional>
 #include <utility>
@@ -48,10 +49,10 @@ int main()
 
     //! [fibonacci]
     // fibs = unfoldr (\(a, b) -> Just (a, (b, a + b))) (0, 1); the first above a million
-    constexpr auto fibs = st::unfold(std::pair{0L, 1L}, [](std::pair<long, long> s) { return std::pair{s.first, std::pair{s.second, s.first + s.second}}; });
-    static_assert(st::head(st::drop_while([](long f) { return f <= 1'000'000; }, fibs)) == 1'346'269);
+    constexpr auto fibs = st::unfold(std::pair{std::int64_t{0}, std::int64_t{1}}, [](std::pair<std::int64_t, std::int64_t> s) { return std::pair{s.first, std::pair{s.second, s.first + s.second}}; });
+    static_assert(st::head(st::drop_while([](std::int64_t f) { return f <= 1'000'000; }, fibs)) == 1'346'269);
     //! [fibonacci]
-    check(st::nth(fibs, 50) == 12'586'269'025L, "F(50)");
+    check(st::nth(fibs, 50) == std::int64_t{12'586'269'025}, "F(50)");
 
     //! [collatz]
     // takeWhile (/= 1) (iterate collatz 27): the orbit, as long as it lasts (at most 200 values kept).

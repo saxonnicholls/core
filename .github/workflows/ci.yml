@@ -91,7 +91,7 @@ jobs:
         run: cmake --build build --parallel "$CMAKE_BUILD_PARALLEL_LEVEL"
 
       - name: Test
-        run: ctest --test-dir build --output-on-failure
+        run: ctest --test-dir build --output-on-failure --timeout 600
 
       # Every benchmark against its hand-written equivalent, as tables in this job's summary; a shared runner is
       # noisy, so the numbers are a record per platform, not a gate (BENCHMARKS.md holds the quiet-machine ones).
@@ -121,7 +121,7 @@ jobs:
           -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
           -DSNICHOLLS_CORE_WERROR=ON
           && cmake --build build-debug --parallel "$CMAKE_BUILD_PARALLEL_LEVEL"
-          && ctest --test-dir build-debug --output-on-failure
+          && ctest --test-dir build-debug --output-on-failure --timeout 600
 
       - name: Address + UB Sanitizers
         if: matrix.sanitize
@@ -131,7 +131,7 @@ jobs:
           -DSNICHOLLS_CORE_WERROR=ON
           -DSNICHOLLS_CORE_SANITIZE=${{ matrix.sanitize }}
           && cmake --build build-san --parallel "$CMAKE_BUILD_PARALLEL_LEVEL"
-          && ctest --test-dir build-san --output-on-failure -LE boundary
+          && ctest --test-dir build-san --output-on-failure --timeout 600 -LE boundary
 
   windows:
     name: Windows MSVC
@@ -166,7 +166,7 @@ jobs:
         run: cmake --build build --config Release --parallel
 
       - name: Test
-        run: ctest --test-dir build -C Release --output-on-failure
+        run: ctest --test-dir build -C Release --output-on-failure --timeout 600
 
       - name: Throughput (informational)
         continue-on-error: true

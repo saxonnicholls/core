@@ -151,6 +151,7 @@
 #ifndef snicholls_core_fsm_state_machine_hpp
 #define snicholls_core_fsm_state_machine_hpp
 
+#include <snicholls/core/first_match.hpp>
 #include <snicholls/core/fixed_string.hpp>
 #include <snicholls/core/fsm/guards.hpp>
 #include <snicholls/core/meta/callable_traits.hpp>
@@ -226,7 +227,7 @@ namespace snicholls::fsm {
     inline constexpr std::size_t max_anonymous_steps = 1024;
 
     template <class Table>
-    struct transition_table;
+    struct SNICHOLLS_EMPTY_BASES transition_table;
 
     template <class S, bool Initial = false, bool History = false>
     struct state_t;
@@ -702,7 +703,7 @@ namespace snicholls::fsm {
     /// \ingroup core
     /// \tparam Rows a `meta::type_list` of `row` types.
     template <class Rows>
-    struct transition_table;
+    struct SNICHOLLS_EMPTY_BASES transition_table;
 
     namespace detail {
         // A guard or action that holds nothing is not stored: a fresh one is made for each call, so that two rows
@@ -740,10 +741,12 @@ namespace snicholls::fsm {
             static constexpr auto guard() noexcept { return typename R::guard_type{}; }
             static constexpr auto action() noexcept { return typename R::action_type{}; }
         };
+        // SNICHOLLS_EMPTY_BASES on the declaration and the specialisation: without it MSVC gives every empty row but
+        // the first a byte, and a table of stateless rows is no longer empty
         template <class Is, class... Rs>
-        struct row_storage;
+        struct SNICHOLLS_EMPTY_BASES row_storage;
         template <std::size_t... Is, class... Rs>
-        struct row_storage<std::index_sequence<Is...>, Rs...> : row_leaf<Is, Rs>... {
+        struct SNICHOLLS_EMPTY_BASES row_storage<std::index_sequence<Is...>, Rs...> : row_leaf<Is, Rs>... {
             constexpr explicit row_storage(const Rs&... rs) : row_leaf<Is, Rs>(rs)... {}
         };
 
@@ -757,7 +760,7 @@ namespace snicholls::fsm {
     /// \ingroup core
     /// \tparam Rs the rows.
     template <class... Rs>
-    struct transition_table<meta::type_list<Rs...>> : detail::row_storage<std::index_sequence_for<Rs...>, Rs...> {
+    struct SNICHOLLS_EMPTY_BASES transition_table<meta::type_list<Rs...>> : detail::row_storage<std::index_sequence_for<Rs...>, Rs...> {
         /// \brief The rows, as a type list.
         using rows = meta::type_list<Rs...>;
 
@@ -1455,9 +1458,9 @@ namespace snicholls::fsm {
         };
 
         template <class List>
-        struct pool;
+        struct SNICHOLLS_EMPTY_BASES pool;
         template <class... Ts>
-        struct pool<meta::type_list<Ts...>> : dep_leaf<Ts>... {
+        struct SNICHOLLS_EMPTY_BASES pool<meta::type_list<Ts...>> : dep_leaf<Ts>... {
             using types = meta::type_list<Ts...>;
             template <class T>
             static constexpr bool has = (std::is_same_v<T, Ts> || ... || false);
