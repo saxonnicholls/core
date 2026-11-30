@@ -18,6 +18,12 @@ Core builds and passes on Windows with MSVC 19.52. The Windows leg still reports
 - MSVC: `!p` of a `fn::pointwise` is `noexcept` when `p` is (MSVC's `std::logical_not<>` is not).
 - MSVC: `tracking::combined::f` with a generic number; `strings::escape_html` / `escape_xml` and the other entity
   escapes at compile time; `rate::make`; no divide-by-zero warning from `math::dual`'s `atan2`.
+- Windows tests and demos: the Collatz and Fibonacci examples count in `std::int64_t` (a 32-bit `long` overflowed,
+  and the Collatz demo never ended); the test fixtures are checked out with LF line endings; the `_e164`
+  compile-fail test reads MSVC's wording; `scalar_demo` compares its run-time results to a few ulps, and the Kalman
+  benchmark's hand-written side forms log 2π as the header does (MSVC folds a constant `log` a bit away from its
+  run-time result).
+- CI: every `ctest` run times out at 10 minutes, so a hung test fails the leg instead of holding it for six hours.
 
 ## 0.29.1 - 2026-11-29
 
