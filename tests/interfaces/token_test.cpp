@@ -14,6 +14,7 @@
 
 #include <gtest/gtest.h>
 
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <vector>
@@ -62,7 +63,7 @@ TEST(TokenInterface, ChoosesATokenAtRunTime)
     std::vector<std::unique_ptr<token_interface>> wallet;
     wallet.push_back(std::make_unique<token_model<token::ethereum::USDC>>());
     wallet.push_back(std::make_unique<token_model<token::tron::USDT>>());
-    wallet.push_back(std::make_unique<registry_row>("AERO:8453", 18, "0x940181a94A35A4569E4529A3CDfB74e38FD98631", "AERO"));
+    wallet.push_back(std::make_unique<registry_row>("AERO:8453", std::uint8_t{18}, "0x940181a94A35A4569E4529A3CDfB74e38FD98631", "AERO"));
     EXPECT_EQ(wallet[0]->code(), "USDC:1");
     EXPECT_EQ(*wallet[1]->chain().chain_id(), 728126428u);
     EXPECT_EQ(wallet[1]->chain().kind(), chain_kind::tron);
