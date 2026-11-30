@@ -12,6 +12,7 @@
 #include <snicholls/core/math/scalar.hpp>
 
 #include <cstdio>
+#include <limits>
 
 namespace {
 
@@ -45,7 +46,10 @@ int main()
     const float f = soft_call(101.0f, 100.0f);
     const long double l = soft_call(101.0L, 100.0L);
     std::printf("  soft call at 101 / 100: double %.15f, float %.7f, long double %.18Lf\n", d, static_cast<double>(f), l);
-    ok &= d == math::log1p(math::exp(1.0)) && f == math::log1p(math::exp(1.0f)) && l == math::log1p(math::exp(1.0L));
+    // At run time the formula and a direct call both reach the standard library; MSVC may fold the direct call at compile
+    // time a bit away from its run-time result, so they agree to a few ulps (to the bit at compile time, above).
+    const auto near = [](auto a, auto b) { return math::abs(a - b) <= 4 * std::numeric_limits<decltype(a)>::epsilon() * math::abs(b); };
+    ok &= near(d, math::log1p(math::exp(1.0))) && near(f, math::log1p(math::exp(1.0f))) && near(l, math::log1p(math::exp(1.0L)));
     std::printf("  pi in float %.7f and long double %.18Lf; positive_part(-2) = %g, max(1, 3) = %g, min = %g\n", static_cast<double>(op::pi(1.0f)),
                 op::pi(1.0L), op::positive_part(-2.0), op::max(1.0, 3.0), op::min(1.0, 3.0));
     ok &= op::positive_part(-2.0) == 0.0 && op::max(1.0, 3.0) == 3.0 && op::min(1.0, 3.0) == 1.0;
