@@ -10,6 +10,7 @@
 #include <snicholls/core/functional/recursion.hpp>
 
 #include <array>
+#include <cstdint>
 #include <cstdio>
 #include <optional>
 #include <utility>
@@ -44,14 +45,14 @@ int main()
     check(price > 999.99 && price < 1000.01, "a par bond prices at par");
 
     //! [trampoline]
-    // Steps to reach 1 under Collatz's rule, at any depth, in constant stack.
-    constexpr auto collatz = [](std::pair<long, int> s) -> fn::bounce<std::pair<long, int>, int> {
+    // Steps to reach 1 under Collatz's rule, at any depth, in constant stack (64-bit: 837799 passes 2^31).
+    constexpr auto collatz = [](std::pair<std::int64_t, int> s) -> fn::bounce<std::pair<std::int64_t, int>, int> {
         if (s.first == 1) return fn::done(s.second);
         return fn::more(std::pair{s.first % 2 != 0 ? 3 * s.first + 1 : s.first / 2, s.second + 1});
     };
-    static_assert(fn::trampoline(collatz, std::pair{27L, 0}) == 111);
+    static_assert(fn::trampoline(collatz, std::pair{std::int64_t{27}, 0}) == 111);
     //! [trampoline]
-    check(fn::trampoline(collatz, std::pair{837799L, 0}) == 524, "837799 takes 524 steps");
+    check(fn::trampoline(collatz, std::pair{std::int64_t{837799}, 0}) == 524, "837799 takes 524 steps");
     check(fn::para([](int x, auto rest, int acc) { return acc + x * static_cast<int>(rest.size()); }, 0, std::array{1, 2, 3}) == 4,
           "para sees what follows each element");
 

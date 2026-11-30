@@ -12,6 +12,7 @@
 #include <gtest/gtest.h>
 
 #include <array>
+#include <cstdint>
 #include <optional>
 #include <utility>
 #include <vector>
@@ -26,11 +27,11 @@ static_assert(fn::ana<10>(countdown, 3).size() == 3 && fn::ana<10>(countdown, 3)
 static_assert(fn::ana<2>(countdown, 3).size() == 2);
 static_assert(fn::hylo([](int acc, int x) { return acc + x; }, 0, countdown, 100) == 5050);
 static_assert(fn::para([](int x, auto rest, int acc) { return acc + x * static_cast<int>(rest.size()); }, 0, std::array{5, 6, 7}) == 5 * 2 + 6);
-constexpr auto collatz = [](std::pair<long, int> s) -> fn::bounce<std::pair<long, int>, int> {
+constexpr auto collatz = [](std::pair<std::int64_t, int> s) -> fn::bounce<std::pair<std::int64_t, int>, int> {
   if (s.first == 1) return fn::done(s.second);
   return fn::more(std::pair{s.first % 2 ? 3 * s.first + 1 : s.first / 2, s.second + 1});
 };
-static_assert(fn::trampoline(collatz, std::pair{27L, 0}) == 111);
+static_assert(fn::trampoline(collatz, std::pair{std::int64_t{27}, 0}) == 111);
 static_assert(fn::ana<5>(countdown, 0).empty());
 static_assert(fn::hylo([](int acc, int x) { return acc + x; }, 0, countdown, 0) == 0);
 
