@@ -1067,6 +1067,9 @@ constexpr void hash_mix(std::size_t& seed, const T& v) noexcept(noexcept(std::ha
 /// - `rethrow()` of a `snicholls::traced<X>` throws X: the context chain is not in the exception. Log first
 ///   (`log_err`).
 /// - Equality and hashing of `snicholls::traced` errors use the inner error only (the context is diagnostics).
+/// - MSVC (19.52) cannot read, in a constant expression, the value of a result holding an empty type (a captureless
+///   lambda) once that result has been copied; at run time it is correct. Core's tests check those cases at run time
+///   on MSVC.
 /// - The `&&` overloads that hand out the value or the error return it by value, moved out (`std::move(r).unwrap()`
 ///   is a `V`, not a `V&&`), so `for (auto x : make().unwrap())` and `const auto& v = make().unwrap();` are safe.
 ///   On an lvalue they return references, as before.

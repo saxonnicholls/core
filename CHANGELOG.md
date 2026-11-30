@@ -3,6 +3,22 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.29.2 - 2026-11-30
+
+Core builds and passes on Windows with MSVC 19.52. The Windows leg still reports without gating.
+
+### Fixed
+
+- MSVC: an empty part costs nothing again, so the layout contracts hold there: `SNICHOLLS_EMPTY_BASES` on the
+  declarations of `fsm`'s transition table, its rows and its dependency pool, and of `fn`'s closure slots
+  (`sm<M>` is one byte per region, `fn::bind(f, _1, 2)` the size of the `int`).
+- MSVC: `fn::tabulate`, `table`, `fmap` over `std::array` and `fn::transform_down` / `transform_up` / `rewrite_up`
+  evaluate at compile time with a function as the callable (it is passed or captured by pointer, not captured by
+  reference).
+- MSVC: `!p` of a `fn::pointwise` is `noexcept` when `p` is (MSVC's `std::logical_not<>` is not).
+- MSVC: `tracking::combined::f` with a generic number; `strings::escape_html` / `escape_xml` and the other entity
+  escapes at compile time; `rate::make`; no divide-by-zero warning from `math::dual`'s `atan2`.
+
 ## 0.29.1 - 2026-11-29
 
 ### Added
