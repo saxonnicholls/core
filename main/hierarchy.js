@@ -1355,7 +1355,7 @@ var hierarchy =
     [ "snicholls::ml::rope_table&lt; T, Positions, HeadDim &gt;", "structsnicholls_1_1ml_1_1rope__table.html", null ],
     [ "snicholls::route_table", "classsnicholls_1_1route__table.html", null ],
     [ "snicholls::fsm::row&lt; Src, Event, Guard, Action, Dst &gt;", "structsnicholls_1_1fsm_1_1row.html", null ],
-    [ "snicholls::fsm::detail::row_storage&lt; std::index_sequence_for&lt; Rs... &gt;, Rs... &gt;", null, [
+    [ "detail::row_storage", null, [
       [ "snicholls::fsm::transition_table< meta::type_list< Rs... > >", "structsnicholls_1_1fsm_1_1transition__table_3_01meta_1_1type__list_3_01Rs_8_8_8_01_4_01_4.html", null ]
     ] ],
     [ "snicholls::country::RS", "structsnicholls_1_1country_1_1RS.html", null ],
@@ -1617,7 +1617,6 @@ var hierarchy =
     [ "snicholls::pipeline::transform_stage&lt; F, Next &gt;", "structsnicholls_1_1pipeline_1_1transform__stage.html", null ],
     [ "snicholls::tracking::transformed&lt; T, N, M &gt;", "structsnicholls_1_1tracking_1_1transformed.html", null ],
     [ "snicholls::ml::transformer_config", "structsnicholls_1_1ml_1_1transformer__config.html", null ],
-    [ "snicholls::fsm::transition_table&lt; Table &gt;", "structsnicholls_1_1fsm_1_1transition__table.html", null ],
     [ "snicholls::ml::tree_verify_result&lt; Token &gt;", "structsnicholls_1_1ml_1_1tree__verify__result.html", null ],
     [ "snicholls::currency::TRL", "structsnicholls_1_1currency_1_1TRL.html", null ],
     [ "std::true_type", null, [

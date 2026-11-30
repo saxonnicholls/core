@@ -1,5 +1,6 @@
 var NAVTREEINDEX21 =
 {
+"namespacesnicholls.html#a5400db0ab21860c28855b124b5a9fee0":[9,0,0,626],
 "namespacesnicholls.html#a59b12fce9b45261a0eb00a83e0769e2b":[9,0,0,612],
 "namespacesnicholls.html#a5ba9cc0a078dcfa360fc8c0da83138a8":[9,0,0,602],
 "namespacesnicholls.html#a61d0ef8548218ba6c98aa2bb43cacb4f":[9,0,0,1065],
@@ -248,6 +249,5 @@ var NAVTREEINDEX21 =
 "namespacesnicholls_1_1literals.html":[9,0,0,1],
 "namespacesnicholls_1_1literals.html#a06daea734e69b1b45dc0f29cf0a0466c":[9,0,0,1,2],
 "namespacesnicholls_1_1literals.html#a33f1ac43e290c9ae12e0d0504614d0fd":[9,0,0,1,3],
-"namespacesnicholls_1_1literals.html#aa03ed4d80504c25441c8278aac460327":[9,0,0,1,7],
-"namespacesnicholls_1_1literals.html#aa66aa11c30c88ab182ceee21f11646d7":[9,0,0,1,4]
+"namespacesnicholls_1_1literals.html#aa03ed4d80504c25441c8278aac460327":[9,0,0,1,7]
 };

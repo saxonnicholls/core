@@ -2065,7 +2065,6 @@ var group__core =
       [ "operator==", "structsnicholls_1_1fsm_1_1state__t.html#a0bbd6bedbddeba458cd13a9cd464d057", null ]
     ] ],
     [ "snicholls::fsm::named_event&lt; Name &gt;", "structsnicholls_1_1fsm_1_1named__event.html", null ],
-    [ "snicholls::fsm::transition_table&lt; Table &gt;", "structsnicholls_1_1fsm_1_1transition__table.html", null ],
     [ "snicholls::fsm::transition_table&lt; meta::type_list&lt; Rs... &gt; &gt;", "structsnicholls_1_1fsm_1_1transition__table_3_01meta_1_1type__list_3_01Rs_8_8_8_01_4_01_4.html", [
       [ "rows", "structsnicholls_1_1fsm_1_1transition__table_3_01meta_1_1type__list_3_01Rs_8_8_8_01_4_01_4.html#a888dd84c56d8cb7fd2235625d69fc4f2", null ],
       [ "transition_table", "structsnicholls_1_1fsm_1_1transition__table_3_01meta_1_1type__list_3_01Rs_8_8_8_01_4_01_4.html#a3b91231d568e7c87bf4e2f91c754dd12", null ],
@@ -6599,7 +6598,7 @@ var group__core =
       [ "value_type", "structsnicholls_1_1tracking_1_1combined.html#a17478f7567ec6dc41b75788605a8835c", null ],
       [ "apply", "structsnicholls_1_1tracking_1_1combined.html#ab719da1427c02104da4be23fa42165d4", null ],
       [ "covariance", "structsnicholls_1_1tracking_1_1combined.html#adb45e863269b2e35f526e99f9889bd3c", null ],
-      [ "f", "structsnicholls_1_1tracking_1_1combined.html#ac5100a124f3dab27c0902454732939bc", null ],
+      [ "f", "structsnicholls_1_1tracking_1_1combined.html#a6c2e89d3e596e5af649189c66a3505ff", null ],
       [ "jacobian", "structsnicholls_1_1tracking_1_1combined.html#ab08cc206d7a4c299df3366fdb80a7f45", null ],
       [ "matrix", "structsnicholls_1_1tracking_1_1combined.html#a8520823faf14d950caa6723d047bf4c7", null ],
       [ "models", "structsnicholls_1_1tracking_1_1combined.html#a2e6393c6bdfbd675a336df18eb9b94e2", null ]
@@ -9218,6 +9217,7 @@ var group__core =
     [ "snicholls::fn::trampoline", "group__core.html#ga7624211df37b8ee037dc986d1e29121c", null ],
     [ "snicholls::fn::transform_down", "group__core.html#ga9e55f93449ab00a456569e7a55b07638", null ],
     [ "snicholls::fn::transform_up", "group__core.html#ga5b67c5a501e650d4050cb5d419b52d00", null ],
+    [ "snicholls::fsm::transition_table", "group__core.html#ga3d3a33f1b346abe3f6611e0be7ae282e", null ],
     [ "snicholls::fn::transpose", "group__core.html#ga9560550971700d795675507a470622e7", null ],
     [ "snicholls::fn::traverse", "group__core.html#ga7ce06f3cb3226211556da212a85ba81c", null ],
     [ "snicholls::strings::truncate", "group__core.html#ga1e97591f4329ff2d004c9e2255b3521c", null ],

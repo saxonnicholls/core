@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.2</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -1481,8 +1481,8 @@ Classics, written in C++</h2>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> primes = st::filter(is_prime, naturals);</div>
 <div class="line">    <span class="keyword">static_assert</span>(st::take&lt;10&gt;(primes) == std::array{2L, 3L, 5L, 7L, 11L, 13L, 17L, 19L, 23L, 29L});</div>
 </div><!-- fragment --><div class="fragment"><div class="line">    <span class="comment">// fibs = unfoldr (\&zwj;(a, b) -&gt; Just (a, (b, a + b))) (0, 1); the first above a million</span></div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> fibs = st::unfold(std::pair{0L, 1L}, [](std::pair&lt;long, long&gt; s) { <span class="keywordflow">return</span> std::pair{s.first, std::pair{s.second, s.first + s.second}}; });</div>
-<div class="line">    <span class="keyword">static_assert</span>(st::head(st::drop_while([](<span class="keywordtype">long</span> f) { <span class="keywordflow">return</span> f &lt;= 1&#39;000&#39;000; }, fibs)) == 1&#39;346&#39;269);</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> fibs = st::unfold(std::pair{std::int64_t{0}, std::int64_t{1}}, [](std::pair&lt;std::int64_t, std::int64_t&gt; s) { <span class="keywordflow">return</span> std::pair{s.first, std::pair{s.second, s.first + s.second}}; });</div>
+<div class="line">    <span class="keyword">static_assert</span>(st::head(st::drop_while([](std::int64_t f) { <span class="keywordflow">return</span> f &lt;= 1&#39;000&#39;000; }, fibs)) == 1&#39;346&#39;269);</div>
 </div><!-- fragment --><div class="fragment"><div class="line">    <span class="comment">// N queens on a 6 x 6 board: a permutation puts one queen per row and column; keep those with no shared diagonal.</span></div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#gga0d9442ec70e792ea63d89784664e0982a9dfc8dce7280fd49fc6e7bf0436ed325">safe</a> = [](<span class="keyword">const</span> std::array&lt;int, 6&gt;&amp; q) {</div>
 <div class="line">        <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; 6; ++i)</div>

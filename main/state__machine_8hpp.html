@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.2</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -95,7 +95,8 @@ $(function(){initNavTree('state__machine_8hpp.html','',''); });
 
 <p><span class="tt">snicholls::fsm</span>: state machines written as sml writes them (<span class="tt">*state&lt;A&gt; + event&lt;E&gt; [guard] / action = state&lt;B&gt;</span>), with states that are values: an enumerator per state, <span class="tt">current()</span> and <span class="tt">restore()</span>, no exceptions across the boundary.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;<a class="el" href="fixed__string_8hpp_source.html">snicholls/core/fixed_string.hpp</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;<a class="el" href="first__match_8hpp_source.html">snicholls/core/first_match.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="fixed__string_8hpp_source.html">snicholls/core/fixed_string.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="guards_8hpp_source.html">snicholls/core/fsm/guards.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="callable__traits_8hpp_source.html">snicholls/core/meta/callable_traits.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="enums_8hpp_source.html">snicholls/core/meta/enums.hpp</a>&gt;</code><br />
@@ -201,7 +202,7 @@ requires (std::is_class_v&lt;A&gt; || std::is_class_v&lt;B&gt;)</td></tr>
 <tr class="memitem:ga6523c20e3e17dc7a561f2988a9252609 template"><td class="memItemLeft" align="right" valign="top">constexpr detail::seq&lt; A, B &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga6523c20e3e17dc7a561f2988a9252609">snicholls::fsm::operator,</a> (A a, B b)</td></tr>
 <tr class="memdesc:ga6523c20e3e17dc7a561f2988a9252609"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">(a1, a2)</span>: both actions, in order.  <br /></td></tr>
 <tr class="memitem:gac4def680874b424c16c39a60ba2e4a72" id="r_gac4def680874b424c16c39a60ba2e4a72"><td class="memTemplParams" colspan="2">template&lt;class... Rs&gt; </td></tr>
-<tr class="memitem:gac4def680874b424c16c39a60ba2e4a72 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1fsm_1_1transition__table.html">transition_table</a>&lt; <a class="el" href="structsnicholls_1_1meta_1_1type__list.html">meta::type_list</a>&lt; Rs... &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#gac4def680874b424c16c39a60ba2e4a72">snicholls::fsm::make_transition_table</a> (Rs... rows)</td></tr>
+<tr class="memitem:gac4def680874b424c16c39a60ba2e4a72 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="group__core.html#ga3d3a33f1b346abe3f6611e0be7ae282e">transition_table</a>&lt; <a class="el" href="structsnicholls_1_1meta_1_1type__list.html">meta::type_list</a>&lt; Rs... &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#gac4def680874b424c16c39a60ba2e4a72">snicholls::fsm::make_transition_table</a> (Rs... rows)</td></tr>
 <tr class="memdesc:gac4def680874b424c16c39a60ba2e4a72"><td class="mdescLeft">&#160;</td><td class="mdescRight">The table: the rows in order, as sml's <span class="tt"><a class="el" href="group__core.html#gac4def680874b424c16c39a60ba2e4a72" title="The table: the rows in order, as sml&#39;s make_transition_table.">make_transition_table</a></span>.  <br /></td></tr>
 <tr class="memitem:ga8eb599c8bbc5e17fa2d582facea406c8" id="r_ga8eb599c8bbc5e17fa2d582facea406c8"><td class="memTemplParams" colspan="2">
 template&lt;class Def, class... Deps&gt; <br />
@@ -224,6 +225,9 @@ Variables</h2></td></tr>
 <tr class="memdesc:gabf4bd97f5161c5ad18e5b83759d0ad9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The history marker, written as sml writes it: <span class="tt"><a class="el" href="group__core.html#gae75e00b6fc9a2e79e7741ae131fe4178" title="state&lt;T&gt;: the state whose identity is the type T (sml&#39;s state&lt;idle&gt;, or a composite state&lt;sub&gt;).">state</a>&lt;idle&gt;(<a class="el" href="group__core.html#gabf4bd97f5161c5ad18e5b83759d0ad9b" title="The history marker, written as sml writes it: state&lt;idle&gt;(H).">H</a>)</span>.  <br /></td></tr>
 <tr class="memitem:ga44171c040df781c415a6578433e349bd" id="r_ga44171c040df781c415a6578433e349bd"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga44171c040df781c415a6578433e349bd">snicholls::fsm::max_anonymous_steps</a> = 1024</td></tr>
 <tr class="memdesc:ga44171c040df781c415a6578433e349bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Anonymous transitions that may run in a row before <span class="tt">process_event</span> gives up with <span class="tt"><a class="el" href="group__core.html#gga59e4f95e60a612ee3b9583bd55d981d5a8a9e91aef757649e0d86b3196a866772" title="anonymous transitions ran max_anonymous_steps times without settling">fsm_errc::anonymous_loop</a></span>.  <br /></td></tr>
+<tr class="memitem:ga3d3a33f1b346abe3f6611e0be7ae282e" id="r_ga3d3a33f1b346abe3f6611e0be7ae282e"><td class="memTemplParams" colspan="2">template&lt;class Table&gt; </td></tr>
+<tr class="memitem:ga3d3a33f1b346abe3f6611e0be7ae282e template"><td class="memItemLeft" align="right" valign="top">struct <a class="el" href="group__core.html#ga319e82230bb6a245e3aef1e0371873b6">SNICHOLLS_EMPTY_BASES</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga3d3a33f1b346abe3f6611e0be7ae282e">snicholls::fsm::transition_table</a></td></tr>
+<tr class="memdesc:ga3d3a33f1b346abe3f6611e0be7ae282e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rows of a machine, as <span class="tt"><a class="el" href="group__core.html#gac4def680874b424c16c39a60ba2e4a72" title="The table: the rows in order, as sml&#39;s make_transition_table.">make_transition_table</a></span> returns them.  <br /></td></tr>
 <tr class="memitem:gae75e00b6fc9a2e79e7741ae131fe4178" id="r_gae75e00b6fc9a2e79e7741ae131fe4178"><td class="memTemplParams" colspan="2">template&lt;class S&gt; </td></tr>
 <tr class="memitem:gae75e00b6fc9a2e79e7741ae131fe4178 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1fsm_1_1state__t.html">state_t</a>&lt; S &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#gae75e00b6fc9a2e79e7741ae131fe4178">snicholls::fsm::state</a> {}</td></tr>
 <tr class="memdesc:gae75e00b6fc9a2e79e7741ae131fe4178"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="group__core.html#gae75e00b6fc9a2e79e7741ae131fe4178" title="state&lt;T&gt;: the state whose identity is the type T (sml&#39;s state&lt;idle&gt;, or a composite state&lt;sub&gt;).">state</a>&lt;T&gt;</span>: the state whose identity is the type <span class="tt">T</span> (sml's <span class="tt"><a class="el" href="group__core.html#gae75e00b6fc9a2e79e7741ae131fe4178" title="state&lt;T&gt;: the state whose identity is the type T (sml&#39;s state&lt;idle&gt;, or a composite state&lt;sub&gt;).">state</a>&lt;idle&gt;</span>, or a composite <span class="tt"><a class="el" href="group__core.html#gae75e00b6fc9a2e79e7741ae131fe4178" title="state&lt;T&gt;: the state whose identity is the type T (sml&#39;s state&lt;idle&gt;, or a composite state&lt;sub&gt;).">state</a>&lt;sub&gt;</span>).  <br /></td></tr>
@@ -455,7 +459,7 @@ guard holds, run this action and go to that state":</dd></dl>
 
 <p><span class="tt">[[no_unique_address]]</span> for an action sequence's members, except on Clang 18 and older, which crashes on <span class="tt">(a, eval [g] / a)</span> (see Known issues). </p>
 
-<p class="definition">Definition at line <a class="el" href="state__machine_8hpp_source.html#l00178">178</a> of file <a class="el" href="state__machine_8hpp_source.html">state_machine.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="state__machine_8hpp_source.html#l00179">179</a> of file <a class="el" href="state__machine_8hpp_source.html">state_machine.hpp</a>.</p>
 
 </div>
 </div>

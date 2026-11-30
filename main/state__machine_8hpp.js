@@ -36,6 +36,7 @@ var state__machine_8hpp =
     [ "snicholls::fsm::on_entry", "group__core.html#ga21e65c147880cf609098aa5c49352b7a", null ],
     [ "snicholls::fsm::on_exit", "group__core.html#ga71d30b2193244c1d537ed0febacfbb61", null ],
     [ "snicholls::fsm::state", "group__core.html#gae75e00b6fc9a2e79e7741ae131fe4178", null ],
+    [ "snicholls::fsm::transition_table", "group__core.html#ga3d3a33f1b346abe3f6611e0be7ae282e", null ],
     [ "snicholls::fsm::unexpected_event", "group__core.html#ga808e4b2f169e6e961b971230ee2d5b53", null ],
     [ "snicholls::fsm::X", "group__core.html#ga7d0cac194de047a92f78f3c194765172", null ]
 ];

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.2</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -575,6 +575,7 @@ class snicholls::result_terminates::result&lt; V, E &gt;</div><p>Rust's <span cl
 <li>There is no implicit construction from a bare V or E (as some <span class="tt">Result</span> types have): write <span class="tt">snicholls::ok(v)</span> / <span class="tt">snicholls::err(e)</span>. A result whose V and E are similar types (<span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;double, int&gt;</span>) is never ambiguous.</li>
 <li><span class="tt"><a class="el" href="#a591f32fdd6b133242d4e5dbed28ba8d8" title="Throws the error as its own exception (snicholls::throw_error).">rethrow()</a></span> of a <span class="tt"><a class="el" href="classsnicholls_1_1traced.html" title="An error E with the source_location where it was created, a chain of context frames,...">snicholls::traced</a>&lt;X&gt;</span> throws X: the context chain is not in the exception. Log first (<span class="tt"><a class="el" href="#a6fc565d9562b3a2bf77f37cb0481e34f" title="Logs an error through sink.log_error(level, error, where); returns this result.">log_err</a></span>).</li>
 <li>Equality and hashing of <span class="tt"><a class="el" href="classsnicholls_1_1traced.html" title="An error E with the source_location where it was created, a chain of context frames,...">snicholls::traced</a></span> errors use the inner error only (the context is diagnostics).</li>
+<li>MSVC (19.52) cannot read, in a constant expression, the value of a result holding an empty type (a captureless lambda) once that result has been copied; at run time it is correct. Core's tests check those cases at run time on MSVC.</li>
 <li>The <span class="tt">&amp;&amp;</span> overloads that hand out the value or the error return it by value, moved out (<span class="tt">std::move(r).<a class="el" href="#ae020d5dbf021fbc0bc6c9996b122b1da" title="Rust&#39;s unwrap: the value (moved out of an rvalue), or the policy&#39;s panic on an error.">unwrap()</a></span> is a <span class="tt">V</span>, not a <span class="tt">V&amp;&amp;</span>), so <span class="tt">for (auto x : make().<a class="el" href="#ae020d5dbf021fbc0bc6c9996b122b1da" title="Rust&#39;s unwrap: the value (moved out of an rvalue), or the policy&#39;s panic on an error.">unwrap()</a>)</span> and <span class="tt">const auto&amp; v = make().<a class="el" href="#ae020d5dbf021fbc0bc6c9996b122b1da" title="Rust&#39;s unwrap: the value (moved out of an rvalue), or the policy&#39;s panic on an error.">unwrap()</a>;</span> are safe. On an lvalue they return references, as before.</li>
 <li>A niche result (<span class="tt"><a class="el" href="structsnicholls_1_1result__niche.html" title="Opt-in niche for snicholls::result&lt;V, E&gt; with an empty E: a value of V that is never a valid success.">snicholls::result_niche</a></span>) reads a moved-from V that equals the niche value as an error.</li>
 </ul>
@@ -588,7 +589,7 @@ class snicholls::result_terminates::result&lt; V, E &gt;</div><p>Rust's <span cl
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01081">1081</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01084">1084</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a79045b2bfe9f5f74d369b0294730dafe" name="a79045b2bfe9f5f74d369b0294730dafe"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a79045b2bfe9f5f74d369b0294730dafe">&#9670;&#160;</a></span>error_type</h2>
@@ -606,7 +607,7 @@ template&lt;class V, class E&gt; </div>
 
 <p>The error type E. </p>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01101">1101</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01104">1104</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -634,7 +635,7 @@ template&lt;class U&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01105">1105</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01108">1108</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -654,7 +655,7 @@ template&lt;class V, class E&gt; </div>
 
 <p>The value type V. </p>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01099">1099</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01102">1102</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -695,7 +696,7 @@ requires (!is_void &amp;&amp; std::is_constructible_v&lt;stored, U&gt;)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01114">1114</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01117">1117</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -732,7 +733,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01121">1121</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01124">1124</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -772,7 +773,7 @@ requires std::is_constructible_v&lt;E, G&gt;</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01132">1132</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01135">1135</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -816,7 +817,7 @@ requires std::is_constructible_v&lt;stored, A...&gt;</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01141">1141</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01144">1144</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -860,7 +861,7 @@ requires std::is_constructible_v&lt;E, A...&gt;</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01150">1150</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01153">1153</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -900,7 +901,7 @@ requires (!std::is_same_v&lt;result&lt;U, G&gt;, result&gt; &amp;&amp; (std::is_
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01165">1165</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01168">1168</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -940,7 +941,7 @@ requires (!std::is_same_v&lt;result&lt;U, G&gt;, result&gt; &amp;&amp; (std::is_
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01179">1179</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01182">1182</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -981,7 +982,7 @@ template&lt;class U&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">next</span> or the error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01726">1726</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01729">1729</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1021,7 +1022,7 @@ template&lt;class U&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">next</span> or the error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01718">1718</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01721">1721</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1061,7 +1062,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>what <span class="tt">f</span> returns, or the error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01684">1684</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01687">1687</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1101,7 +1102,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>what <span class="tt">f</span> returns, or the error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01674">1674</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01677">1677</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1141,7 +1142,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>what <span class="tt">f</span> returns, or the error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01679">1679</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01682">1682</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1192,7 +1193,7 @@ template&lt;class... A&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01962">1962</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01965">1965</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1243,7 +1244,7 @@ template&lt;class... A&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01972">1972</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01975">1975</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1275,7 +1276,7 @@ template&lt;class V, class E&gt; </div>
 <p>Rust's <span class="tt"><a class="el" href="#a8da0a520877b437c7142c9cb8bbd798c" title="Rust&#39;s err: the error, or std::nullopt for a success.">err</a></span>: the error, or <span class="tt">std::nullopt</span> for a success. </p>
 <dl class="section return"><dt>Returns</dt><dd>the error as a <span class="tt">std::optional</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01283">1283</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01286">1286</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1307,7 +1308,7 @@ template&lt;class V, class E&gt; </div>
 <p>Rust's <span class="tt"><a class="el" href="#a8da0a520877b437c7142c9cb8bbd798c" title="Rust&#39;s err: the error, or std::nullopt for a success.">err</a></span>: the error, or <span class="tt">std::nullopt</span> for a success. </p>
 <dl class="section return"><dt>Returns</dt><dd>the error as a <span class="tt">std::optional</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01278">1278</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01281">1281</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1351,7 +1352,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01438">1438</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01441">1441</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1395,7 +1396,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01426">1426</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01429">1429</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1439,7 +1440,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01432">1432</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01435">1435</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1483,7 +1484,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01490">1490</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01493">1493</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1527,7 +1528,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01478">1478</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01481">1481</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1571,7 +1572,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01484">1484</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01487">1487</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1603,7 +1604,7 @@ template&lt;class V, class E&gt; </div>
 <p>Rust's <span class="tt"><a class="el" href="#a181070f31597cbcbac051297c1c07a61" title="Rust&#39;s flatten: result&lt;result&lt;U, E&gt;, E&gt; to result&lt;U, E&gt;.">flatten</a></span>: <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;<a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;U, E&gt;, E&gt;</span> to <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;U, E&gt;</span>. </p>
 <dl class="section return"><dt>Returns</dt><dd>the inner result, or the outer error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01830">1830</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01833">1833</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1635,7 +1636,7 @@ template&lt;class V, class E&gt; </div>
 <p>Rust's <span class="tt"><a class="el" href="#a181070f31597cbcbac051297c1c07a61" title="Rust&#39;s flatten: result&lt;result&lt;U, E&gt;, E&gt; to result&lt;U, E&gt;.">flatten</a></span>: <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;<a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;U, E&gt;, E&gt;</span> to <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;U, E&gt;</span>. </p>
 <dl class="section return"><dt>Returns</dt><dd>the inner result, or the outer error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01820">1820</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01823">1823</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1667,7 +1668,7 @@ template&lt;class V, class E&gt; </div>
 <p>The hash of the state and the value or error (for <span class="tt">std::hash</span>). </p>
 <dl class="section return"><dt>Returns</dt><dd>the hash. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02188">2188</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02191">2191</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1698,7 +1699,7 @@ template&lt;class V, class E&gt; </div>
 
 <p>Explicitly discards the result (<span class="tt"><a class="el" href="#a40fc2c2d124ea7d55b41850ffda09f43" title="Explicitly discards the result (ignore_err in other libraries): silences [[nodiscard]].">ignore_err</a></span> in other libraries): silences <span class="tt">[[nodiscard]]</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01946">1946</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01949">1949</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1738,7 +1739,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> (moved for an rvalue). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01778">1778</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01781">1781</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1778,7 +1779,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> (moved for an rvalue). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01764">1764</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01767">1767</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1818,7 +1819,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> (moved for an rvalue). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01771">1771</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01774">1774</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1858,7 +1859,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> (moved for an rvalue). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01807">1807</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01810">1810</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1898,7 +1899,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> (moved for an rvalue). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01793">1793</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01796">1796</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1938,7 +1939,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> (moved for an rvalue). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01800">1800</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01803">1803</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -1970,7 +1971,7 @@ template&lt;class V, class E&gt; </div>
 <p>Rust's <span class="tt"><a class="el" href="#a0c3695af547644adc68b92619b6a2f57" title="Rust&#39;s is_err.">is_err</a></span>. </p>
 <dl class="section return"><dt>Returns</dt><dd>true for an error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01234">1234</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01237">1237</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2010,7 +2011,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#a0c3695af547644adc68b92619b6a2f57" title="Rust&#39;s is_err.">is_err()</a> &amp;&amp; f(error)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01253">1253</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01256">1256</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2042,7 +2043,7 @@ template&lt;class V, class E&gt; </div>
 <p>Rust's <span class="tt"><a class="el" href="#a9e2fd51ef669f3b4fd94cb5270ca08d8" title="Rust&#39;s is_ok.">is_ok</a></span>. </p>
 <dl class="section return"><dt>Returns</dt><dd>true for a success. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01230">1230</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01233">1233</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2082,7 +2083,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#a9e2fd51ef669f3b4fd94cb5270ca08d8" title="Rust&#39;s is_ok.">is_ok()</a> &amp;&amp; f(value)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01244">1244</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01247">1247</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2114,7 +2115,7 @@ template&lt;class V, class E&gt; </div>
 <p>Rust's <span class="tt"><a class="el" href="#a5812f0386d779544466247e31fb24bc7" title="Rust&#39;s iter: a span over the value (one element) or nothing (an error). Not for void.">iter</a></span>: a span over the value (one element) or nothing (an error). Not for void. </p>
 <dl class="section return"><dt>Returns</dt><dd>the span. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01374">1374</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01377">1377</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2146,7 +2147,7 @@ template&lt;class V, class E&gt; </div>
 <p>Rust's <span class="tt"><a class="el" href="#af83f3ee44f3fd2eeafdbcc8d3166564b" title="Rust&#39;s iter_mut: a mutable span over the value (one element) or nothing.">iter_mut</a></span>: a mutable span over the value (one element) or nothing. </p>
 <dl class="section return"><dt>Returns</dt><dd>the span. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01381">1381</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01384">1384</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2198,7 +2199,7 @@ requires requires(Sink&amp; s, Level l, const E&amp; e, <a class="el" href="stru
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> (moved for an rvalue). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02033">2033</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02036">2036</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2250,7 +2251,7 @@ requires requires(Sink&amp; s, Level l, const E&amp; e, <a class="el" href="stru
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> (moved for an rvalue). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02050">2050</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02053">2053</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2302,7 +2303,7 @@ requires requires(Sink&amp; s, Level l, const E&amp; e, <a class="el" href="stru
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> (moved for an rvalue). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02041">2041</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02044">2044</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2348,7 +2349,7 @@ requires requires(Sink&amp; s, const E&amp; e, <a class="el" href="structsnichol
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> (moved for an rvalue). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02067">2067</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02070">2070</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2394,7 +2395,7 @@ requires requires(Sink&amp; s, const E&amp; e, <a class="el" href="structsnichol
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> (moved for an rvalue). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02083">2083</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02086">2086</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2440,7 +2441,7 @@ requires requires(Sink&amp; s, const E&amp; e, <a class="el" href="structsnichol
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span> (moved for an rvalue). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02075">2075</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02078">2078</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2480,7 +2481,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">snicholls::result</a>&lt;U, E&gt;</span> where U is what <span class="tt">f</span> returns. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01583">1583</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01586">1586</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2520,7 +2521,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">snicholls::result</a>&lt;U, E&gt;</span> where U is what <span class="tt">f</span> returns. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01573">1573</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01576">1576</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2560,7 +2561,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">snicholls::result</a>&lt;U, E&gt;</span> where U is what <span class="tt">f</span> returns. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01578">1578</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01581">1581</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2600,7 +2601,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">snicholls::result</a>&lt;V, G&gt;</span> where G is what <span class="tt">f</span> returns. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01605">1605</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01608">1608</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2640,7 +2641,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">snicholls::result</a>&lt;V, G&gt;</span> where G is what <span class="tt">f</span> returns. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01595">1595</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01598">1598</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2680,7 +2681,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">snicholls::result</a>&lt;V, G&gt;</span> where G is what <span class="tt">f</span> returns. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01600">1600</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01603">1603</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2725,7 +2726,7 @@ template&lt;class U, class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">f(value)</span> or <span class="tt">fallback</span>, as U. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01627">1627</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01630">1630</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2770,7 +2771,7 @@ template&lt;class U, class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">f(value)</span> or <span class="tt">fallback</span>, as U. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01618">1618</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01621">1621</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2815,7 +2816,7 @@ template&lt;class D, class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">f(value)</span> or <span class="tt">fallback(error)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01656">1656</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01659">1659</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2860,7 +2861,7 @@ template&lt;class D, class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">f(value)</span> or <span class="tt">fallback(error)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01644">1644</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01647">1647</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2892,7 +2893,7 @@ template&lt;class V, class E&gt; </div>
 <p>Rust's <span class="tt"><a class="el" href="#af14b1fbc2b1de5772b19b43039a34337" title="Rust&#39;s ok: the value, or std::nullopt for an error. Not for result&lt;void, E&gt;.">ok</a></span>: the value, or <span class="tt">std::nullopt</span> for an error. Not for <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;void, E&gt;</span>. </p>
 <dl class="section return"><dt>Returns</dt><dd>the value as a <span class="tt">std::optional</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01267">1267</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01270">1270</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2924,7 +2925,7 @@ template&lt;class V, class E&gt; </div>
 <p>Rust's <span class="tt"><a class="el" href="#af14b1fbc2b1de5772b19b43039a34337" title="Rust&#39;s ok: the value, or std::nullopt for an error. Not for result&lt;void, E&gt;.">ok</a></span>: the value, or <span class="tt">std::nullopt</span> for an error. Not for <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;void, E&gt;</span>. </p>
 <dl class="section return"><dt>Returns</dt><dd>the value as a <span class="tt">std::optional</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01262">1262</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01265">1265</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2956,7 +2957,7 @@ template&lt;class V, class E&gt; </div>
 <p>True for a success. </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#a9e2fd51ef669f3b4fd94cb5270ca08d8" title="Rust&#39;s is_ok.">is_ok()</a></span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01238">1238</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01241">1241</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -2989,7 +2990,7 @@ template&lt;class V, class E&gt; </div>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a9e2fd51ef669f3b4fd94cb5270ca08d8" title="Rust&#39;s is_ok.">is_ok()</a></span>. Not for <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;void, E&gt;</span> (use <span class="tt"><a class="el" href="#a0d202916c09b72f44f35023161466cd3" title="The value, unchecked (void for result&lt;void, E&gt;).">unwrap_unchecked()</a></span>). </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>the value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01305">1305</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01308">1308</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3022,7 +3023,7 @@ template&lt;class V, class E&gt; </div>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a9e2fd51ef669f3b4fd94cb5270ca08d8" title="Rust&#39;s is_ok.">is_ok()</a></span>. Not for <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;void, E&gt;</span> (use <span class="tt"><a class="el" href="#a0d202916c09b72f44f35023161466cd3" title="The value, unchecked (void for result&lt;void, E&gt;).">unwrap_unchecked()</a></span>). </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>the value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01293">1293</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01296">1296</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3055,7 +3056,7 @@ template&lt;class V, class E&gt; </div>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a9e2fd51ef669f3b4fd94cb5270ca08d8" title="Rust&#39;s is_ok.">is_ok()</a></span>. Not for <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;void, E&gt;</span> (use <span class="tt"><a class="el" href="#a0d202916c09b72f44f35023161466cd3" title="The value, unchecked (void for result&lt;void, E&gt;).">unwrap_unchecked()</a></span>). </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>the value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01311">1311</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01314">1314</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3088,7 +3089,7 @@ template&lt;class V, class E&gt; </div>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a9e2fd51ef669f3b4fd94cb5270ca08d8" title="Rust&#39;s is_ok.">is_ok()</a></span>. Not for <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;void, E&gt;</span> (use <span class="tt"><a class="el" href="#a0d202916c09b72f44f35023161466cd3" title="The value, unchecked (void for result&lt;void, E&gt;).">unwrap_unchecked()</a></span>). </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>the value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01299">1299</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01302">1302</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3121,7 +3122,7 @@ template&lt;class V, class E&gt; </div>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a9e2fd51ef669f3b4fd94cb5270ca08d8" title="Rust&#39;s is_ok.">is_ok()</a></span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>a pointer to the value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01329">1329</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01332">1332</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3154,7 +3155,7 @@ template&lt;class V, class E&gt; </div>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a9e2fd51ef669f3b4fd94cb5270ca08d8" title="Rust&#39;s is_ok.">is_ok()</a></span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>a pointer to the value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01323">1323</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01326">1326</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3195,7 +3196,7 @@ requires (std::is_constructible_v&lt;E, G&gt; &amp;&amp; std::is_assignable_v&lt
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01217">1217</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01220">1220</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3236,7 +3237,7 @@ requires (!is_void &amp;&amp; std::is_constructible_v&lt;stored, U&gt; &amp;&amp
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*this</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01206">1206</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01209">1209</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3276,7 +3277,7 @@ template&lt;class G&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the success or <span class="tt">other</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01749">1749</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01752">1752</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3316,7 +3317,7 @@ template&lt;class G&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the success or <span class="tt">other</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01741">1741</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01744">1744</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3356,7 +3357,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the value, or what <span class="tt">f</span> returns. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01706">1706</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01709">1709</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3396,7 +3397,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the value, or what <span class="tt">f</span> returns. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01696">1696</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01699">1699</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3436,7 +3437,7 @@ template&lt;class F&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the value, or what <span class="tt">f</span> returns. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01701">1701</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01704">1704</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3474,7 +3475,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01876">1876</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01879">1879</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3511,7 +3512,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01885">1885</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01888">1888</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3549,7 +3550,7 @@ template&lt;class V, class E&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">snicholls::result</a>&lt;V, <a class="el" href="group__core.html#ga71f8f69b548ec6b8ee05a18c3863c904" title="snicholls::traced&lt;E&gt; for a plain E, and E itself when it is already traced.">snicholls::traced_t</a>&lt;E&gt;&gt;</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02014">2014</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02017">2017</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3581,7 +3582,7 @@ template&lt;class V, class E&gt; </div>
 <p>Rust's <span class="tt"><a class="el" href="#ada278cb757523fc6de37e9ad69bae544" title="Rust&#39;s transpose: result&lt;std::optional&lt;U&gt;, E&gt; to std::optional&lt;result&lt;U, E&gt;&gt;.">transpose</a></span>: <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;std::optional&lt;U&gt;, E&gt;</span> to <span class="tt">std::optional&lt;<a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;U, E&gt;&gt;</span>. </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">nullopt</span> for <span class="tt">ok(nullopt)</span>, else the value or error wrapped. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01858">1858</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01861">1861</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3613,7 +3614,7 @@ template&lt;class V, class E&gt; </div>
 <p>Rust's <span class="tt"><a class="el" href="#ada278cb757523fc6de37e9ad69bae544" title="Rust&#39;s transpose: result&lt;std::optional&lt;U&gt;, E&gt; to std::optional&lt;result&lt;U, E&gt;&gt;.">transpose</a></span>: <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;std::optional&lt;U&gt;, E&gt;</span> to <span class="tt">std::optional&lt;<a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;U, E&gt;&gt;</span>. </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">nullopt</span> for <span class="tt">ok(nullopt)</span>, else the value or error wrapped. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01846">1846</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01849">1849</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3651,7 +3652,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01411">1411</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01414">1414</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3689,7 +3690,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01399">1399</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01402">1402</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3727,7 +3728,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01405">1405</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01408">1408</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3765,7 +3766,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01464">1464</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01467">1467</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3803,7 +3804,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01452">1452</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01455">1455</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3841,7 +3842,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01458">1458</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01461">1461</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3874,7 +3875,7 @@ template&lt;class V, class E&gt; </div>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a0c3695af547644adc68b92619b6a2f57" title="Rust&#39;s is_err.">is_err()</a></span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>the error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01363">1363</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01366">1366</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3907,7 +3908,7 @@ template&lt;class V, class E&gt; </div>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a0c3695af547644adc68b92619b6a2f57" title="Rust&#39;s is_err.">is_err()</a></span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>the error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01353">1353</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01356">1356</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3940,7 +3941,7 @@ template&lt;class V, class E&gt; </div>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a0c3695af547644adc68b92619b6a2f57" title="Rust&#39;s is_err.">is_err()</a></span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>the error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01358">1358</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01361">1361</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -3981,7 +3982,7 @@ requires (!is_void &amp;&amp; std::is_constructible_v&lt;stored, U&gt;)</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the value or the fallback. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01513">1513</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01516">1516</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4022,7 +4023,7 @@ requires (!is_void &amp;&amp; std::is_constructible_v&lt;stored, U&gt;)</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the value or the fallback. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01506">1506</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01509">1509</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4054,7 +4055,7 @@ template&lt;class V, class E&gt; </div>
 <p>Rust's <span class="tt"><a class="el" href="#acfb220cf52e667c0ae76945b8241acef" title="Rust&#39;s unwrap_or_default: the value, or V{} for an error. Not for void.">unwrap_or_default</a></span>: the value, or <span class="tt">V{}</span> for an error. Not for void. </p>
 <dl class="section return"><dt>Returns</dt><dd>the value or <span class="tt">V{}</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01557">1557</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01560">1560</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4086,7 +4087,7 @@ template&lt;class V, class E&gt; </div>
 <p>Rust's <span class="tt"><a class="el" href="#acfb220cf52e667c0ae76945b8241acef" title="Rust&#39;s unwrap_or_default: the value, or V{} for an error. Not for void.">unwrap_or_default</a></span>: the value, or <span class="tt">V{}</span> for an error. Not for void. </p>
 <dl class="section return"><dt>Returns</dt><dd>the value or <span class="tt">V{}</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01551">1551</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01554">1554</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4127,7 +4128,7 @@ requires (!is_void)</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the value or <span class="tt">f(error)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01537">1537</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01540">1540</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4168,7 +4169,7 @@ requires (!is_void)</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the value or <span class="tt">f(error)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01527">1527</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01530">1530</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4205,7 +4206,7 @@ template&lt;class V, class E&gt; </div>
 <div class="line">    <span class="keyword">const</span> std::string label = <a class="code hl_class" href="classsnicholls_1_1result__terminates_1_1result.html">snicholls::result&lt;std::string, price_error&gt;</a>(<a class="code hl_function" href="group__core.html#gab1366a52fc6758364b5de782e34cab51">snicholls::ok</a>(std::string(<span class="stringliteral">&quot;bid&quot;</span>))).<a class="code hl_function" href="#ae020d5dbf021fbc0bc6c9996b122b1da">unwrap</a>();</div>
 </div><!-- fragment --> <dl class="section return"><dt>Returns</dt><dd>the value (void for <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;void, E&gt;</span>). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01937">1937</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01940">1940</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4242,7 +4243,7 @@ template&lt;class V, class E&gt; </div>
 <div class="line">    <span class="keyword">const</span> std::string label = <a class="code hl_class" href="classsnicholls_1_1result__terminates_1_1result.html">snicholls::result&lt;std::string, price_error&gt;</a>(<a class="code hl_function" href="group__core.html#gab1366a52fc6758364b5de782e34cab51">snicholls::ok</a>(std::string(<span class="stringliteral">&quot;bid&quot;</span>))).<a class="code hl_function" href="#ae020d5dbf021fbc0bc6c9996b122b1da">unwrap</a>();</div>
 </div><!-- fragment --> <dl class="section return"><dt>Returns</dt><dd>the value (void for <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;void, E&gt;</span>). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01925">1925</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01928">1928</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4279,7 +4280,7 @@ template&lt;class V, class E&gt; </div>
 <div class="line">    <span class="keyword">const</span> std::string label = <a class="code hl_class" href="classsnicholls_1_1result__terminates_1_1result.html">snicholls::result&lt;std::string, price_error&gt;</a>(<a class="code hl_function" href="group__core.html#gab1366a52fc6758364b5de782e34cab51">snicholls::ok</a>(std::string(<span class="stringliteral">&quot;bid&quot;</span>))).<a class="code hl_function" href="#ae020d5dbf021fbc0bc6c9996b122b1da">unwrap</a>();</div>
 </div><!-- fragment --> <dl class="section return"><dt>Returns</dt><dd>the value (void for <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;void, E&gt;</span>). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01931">1931</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01934">1934</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4312,7 +4313,7 @@ template&lt;class V, class E&gt; </div>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a9e2fd51ef669f3b4fd94cb5270ca08d8" title="Rust&#39;s is_ok.">is_ok()</a></span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>the value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01343">1343</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01346">1346</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4345,7 +4346,7 @@ template&lt;class V, class E&gt; </div>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a9e2fd51ef669f3b4fd94cb5270ca08d8" title="Rust&#39;s is_ok.">is_ok()</a></span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>the value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01341">1341</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01344">1344</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4378,7 +4379,7 @@ template&lt;class V, class E&gt; </div>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a9e2fd51ef669f3b4fd94cb5270ca08d8" title="Rust&#39;s is_ok.">is_ok()</a></span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>the value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01342">1342</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01345">1345</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4416,7 +4417,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01896">1896</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01899">1899</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4454,7 +4455,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01908">1908</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01911">1911</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4492,7 +4493,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01902">1902</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01905">1905</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4549,7 +4550,7 @@ template&lt;class T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01986">1986</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01989">1989</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4593,7 +4594,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02001">2001</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02004">2004</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4637,7 +4638,7 @@ template&lt;class V, class E&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the common comparison category of V's and E's <span class="tt">&lt;=&gt;</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02163">2163</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02166">2166</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4682,7 +4683,7 @@ template&lt;class G&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the result. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02153">2153</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02156">2156</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4728,7 +4729,7 @@ requires (!is_void)</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the result. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02133">2133</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02136">2136</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4770,7 +4771,7 @@ template&lt;class V, class E&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the result. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02142">2142</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02145">2145</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4816,7 +4817,7 @@ requires (std::is_void_v&lt;U&gt; == is_void)</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the result. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02114">2114</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02117">2117</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4844,7 +4845,7 @@ template&lt;class, class&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01095">1095</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l01098">1098</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>
@@ -4886,7 +4887,7 @@ template&lt;class V, class E&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02177">2177</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l02180">2180</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
 
 </div>
 </div>

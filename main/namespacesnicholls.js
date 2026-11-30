@@ -221,7 +221,6 @@ var namespacesnicholls =
       [ "initial", "structsnicholls_1_1fsm_1_1initial.html", null ],
       [ "anonymous", "structsnicholls_1_1fsm_1_1anonymous.html", null ],
       [ "history_t", "structsnicholls_1_1fsm_1_1history__t.html", null ],
-      [ "transition_table", "structsnicholls_1_1fsm_1_1transition__table.html", null ],
       [ "state_t", "structsnicholls_1_1fsm_1_1state__t.html", "structsnicholls_1_1fsm_1_1state__t" ],
       [ "event_t", "structsnicholls_1_1fsm_1_1event__t.html", "structsnicholls_1_1fsm_1_1event__t" ],
       [ "row", "structsnicholls_1_1fsm_1_1row.html", "structsnicholls_1_1fsm_1_1row" ],
@@ -336,6 +335,7 @@ var namespacesnicholls =
       [ "on_exit", "group__core.html#ga71d30b2193244c1d537ed0febacfbb61", null ],
       [ "persist_format", "group__core.html#gaf1e3c2ee7b2dba48bcf820eeb7a466fb", null ],
       [ "state", "group__core.html#gae75e00b6fc9a2e79e7741ae131fe4178", null ],
+      [ "transition_table", "group__core.html#ga3d3a33f1b346abe3f6611e0be7ae282e", null ],
       [ "unexpected_event", "group__core.html#ga808e4b2f169e6e961b971230ee2d5b53", null ],
       [ "X", "group__core.html#ga7d0cac194de047a92f78f3c194765172", null ]
     ] ],

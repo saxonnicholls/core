@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.2</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -98,6 +98,7 @@ $(function(){initNavTree('escape_8hpp.html','',''); });
 <div class="textblock"><code>#include &lt;<a class="el" href="strings_2checked_8hpp_source.html">snicholls/core/strings/checked.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="text_8hpp_source.html">snicholls/core/strings/text.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="utf8_8hpp_source.html">snicholls/core/strings/utf8.hpp</a>&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
 <code>#include &lt;cstddef&gt;</code><br />
 <code>#include &lt;cstdint&gt;</code><br />
 <code>#include &lt;string_view&gt;</code><br />
@@ -198,7 +199,7 @@ Variables</h2></td></tr>
 <p><b>Errors.</b> <span class="tt">text_error</span> (<span class="tt">invalid_utf8</span>, <span class="tt">not_allowed</span>, <span class="tt">malformed</span>, <span class="tt">too_long</span> for <span class="tt">into</span>), with the byte offset.</p>
 <p><b>Performance.</b> Not benchmarked: one pass to check, one to write, a byte at a time.</p>
 <p><b>Tests and demos.</b> <span class="tt">tests/strings/escape_test.cpp</span> (each standard's examples, every byte round-tripped, every refusal and its offset), <span class="tt">demos/strings/escape_demo.cpp</span>.</p>
-<p><b>Dependencies.</b> <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;cstdint&gt;</span>, <span class="tt">&lt;string_view&gt;</span>, <span class="tt"><a class="el" href="strings_2checked_8hpp.html" title="strings::checked_text_fn, the shape of a strings/ transformation that can refuse its input (invalid U...">strings/checked.hpp</a></span>, <span class="tt"><a class="el" href="text_8hpp.html" title="strings::text_fn, the one shape of every strings/ transformation: any char string in,...">strings/text.hpp</a></span>, <span class="tt"><a class="el" href="utf8_8hpp.html" title="UTF-8 in one place: strict validation with the byte offset of the first error, decoding (one code poi...">strings/utf8.hpp</a></span>.</p>
+<p><b>Dependencies.</b> <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;cstdint&gt;</span>, <span class="tt">&lt;string_view&gt;</span>, <span class="tt"><a class="el" href="strings_2checked_8hpp.html" title="strings::checked_text_fn, the shape of a strings/ transformation that can refuse its input (invalid U...">strings/checked.hpp</a></span>, <span class="tt"><a class="el" href="text_8hpp.html" title="strings::text_fn, the one shape of every strings/ transformation: any char string in,...">strings/text.hpp</a></span>, <span class="tt"><a class="el" href="utf8_8hpp.html" title="UTF-8 in one place: strict validation with the byte offset of the first error, decoding (one code poi...">strings/utf8.hpp</a></span>.</p>
 <p><b>Known issues and gotchas.</b> HTML escaping is for element text and quoted attribute values, not for a <span class="tt">&lt;script&gt;</span>, a <span class="tt">&lt;style&gt;</span>, a URL attribute or an unquoted attribute, which have rules of their own (put a URL through <span class="tt">url_component</span> first). <span class="tt">unescape&lt;html_text&gt;</span> knows only the entities <span class="tt">escape</span> writes, as lodash's does. JSON's <span class="tt">\u00xx</span> uses small hex digits, as nlohmann::json does; <span class="tt">url_component</span> capitals, as RFC 3986 recommends. <span class="tt">+</span> is a plus in a URL component, not a space (that is HTML forms' encoding).</p>
 <p><b>Status.</b> Experimental, new in 0.29.0. </p>
 

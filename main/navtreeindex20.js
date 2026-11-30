@@ -1,5 +1,6 @@
 var NAVTREEINDEX20 =
 {
+"instances_8hpp.html":[8,0,107],
 "interfaces_2asset_8hpp.html":[8,0,153],
 "interfaces_2chain_8hpp.html":[8,0,156],
 "interfaces_2country_8hpp.html":[8,0,158],
@@ -248,6 +249,5 @@ var NAVTREEINDEX20 =
 "namespacesnicholls.html#a445c6f98201079e7a6792e6c0dbc5d4d":[9,0,0,972],
 "namespacesnicholls.html#a44820726a67f4d26da64555a1bc8ac71":[9,0,0,629],
 "namespacesnicholls.html#a494d5b26c1dc5295bcea05ec4b508b22":[9,0,0,1072],
-"namespacesnicholls.html#a4bcd641af3bf748c5f6f56d142c55a7e":[9,0,0,655],
-"namespacesnicholls.html#a5400db0ab21860c28855b124b5a9fee0":[9,0,0,626]
+"namespacesnicholls.html#a4bcd641af3bf748c5f6f56d142c55a7e":[9,0,0,655]
 };

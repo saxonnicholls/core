@@ -1,5 +1,6 @@
 var NAVTREEINDEX22 =
 {
+"namespacesnicholls_1_1literals.html#aa66aa11c30c88ab182ceee21f11646d7":[9,0,0,1,4],
 "namespacesnicholls_1_1literals.html#abb2c68ace8fc33235e616ba55cf3956e":[9,0,0,1,0],
 "namespacesnicholls_1_1math_1_1op.html":[8,0,462],
 "namespacesnicholls_1_1math_1_1op.html#a00fe6045bf2366d2885c5c9cb65f8b85":[9,0,0,6,0,6],
@@ -248,6 +249,5 @@ var NAVTREEINDEX22 =
 "patterns.html#autotoc_md93":[6,22],
 "patterns.html#autotoc_md95":[6,23],
 "patterns.html#autotoc_md97":[6,24],
-"patterns.html#autotoc_md99":[6,25],
-"patterns.html#patterns_showcase":[6,32]
+"patterns.html#autotoc_md99":[6,25]
 };

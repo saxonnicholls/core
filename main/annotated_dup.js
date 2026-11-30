@@ -734,7 +734,6 @@ var annotated_dup =
         [ "initial", "structsnicholls_1_1fsm_1_1initial.html", null ],
         [ "anonymous", "structsnicholls_1_1fsm_1_1anonymous.html", null ],
         [ "history_t", "structsnicholls_1_1fsm_1_1history__t.html", null ],
-        [ "transition_table", "structsnicholls_1_1fsm_1_1transition__table.html", null ],
         [ "state_t", "structsnicholls_1_1fsm_1_1state__t.html", "structsnicholls_1_1fsm_1_1state__t" ],
         [ "event_t", "structsnicholls_1_1fsm_1_1event__t.html", "structsnicholls_1_1fsm_1_1event__t" ],
         [ "row", "structsnicholls_1_1fsm_1_1row.html", "structsnicholls_1_1fsm_1_1row" ],
