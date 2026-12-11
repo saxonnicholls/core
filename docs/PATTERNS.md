@@ -73,9 +73,39 @@ Failures are `capability_errc`, and nothing secret is ever written into an error
 \snippet interfaces/random_source_conformance_demo.cpp kit
 
 The same shape serves the payment, on-ramp, signer, verifier, key store, key-value store, SQL, HTTP, message,
-remote-file, task-pool, clock, time-zone and UUID capabilities under `interfaces/`.
+message-transport, value-codec, remote-file, task-pool, clock, time-zone and UUID capabilities under `interfaces/`.
 
 **Not for** a helper with one obvious implementation: write the function.
+
+---
+
+## Messages: a transport, a codec, and a handler with no type erasure
+
+**Problem.** The code that publishes quotes should not know whether they leave by multicast, by TCP or in memory;
+the code that listens should not pay for a `std::function` on every message; and neither should be tested on a
+socket.
+
+**Pieces.** `transport_sender_like` / `transport_receiver_like` (`concepts/message_transport.hpp`) are the contract:
+whole messages, text or binary, with statistics, peers, events and ping / pong on both ends. `memory_transport` is the
+reference, delivered synchronously, with faults a test switches on:
+
+\snippet interfaces/message_transport_reference_demo.cpp reference
+
+\snippet interfaces/message_transport_reference_demo.cpp faults
+
+A receiver has two forms. Slots (`connect`) are the run-time form: added and removed while it runs, and what the
+virtual interface carries. A *handler* is the compile-time form: a type held by value and called directly, and with
+`overloaded` one handler takes the messages and the events:
+
+\snippet interfaces/message_transport_reference_demo.cpp handler
+
+Values instead of bytes are a second, separate choice: a `value_codec` (`concepts/value_codec.hpp`), by slots
+(`typed_receiver`) or with no type erasure (`typed_handler`):
+
+\snippet interfaces/message_transport_typed_demo.cpp handler
+
+**Not for** email and SMS (`message_sender`), or a queue with delivery guarantees of its own: what "delivered" means
+is the transport's.
 
 ---
 

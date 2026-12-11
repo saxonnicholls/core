@@ -158,7 +158,7 @@ integrity and consistency. The same twelve rules hold in every one of them.
 - `include/snicholls/core/<name>.hpp`, and `include/snicholls/core/<area>/<name>.hpp` once an area has more than
   a few headers. `core.hpp` is the umbrella. `detail/` holds internals (`namespace snicholls::detail`): not public
   API, still tested, not demonstrated.
-- Areas: `concepts/` and `interfaces/` for the contracts of capabilities, mirrored: every pure virtual interface in `interfaces/<capability>.hpp` has its concept in `concepts/<capability>.hpp`, adapters both ways, a `_reference` and a `_conformance` header, and unit tests for both (`named`, `asset`, `chain`, `country`, `day_count`, `holiday_calendar`, `token`, `key_value_store`, `kv_health`, `kv_backup`, `kv_cas`, `kv_history`, `message_sender`, `signer`, `key_store`, `payment_provider`, `onramp_provider`, `http_handler`, `http_client`, `token_verifier`, `signature_verifier`, `wallet_verifier`, `role_store`, `https_client`, `remote_files`, `security_provider`, `sql_dialect`, `sql_connection` (values and errors in `sql_value.hpp`), `uuid_generator`, `time_zone`, `encryptor` (its reference `insecure_test_encryptor` is a test double, never encryption), and the C++17-clean `task_pool`, `loop_clock` and `random_source` (trait, concept, interface, adapters both ways, `any_` value wrappers, vector-of-strings kits); their shared error and ids in `capability_error.hpp` and `capability_ids.hpp`, the kits' report in `interfaces/capability_conformance.hpp`); `money/` (`asset`, `iso4217`, `native`, `money`, `rate`); `chain/` (`chains`); `token/` (`basic_token`, `tokens`: the major tokens, generated from the issuers' own published addresses); `meta/` for type traits, concepts and type-level algorithms (`concepts`, `callable_traits`, `type_list`,
+- Areas: `concepts/` and `interfaces/` for the contracts of capabilities, mirrored: every pure virtual interface in `interfaces/<capability>.hpp` has its concept in `concepts/<capability>.hpp`, adapters both ways, a `_reference` and a `_conformance` header, and unit tests for both (`named`, `asset`, `chain`, `country`, `day_count`, `holiday_calendar`, `token`, `key_value_store`, `kv_health`, `kv_backup`, `kv_cas`, `kv_history`, `message_sender`, `message_transport` (whole messages over any carrier; its typed layer in `interfaces/message_transport_typed.hpp`, a peer's address in `peer_address.hpp`), `value_codec` (the contract only: `raw_value_codec`, its reference, is the bytes of a trivially copyable value and no format; real codecs stay above core), `signer`, `key_store`, `payment_provider`, `onramp_provider`, `http_handler`, `http_client`, `token_verifier`, `signature_verifier`, `wallet_verifier`, `role_store`, `https_client`, `remote_files`, `security_provider`, `sql_dialect`, `sql_connection` (values and errors in `sql_value.hpp`), `uuid_generator`, `time_zone`, `encryptor` (its reference `insecure_test_encryptor` is a test double, never encryption), and the C++17-clean `task_pool`, `loop_clock` and `random_source` (trait, concept, interface, adapters both ways, `any_` value wrappers, vector-of-strings kits); their shared error and ids in `capability_error.hpp` and `capability_ids.hpp`, the kits' report in `interfaces/capability_conformance.hpp`); `money/` (`asset`, `iso4217`, `native`, `money`, `rate`); `chain/` (`chains`); `token/` (`basic_token`, `tokens`: the major tokens, generated from the issuers' own published addresses); `meta/` for type traits, concepts and type-level algorithms (`concepts`, `callable_traits`, `type_list`,
   `type_name`, `compare`, `assignable`, `values`, `attributes`); `reflect/` for reflection over aggregates and strings
   (`member_count`, `struct_tuple`, `string_traits`, `string_access`); `stats/` (`random`, `bootstrap`, `low_discrepancy`, `accumulators`, `pivot`, `covariance`, `resample`, `ransac`; `snicholls::stats`);
   `stochastic/` (`martingale`, `snell`; `snicholls::stochastic`); `strings/` (`ascii`, `text`, `checked`, `inplace`, `utf8`, `case`, `trim`, `pad`, `escape`;
@@ -440,6 +440,12 @@ host Apple's TSan runtime traps before `main` in every instrumented binary, so T
 - `uint256` for raw EVM integers: never `std::uint64_t` (18 decimals overflow it at 18 tokens) and never `double`.
   Checked arithmetic and parsing return `std::optional`, the one place core prefers it to `result`, so the type
   stays light.
+- Messages between programs: code is written against `transport_sender_like<S>` / `transport_receiver_like<S>`
+  (or the virtual `transport_sender<S>` / `transport_receiver<S>` when the transport is chosen at run time), never
+  against a socket class; tested on `memory_transport`, with its faults for loss, duplication and reordering; values
+  go through `typed_sender` / `typed_receiver` and a `value_codec`. On a hot path the receiver takes a handler (a
+  type called directly, `overloaded{...}` for messages and events), not a `std::function` slot. A peer is a
+  `peer_address`, never a `sockaddr` or a string. An enumerator's name is `enum_name(e)`, never a hand-written switch.
 - `backoff_policy` with `backoff_ceiling` / `backoff_delay` / `next_attempt` for any retry loop; the caller owns
   the clock, the randomness and the sleep.
 - **A lifecycle is an fsm table; never a hand-written switch over states.** `fsm::sm<Def>` with `Def` returning
@@ -590,6 +596,10 @@ copies.
   `std::span<const std::byte>` for bytes and one-byte text (char, char8_t) only - wider text bytes are
   endian-dependent. All constexpr except `as_bytes_view` over non-`std::byte` units. A null `C*` is the empty
   string everywhere (never UB); `nullptr` itself is not a string.
+- **The way back** is `from_bytes_view<S>(bytes)`, for the types that can be made from received bytes
+  (`constructible_from_bytes`: `std::string`, `std::string_view`, `std::span`, `std::vector` of byte or one-byte
+  units): a view refers to the bytes, an owner copies them. A message of a transport (`transport_message`) is exactly
+  these; never write a second "has `data()` and `size()`" detection.
 - Text transformations are `strings/` (ASCII, no locale): `strings::iequals` / `icompare` for names compared ignoring
   case, `snake_case` / `camel_case` / ... for conventions, `trim` (a view, no copy), `pad_start` / `truncate`,
   `escape_html`. Each is a `strings::text_fn`: `f(s)` a `std::string`, `strings::into<N>(f, s)` an `inplace_string<N>`,

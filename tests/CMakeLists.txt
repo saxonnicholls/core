@@ -24,6 +24,7 @@ add_executable(snicholls_core_tests
     invoke_with_test.cpp
     iterate_test.cpp
     overloaded_test.cpp
+    peer_address_test.cpp
     phone_number_test.cpp
     result_test.cpp
     secret_test.cpp
@@ -59,6 +60,7 @@ add_executable(snicholls_core_tests
     concepts/kv_history_test.cpp
     concepts/loop_clock_test.cpp
     concepts/message_sender_test.cpp
+    concepts/message_transport_test.cpp
     concepts/named_test.cpp
     concepts/onramp_provider_test.cpp
     concepts/payment_provider_test.cpp
@@ -75,6 +77,7 @@ add_executable(snicholls_core_tests
     concepts/token_test.cpp
     concepts/token_verifier_test.cpp
     concepts/uuid_generator_test.cpp
+    concepts/value_codec_test.cpp
     concepts/wallet_verifier_test.cpp
     containers/ann_forest_test.cpp
     containers/bloom_filter_test.cpp
@@ -237,6 +240,10 @@ add_executable(snicholls_core_tests
     interfaces/message_sender_conformance_test.cpp
     interfaces/message_sender_reference_test.cpp
     interfaces/message_sender_test.cpp
+    interfaces/message_transport_conformance_test.cpp
+    interfaces/message_transport_reference_test.cpp
+    interfaces/message_transport_test.cpp
+    interfaces/message_transport_typed_test.cpp
     interfaces/named_conformance_test.cpp
     interfaces/named_test.cpp
     interfaces/onramp_provider_conformance_test.cpp
@@ -283,6 +290,9 @@ add_executable(snicholls_core_tests
     interfaces/uuid_generator_conformance_test.cpp
     interfaces/uuid_generator_reference_test.cpp
     interfaces/uuid_generator_test.cpp
+    interfaces/value_codec_conformance_test.cpp
+    interfaces/value_codec_reference_test.cpp
+    interfaces/value_codec_test.cpp
     interfaces/wallet_verifier_conformance_test.cpp
     interfaces/wallet_verifier_reference_test.cpp
     interfaces/wallet_verifier_test.cpp

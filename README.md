@@ -136,10 +136,16 @@ Coming from lodash? [lodash to snicholls-core](docs/LODASH.md) maps each of its 
 
 ### Capability contracts
 
-- **Interfaces** (`concepts/`, `interfaces/`): 34 capabilities, each a concept and its virtual twin, with a reference
+- **Interfaces** (`concepts/`, `interfaces/`): 36 capabilities, each a concept and its virtual twin, with a reference
   implementation and a conformance kit that other libraries' implementations must pass. They include payments, key
   stores and signers, token verification, key-value stores, HTTP and SQL clients, random sources, uuid generators,
   time zones, task pools and loop clocks.
+- **Message transports** (`message_transport`): a sender and a receiver of whole messages, text or binary, whatever
+  carries them (UDP, TCP, a WebSocket, in memory), with statistics, peers, events and ping / pong heartbeats on
+  both ends. A receiver takes run-time slots or a handler called directly with no type erasure. `memory_transport`
+  is the in-memory reference, with a record of everything sent and faults to inject (drop, duplicate, reorder).
+  `typed_sender`, `typed_receiver` and `typed_handler` carry values instead of bytes by any `value_codec`, and
+  `peer_address` names a peer (IPv4, IPv6 or in memory) without a socket header.
 
 ### Machine learning (experimental)
 
@@ -185,7 +191,7 @@ As a git submodule, pinned to a release tag:
 
 ```cmake
 add_subdirectory(third_party/core EXCLUDE_FROM_ALL)
-snicholls_core_require(0.29.2)
+snicholls_core_require(0.30.0)
 target_link_libraries(my_target PRIVATE snicholls::core)
 
 # last line of the top-level CMakeLists.txt

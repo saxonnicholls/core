@@ -272,6 +272,68 @@ TEST(StringAccessConstexpr, EvaluatesAtCompileTime)
     static_assert(snicholls::as_bytes_view(raw).size() == 2);
 }
 
+// from_bytes_view: the way back from as_bytes_view, for the types that can be made from received bytes.
+static_assert(snicholls::constructible_from_bytes<std::string>);
+static_assert(snicholls::constructible_from_bytes<std::string_view>);
+static_assert(snicholls::constructible_from_bytes<std::pmr::string>);
+static_assert(snicholls::constructible_from_bytes<std::u8string>);
+static_assert(snicholls::constructible_from_bytes<std::span<const std::byte>>);
+static_assert(snicholls::constructible_from_bytes<std::span<const char>>);
+static_assert(snicholls::constructible_from_bytes<std::vector<std::uint8_t>>);
+static_assert(snicholls::constructible_from_bytes<std::vector<std::byte>>);
+static_assert(snicholls::constructible_from_bytes<std::vector<char>>);
+static_assert(!snicholls::constructible_from_bytes<std::wstring>, "wide text has no portable bytes");
+static_assert(!snicholls::constructible_from_bytes<std::u16string>);
+static_assert(!snicholls::constructible_from_bytes<const char*>, "a pointer cannot be made from a length");
+static_assert(!snicholls::constructible_from_bytes<char[4]>);
+static_assert(!snicholls::constructible_from_bytes<std::array<std::byte, 4>>);
+static_assert(!snicholls::constructible_from_bytes<std::array<char, 4>>);
+static_assert(!snicholls::constructible_from_bytes<const std::string&>, "not a reference");
+static_assert(!snicholls::constructible_from_bytes<std::vector<int>>);
+static_assert(!snicholls::constructible_from_bytes<int>);
+static_assert(noexcept(snicholls::from_bytes_view<std::string_view>(std::span<const std::byte>{})));
+static_assert(noexcept(snicholls::from_bytes_view<std::span<const std::byte>>(std::span<const std::byte>{})));
+static_assert(!noexcept(snicholls::from_bytes_view<std::string>(std::span<const std::byte>{})), "it may allocate");
+
+TEST(StringAccessFromBytes, ViewsReferToTheBytesAndOwnersCopyThem)
+{
+    const std::string text("a\0b\xff", 4);   // binary safe: a zero byte and a high one
+    const std::span<const std::byte> bytes = snicholls::as_bytes_view(text);
+
+    const auto view = snicholls::from_bytes_view<std::string_view>(bytes);
+    EXPECT_EQ(view, std::string_view(text));
+    EXPECT_EQ(static_cast<const void*>(view.data()), static_cast<const void*>(text.data()));   // nothing copied
+
+    const auto span = snicholls::from_bytes_view<std::span<const std::byte>>(bytes);
+    EXPECT_EQ(span.data(), bytes.data());
+    EXPECT_EQ(span.size(), 4u);
+
+    const auto owned = snicholls::from_bytes_view<std::string>(bytes);
+    EXPECT_EQ(owned, text);
+    EXPECT_NE(owned.data(), text.data());
+
+    const auto u8 = snicholls::from_bytes_view<std::vector<std::uint8_t>>(bytes);
+    EXPECT_EQ(u8, (std::vector<std::uint8_t>{'a', 0, 'b', 0xff}));
+    const auto raw = snicholls::from_bytes_view<std::vector<std::byte>>(bytes);
+    EXPECT_EQ(raw, (std::vector<std::byte>{std::byte{'a'}, std::byte{0}, std::byte{'b'}, std::byte{0xff}}));
+    const auto chars = snicholls::from_bytes_view<std::vector<char>>(bytes);
+    EXPECT_EQ(std::string(chars.begin(), chars.end()), text);
+}
+
+TEST(StringAccessFromBytes, RoundTripsThroughAsBytesViewAndTakesNoBytes)
+{
+    const std::vector<std::uint8_t> packet{1, 0, 2, 255};
+    EXPECT_EQ(snicholls::from_bytes_view<std::vector<std::uint8_t>>(snicholls::as_bytes_view(packet)), packet);
+    const std::u8string utf8 = u8"\u20ac";
+    EXPECT_EQ(snicholls::from_bytes_view<std::u8string>(snicholls::as_bytes_view(utf8)), utf8);
+
+    EXPECT_TRUE(snicholls::from_bytes_view<std::string>(std::span<const std::byte>{}).empty());
+    EXPECT_TRUE(snicholls::from_bytes_view<std::string_view>(std::span<const std::byte>{}).empty());
+    EXPECT_TRUE(snicholls::from_bytes_view<std::vector<std::byte>>(std::span<const std::byte>{}).empty());
+    static constexpr std::array<std::byte, 2> raw{std::byte{1}, std::byte{2}};
+    static_assert(snicholls::from_bytes_view<std::span<const std::byte>>(std::span<const std::byte>(raw)).size() == 2);
+}
+
 // A character array that is not NUL-terminated violates the string-literal contract.
 static constexpr char unterminated[3] = {'a', 'b', 'c'};
 static constexpr char terminated[3] = {'a', 'b', '\0'};

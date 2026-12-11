@@ -3,6 +3,65 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.30.0 - 2026-12-11
+
+Whole messages out and in, whatever carries them: the `message_transport` contract, its in-memory reference with
+fault injection, a typed layer over any value codec, and the address of a peer as a standard-library value.
+
+### Added
+
+- **A queue of a transport's own, in the contract** (`concepts/message_transport.hpp`): `transport_buffer_policy`
+  (`refuse`, `drop_oldest`, `keep_latest`), `transport_buffer_limits` (messages and bytes, 1 GiB by default),
+  `transport_buffer_statistics` (what `buffered()` returns) and the concept `buffered_transport_end`;
+  `transport_statistics` gains `queued`, `queued_bytes` and `lanes`.
+
+- **`message_transport`**, a sender and a receiver of whole messages (UDP, TCP, a WebSocket, in memory; not
+  `message_sender`, which sends an email or an SMS): `concepts/message_transport.hpp` (`transport_sender_like<T, S>`,
+  `transport_receiver_like<T, S>`, `transport_end`, `transport_message`, `transport_handler<H, S>`,
+  `transport_event_handler<H>`, each with its `is_..._v`; `transport_statistics` and `transport_rates` with
+  `events_per_second()`, `transport_peer`, `transport_event` and `transport_event_kind`, `transport_subscription`,
+  `transport_slot<S>`, `transport_event_slot`, `transport_counters`, `no_transport_handler`,
+  `notify_transport_handler`), the virtual twins `transport_sender<S>` and `transport_receiver<S>` with
+  `transport_sender_adapter`, `transport_receiver_adapter`, `any_transport_sender<S>` and `any_transport_receiver<S>`
+  (`interfaces/message_transport.hpp`), and the kit `check_message_transport` with `transport_spin_pause`
+  (`interfaces/message_transport_conformance.hpp`).
+  - Both ends: `open`, `close`, `statistics`, `peers`, `error`, `connect_events`. A sender: `broadcast`, `send` to
+    one peer, `ping`. A receiver: `connect(slot)`. Messages are whole and binary safe; a sender never waits; slots
+    run on the receiving thread in arrival order; a message is counted before it is delivered.
+  - A message type is any `byte_viewable` sequence that can be made from received bytes: `std::string_view`,
+    `std::string`, `std::span<const std::byte>`, `std::vector<std::uint8_t>`, `std::vector<std::byte>`.
+  - Heartbeats: `ping()` is answered by every peer; `pings`, `pongs` and `last_heard` in the statistics,
+    `last_seen` and `round_trip` for each peer, `ping` and `pong` events. They are never messages.
+  - Events (`opened`, `peer_joined`, `peer_left`, `lost`, `error`, `ping`, `pong`, `closed`), named by `enum_name`.
+  - A receiver may take a *handler*, a type held by value and called directly with each message (and with each event
+    when it takes them, as an `overloaded` of two lambdas does): no `std::function` on the delivery path. Slots are
+    the run-time form.
+- **`memory_transport`**, the reference (`interfaces/message_transport_reference.hpp`): a hub with
+  `memory_transport_sender<S>` and `memory_transport_receiver<S, Handler>` ends, delivered synchronously on the
+  calling thread, thread-safe, each end a `peer_address::local(n)`. For tests of the code above it: a bounded record
+  of everything sent, `drop_every`, `duplicate_every`, `reorder` with `flush`, `refuse_open`, a reported
+  `round_trip`, `inject` and `answer_pings(false)`. The ends move, open or closed.
+- **Typed messages** (`interfaces/message_transport_typed.hpp`): `typed_sender<T, Codec, Sender>`,
+  `typed_receiver<T, Codec, Receiver>`, and `typed_handler<T, Codec, F>` with `make_typed_handler<T>(codec, f)`, which
+  decodes once and calls `F` directly. A message that does not decode is counted and reported as an `error` event.
+- **`value_codec`**, how a value becomes bytes and comes back (the shape the family's codecs already have):
+  `concepts/value_codec.hpp` (`value_codec<C, T>`, `viewing_value_codec<C, T>`, their `is_..._v`),
+  `value_codec_interface<T>`, `value_codec_adapter<T, Impl>` and `any_value_codec<T>` (`interfaces/value_codec.hpp`),
+  the reference `raw_value_codec` (the bytes of a trivially copyable value; a test double and a same-architecture
+  codec, not a wire format; `interfaces/value_codec_reference.hpp`) and the kit `check_value_codec`
+  (`interfaces/value_codec_conformance.hpp`). Core holds no format: the real codecs stay in the libraries above.
+- `peer_address.hpp`: `peer_address`, who a message came from or goes to, as a value: IPv4, IPv6 (with its zone
+  index) or `local(id)` for an in-memory peer; 24 bytes, trivially copyable, `constexpr` throughout; `valid()`,
+  `multicast()`, `port()`, `scope()`, `bytes()`, `local_id()`, `==` and `<=>`, `hash_value` and `std::hash`; text as
+  an `inplace_string` (`10.0.0.5:31337`, `[ff02::1%3]:31337` in RFC 5952's form, `local:7`) and
+  `parse_peer_address`, strict.
+- `reflect/string_access.hpp`: `from_bytes_view<S>(bytes)`, the way back from `as_bytes_view` (a view type refers to
+  the bytes, an owning type copies them), and the concept `constructible_from_bytes<S>`.
+- A benchmark, `message_transport_reference_benchmark`: a direct handler against one `std::function` slot, the
+  virtual interface, and typed values against raw bytes, on the in-memory transport.
+
+All of it is experimental until two real implementations pass the kits.
+
 ## 0.29.2 - 2026-11-30
 
 Core builds and passes on Windows with MSVC 19.52. The Windows leg still reports without gating.

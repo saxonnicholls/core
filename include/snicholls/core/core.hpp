@@ -50,6 +50,7 @@
 #include <snicholls/core/invoke_with.hpp>
 #include <snicholls/core/iterate.hpp>
 #include <snicholls/core/overloaded.hpp>
+#include <snicholls/core/peer_address.hpp>
 #include <snicholls/core/phone_number.hpp>
 #include <snicholls/core/result.hpp>
 #include <snicholls/core/secret.hpp>
@@ -85,6 +86,7 @@
 #include <snicholls/core/concepts/kv_history.hpp>
 #include <snicholls/core/concepts/loop_clock.hpp>
 #include <snicholls/core/concepts/message_sender.hpp>
+#include <snicholls/core/concepts/message_transport.hpp>
 #include <snicholls/core/concepts/named.hpp>
 #include <snicholls/core/concepts/onramp_provider.hpp>
 #include <snicholls/core/concepts/payment_provider.hpp>
@@ -101,6 +103,7 @@
 #include <snicholls/core/concepts/token.hpp>
 #include <snicholls/core/concepts/token_verifier.hpp>
 #include <snicholls/core/concepts/uuid_generator.hpp>
+#include <snicholls/core/concepts/value_codec.hpp>
 #include <snicholls/core/concepts/wallet_verifier.hpp>
 #include <snicholls/core/containers/ann_forest.hpp>
 #include <snicholls/core/containers/bloom_filter.hpp>
@@ -235,6 +238,10 @@
 #include <snicholls/core/interfaces/message_sender.hpp>
 #include <snicholls/core/interfaces/message_sender_conformance.hpp>
 #include <snicholls/core/interfaces/message_sender_reference.hpp>
+#include <snicholls/core/interfaces/message_transport.hpp>
+#include <snicholls/core/interfaces/message_transport_conformance.hpp>
+#include <snicholls/core/interfaces/message_transport_reference.hpp>
+#include <snicholls/core/interfaces/message_transport_typed.hpp>
 #include <snicholls/core/interfaces/named.hpp>
 #include <snicholls/core/interfaces/named_conformance.hpp>
 #include <snicholls/core/interfaces/onramp_provider.hpp>
@@ -281,6 +288,9 @@
 #include <snicholls/core/interfaces/uuid_generator.hpp>
 #include <snicholls/core/interfaces/uuid_generator_conformance.hpp>
 #include <snicholls/core/interfaces/uuid_generator_reference.hpp>
+#include <snicholls/core/interfaces/value_codec.hpp>
+#include <snicholls/core/interfaces/value_codec_conformance.hpp>
+#include <snicholls/core/interfaces/value_codec_reference.hpp>
 #include <snicholls/core/interfaces/wallet_verifier.hpp>
 #include <snicholls/core/interfaces/wallet_verifier_conformance.hpp>
 #include <snicholls/core/interfaces/wallet_verifier_reference.hpp>

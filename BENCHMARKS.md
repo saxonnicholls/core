@@ -13,13 +13,13 @@ and commit the result. The "relative" column is each row's time over the fastest
 
 | | |
 | --- | --- |
-| date | 2026-11-28 |
+| date | 2026-12-11 |
 | machine | Intel(R) Xeon(R) W-3245 CPU @ 3.20GHz, 32 CPUs |
 | OS | Darwin 25.6.0 |
 | compiler | AppleClang 17.0.0.17000309 |
-| build | Release, `build-bench` |
-| min time per benchmark | 0.5 s |
-| this run | only `waterfall`; other sections are from earlier runs |
+| build | Release, `build-transport` |
+| min time per benchmark | 1.0 s |
+| this run | only `message_transport_reference`; other sections are from earlier runs |
 
 ## accumulators_benchmark
 
@@ -471,6 +471,23 @@ and commit the result. The "relative" column is each row's time over the fastest
 | `BM_MdSpan_ColumnMajorByHand` | 67.96 us | 1.02x | 966.40 M/s |
 | `BM_MdSpan_Strided` | 66.89 us | 1.00x | 980.09 M/s |
 | `BM_MdSpan_StridedByHand` | 67.17 us | 1.00x | 976.33 M/s |
+
+## message_transport_reference_benchmark
+
+`benchmarks/interfaces/message_transport_reference_benchmark.cpp`
+
+| benchmark | time | relative | throughput |
+| --- | ---: | ---: | ---: |
+| `hand_written_call` | 2.0 ns | 1.00x | 489.36 M/s |
+| `hand_written_locked_and_counted` | 90.0 ns | 44.03x | 11.12 M/s |
+| `inject_to_handler` | 85.7 ns | 41.93x | 11.70 M/s |
+| `inject_to_one_slot` | 88.6 ns | 43.36x | 11.30 M/s |
+| `broadcast_to_handler` | 110.8 ns | 54.23x | 9.02 M/s |
+| `broadcast_to_one_slot` | 114.0 ns | 55.76x | 8.78 M/s |
+| `broadcast_through_the_interface_to_handler` | 114.1 ns | 55.84x | 8.77 M/s |
+| `typed_view_to_typed_handler` | 111.2 ns | 54.39x | 9.00 M/s |
+| `typed_encoded_to_typed_handler` | 121.1 ns | 59.27x | 8.26 M/s |
+| `typed_view_to_one_typed_slot` | 118.2 ns | 57.82x | 8.47 M/s |
 
 ## minifloat_benchmark
 

@@ -99,6 +99,14 @@ int main()
     static_assert(!snicholls::byte_viewable<std::u16string>, "wide text bytes are endian-dependent");
     std::cout << "  std::u16string is byte_viewable: " << std::boolalpha << snicholls::byte_viewable<std::u16string> << '\n';
 
+    std::cout << "\nfrom_bytes_view, the way back: a view refers to the bytes, an owner copies them:\n";
+    const std::span<const std::byte> arrived = snicholls::as_bytes_view(u8);
+    check(snicholls::from_bytes_view<std::vector<std::uint8_t>>(arrived) == u8, "std::vector<std::uint8_t> from bytes");
+    check(snicholls::from_bytes_view<std::span<const std::byte>>(arrived).data() == arrived.data(), "std::span: nothing copied");
+    check(snicholls::from_bytes_view<std::string>(snicholls::as_bytes_view("AB"sv)) == "AB", "std::string from bytes");
+    static_assert(!snicholls::constructible_from_bytes<std::wstring> && !snicholls::constructible_from_bytes<const char*>,
+                  "wide text and bare pointers cannot be made from received bytes");
+
     std::cout << (demo::ok ? "\nOK\n" : "\nFAILED\n");
     return demo::ok ? 0 : 1;
 }
