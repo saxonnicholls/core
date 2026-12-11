@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.30.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.31.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -236,6 +236,8 @@ Files</h2></td></tr>
 <tr class="memdesc:perfect__map_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">containers::perfect_map</span>: a map built by the compiler with a perfect hash: two hashes, one slot, one compare. <br /></td></tr>
 <tr class="memitem:static_5Fmap_2Ehpp" id="r_static_5Fmap_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="static__map_8hpp.html">static_map.hpp</a></td></tr>
 <tr class="memdesc:static__map_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">containers::static_map</span> and <span class="tt">static_set</span>: tables sorted at compile time, looked up in O(log n), duplicates refused. <br /></td></tr>
+<tr class="memitem:type_5Fvectors_2Ehpp" id="r_type_5Fvectors_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="type__vectors_8hpp.html">type_vectors.hpp</a></td></tr>
+<tr class="memdesc:type__vectors_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">containers::type_vectors&lt;Ts...&gt;</span> and <span class="tt">inplace_type_vectors&lt;N, Ts...&gt;</span>: one array per type, chosen at compile time. <br /></td></tr>
 <tr class="memitem:core_2Ehpp" id="r_core_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="core_8hpp.html">core.hpp</a></td></tr>
 <tr class="memdesc:core_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Umbrella header: all of snicholls-core in one include. <br /></td></tr>
 <tr class="memitem:country_2Ehpp" id="r_country_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="country_8hpp.html">country.hpp</a></td></tr>
@@ -1619,6 +1621,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A map of <span class="tt">N</span> entries, sorted by key at construction.  <a href="classsnicholls_1_1containers_1_1static__map.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Acontainers_3A_3Astatic_5Fset_3C_20Key_2C_20N_2C_20Less_20_3E" id="r_snicholls_3A_3Acontainers_3A_3Astatic_5Fset_3C_20Key_2C_20N_2C_20Less_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1containers_1_1static__set.html">snicholls::containers::static_set&lt; Key, N, Less &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A set of <span class="tt">N</span> keys, sorted at construction.  <a href="classsnicholls_1_1containers_1_1static__set.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Acontainers_3A_3Abasic_5Ftype_5Fvectors_3C_20Array_2C_20Ts_20_3E" id="r_snicholls_3A_3Acontainers_3A_3Abasic_5Ftype_5Fvectors_3C_20Array_2C_20Ts_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1containers_1_1basic__type__vectors.html">snicholls::containers::basic_type_vectors&lt; Array, Ts &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One array per type in <span class="tt">Ts...</span>, the array type given by <span class="tt">Array&lt;T&gt;</span>.  <a href="classsnicholls_1_1containers_1_1basic__type__vectors.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Adebouncer_3C_20Duration_20_3E" id="r_snicholls_3A_3Adebouncer_3C_20Duration_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1debouncer.html">snicholls::debouncer&lt; Duration &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">lodash's <span class="tt">debounce</span> as a state machine over the caller's time.  <a href="classsnicholls_1_1debouncer.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Athrottler_3C_20Duration_20_3E" id="r_snicholls_3A_3Athrottler_3C_20Duration_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1throttler.html">snicholls::throttler&lt; Duration &gt;</a></td></tr>
@@ -3151,7 +3155,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:gaa1583aa0ec8823339a420408e653e40a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Portable <span class="tt">?</span> as a statement, discarding the value: returns the error of <span class="tt">expr</span> if there is one.  <br /></td></tr>
 <tr class="memitem:ga4402bc98a6b5059cc7188522bf2c869a" id="r_ga4402bc98a6b5059cc7188522bf2c869a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4402bc98a6b5059cc7188522bf2c869a">SNICHOLLS_CORE_VERSION_MAJOR</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga4402bc98a6b5059cc7188522bf2c869a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Major version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;30</td></tr>
+<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;31</td></tr>
 <tr class="memdesc:gadf931df5254614d71dc7949035714742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minor version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga1c04de6f815f1793a0d304d63ec0ea57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patch version of snicholls-core.  <br /></td></tr>
@@ -3220,6 +3224,12 @@ Typedefs</h2></td></tr>
 <tr class="memdesc:ga64ac690a1baf523b6b07a1d2fda64cc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">A batch's filler: writes the parameters (<span class="tt">size()</span> of them) of row <span class="tt">row</span>. Views written must stay valid until the next call.  <br /></td></tr>
 <tr class="memitem:gaac13da4de3577fcfd4d9831f0152638f" id="r_gaac13da4de3577fcfd4d9831f0152638f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaac13da4de3577fcfd4d9831f0152638f">snicholls::pool_task_function</a> = std::function&lt;void()&gt;</td></tr>
 <tr class="memdesc:gaac13da4de3577fcfd4d9831f0152638f"><td class="mdescLeft">&#160;</td><td class="mdescRight">A task: what a pool runs (<span class="tt"><a class="el" href="structsnicholls_1_1task__pool__interface.html#a17bbd3292af5813afc3de7bc19d9b7f9" title="A task.">task_pool_interface::task</a></span>).  <br /></td></tr>
+<tr class="memitem:ga5343d5d9989cd129b14afc3000110ee1" id="r_ga5343d5d9989cd129b14afc3000110ee1"><td class="memTemplParams" colspan="2">template&lt;typename... Ts&gt; </td></tr>
+<tr class="memitem:ga5343d5d9989cd129b14afc3000110ee1 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5343d5d9989cd129b14afc3000110ee1">snicholls::containers::type_vectors</a> = <a class="el" href="classsnicholls_1_1containers_1_1basic__type__vectors.html">basic_type_vectors</a>&lt;detail::std_vector_of, Ts...&gt;</td></tr>
+<tr class="memdesc:ga5343d5d9989cd129b14afc3000110ee1"><td class="mdescLeft">&#160;</td><td class="mdescRight">One <span class="tt">std::vector</span> per type.  <br /></td></tr>
+<tr class="memitem:gafa86a8925b5102f4abebb7a72aa2cb72" id="r_gafa86a8925b5102f4abebb7a72aa2cb72"><td class="memTemplParams" colspan="2">template&lt;std::size_t N, typename... Ts&gt; </td></tr>
+<tr class="memitem:gafa86a8925b5102f4abebb7a72aa2cb72 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gafa86a8925b5102f4abebb7a72aa2cb72">snicholls::containers::inplace_type_vectors</a> = <a class="el" href="classsnicholls_1_1containers_1_1basic__type__vectors.html">basic_type_vectors</a>&lt;<a class="el" href="structsnicholls_1_1containers_1_1inplace__storage.html">inplace_storage</a>&lt;N&gt;::template type, Ts...&gt;</td></tr>
+<tr class="memdesc:gafa86a8925b5102f4abebb7a72aa2cb72"><td class="mdescLeft">&#160;</td><td class="mdescRight">One <span class="tt"><a class="el" href="classsnicholls_1_1containers_1_1inplace__vector.html" title="A vector of at most N elements, stored in place.">inplace_vector</a>&lt;T, N&gt;</span> per type: no allocation, trivially copyable when every <span class="tt">T</span> is.  <br /></td></tr>
 <tr class="memitem:gadc08b9cd8947842b086af89c244490e1" id="r_gadc08b9cd8947842b086af89c244490e1"><td class="memTemplParams" colspan="2">template&lt;flow_sequence Flows&gt; </td></tr>
 <tr class="memitem:gadc08b9cd8947842b086af89c244490e1 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadc08b9cd8947842b086af89c244490e1">snicholls::finance::flow_value_t</a> = typename detail::flow_element_t&lt;Flows&gt;::value_type</td></tr>
 <tr class="memdesc:gadc08b9cd8947842b086af89c244490e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number type of a flow sequence's times and amounts.  <br /></td></tr>
@@ -8519,7 +8529,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;30</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;31</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -9795,6 +9805,33 @@ template&lt;template&lt; typename... &gt; class F, typename L1, typename L2, tem
 <p><span class="tt">Inner[f, list1, list2, g]</span>: <span class="tt">G&lt;F&lt;A0, B0&gt;, F&lt;A1, B1&gt;, ...&gt;</span>, the generalised dot product; lengths must match. </p>
 
 <p class="definition">Definition at line <a class="el" href="type__list_8hpp_source.html#l01290">1290</a> of file <a class="el" href="type__list_8hpp_source.html">type_list.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gafa86a8925b5102f4abebb7a72aa2cb72" name="gafa86a8925b5102f4abebb7a72aa2cb72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafa86a8925b5102f4abebb7a72aa2cb72">&#9670;&#160;</a></span>inplace_type_vectors</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::size_t N, typename... Ts&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#gafa86a8925b5102f4abebb7a72aa2cb72">snicholls::containers::inplace_type_vectors</a> = <a class="el" href="classsnicholls_1_1containers_1_1basic__type__vectors.html">basic_type_vectors</a>&lt;<a class="el" href="structsnicholls_1_1containers_1_1inplace__storage.html">inplace_storage</a>&lt;N&gt;::template type, Ts...&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>One <span class="tt"><a class="el" href="classsnicholls_1_1containers_1_1inplace__vector.html" title="A vector of at most N elements, stored in place.">inplace_vector</a>&lt;T, N&gt;</span> per type: no allocation, trivially copyable when every <span class="tt">T</span> is. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">N</td><td>The capacity of each type's array. </td></tr>
+    <tr><td class="paramname">Ts</td><td>The types, each once. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="type__vectors_8hpp_source.html#l00246">246</a> of file <a class="el" href="type__vectors_8hpp_source.html">type_vectors.hpp</a>.</p>
 
 </div>
 </div>
@@ -11392,6 +11429,32 @@ template&lt;typename S&gt; </div>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="concepts_2message__transport_8hpp_source.html#l00354">354</a> of file <a class="el" href="concepts_2message__transport_8hpp_source.html">message_transport.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga5343d5d9989cd129b14afc3000110ee1" name="ga5343d5d9989cd129b14afc3000110ee1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5343d5d9989cd129b14afc3000110ee1">&#9670;&#160;</a></span>type_vectors</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Ts&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ga5343d5d9989cd129b14afc3000110ee1">snicholls::containers::type_vectors</a> = <a class="el" href="classsnicholls_1_1containers_1_1basic__type__vectors.html">basic_type_vectors</a>&lt;detail::std_vector_of, Ts...&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>One <span class="tt">std::vector</span> per type. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Ts</td><td>The types, each once. From a <span class="tt"><a class="el" href="structsnicholls_1_1meta_1_1type__list.html" title="One compile-time type list for the whole library, with the algorithms over it.">meta::type_list</a></span> L: <span class="tt"><a class="el" href="type__list_8hpp.html#af3260e10462fc03182add8e7c2e43927" title="Source&lt;Ts...&gt; re-instantiated as Target&lt;Ts...&gt;.">meta::rename_t</a>&lt;L, <a class="el" href="#ga5343d5d9989cd129b14afc3000110ee1" title="One std::vector per type.">type_vectors</a>&gt;</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="type__vectors_8hpp_source.html#l00239">239</a> of file <a class="el" href="type__vectors_8hpp_source.html">type_vectors.hpp</a>.</p>
 
 </div>
 </div>

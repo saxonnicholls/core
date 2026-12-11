@@ -16,5 +16,6 @@ var dir_42e8d06d27510004ddff382ea337654c =
     [ "object_pool.hpp", "object__pool_8hpp.html", null ],
     [ "offset_ptr.hpp", "offset__ptr_8hpp.html", null ],
     [ "perfect_map.hpp", "perfect__map_8hpp.html", null ],
-    [ "static_map.hpp", "static__map_8hpp.html", "static__map_8hpp" ]
+    [ "static_map.hpp", "static__map_8hpp.html", "static__map_8hpp" ],
+    [ "type_vectors.hpp", "type__vectors_8hpp.html", "type__vectors_8hpp" ]
 ];

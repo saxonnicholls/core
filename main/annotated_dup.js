@@ -63,7 +63,9 @@ var annotated_dup =
         [ "offset_ptr", "classsnicholls_1_1containers_1_1offset__ptr.html", "classsnicholls_1_1containers_1_1offset__ptr" ],
         [ "perfect_map", "classsnicholls_1_1containers_1_1perfect__map.html", "classsnicholls_1_1containers_1_1perfect__map" ],
         [ "static_map", "classsnicholls_1_1containers_1_1static__map.html", "classsnicholls_1_1containers_1_1static__map" ],
-        [ "static_set", "classsnicholls_1_1containers_1_1static__set.html", "classsnicholls_1_1containers_1_1static__set" ]
+        [ "static_set", "classsnicholls_1_1containers_1_1static__set.html", "classsnicholls_1_1containers_1_1static__set" ],
+        [ "inplace_storage", "structsnicholls_1_1containers_1_1inplace__storage.html", "structsnicholls_1_1containers_1_1inplace__storage" ],
+        [ "basic_type_vectors", "classsnicholls_1_1containers_1_1basic__type__vectors.html", "classsnicholls_1_1containers_1_1basic__type__vectors" ]
       ] ],
       [ "country", null, [
         [ "AD", "structsnicholls_1_1country_1_1AD.html", null ],

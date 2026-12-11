@@ -31,12 +31,13 @@ var searchData=
   ['hmask_28',['hmask',['../structsnicholls_1_1ml_1_1block__q3__k.html#a237594cc012da887578e7f015c08008f',1,'snicholls::ml::block_q3_k']]],
   ['holding_29',['holding',['../structsnicholls_1_1memory__transport__faults.html#a2ef3629c5ada025d1ec232c50322487f',1,'snicholls::memory_transport_faults']]],
   ['holdings_30',['holdings',['../structsnicholls_1_1security__capabilities.html#afd09a56277f9f15d196d83451034808c',1,'snicholls::security_capabilities']]],
-  ['hop_31',['hop',['../structsnicholls_1_1signal_1_1stft__options.html#ab85129b4e83f8468a159aa35647aa292',1,'snicholls::signal::stft_options']]],
-  ['horizon_32',['horizon',['../structsnicholls_1_1stochastic_1_1snell.html#a0d0c579b05b17beacf2b601ae71acf02',1,'snicholls::stochastic::snell']]],
-  ['host_33',['host',['../structsnicholls_1_1https__url.html#ae25ed3b9103535be771abbc2ea8edeb2',1,'snicholls::https_url']]],
-  ['html_34',['html',['../structsnicholls_1_1message.html#aa2e9a7afbf5fca21d090467dd4177112',1,'snicholls::message::html'],['../structsnicholls_1_1memory__message__sender_1_1kept__message.html#a4d15712f9c524eb6fc67a29612da4f5c',1,'snicholls::memory_message_sender::kept_message::html']]],
-  ['hybrid_5fattention_5foffset_35',['hybrid_attention_offset',['../structsnicholls_1_1ml_1_1transformer__config.html#abb892fa1b542aa5106bc27e8c9447322',1,'snicholls::ml::transformer_config']]],
-  ['hybrid_5fperiod_36',['hybrid_period',['../structsnicholls_1_1ml_1_1transformer__config.html#aaa55f88bc86dfdd09cabb75e0eba602e',1,'snicholls::ml::transformer_config']]],
-  ['hylo_37',['hylo',['../group__core.html#ga17138787ebca0860d5e718ad6b202a86',1,'snicholls::fn']]],
-  ['hypot_38',['hypot',['../namespacesnicholls_1_1math_1_1op.html#a968c5c86a4151574d4a1ff57f09f5ef8',1,'snicholls::math::op']]]
+  ['holds_31',['holds',['../classsnicholls_1_1containers_1_1basic__type__vectors.html#a34a775af939cc6f63b57023a18659f7a',1,'snicholls::containers::basic_type_vectors']]],
+  ['hop_32',['hop',['../structsnicholls_1_1signal_1_1stft__options.html#ab85129b4e83f8468a159aa35647aa292',1,'snicholls::signal::stft_options']]],
+  ['horizon_33',['horizon',['../structsnicholls_1_1stochastic_1_1snell.html#a0d0c579b05b17beacf2b601ae71acf02',1,'snicholls::stochastic::snell']]],
+  ['host_34',['host',['../structsnicholls_1_1https__url.html#ae25ed3b9103535be771abbc2ea8edeb2',1,'snicholls::https_url']]],
+  ['html_35',['html',['../structsnicholls_1_1message.html#aa2e9a7afbf5fca21d090467dd4177112',1,'snicholls::message::html'],['../structsnicholls_1_1memory__message__sender_1_1kept__message.html#a4d15712f9c524eb6fc67a29612da4f5c',1,'snicholls::memory_message_sender::kept_message::html']]],
+  ['hybrid_5fattention_5foffset_36',['hybrid_attention_offset',['../structsnicholls_1_1ml_1_1transformer__config.html#abb892fa1b542aa5106bc27e8c9447322',1,'snicholls::ml::transformer_config']]],
+  ['hybrid_5fperiod_37',['hybrid_period',['../structsnicholls_1_1ml_1_1transformer__config.html#aaa55f88bc86dfdd09cabb75e0eba602e',1,'snicholls::ml::transformer_config']]],
+  ['hylo_38',['hylo',['../group__core.html#ga17138787ebca0860d5e718ad6b202a86',1,'snicholls::fn']]],
+  ['hypot_39',['hypot',['../namespacesnicholls_1_1math_1_1op.html#a968c5c86a4151574d4a1ff57f09f5ef8',1,'snicholls::math::op']]]
 ];

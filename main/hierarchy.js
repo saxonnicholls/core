@@ -824,6 +824,7 @@ var hierarchy =
     [ "snicholls::fsm::initial", "structsnicholls_1_1fsm_1_1initial.html", null ],
     [ "snicholls::linalg::inline_executor", "structsnicholls_1_1linalg_1_1inline__executor.html", null ],
     [ "snicholls::metric::inner_product", "structsnicholls_1_1metric_1_1inner__product.html", null ],
+    [ "snicholls::containers::inplace_storage&lt; N &gt;", "structsnicholls_1_1containers_1_1inplace__storage.html", null ],
     [ "snicholls::inplace_string&lt; N &gt;", "structsnicholls_1_1inplace__string.html", null ],
     [ "snicholls::containers::inplace_vector&lt; T, N &gt;", "classsnicholls_1_1containers_1_1inplace__vector.html", null ],
     [ "snicholls::currency::INR", "structsnicholls_1_1currency_1_1INR.html", null ],
@@ -1666,6 +1667,13 @@ var hierarchy =
     [ "snicholls::currency::TWD", "structsnicholls_1_1currency_1_1TWD.html", null ],
     [ "snicholls::two_rule_zone", "classsnicholls_1_1two__rule__zone.html", null ],
     [ "snicholls::meta::type_list&lt; Ts &gt;", "structsnicholls_1_1meta_1_1type__list.html", null ],
+    [ "snicholls::containers::detail::type_slot&lt; T, Array &gt;", null, [
+      [ "snicholls::containers::basic_type_vectors< detail::std_vector_of, Ts... >", "classsnicholls_1_1containers_1_1basic__type__vectors.html", null ],
+      [ "snicholls::containers::basic_type_vectors< inplace_storage< N >::template type, Ts... >", "classsnicholls_1_1containers_1_1basic__type__vectors.html", null ]
+    ] ],
+    [ "snicholls::containers::detail::type_slot&lt; Ts, Array&lt; Ts &gt; &gt;", null, [
+      [ "snicholls::containers::basic_type_vectors< Array, Ts >", "classsnicholls_1_1containers_1_1basic__type__vectors.html", null ]
+    ] ],
     [ "snicholls::typed_handler&lt; T, Codec, F &gt;", "classsnicholls_1_1typed__handler.html", null ],
     [ "snicholls::typed_receiver&lt; T, Codec, Receiver &gt;", "classsnicholls_1_1typed__receiver.html", null ],
     [ "snicholls::typed_sender&lt; T, Codec, Sender &gt;", "classsnicholls_1_1typed__sender.html", null ],

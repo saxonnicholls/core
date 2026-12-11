@@ -69,6 +69,7 @@ var group__core =
     [ "offset_ptr.hpp", "offset__ptr_8hpp.html", null ],
     [ "perfect_map.hpp", "perfect__map_8hpp.html", null ],
     [ "static_map.hpp", "static__map_8hpp.html", null ],
+    [ "type_vectors.hpp", "type__vectors_8hpp.html", null ],
     [ "core.hpp", "core_8hpp.html", null ],
     [ "country.hpp", "country_8hpp.html", null ],
     [ "debounce.hpp", "debounce_8hpp.html", null ],
@@ -1820,6 +1821,23 @@ var group__core =
       [ "begin", "classsnicholls_1_1containers_1_1static__set.html#ad37ead63bede3ae58350401f9c32f35c", null ],
       [ "contains", "classsnicholls_1_1containers_1_1static__set.html#a25c9a2c3c19e412153d0dd8604bef553", null ],
       [ "end", "classsnicholls_1_1containers_1_1static__set.html#a55234fdecb42fd01f0f06cfaa108628f", null ]
+    ] ],
+    [ "snicholls::containers::basic_type_vectors&lt; Array, Ts &gt;", "classsnicholls_1_1containers_1_1basic__type__vectors.html", [
+      [ "types", "classsnicholls_1_1containers_1_1basic__type__vectors.html#ae6a9f51414060aefa7f92aabaf041e44", null ],
+      [ "clear", "classsnicholls_1_1containers_1_1basic__type__vectors.html#af189d2e1061b0b57652026ab5bc45608", null ],
+      [ "emplace_back", "classsnicholls_1_1containers_1_1basic__type__vectors.html#abbdd3c15090e28f8601218d092320ed5", null ],
+      [ "empty", "classsnicholls_1_1containers_1_1basic__type__vectors.html#a6ce28b8f49084e45290b679b622fa310", null ],
+      [ "erase_if", "classsnicholls_1_1containers_1_1basic__type__vectors.html#a206478fd68f85f270f196274ee4a80e0", null ],
+      [ "for_each", "classsnicholls_1_1containers_1_1basic__type__vectors.html#a21e6dd70230f270fbc700df20376a467", null ],
+      [ "for_each", "classsnicholls_1_1containers_1_1basic__type__vectors.html#a726ede323b407a2f2db6f19bb8b2a00b", null ],
+      [ "for_each_span", "classsnicholls_1_1containers_1_1basic__type__vectors.html#a640bbf913f49ec6b1c012c335a1b1c7b", null ],
+      [ "for_each_span", "classsnicholls_1_1containers_1_1basic__type__vectors.html#a3ab2be7c4349a5ced0fb16c1e1799a93", null ],
+      [ "of", "classsnicholls_1_1containers_1_1basic__type__vectors.html#ad254ee47bbdea439735993c3808939e0", null ],
+      [ "of", "classsnicholls_1_1containers_1_1basic__type__vectors.html#a902b94a82ea5bea575121eb8d6be8a6b", null ],
+      [ "push_back", "classsnicholls_1_1containers_1_1basic__type__vectors.html#af18a6a8186f6e9da0956c7f5e3a0a7b2", null ],
+      [ "reserve", "classsnicholls_1_1containers_1_1basic__type__vectors.html#a327314fa1e8e6f2e87b0a93397de613c", null ],
+      [ "size", "classsnicholls_1_1containers_1_1basic__type__vectors.html#ab97d4ea3a2d70abd2cb62557829774d3", null ],
+      [ "operator==", "classsnicholls_1_1containers_1_1basic__type__vectors.html#ae98aaefa269bc19a672699432bd16a54", null ]
     ] ],
     [ "snicholls::debouncer&lt; Duration &gt;", "classsnicholls_1_1debouncer.html", [
       [ "options", "structsnicholls_1_1debouncer_1_1options.html", [
@@ -7236,6 +7254,7 @@ var group__core =
     [ "snicholls::meta::group_adjacent_t", "group__core.html#ga01807110d9d3ddfd07452dc1a75a623b", null ],
     [ "snicholls::meta::group_by_t", "group__core.html#gafa5de34163b79772cba907529d0536ce", null ],
     [ "snicholls::meta::inner_t", "group__core.html#ga29214845b901163f04687659b27fc2f1", null ],
+    [ "snicholls::containers::inplace_type_vectors", "group__core.html#gafa86a8925b5102f4abebb7a72aa2cb72", null ],
     [ "snicholls::isin_text", "group__core.html#ga3ffabf4225f8fd963863337b3eb8b0d0", null ],
     [ "snicholls::keccak256", "group__core.html#ga294a803939d99db91706e44958b2586d", null ],
     [ "snicholls::kv_bytes", "group__core.html#gae2a5fa4c2dcf0018e7e823c72cefd04a", null ],
@@ -7315,6 +7334,7 @@ var group__core =
     [ "snicholls::traced_t", "group__core.html#ga71f8f69b548ec6b8ee05a18c3863c904", null ],
     [ "snicholls::transport_event_slot", "group__core.html#ga7079307f51f620a9673018057199e26e", null ],
     [ "snicholls::transport_slot", "group__core.html#gaccba10b4450e784ee287593a842ebb26", null ],
+    [ "snicholls::containers::type_vectors", "group__core.html#ga5343d5d9989cd129b14afc3000110ee1", null ],
     [ "snicholls::metric::value_t", "group__core.html#gadaf16345f51e9692e6c814d688488472", null ],
     [ "snicholls::linalg::vector_view", "group__core.html#gaaf8a3aeb5ea9394805581b83f3c9254f", null ],
     [ "snicholls::wallet_address", "group__core.html#ga9f7b49ec3346cbc1708bd86bb68c47c1", null ],
