@@ -49,9 +49,10 @@
 /// **Tests and demos.** `tests/containers/type_vectors_test.cpp`, `demos/containers/type_vectors_demo.cpp`.
 ///
 /// **Dependencies.** `<algorithm>`, `<cstddef>`, `<functional>`, `<span>`, `<type_traits>`, `<utility>`, `<vector>`;
-/// `meta/type_list.hpp`, `containers/inplace_vector.hpp`.
+/// `meta/concepts.hpp`, `meta/type_list.hpp`, `containers/inplace_vector.hpp`.
 ///
-/// **Known issues.** `inplace_type_vectors` needs default-constructible `T`s, as `inplace_vector` does. In the
+/// **Known issues.** MSVC cannot expand a parameter pack inside a `requires`-expression in a fold, so every
+/// constraint over all the types is a fold of a named concept. `inplace_type_vectors` needs default-constructible `T`s, as `inplace_vector` does. In the
 /// `std::vector` form a `bool` is stored in `std::vector<bool>`, which has no `data()`, so `for_each_span` does not
 /// compile with it: hold a `std::uint8_t` or a struct instead.
 ///
@@ -61,6 +62,7 @@
 #define snicholls_core_containers_type_vectors_hpp
 
 #include <snicholls/core/containers/inplace_vector.hpp>
+#include <snicholls/core/meta/concepts.hpp>
 #include <snicholls/core/meta/type_list.hpp>
 
 #include <algorithm>
@@ -171,7 +173,7 @@ namespace snicholls::containers {
         /// \brief Reserves room for `n` elements of each type (the `std::vector` form).
         /// \param n Per type.
         constexpr void reserve(std::size_t n)
-            requires(requires(Array<Ts>& a) { a.reserve(std::size_t{}); } && ...)
+            requires(reservable<Array<Ts>> && ...)   // a named concept: MSVC cannot expand a pack inside a requires-expression
         {
             (of<Ts>().reserve(n), ...);
         }
@@ -181,7 +183,7 @@ namespace snicholls::containers {
         template <typename F>
         constexpr void for_each(F&& f)
         {
-            ([&] { for (Ts& e : of<Ts>()) f(e); }(), ...);   // f by reference: a stateful f keeps its state
+            (each(of<Ts>(), f), ...);   // f by reference: a stateful f keeps its state
         }
 
         /// \brief Calls `f(element)` on every element, type by type in the order of `Ts...`.
@@ -189,7 +191,7 @@ namespace snicholls::containers {
         template <typename F>
         constexpr void for_each(F&& f) const
         {
-            ([&] { for (const Ts& e : of<Ts>()) f(e); }(), ...);
+            (each(of<Ts>(), f), ...);
         }
 
         /// \brief Calls `f(std::span<T>)` once per type: the batch of a kind, as plain contiguous data.
@@ -221,6 +223,13 @@ namespace snicholls::containers {
         friend constexpr bool operator==(const basic_type_vectors&, const basic_type_vectors&) = default;
 
     private:
+        template <typename A, typename F>
+        static constexpr void each(A& a, F& f)
+        {
+            for (auto& e : a)
+                f(e);
+        }
+
         template <typename A, typename Pred>
         static constexpr std::size_t erase_from(A& a, Pred& pred)
         {
