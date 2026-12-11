@@ -412,6 +412,10 @@ host Apple's TSan runtime traps before `main` in every instrumented binary, so T
   normal form, over values or the caller's trees: `functional/rewrite.hpp`; functions added and compared as values:
   `fn::pointwise`.
 - `constexpr_map` for a table known when the program is written (an enumeration's names), looked up both ways.
+- A collection of mixed kinds known when the program is written is `containers::type_vectors<Ts...>` (one array
+  per kind; `inplace_type_vectors<N, Ts...>` allocates nothing and copies to a device as bytes): `for_each` with
+  `overloaded{...}` for per-kind work, `for_each_span` to hand each kind to a kernel. Never a `type_index`-keyed
+  map of `void*`, and `std::vector<std::variant<...>>` only when the order between kinds matters.
 - `fnv1a_64` where a tiny, specified-by-the-byte hash must agree across machines or be a `switch` label;
   `wyhash` for speed over longer keys and avalanche, also constexpr and machine-independent; `hash_combine` only
   for `std::hash` values that never leave the process. For a digest a protocol names, `sha256` (content addresses,

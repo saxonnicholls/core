@@ -96,6 +96,7 @@ add_executable(snicholls_core_tests
     containers/offset_ptr_test.cpp
     containers/perfect_map_test.cpp
     containers/static_map_test.cpp
+    containers/type_vectors_test.cpp
     detail/e164_country_codes_test.cpp
     detail/forward_like_test.cpp
     detail/hash_engine_test.cpp

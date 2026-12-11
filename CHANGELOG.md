@@ -3,6 +3,23 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.31.0 - 2026-12-12
+
+A heterogeneous container for a closed set of kinds, one contiguous array per kind: ready for batching to a GPU.
+
+### Added
+
+- **`containers::type_vectors<Ts...>`** and **`containers::inplace_type_vectors<N, Ts...>`**
+  (`containers/type_vectors.hpp`), on `basic_type_vectors<Array, Ts...>`: one array per type, the type of every call
+  settled by the compiler (no hashing, RTTI, `void*` or per-element tag). `of<T>()`, `push_back` (type deduced),
+  `emplace_back<T>`, `size`, `empty`, `clear`, `reserve` (the `std::vector` form), `for_each` (one callable, or
+  `overloaded{...}` per type), `for_each_span` (each kind as one `std::span` of plain data: one kernel launch per
+  kind), `erase_if` (order kept), `==`, `holds<T>`, `types`. A type not in the list, or listed twice, is a compile
+  error. The layout is the arrays and nothing else; the inplace form allocates nothing, is `constexpr` and is
+  trivially copyable when every type is, so a batch goes to a device in one copy. From a `type_list`:
+  `meta::rename_t<L, type_vectors>`. Replaces the `type_index`-keyed designs of the earlier libraries.
+  - Benchmark (`benchmarks/containers/type_vectors_benchmark.cpp`, 3 kinds x 4,096 events, Release): one pass 12.3 us against 12.4 us for three vectors by hand, 27.3 us for a vector of `std::variant` and 12.7 us for a `type_index` map; filling 25.9 us against 27.0, 84.7 and 277 us (Xeon W-3245, Homebrew clang 23.1.3, median of 5, 2026-12-12).
+
 ## 0.30.0 - 2026-12-11
 
 Whole messages out and in, whatever carries them: the `message_transport` contract, its in-memory reference with
