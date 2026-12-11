@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.2</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.30.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -131,11 +131,11 @@ template&lt;typename S&gt; </td></tr>
 <div class="line">    <span class="keyword">const</span> std::vector&lt;std::reference_wrapper&lt;const kv_health_interface&gt;&gt; watched{primary_health, replica_health, driver_health};</div>
 <div class="line">    std::size_t up = 0;</div>
 <div class="line">    <span class="keywordflow">for</span> (<span class="keyword">const</span> <a class="code hl_class" href="classsnicholls_1_1kv__health__interface.html">kv_health_interface</a>&amp; store : watched) {</div>
-<div class="line">        <span class="keyword">const</span> <span class="keyword">auto</span> ping = store.ping();</div>
+<div class="line">        <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#ggafa717394c4d06fb278e83ed439dd35f9adf911f0151f9ef021d410b4be5060972">ping</a> = store.ping();</div>
 <div class="line">        <span class="keyword">const</span> <span class="keyword">auto</span> d = store.diagnostics();</div>
-<div class="line">        std::printf(<span class="stringliteral">&quot;  %s, %llu keys\n&quot;</span>, ping.is_ok() ? <span class="stringliteral">&quot;up&quot;</span> : <span class="stringliteral">&quot;down&quot;</span>,</div>
+<div class="line">        std::printf(<span class="stringliteral">&quot;  %s, %llu keys\n&quot;</span>, <a class="code hl_enumvalue" href="group__core.html#ggafa717394c4d06fb278e83ed439dd35f9adf911f0151f9ef021d410b4be5060972">ping</a>.is_ok() ? <span class="stringliteral">&quot;up&quot;</span> : <span class="stringliteral">&quot;down&quot;</span>,</div>
 <div class="line">                    <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(d.is_ok() ? d-&gt;keys.value_or(0) : 0));</div>
-<div class="line">        up += ping.is_ok();</div>
+<div class="line">        up += <a class="code hl_enumvalue" href="group__core.html#ggafa717394c4d06fb278e83ed439dd35f9adf911f0151f9ef021d410b4be5060972">ping</a>.is_ok();</div>
 <div class="line">    }</div>
 </div><!-- fragment --><p><b>Relationships.</b> The concept and <span class="tt">kv_diagnostics</span>: <span class="tt"><a class="el" href="concepts_2kv__health_8hpp.html" title="The health capability of a store, static form: kv_health&lt;S&gt; (ping, diagnostics) and kv_diagnostics.">concepts/kv_health.hpp</a></span>. The store contract: <span class="tt">key_value_store_interface</span> (<span class="tt"><a class="el" href="interfaces_2key__value__store_8hpp.html" title="The key-value store contract, virtual form: key_value_store_interface, kv_reader_interface and the ad...">interfaces/key_value_store.hpp</a></span>); a backend derives from both, and a caller holding the store asks for health with <span class="tt">dynamic_cast&lt;const kv_health_interface*&gt;</span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Implementations / variants.</b> <span class="tt">kv_health_adapter&lt;S&gt;</span>; backends above core derive directly.</p>

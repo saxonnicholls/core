@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.2</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.30.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -219,8 +219,8 @@ Friends</h2></td></tr>
 <div class="line">    check(*sorted.begin() == <span class="stringliteral">&quot;+16502530000&quot;</span>_e164 &amp;&amp; *sorted.rbegin() == mobile, <span class="stringliteral">&quot;sorts as text&quot;</span>);</div>
 <div class="line">    <span class="keyword">const</span> std::unordered_set&lt;phone_number&gt; directory{mobile, rome};</div>
 <div class="line">    check(directory.count(*<a class="code hl_function" href="group__core.html#ga415a8f2b3872e1cc152d061e432be3db">snicholls::parse_phone_number</a>(<span class="stringliteral">&quot;0061 412-345-678&quot;</span>)) == 1, <span class="stringliteral">&quot;found by another spelling&quot;</span>);</div>
-<div class="line">    check(std::hash&lt;phone_number&gt;{}(mobile) == <a class="code hl_function" href="group__core.html#gabcccfdb81915461937699bbebfaeaf35">snicholls::hash_value</a>(mobile) &amp;&amp;</div>
-<div class="line">              <a class="code hl_function" href="group__core.html#gabcccfdb81915461937699bbebfaeaf35">snicholls::hash_value</a>(mobile) != <a class="code hl_function" href="group__core.html#gabcccfdb81915461937699bbebfaeaf35">snicholls::hash_value</a>(rome),</div>
+<div class="line">    check(std::hash&lt;phone_number&gt;{}(mobile) == <a class="code hl_function" href="group__core.html#gad85264bf15f519214f0e9a35b6960f5d">snicholls::hash_value</a>(mobile) &amp;&amp;</div>
+<div class="line">              <a class="code hl_function" href="group__core.html#gad85264bf15f519214f0e9a35b6960f5d">snicholls::hash_value</a>(mobile) != <a class="code hl_function" href="group__core.html#gad85264bf15f519214f0e9a35b6960f5d">snicholls::hash_value</a>(rome),</div>
 <div class="line">          <span class="stringliteral">&quot;std::hash&quot;</span>);</div>
 <div class="line"> </div>
 <div class="line">    std::printf(<span class="stringliteral">&quot;%s\n&quot;</span>, failures == 0 ? <span class="stringliteral">&quot;phone_number_demo: all checks passed&quot;</span> : <span class="stringliteral">&quot;phone_number_demo: FAILED&quot;</span>);</div>

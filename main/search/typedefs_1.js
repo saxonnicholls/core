@@ -10,5 +10,6 @@ var searchData=
   ['blake2s_5f256_7',['blake2s_256',['../group__core.html#gaa85671fb3c4365a8f14c970fbb48ee35',1,'snicholls']]],
   ['body_5ftype_8',['body_type',['../structsnicholls_1_1wf_1_1tier__t.html#ae3d97cfc6eb8ffed1770dec76ed53914',1,'snicholls::wf::tier_t']]],
   ['bounce_9',['bounce',['../group__core.html#ga9bc2d82d738ee487f536fb5c192ac20b',1,'snicholls::fn']]],
-  ['byte_5fmap_5fkey_5fref_10',['byte_map_key_ref',['../byte__map_8hpp.html#a7991470fcd1d8aa2dda2ad1e362e24c1',1,'snicholls::containers']]]
+  ['byte_5fmap_5fkey_5fref_10',['byte_map_key_ref',['../byte__map_8hpp.html#a7991470fcd1d8aa2dda2ad1e362e24c1',1,'snicholls::containers']]],
+  ['bytes_5ftype_11',['bytes_type',['../classsnicholls_1_1peer__address.html#a099080d6e16eb79a23de1368b9ae4298',1,'snicholls::peer_address']]]
 ];

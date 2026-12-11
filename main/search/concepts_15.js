@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['wallet_5fverifier_0',['wallet_verifier',['../conceptsnicholls_1_1wallet__verifier.html',1,'snicholls']]],
-  ['weight_5fmatrix_1',['weight_matrix',['../conceptsnicholls_1_1ml_1_1weight__matrix.html',1,'snicholls::ml']]]
+  ['value_5fcodec_0',['value_codec',['../conceptsnicholls_1_1value__codec.html',1,'snicholls']]],
+  ['viewing_5fvalue_5fcodec_1',['viewing_value_codec',['../conceptsnicholls_1_1viewing__value__codec.html',1,'snicholls']]]
 ];

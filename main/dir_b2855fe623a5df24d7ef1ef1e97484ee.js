@@ -18,6 +18,7 @@ var dir_b2855fe623a5df24d7ef1ef1e97484ee =
     [ "kv_history.hpp", "concepts_2kv__history_8hpp.html", "concepts_2kv__history_8hpp" ],
     [ "loop_clock.hpp", "concepts_2loop__clock_8hpp.html", "concepts_2loop__clock_8hpp" ],
     [ "message_sender.hpp", "concepts_2message__sender_8hpp.html", "concepts_2message__sender_8hpp" ],
+    [ "message_transport.hpp", "concepts_2message__transport_8hpp.html", "concepts_2message__transport_8hpp" ],
     [ "named.hpp", "concepts_2named_8hpp.html", "concepts_2named_8hpp" ],
     [ "onramp_provider.hpp", "concepts_2onramp__provider_8hpp.html", "concepts_2onramp__provider_8hpp" ],
     [ "payment_provider.hpp", "concepts_2payment__provider_8hpp.html", "concepts_2payment__provider_8hpp" ],
@@ -34,5 +35,6 @@ var dir_b2855fe623a5df24d7ef1ef1e97484ee =
     [ "token.hpp", "concepts_2token_8hpp.html", "concepts_2token_8hpp" ],
     [ "token_verifier.hpp", "concepts_2token__verifier_8hpp.html", "concepts_2token__verifier_8hpp" ],
     [ "uuid_generator.hpp", "concepts_2uuid__generator_8hpp.html", null ],
+    [ "value_codec.hpp", "concepts_2value__codec_8hpp.html", "concepts_2value__codec_8hpp" ],
     [ "wallet_verifier.hpp", "concepts_2wallet__verifier_8hpp.html", "concepts_2wallet__verifier_8hpp" ]
 ];

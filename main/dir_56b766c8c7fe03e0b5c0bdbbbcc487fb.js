@@ -53,6 +53,7 @@ var dir_56b766c8c7fe03e0b5c0bdbbbcc487fb =
     [ "invoke_with.hpp", "invoke__with_8hpp.html", "invoke__with_8hpp" ],
     [ "iterate.hpp", "iterate_8hpp.html", "iterate_8hpp" ],
     [ "overloaded.hpp", "overloaded_8hpp.html", "overloaded_8hpp" ],
+    [ "peer_address.hpp", "peer__address_8hpp.html", "peer__address_8hpp" ],
     [ "phone_number.hpp", "phone__number_8hpp.html", "phone__number_8hpp" ],
     [ "result.hpp", "result_8hpp.html", "result_8hpp" ],
     [ "secret.hpp", "secret_8hpp.html", "secret_8hpp" ],

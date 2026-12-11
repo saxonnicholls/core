@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.2</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.30.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -102,7 +102,7 @@ $(function(){initNavTree('lodash.html','',''); });
 <li><b>not in core</b>: with the reason, usually that it needs a timer, a thread, the DOM or I/O (the libraries above core), or that a C++ object has a fixed shape where a JavaScript object does not.</li>
 </ul>
 <p>Lists whose length the compiler knows are <span class="tt">std::array</span>s (<span class="tt"><a class="el" href="list_8hpp.html" title="Haskell&#39;s Data.List and OCaml&#39;s List over std::array (lists whose length is known at compile time) an...">functional/list.hpp</a></span>): a result of known length is an array, one whose length depends on the values is a <span class="tt">containers::inplace_vector&lt;T, N&gt;</span>, and nothing allocates. Strings are ASCII (<span class="tt">strings/</span>): byte-wise, no locale, no Unicode case mapping.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
 Array</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -170,7 +170,7 @@ Array</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">zipObjectDeep</span>  </td><td class="markdownTableBodyNone">not in core: object paths, planned (below)  </td><td class="markdownTableBodyNone"></td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
 Collection</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -215,7 +215,7 @@ Collection</h1>
 <td class="markdownTableBodyNone"><span class="tt">sortBy</span>  </td><td class="markdownTableBodyNone"><span class="tt">fn::sort_on(key, xs)</span> (stable)  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="list_8hpp.html" title="Haskell&#39;s Data.List and OCaml&#39;s List over std::array (lists whose length is known at compile time) an...">functional/list.hpp</a></span>  </td></tr>
 </table>
 <p>The generator is always the caller's (<span class="tt">stats::wyrand</span>), so a seed gives the same draws on every platform; never a <span class="tt"><a class="el" href="namespacestd.html" title="STL namespace.">std</a>::</span> distribution.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
 Date</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -223,7 +223,7 @@ Date</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">now</span>  </td><td class="markdownTableBodyNone"><span class="tt">utc&lt;D&gt;::now()</span>, read only where it is called  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="utc_8hpp.html" title="snicholls::utc&lt;Duration&gt;: a UTC instant.">time/utc.hpp</a></span>  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
 Function</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -259,7 +259,7 @@ Function</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">wrap</span>  </td><td class="markdownTableBodyNone"><span class="tt">fn::compose(wrapper, f)</span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="combinators_8hpp.html" title="snicholls::fn combinators: functions that take functions and return functions, all constexpr.">functional/combinators.hpp</a></span>  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
 Lang</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -297,7 +297,7 @@ Lang</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">toString</span>  </td><td class="markdownTableBodyNone"><span class="tt">std::to_chars</span>; <span class="tt">print_to(os, value)</span> / <span class="tt">acout</span> for any value  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="acout_8hpp.html" title="snicholls::acout, acerr, print, println: thread-safe printing, one write per message,...">acout.hpp</a></span>  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
 Math</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -315,7 +315,7 @@ Math</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">sum</span>, <span class="tt">sumBy</span>  </td><td class="markdownTableBodyNone"><span class="tt">fn::sum(xs)</span>; <span class="tt">fn::fold_map(f, xs)</span> or <span class="tt">fn::sum</span> over <span class="tt">std::views::transform</span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="list_8hpp.html" title="Haskell&#39;s Data.List and OCaml&#39;s List over std::array (lists whose length is known at compile time) an...">functional/list.hpp</a></span>  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
 Number</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -327,7 +327,7 @@ Number</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">random</span>  </td><td class="markdownTableBodyNone"><span class="tt">stats::uniform_index(g, n)</span>, <span class="tt">stats::uniform_real(g)</span> with <span class="tt">stats::wyrand</span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="random_8hpp.html" title="wyrand, a fast 64-bit generator, and unbiased draws from any full-range generator.">stats/random.hpp</a></span>  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
 Object</h1>
 <p>A C++ object has a fixed shape known to the compiler, so most of lodash's object functions are either the type system or reflection over a plain aggregate.</p>
 <table class="markdownTable">
@@ -356,7 +356,7 @@ Object</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">transform</span>  </td><td class="markdownTableBodyNone"><span class="tt">fn::foldl(f, z, xs)</span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="fold_8hpp.html" title="snicholls::fn::foldl, foldr, scan, foldl_of, foldr_of, unfold and iterate_n: folds over parameter pac...">functional/fold.hpp</a></span>  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
 Seq</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -368,7 +368,7 @@ Seq</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">prototype.at</span>, <span class="tt">commit</span>, <span class="tt">next</span>, <span class="tt">plant</span>, <span class="tt">reverse</span>, <span class="tt">toJSON</span>, <span class="tt">valueOf</span>, <span class="tt">[Symbol.iterator]</span>  </td><td class="markdownTableBodyNone">not in core: lodash's wrapper protocol; C++ composes functions instead  </td><td class="markdownTableBodyNone"></td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
 String</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -407,7 +407,7 @@ String</h1>
 <td class="markdownTableBodyNone"><span class="tt">deburr</span>  </td><td class="markdownTableBodyNone">not in core: removing diacritics needs Unicode decomposition (<span class="tt"><a class="el" href="unicode_8hpp.html" title="snicholls::ml Unicode for tokenizers: strict UTF-8 decoding and encoding, every code point&#39;s general ...">ml/unicode.hpp</a></span> has the tables); <span class="tt">strings/</span> is ASCII  </td><td class="markdownTableBodyNone"></td></tr>
 </table>
 <p>Every <span class="tt">strings/</span> transformation reads any <span class="tt">char</span> string (<span class="tt">std::string</span>, <span class="tt">std::string_view</span>, a literal, <span class="tt">fixed_string</span>, <span class="tt">inplace_string</span>, ...) through <span class="tt"><a class="el" href="string__access_8hpp.html" title="Zero-copy, allocation-free access to strings and byte sequences.">reflect/string_access.hpp</a></span>, returns a <span class="tt">std::string</span> at run time, writes into an <span class="tt">inplace_string&lt;N&gt;</span> without allocating (<span class="tt">strings::into&lt;N&gt;(f, s)</span>, <span class="tt"><a class="el" href="inplace_8hpp.html" title="strings::into&lt;N&gt;(f, s, args...): any strings/ transformation written into an inplace_string&lt;N&gt;,...">strings/inplace.hpp</a></span>), and runs in the compiler into a <span class="tt">fixed_string</span> of exactly the result's length (<span class="tt">strings::fixed_v&lt;strings::snake_case, "userId"&gt;</span>), so a JSON field name can be converted before the program runs.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
 Util</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -441,7 +441,7 @@ Util</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">uniqueId</span>  </td><td class="markdownTableBodyNone">not in core: a process-wide counter is run-time state; <span class="tt">uuid</span> (v4 / v7 from the caller's bits) for identifiers  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="uuid_8hpp.html" title="snicholls::uuid: an RFC 9562 UUID value.">uuid.hpp</a></span>  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
 Planned: object paths</h1>
 <p><span class="tt">get</span> / <span class="tt">set</span> / <span class="tt">has</span> / <span class="tt">pick</span> / <span class="tt">omit</span> / <span class="tt">at</span> and the matchers built on them (<span class="tt">matches</span>, <span class="tt">matchesProperty</span>, <span class="tt">property</span>, <span class="tt">toPath</span>, <span class="tt">zipObjectDeep</span>, <span class="tt">isMatch</span>) need a path into a plain aggregate: a member by name or by index, then the next. The compile-time form (a path of member indices, checked by the compiler) can be built on <span class="tt"><a class="el" href="struct__tuple_8hpp.html" title="Conversions between plain aggregate structs and std::tuples.">reflect/struct_tuple.hpp</a></span>; the by-name form waits for member names of aggregates, which are proposed. Not in 0.29.0. </p>
 </div></div><!-- contents -->

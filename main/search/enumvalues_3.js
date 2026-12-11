@@ -24,8 +24,9 @@ var searchData=
   ['dividend_5fentitlement_21',['dividend_entitlement',['../group__core.html#ggaf012a44bad56cf52754d2093ba36943ba4329f1f35dac832db45e7a6a3090ae3c',1,'snicholls']]],
   ['dividend_5fpaid_22',['dividend_paid',['../group__core.html#ggaf012a44bad56cf52754d2093ba36943baf62013b7bfd8d2a6500fc1edefdd00a7',1,'snicholls']]],
   ['dividend_5freinvested_23',['dividend_reinvested',['../group__core.html#ggaf012a44bad56cf52754d2093ba36943ba691d6962515171a853ab98f9565ddc40',1,'snicholls']]],
-  ['dual_5fexponential_24',['dual_exponential',['../group__core.html#gga40534a2a6a1825197f0f5b010b49f3d3a9dbf7f97a864dd28cb406374c088c73f',1,'snicholls::optim']]],
-  ['dual_5fpower_25',['dual_power',['../group__core.html#gga40534a2a6a1825197f0f5b010b49f3d3a0923af350acca06201efa482c318a7eb',1,'snicholls::optim']]],
-  ['due_5ftoday_26',['due_today',['../group__core.html#gga43f0a4ea29d88c436e524c4f31640d2ca842d9958ef9bc26dfeb76258b11b1355',1,'snicholls::finance']]],
-  ['duplicate_27',['duplicate',['../byte__map_8hpp.html#a6b6e32d450688e8cf4d7c230843d62e8a24f1b0a79473250c195c7fb84e393392',1,'snicholls::containers']]]
+  ['drop_5foldest_24',['drop_oldest',['../group__core.html#gga8a20995c4591b5548b5bcf414f7672aea9c45223965cfda2da60a15bf36168a34',1,'snicholls']]],
+  ['dual_5fexponential_25',['dual_exponential',['../group__core.html#gga40534a2a6a1825197f0f5b010b49f3d3a9dbf7f97a864dd28cb406374c088c73f',1,'snicholls::optim']]],
+  ['dual_5fpower_26',['dual_power',['../group__core.html#gga40534a2a6a1825197f0f5b010b49f3d3a0923af350acca06201efa482c318a7eb',1,'snicholls::optim']]],
+  ['due_5ftoday_27',['due_today',['../group__core.html#gga43f0a4ea29d88c436e524c4f31640d2ca842d9958ef9bc26dfeb76258b11b1355',1,'snicholls::finance']]],
+  ['duplicate_28',['duplicate',['../byte__map_8hpp.html#a6b6e32d450688e8cf4d7c230843d62e8a24f1b0a79473250c195c7fb84e393392',1,'snicholls::containers']]]
 ];

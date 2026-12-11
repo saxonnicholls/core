@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.2</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.30.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -102,7 +102,7 @@ $(function(){initNavTree('functions_func_t.html','',''); });
 <li>term()&#160;:&#160;<a class="el" href="structsnicholls_1_1metric_1_1chebyshev.html#a537d38f249e935bb81300cc681eb9e09">snicholls::metric::chebyshev</a>, <a class="el" href="structsnicholls_1_1metric_1_1minkowski.html#a03ba05a51e4da0cb77725ccdfdc9445b">snicholls::metric::minkowski&lt; P &gt;</a>, <a class="el" href="structsnicholls_1_1metric_1_1squared__euclidean.html#adb7033d86d5e10359e6546915c8c9ef8">snicholls::metric::squared_euclidean</a>, <a class="el" href="structsnicholls_1_1metric_1_1weighted__minkowski.html#ae3953143169cbbc13e4fec5f0af7ee14">snicholls::metric::weighted_minkowski&lt; P, W &gt;</a></li>
 <li>test()&#160;:&#160;<a class="el" href="classsnicholls_1_1containers_1_1hierarchical__bitset.html#a6c26b198478642e6905da933f53c8332">snicholls::containers::hierarchical_bitset</a></li>
 <li>test_random_source()&#160;:&#160;<a class="el" href="classsnicholls_1_1test__random__source.html#a79265d0718c51101d168e6e448821bf6">snicholls::test_random_source</a></li>
-<li>text()&#160;:&#160;<a class="el" href="classsnicholls_1_1decimal.html#a2a6acdd04168fea155759584eb0b145b">snicholls::decimal</a></li>
+<li>text()&#160;:&#160;<a class="el" href="classsnicholls_1_1decimal.html#a2a6acdd04168fea155759584eb0b145b">snicholls::decimal</a>, <a class="el" href="classsnicholls_1_1peer__address.html#aa616735c7a082bb914b93aa2dbfa9f34">snicholls::peer_address</a></li>
 <li>text_error_sink()&#160;:&#160;<a class="el" href="classsnicholls_1_1text__error__sink.html#af3768e6080e06df9d49d6da0db67e069">snicholls::text_error_sink</a></li>
 <li>threshold_colours()&#160;:&#160;<a class="el" href="structsnicholls_1_1threshold__colours.html#a0cb490f6b064afad08e06402eace05d8">snicholls::threshold_colours</a></li>
 <li>throttler()&#160;:&#160;<a class="el" href="classsnicholls_1_1throttler.html#aec22361b4688fa5e1935e365b97827a7">snicholls::throttler&lt; Duration &gt;</a></li>
@@ -121,7 +121,7 @@ $(function(){initNavTree('functions_func_t.html','',''); });
 <li>to_lla()&#160;:&#160;<a class="el" href="classsnicholls_1_1geometry_1_1local__frame.html#a8cacecaa368be3f2d077a77f65ab785a">snicholls::geometry::local_frame&lt; T &gt;</a></li>
 <li>to_money()&#160;:&#160;<a class="el" href="classsnicholls_1_1money__of.html#a2455a527f7c9803a36d507e201f548c7">snicholls::money_of&lt; T &gt;</a></li>
 <li>to_ned()&#160;:&#160;<a class="el" href="classsnicholls_1_1geometry_1_1local__frame.html#a879e8f91dc94881ec64aa812fc76126f">snicholls::geometry::local_frame&lt; T &gt;</a></li>
-<li>to_string()&#160;:&#160;<a class="el" href="classsnicholls_1_1decimal.html#a88d5a5862ce14e6e6bb6ce4a01a73171">snicholls::decimal</a>, <a class="el" href="classsnicholls_1_1uint256.html#ae625ebed2adf28e04aa95c518fcdf91c">snicholls::uint256</a></li>
+<li>to_string()&#160;:&#160;<a class="el" href="classsnicholls_1_1decimal.html#a88d5a5862ce14e6e6bb6ce4a01a73171">snicholls::decimal</a>, <a class="el" href="classsnicholls_1_1peer__address.html#a3cfdfa908cf2da2a68f0d61b86b87708">snicholls::peer_address</a>, <a class="el" href="classsnicholls_1_1uint256.html#ae625ebed2adf28e04aa95c518fcdf91c">snicholls::uint256</a></li>
 <li>to_timespec()&#160;:&#160;<a class="el" href="classsnicholls_1_1utc.html#a60d3b7f698a407e1de7d0370ff563c6e">snicholls::utc&lt; Duration &gt;</a></li>
 <li>to_uint64()&#160;:&#160;<a class="el" href="classsnicholls_1_1uint256.html#ab11a9ba24a339dd0a452c1092380fe3a">snicholls::uint256</a></li>
 <li>to_unix()&#160;:&#160;<a class="el" href="classsnicholls_1_1utc.html#a77cec98a9352ec6cee2f5f5c481bb4cf">snicholls::utc&lt; Duration &gt;</a></li>
@@ -137,13 +137,22 @@ $(function(){initNavTree('functions_func_t.html','',''); });
 <li>trace()&#160;:&#160;<a class="el" href="classsnicholls_1_1result__terminates_1_1result.html#a66428b813a81ca06798ba6bc008622fa">snicholls::result_terminates::result&lt; V, E &gt;</a></li>
 <li>traced()&#160;:&#160;<a class="el" href="classsnicholls_1_1traced.html#a90200b225c65e696a3cfe3eaeb5de352">snicholls::traced&lt; E &gt;</a></li>
 <li>transition_table()&#160;:&#160;<a class="el" href="structsnicholls_1_1fsm_1_1transition__table_3_01meta_1_1type__list_3_01Rs_8_8_8_01_4_01_4.html#a3b91231d568e7c87bf4e2f91c754dd12">snicholls::fsm::transition_table&lt; meta::type_list&lt; Rs... &gt; &gt;</a></li>
+<li>transport()&#160;:&#160;<a class="el" href="classsnicholls_1_1typed__receiver.html#ad370eaa9ef0f36fa1036d43fc9c96663">snicholls::typed_receiver&lt; T, Codec, Receiver &gt;</a>, <a class="el" href="classsnicholls_1_1typed__sender.html#a016ecb217a81484b3363b36e209b03e7">snicholls::typed_sender&lt; T, Codec, Sender &gt;</a></li>
 <li>transport_failures()&#160;:&#160;<a class="el" href="classsnicholls_1_1memory__https__client.html#adc01a963da95e1020b113b4b1e4378a8">snicholls::memory_https_client</a></li>
+<li>transport_receiver()&#160;:&#160;<a class="el" href="classsnicholls_1_1transport__receiver.html#a3a7da01fc65c1b09c3bc4f63da287ca1">snicholls::transport_receiver&lt; S &gt;</a></li>
+<li>transport_receiver_adapter()&#160;:&#160;<a class="el" href="classsnicholls_1_1transport__receiver__adapter.html#afcd759086c3d4b00fe6690e99b434a59">snicholls::transport_receiver_adapter&lt; Impl, S &gt;</a></li>
+<li>transport_sender()&#160;:&#160;<a class="el" href="classsnicholls_1_1transport__sender.html#a16515a437841dfe4f7aa3a1a9bfeb8ce">snicholls::transport_sender&lt; S &gt;</a></li>
+<li>transport_sender_adapter()&#160;:&#160;<a class="el" href="classsnicholls_1_1transport__sender__adapter.html#a7b0041a1c900ae9786221ed7bc96efcd">snicholls::transport_sender_adapter&lt; Impl, S &gt;</a></li>
+<li>transport_subscription()&#160;:&#160;<a class="el" href="classsnicholls_1_1transport__subscription.html#ac1eb872e939ec2f8a5a52e552c55d96f">snicholls::transport_subscription</a></li>
 <li>transpose()&#160;:&#160;<a class="el" href="classsnicholls_1_1result__terminates_1_1result.html#ada278cb757523fc6de37e9ad69bae544">snicholls::result_terminates::result&lt; V, E &gt;</a></li>
 <li>tree()&#160;:&#160;<a class="el" href="classsnicholls_1_1containers_1_1intrusive__avl__tree_1_1basic__iterator.html#a1901824447bed1f95291fa02ece6f872">snicholls::containers::intrusive_avl_tree&lt; T, Traits &gt;::basic_iterator&lt; Const &gt;</a></li>
 <li>triangular_solve()&#160;:&#160;<a class="el" href="structsnicholls_1_1linalg_1_1reference__backend.html#a6d1fff3becee0d352f8fd66774ba9c3f">snicholls::linalg::reference_backend</a></li>
 <li>try_process_event()&#160;:&#160;<a class="el" href="classsnicholls_1_1fsm_1_1sm.html#a7f0ed154fe7111a590c85affe76f41c3">snicholls::fsm::sm&lt; Def, Policies &gt;</a></li>
 <li>try_push_back()&#160;:&#160;<a class="el" href="classsnicholls_1_1containers_1_1inplace__vector.html#a4bcb330a3fc4fea7ef106559e71fc06a">snicholls::containers::inplace_vector&lt; T, N &gt;</a></li>
 <li>two_rule_zone()&#160;:&#160;<a class="el" href="classsnicholls_1_1two__rule__zone.html#a64c2d174494f41cadff665e348e5b312">snicholls::two_rule_zone</a></li>
+<li>typed_handler()&#160;:&#160;<a class="el" href="classsnicholls_1_1typed__handler.html#abe7ef8672ceb9056449fe4b3e8c0c60f">snicholls::typed_handler&lt; T, Codec, F &gt;</a></li>
+<li>typed_receiver()&#160;:&#160;<a class="el" href="classsnicholls_1_1typed__receiver.html#a3145bc8f5e70d13cc8a74054dee6381d">snicholls::typed_receiver&lt; T, Codec, Receiver &gt;</a></li>
+<li>typed_sender()&#160;:&#160;<a class="el" href="classsnicholls_1_1typed__sender.html#ab4f6692963c2f243fff99be0a14964d2">snicholls::typed_sender&lt; T, Codec, Sender &gt;</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

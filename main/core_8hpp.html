@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.2</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.30.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -117,6 +117,7 @@ $(function(){initNavTree('core_8hpp.html','',''); });
 <code>#include &lt;<a class="el" href="invoke__with_8hpp_source.html">snicholls/core/invoke_with.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="iterate_8hpp_source.html">snicholls/core/iterate.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="overloaded_8hpp_source.html">snicholls/core/overloaded.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="peer__address_8hpp_source.html">snicholls/core/peer_address.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="phone__number_8hpp_source.html">snicholls/core/phone_number.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="result_8hpp_source.html">snicholls/core/result.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="secret_8hpp_source.html">snicholls/core/secret.hpp</a>&gt;</code><br />
@@ -152,6 +153,7 @@ $(function(){initNavTree('core_8hpp.html','',''); });
 <code>#include &lt;<a class="el" href="concepts_2kv__history_8hpp_source.html">snicholls/core/concepts/kv_history.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="concepts_2loop__clock_8hpp_source.html">snicholls/core/concepts/loop_clock.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="concepts_2message__sender_8hpp_source.html">snicholls/core/concepts/message_sender.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="concepts_2message__transport_8hpp_source.html">snicholls/core/concepts/message_transport.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="concepts_2named_8hpp_source.html">snicholls/core/concepts/named.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="concepts_2onramp__provider_8hpp_source.html">snicholls/core/concepts/onramp_provider.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="concepts_2payment__provider_8hpp_source.html">snicholls/core/concepts/payment_provider.hpp</a>&gt;</code><br />
@@ -168,6 +170,7 @@ $(function(){initNavTree('core_8hpp.html','',''); });
 <code>#include &lt;<a class="el" href="concepts_2token_8hpp_source.html">snicholls/core/concepts/token.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="concepts_2token__verifier_8hpp_source.html">snicholls/core/concepts/token_verifier.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="concepts_2uuid__generator_8hpp_source.html">snicholls/core/concepts/uuid_generator.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="concepts_2value__codec_8hpp_source.html">snicholls/core/concepts/value_codec.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="concepts_2wallet__verifier_8hpp_source.html">snicholls/core/concepts/wallet_verifier.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="ann__forest_8hpp_source.html">snicholls/core/containers/ann_forest.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="bloom__filter_8hpp_source.html">snicholls/core/containers/bloom_filter.hpp</a>&gt;</code><br />
@@ -302,6 +305,10 @@ $(function(){initNavTree('core_8hpp.html','',''); });
 <code>#include &lt;<a class="el" href="interfaces_2message__sender_8hpp_source.html">snicholls/core/interfaces/message_sender.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="message__sender__conformance_8hpp_source.html">snicholls/core/interfaces/message_sender_conformance.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="message__sender__reference_8hpp_source.html">snicholls/core/interfaces/message_sender_reference.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="interfaces_2message__transport_8hpp_source.html">snicholls/core/interfaces/message_transport.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="message__transport__conformance_8hpp_source.html">snicholls/core/interfaces/message_transport_conformance.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="message__transport__reference_8hpp_source.html">snicholls/core/interfaces/message_transport_reference.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="message__transport__typed_8hpp_source.html">snicholls/core/interfaces/message_transport_typed.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="interfaces_2named_8hpp_source.html">snicholls/core/interfaces/named.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="named__conformance_8hpp_source.html">snicholls/core/interfaces/named_conformance.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="interfaces_2onramp__provider_8hpp_source.html">snicholls/core/interfaces/onramp_provider.hpp</a>&gt;</code><br />
@@ -348,6 +355,9 @@ $(function(){initNavTree('core_8hpp.html','',''); });
 <code>#include &lt;<a class="el" href="interfaces_2uuid__generator_8hpp_source.html">snicholls/core/interfaces/uuid_generator.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="uuid__generator__conformance_8hpp_source.html">snicholls/core/interfaces/uuid_generator_conformance.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="uuid__generator__reference_8hpp_source.html">snicholls/core/interfaces/uuid_generator_reference.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="interfaces_2value__codec_8hpp_source.html">snicholls/core/interfaces/value_codec.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="value__codec__conformance_8hpp_source.html">snicholls/core/interfaces/value_codec_conformance.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="value__codec__reference_8hpp_source.html">snicholls/core/interfaces/value_codec_reference.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="interfaces_2wallet__verifier_8hpp_source.html">snicholls/core/interfaces/wallet_verifier.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="wallet__verifier__conformance_8hpp_source.html">snicholls/core/interfaces/wallet_verifier_conformance.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="wallet__verifier__reference_8hpp_source.html">snicholls/core/interfaces/wallet_verifier_reference.hpp</a>&gt;</code><br />

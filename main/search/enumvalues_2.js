@@ -19,7 +19,7 @@ var searchData=
   ['client_5fconfirm_16',['client_confirm',['../group__core.html#gga81bcf2032ffb886430a3d3c6ac460e22a4dc888d30bc25a5daf99022749204b60',1,'snicholls']]],
   ['clipped_17',['clipped',['../group__core.html#gga522a99a029b76df6940c237f47e6128caee34d849a8b1237bd4af9d65e2a9a95c',1,'snicholls::ml']]],
   ['close_5fpunctuation_18',['close_punctuation',['../group__core.html#gga224371c45ed55cc808c0072b60380b40aa603872ccb504834e7321ca30c0e5938',1,'snicholls::ml']]],
-  ['closed_19',['closed',['../group__core.html#gga1c4910eedd32be601aa8e253473b94eba349e686330723975502e9ef4f939a5ac',1,'snicholls::fsm']]],
+  ['closed_19',['closed',['../group__core.html#ggafa717394c4d06fb278e83ed439dd35f9a349e686330723975502e9ef4f939a5ac',1,'snicholls::closed'],['../group__core.html#gga1c4910eedd32be601aa8e253473b94eba349e686330723975502e9ef4f939a5ac',1,'closedsnicholls::fsm']]],
   ['cls_20',['cls',['../group__core.html#gga3c675a762d07d5a302c88c82acd7a06da8a0496f6a6397581367536557e603826',1,'snicholls::ml']]],
   ['code_5fpoints_21',['code_points',['../group__core.html#gga77f8481e10b420d8a8d6a9ce07770c29a665dcb26d0e692770eb2693bb2739628',1,'snicholls::ml']]],
   ['collateral_5freuse_22',['collateral_reuse',['../group__core.html#ggaf012a44bad56cf52754d2093ba36943ba6ed5aefc3acaae651ff686e10576cb2b',1,'snicholls']]],

@@ -7,6 +7,7 @@ var searchData=
   ['code_5funit_5fsequence_4',['code_unit_sequence',['../conceptsnicholls_1_1code__unit__sequence.html',1,'snicholls']]],
   ['compatible_5fpoints_5',['compatible_points',['../conceptsnicholls_1_1metric_1_1compatible__points.html',1,'snicholls::metric']]],
   ['compile_5ftime_5fstring_6',['compile_time_string',['../conceptsnicholls_1_1compile__time__string.html',1,'snicholls']]],
-  ['country_5flike_7',['country_like',['../conceptsnicholls_1_1country__like.html',1,'snicholls']]],
-  ['currency_5flike_8',['currency_like',['../conceptsnicholls_1_1currency__like.html',1,'snicholls']]]
+  ['constructible_5ffrom_5fbytes_7',['constructible_from_bytes',['../conceptsnicholls_1_1constructible__from__bytes.html',1,'snicholls']]],
+  ['country_5flike_8',['country_like',['../conceptsnicholls_1_1country__like.html',1,'snicholls']]],
+  ['currency_5flike_9',['currency_like',['../conceptsnicholls_1_1currency__like.html',1,'snicholls']]]
 ];

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.2</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.30.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -145,7 +145,7 @@ associated_data)</span> returns a self-contained <em>sealed envelope</em>, and <
 </ul>
 <div class="fragment"><div class="line">    <a class="code hl_class" href="classsnicholls_1_1insecure__test__encryptor.html">insecure_test_encryptor</a> e = with_keys();</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> sealed = seal_card(e, <span class="stringliteral">&quot;users/42&quot;</span>, <span class="stringliteral">&quot;4111 1111 1111 1111&quot;</span>);</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> opened = e.<a class="code hl_function" href="classsnicholls_1_1insecure__test__encryptor.html#a615ce6eaf42a573d75fa61b4749e45e6">decrypt</a>(*sealed, bytes_of(<span class="stringliteral">&quot;users/42&quot;</span>));</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#ggafa717394c4d06fb278e83ed439dd35f9a3a50c5e41a1c3eee6dcddca9e04992e0">opened</a> = e.<a class="code hl_function" href="classsnicholls_1_1insecure__test__encryptor.html#a615ce6eaf42a573d75fa61b4749e45e6">decrypt</a>(*sealed, bytes_of(<span class="stringliteral">&quot;users/42&quot;</span>));</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> moved = e.<a class="code hl_function" href="classsnicholls_1_1insecure__test__encryptor.html#a615ce6eaf42a573d75fa61b4749e45e6">decrypt</a>(*sealed, bytes_of(<span class="stringliteral">&quot;users/43&quot;</span>));     <span class="comment">// pasted into another row: refused</span></div>
 </div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="capability__error_8hpp.html" title="snicholls::capability_error: the one error of every capability contract, its code capability_errc,...">capability_error.hpp</a></span>; the twin <span class="tt"><a class="el" href="interfaces_2encryptor_8hpp.html" title="snicholls::encryptor_interface: the pure virtual twin of encryptor, and the adapters both ways.">interfaces/encryptor.hpp</a></span>, the test double <span class="tt"><a class="el" href="encryptor__reference_8hpp.html" title="snicholls::insecure_test_encryptor: a test double of the encryptor contract. It is not encryption.">interfaces/encryptor_reference.hpp</a></span>, the kit <span class="tt"><a class="el" href="encryptor__conformance_8hpp.html" title="snicholls::run_encryptor_conformance: the conformance kit of the encryptor contract.">interfaces/encryptor_conformance.hpp</a></span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Implementations.</b> <span class="tt">insecure_test_encryptor</span> (<b>not encryption</b>: a test double that exercises the contract and protects nothing). Above core, in crypto: ChaCha20-Poly1305 and AES-256-GCM over vetted libraries.</p>

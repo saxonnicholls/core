@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.2</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.30.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -160,6 +160,8 @@ Files</h2></td></tr>
 <tr class="memdesc:concepts_2loop__clock_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">snicholls::loop_clock_like</span>: an event loop's sense of time, as a concept (C++20) and a trait (C++17). <br /></td></tr>
 <tr class="memitem:message_5Fsender_2Ehpp" id="r_message_5Fsender_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concepts_2message__sender_8hpp.html">message_sender.hpp</a></td></tr>
 <tr class="memdesc:concepts_2message__sender_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1message__sender.html" title="A message sender: s.send(m) and cs.supports(c).">snicholls::message_sender</a></span>: anything that delivers one email or SMS and returns the provider's receipt. <br /></td></tr>
+<tr class="memitem:message_5Ftransport_2Ehpp" id="r_message_5Ftransport_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concepts_2message__transport_8hpp.html">message_transport.hpp</a></td></tr>
+<tr class="memdesc:concepts_2message__transport_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1transport__sender__like.html" title="A sender of S messages: a transport_end with broadcast(m), send(m, to) and ping().">snicholls::transport_sender_like</a></span> and <span class="tt">transport_receiver_like</span>: whole messages out and in, whatever carries them, as concepts, with the values of the contract. <br /></td></tr>
 <tr class="memitem:named_2Ehpp" id="r_named_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concepts_2named_8hpp.html">named.hpp</a></td></tr>
 <tr class="memdesc:concepts_2named_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1has__name.html" title="A type whose objects answer name() with something that converts to std::string_view.">snicholls::has_name</a></span>: anything that answers <span class="tt">name()</span> with a string view, a type or an object. <br /></td></tr>
 <tr class="memitem:onramp_5Fprovider_2Ehpp" id="r_onramp_5Fprovider_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concepts_2onramp__provider_8hpp.html">onramp_provider.hpp</a></td></tr>
@@ -192,6 +194,8 @@ Files</h2></td></tr>
 <tr class="memdesc:concepts_2token__verifier_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1token__verifier.html" title="A token verifier: v.verify(token), on a const verifier.">snicholls::token_verifier</a></span>: a presented credential in, a verified caller (<span class="tt">token_claims</span>) out. <br /></td></tr>
 <tr class="memitem:uuid_5Fgenerator_2Ehpp" id="r_uuid_5Fgenerator_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concepts_2uuid__generator_8hpp.html">uuid_generator.hpp</a></td></tr>
 <tr class="memdesc:concepts_2uuid__generator_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1uuid__generator.html" title="A UUID generator: g.v4() and g.v7(), each a capability_result&lt;uuid&gt;.">snicholls::uuid_generator</a></span>: anything that makes version 4 and version 7 UUIDs. <br /></td></tr>
+<tr class="memitem:value_5Fcodec_2Ehpp" id="r_value_5Fcodec_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concepts_2value__codec_8hpp.html">value_codec.hpp</a></td></tr>
+<tr class="memdesc:concepts_2value__codec_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1value__codec.html" title="A codec of T: encode(value, out) replaces out with the value&#39;s bytes, and decode&lt;T&gt;(bytes) gives the ...">snicholls::value_codec</a>&lt;C, T&gt;</span>: a value in, bytes out, and the same value back, as a concept. <br /></td></tr>
 <tr class="memitem:wallet_5Fverifier_2Ehpp" id="r_wallet_5Fverifier_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concepts_2wallet__verifier_8hpp.html">wallet_verifier.hpp</a></td></tr>
 <tr class="memdesc:concepts_2wallet__verifier_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1wallet__verifier.html" title="A wallet verifier: v.verify(request), on a const verifier.">snicholls::wallet_verifier</a></span>: did this wallet sign this sign-in message (EIP-191 <span class="tt">personal_sign</span>)? <br /></td></tr>
 <tr class="memitem:constexpr_5Ffor_2Ehpp" id="r_constexpr_5Ffor_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="constexpr__for_8hpp.html">constexpr_for.hpp</a></td></tr>
@@ -488,6 +492,14 @@ Files</h2></td></tr>
 <tr class="memdesc:message__sender__conformance_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga92c1acfcec2a9ea47496e54cc501d24d" title="Runs every check of the message_sender contract, each on a fresh Probe.">snicholls::run_message_sender_conformance</a></span>: the conformance kit of the <span class="tt">message_sender</span> contract. <br /></td></tr>
 <tr class="memitem:message_5Fsender_5Freference_2Ehpp" id="r_message_5Fsender_5Freference_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="message__sender__reference_8hpp.html">message_sender_reference.hpp</a></td></tr>
 <tr class="memdesc:message__sender__reference_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1memory__message__sender.html" title="The reference message sender.">snicholls::memory_message_sender</a></span>: the standard-library reference <span class="tt">message_sender</span>; it validates, deduplicates and records an outbox, and sends nothing. <br /></td></tr>
+<tr class="memitem:message_5Ftransport_2Ehpp" id="r_message_5Ftransport_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaces_2message__transport_8hpp.html">message_transport.hpp</a></td></tr>
+<tr class="memdesc:interfaces_2message__transport_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1transport__sender.html" title="A sender of whole messages, chosen at run time: the virtual twin of transport_sender_like.">snicholls::transport_sender</a>&lt;S&gt;</span> and <span class="tt">transport_receiver&lt;S&gt;</span>: the virtual twins of <span class="tt">transport_sender_like</span> and <span class="tt">transport_receiver_like</span>, and the adapters both ways. <br /></td></tr>
+<tr class="memitem:message_5Ftransport_5Fconformance_2Ehpp" id="r_message_5Ftransport_5Fconformance_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="message__transport__conformance_8hpp.html">message_transport_conformance.hpp</a></td></tr>
+<tr class="memdesc:message__transport__conformance_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga0078877fbcb8ca61553eb9b637bba199" title="Checks a sender and a receiver, open and joined to each other, against the message transport contract...">snicholls::check_message_transport</a></span>: the kit every message transport runs through. <br /></td></tr>
+<tr class="memitem:message_5Ftransport_5Freference_2Ehpp" id="r_message_5Ftransport_5Freference_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="message__transport__reference_8hpp.html">message_transport_reference.hpp</a></td></tr>
+<tr class="memdesc:message__transport__reference_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1memory__transport.html" title="The hub of an in-memory transport: its senders and receivers reach each other through it,...">snicholls::memory_transport</a></span>, <span class="tt">memory_transport_sender</span> and <span class="tt">memory_transport_receiver</span>: the in-memory reference message transport, for tests and debugging, with a record of everything sent and fault injection. <br /></td></tr>
+<tr class="memitem:message_5Ftransport_5Ftyped_2Ehpp" id="r_message_5Ftransport_5Ftyped_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="message__transport__typed_8hpp.html">message_transport_typed.hpp</a></td></tr>
+<tr class="memdesc:message__transport__typed_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1typed__sender.html" title="A sender of T values: a transport&#39;s sender and a codec, owned.">snicholls::typed_sender</a></span>, <span class="tt">typed_receiver</span> and <span class="tt">typed_handler</span>: values instead of bytes, over any message transport, by any value codec. <br /></td></tr>
 <tr class="memitem:named_2Ehpp" id="r_named_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaces_2named_8hpp.html">named.hpp</a></td></tr>
 <tr class="memdesc:interfaces_2named_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1named__interface.html" title="A thing with a name, chosen at run time.">snicholls::named_interface</a></span>: the pure virtual twin of the <span class="tt">has_name</span> concept, and the adapters between them. <br /></td></tr>
 <tr class="memitem:named_5Fconformance_2Ehpp" id="r_named_5Fconformance_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="named__conformance_8hpp.html">named_conformance.hpp</a></td></tr>
@@ -580,6 +592,12 @@ Files</h2></td></tr>
 <tr class="memdesc:uuid__generator__conformance_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga1a62a5bf896a05f33dd821cea037a83d" title="Runs every check of the uuid_generator contract, each on a fresh Probe.">snicholls::run_uuid_generator_conformance</a></span>: the conformance kit of the <span class="tt">uuid_generator</span> contract. <br /></td></tr>
 <tr class="memitem:uuid_5Fgenerator_5Freference_2Ehpp" id="r_uuid_5Fgenerator_5Freference_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="uuid__generator__reference_8hpp.html">uuid_generator_reference.hpp</a></td></tr>
 <tr class="memdesc:uuid__generator__reference_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1basic__uuid__generator.html" title="The reference UUID generator over a random source and a clock.">snicholls::basic_uuid_generator</a></span>: the standard-library reference <span class="tt">uuid_generator</span>, over the caller's random source and clock. <br /></td></tr>
+<tr class="memitem:value_5Fcodec_2Ehpp" id="r_value_5Fcodec_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaces_2value__codec_8hpp.html">value_codec.hpp</a></td></tr>
+<tr class="memdesc:interfaces_2value__codec_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1value__codec__interface.html" title="A codec of T, chosen at run time: the virtual twin of value_codec&lt;C, T&gt;.">snicholls::value_codec_interface</a>&lt;T&gt;</span>: the virtual twin of <span class="tt">value_codec&lt;C, T&gt;</span>, and the adapters both ways. <br /></td></tr>
+<tr class="memitem:value_5Fcodec_5Fconformance_2Ehpp" id="r_value_5Fcodec_5Fconformance_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="value__codec__conformance_8hpp.html">value_codec_conformance.hpp</a></td></tr>
+<tr class="memdesc:value__codec__conformance_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gad44bfa65a549d08637340b343056417b" title="Checks codec against the value codec contract with the values given.">snicholls::check_value_codec</a></span>: the conformance kit of the value codec contract. <br /></td></tr>
+<tr class="memitem:value_5Fcodec_5Freference_2Ehpp" id="r_value_5Fcodec_5Freference_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="value__codec__reference_8hpp.html">value_codec_reference.hpp</a></td></tr>
+<tr class="memdesc:value__codec__reference_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1raw__value__codec.html" title="The reference value codec: the bytes of a trivially copyable value, as they are in memory.">snicholls::raw_value_codec</a></span>: the reference value codec: the bytes of a trivially copyable value, as they are in memory. <br /></td></tr>
 <tr class="memitem:wallet_5Fverifier_2Ehpp" id="r_wallet_5Fverifier_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaces_2wallet__verifier_8hpp.html">wallet_verifier.hpp</a></td></tr>
 <tr class="memdesc:interfaces_2wallet__verifier_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1wallet__verifier__interface.html" title="The pure virtual twin of wallet_verifier.">snicholls::wallet_verifier_interface</a></span>: the pure virtual twin of <span class="tt">wallet_verifier</span>, and the adapters both ways. <br /></td></tr>
 <tr class="memitem:wallet_5Fverifier_5Fconformance_2Ehpp" id="r_wallet_5Fverifier_5Fconformance_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="wallet__verifier__conformance_8hpp.html">wallet_verifier_conformance.hpp</a></td></tr>
@@ -836,6 +854,8 @@ Files</h2></td></tr>
 <tr class="memdesc:scaling_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga510264695bdc5030b092822c7caafdd3" title="Modified Ruiz equilibration of a QP&#39;s data, as OSQP does it: P̄ = c D P D, Ā = E A D,...">snicholls::optim::ruiz_equilibrate</a></span>: modified Ruiz equilibration of a quadratic program's data, as OSQP does it, and of a single matrix, as SCS does it, with the scaling and unscaling of solutions, all <span class="tt">constexpr</span>, in place. <br /></td></tr>
 <tr class="memitem:overloaded_2Ehpp" id="r_overloaded_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="overloaded_8hpp.html">overloaded.hpp</a></td></tr>
 <tr class="memdesc:overloaded_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1overloaded.html" title="An overload set built from several callables: overloaded{[](int) {...}, [](double) {....">snicholls::overloaded</a></span> and <span class="tt"><a class="el" href="structsnicholls_1_1first__match.html" title="An ordered set of callables: a call goes to the first one, in the order written, that accepts the arg...">snicholls::first_match</a></span>: several callables as one, resolved at compile time. <br /></td></tr>
+<tr class="memitem:peer_5Faddress_2Ehpp" id="r_peer_5Faddress_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="peer__address_8hpp.html">peer_address.hpp</a></td></tr>
+<tr class="memdesc:peer__address_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1peer__address.html" title="One end of a message transport: an IPv4 or IPv6 address with its port, or an in-memory peer.">snicholls::peer_address</a></span>: who a message came from or goes to: IPv4, IPv6 or an in-memory peer, as a value. <br /></td></tr>
 <tr class="memitem:phone_5Fnumber_2Ehpp" id="r_phone_5Fnumber_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="phone__number_8hpp.html">phone_number.hpp</a></td></tr>
 <tr class="memdesc:phone__number_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1phone__number.html" title="An E.164 telephone number: a country calling code and the national significant number,...">snicholls::phone_number</a></span>: a normalised E.164 telephone number. <br /></td></tr>
 <tr class="memitem:stages_2Ehpp" id="r_stages_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="stages_8hpp.html">stages.hpp</a></td></tr>
@@ -1064,6 +1084,20 @@ Concepts</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A store with per-key versions and history: <span class="tt">version_of</span>, <span class="tt">history</span>, <span class="tt">read_as_of</span> and <span class="tt">compare_and_swap_version</span> (see the file's description). A capability of a <span class="tt">kv_writable</span> store, named alone as <span class="tt">kv_cas</span> is. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Amessage_5Fsender" id="r_snicholls_3A_3Amessage_5Fsender"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1message__sender.html">snicholls::message_sender</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A message sender: <span class="tt">s.send(m)</span> and <span class="tt">cs.supports(c)</span>. <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Fmessage" id="r_snicholls_3A_3Atransport_5Fmessage"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1transport__message.html">snicholls::transport_message</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A message type, text or binary: <span class="tt">byte_viewable</span>, and made from received bytes (<span class="tt">constructible_from_bytes</span>). <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Fhandler" id="r_snicholls_3A_3Atransport_5Fhandler"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1transport__handler.html">snicholls::transport_handler</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A handler of <span class="tt">S</span> messages: callable with <span class="tt">(const S&amp;, const peer_address&amp;)</span>. The compile-time form of a slot. <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Fevent_5Fhandler" id="r_snicholls_3A_3Atransport_5Fevent_5Fhandler"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1transport__event__handler.html">snicholls::transport_event_handler</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A handler that also takes events: callable with <span class="tt">(const transport_event&amp;)</span>. <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Fend" id="r_snicholls_3A_3Atransport_5Fend"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1transport__end.html">snicholls::transport_end</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What both ends have: <span class="tt">open</span>, <span class="tt">close</span>, <span class="tt">statistics</span>, <span class="tt">peers</span>, <span class="tt">error</span> and <span class="tt">connect_events</span>. <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Abuffered_5Ftransport_5Fend" id="r_snicholls_3A_3Abuffered_5Ftransport_5Fend"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1buffered__transport__end.html">snicholls::buffered_transport_end</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An end with a queue of its own between the caller and the carrier: it says what the queue holds. <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Fsender_5Flike" id="r_snicholls_3A_3Atransport_5Fsender_5Flike"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1transport__sender__like.html">snicholls::transport_sender_like</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A sender of <span class="tt">S</span> messages: a <span class="tt">transport_end</span> with <span class="tt">broadcast(m)</span>, <span class="tt">send(m, to)</span> and <span class="tt">ping()</span>. <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Freceiver_5Flike" id="r_snicholls_3A_3Atransport_5Freceiver_5Flike"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1transport__receiver__like.html">snicholls::transport_receiver_like</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A receiver of <span class="tt">S</span> messages: a <span class="tt">transport_end</span> with <span class="tt">connect(slot)</span>. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aonramp_5Fprovider" id="r_snicholls_3A_3Aonramp_5Fprovider"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1onramp__provider.html">snicholls::onramp_provider</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An on-ramp provider: <span class="tt">assets</span>, <span class="tt">quote</span>, <span class="tt">buy</span>, <span class="tt">order_status</span>, <span class="tt">withdraw</span>, <span class="tt">withdrawal_status</span>, <span class="tt">balances</span>, <span class="tt">statement</span>. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Apayment_5Fprovider" id="r_snicholls_3A_3Apayment_5Fprovider"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1payment__provider.html">snicholls::payment_provider</a></td></tr>
@@ -1088,6 +1122,10 @@ Concepts</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A token verifier: <span class="tt">v.verify(token)</span>, on a <span class="tt">const</span> verifier. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Auuid_5Fgenerator" id="r_snicholls_3A_3Auuid_5Fgenerator"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1uuid__generator.html">snicholls::uuid_generator</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A UUID generator: <span class="tt">g.v4()</span> and <span class="tt">g.v7()</span>, each a <span class="tt">capability_result&lt;uuid&gt;</span>. <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Avalue_5Fcodec" id="r_snicholls_3A_3Avalue_5Fcodec"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1value__codec.html">snicholls::value_codec</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A codec of <span class="tt">T</span>: <span class="tt">encode(value, out)</span> replaces <span class="tt">out</span> with the value's bytes, and <span class="tt">decode&lt;T&gt;(bytes)</span> gives the value back or throws. <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Aviewing_5Fvalue_5Fcodec" id="r_snicholls_3A_3Aviewing_5Fvalue_5Fcodec"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1viewing__value__codec.html">snicholls::viewing_value_codec</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A codec of <span class="tt">T</span> that can also give a value's bytes in place: <span class="tt">view(value)</span>, with no copy. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Awallet_5Fverifier" id="r_snicholls_3A_3Awallet_5Fverifier"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1wallet__verifier.html">snicholls::wallet_verifier</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A wallet verifier: <span class="tt">v.verify(request)</span>, on a <span class="tt">const</span> verifier. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Acontainers_3A_3Aavl_5Ftraits" id="r_snicholls_3A_3Acontainers_3A_3Aavl_5Ftraits"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1containers_1_1avl__traits.html">snicholls::containers::avl_traits</a></td></tr>
@@ -1252,6 +1290,8 @@ Concepts</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An objective of <span class="tt">N</span> variables without a gradient: <span class="tt">f(x)</span> for <span class="tt">x</span> an <span class="tt">std::array&lt;math::dual&lt;T, N&gt;, N&gt;</span> (indexed as <span class="tt">x[i]</span>). <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aplain_5Faggregate" id="r_snicholls_3A_3Aplain_5Faggregate"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1plain__aggregate.html">snicholls::plain_aggregate</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A plain aggregate struct this library can bind: class type, aggregate, not a union (any cv/ref). <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Aconstructible_5Ffrom_5Fbytes" id="r_snicholls_3A_3Aconstructible_5Ffrom_5Fbytes"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1constructible__from__bytes.html">snicholls::constructible_from_bytes</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A type an object of which can be made from received bytes: a <span class="tt">byte_viewable</span> sequence, not a reference, constructible from a pointer to its code units and a length (<span class="tt">std::string</span>, <span class="tt">std::string_view</span>, <span class="tt">std::span</span>) or from a pair of such pointers (<span class="tt">std::vector&lt;std::uint8_t&gt;</span>, <span class="tt">std::vector&lt;std::byte&gt;</span>). <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Asequence_5Flike" id="r_snicholls_3A_3Asequence_5Flike"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1sequence__like.html">snicholls::sequence_like</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A range that is not text: a container of elements, never a string, a string view or a character array. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Atuple_5Flike" id="r_snicholls_3A_3Atuple_5Flike"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1tuple__like.html">snicholls::tuple_like</a></td></tr>
@@ -1359,6 +1399,24 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One message to send, borrowed for the call: a sender that keeps any of it (a queue, an outbox) copies it.  <a href="structsnicholls_1_1message.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Asend_5Freceipt" id="r_snicholls_3A_3Asend_5Freceipt"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1send__receipt.html">snicholls::send_receipt</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a sender returns once the provider accepted a message.  <a href="structsnicholls_1_1send__receipt.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Frates" id="r_snicholls_3A_3Atransport_5Frates"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1transport__rates.html">snicholls::transport_rates</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Messages and megabytes a second over an interval.  <a href="structsnicholls_1_1transport__rates.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Fstatistics" id="r_snicholls_3A_3Atransport_5Fstatistics"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1transport__statistics.html">snicholls::transport_statistics</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One end's totals since <span class="tt"><a class="el" href="#ggabedb3d1a4c8697539579f11c79d82974a7cef8a734855777c2a9d0caf42666e69" title="accepted, not filled">open()</a></span>.  <a href="structsnicholls_1_1transport__statistics.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Fbuffer_5Flimits" id="r_snicholls_3A_3Atransport_5Fbuffer_5Flimits"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1transport__buffer__limits.html">snicholls::transport_buffer_limits</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">How much a transport's own queue may hold: it is full at whichever limit is reached first.  <a href="structsnicholls_1_1transport__buffer__limits.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Fbuffer_5Fstatistics" id="r_snicholls_3A_3Atransport_5Fbuffer_5Fstatistics"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1transport__buffer__statistics.html">snicholls::transport_buffer_statistics</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a transport's own queue holds and has cost, as <span class="tt">buffered()</span> reports it.  <a href="structsnicholls_1_1transport__buffer__statistics.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Fpeer" id="r_snicholls_3A_3Atransport_5Fpeer"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1transport__peer.html">snicholls::transport_peer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One peer, as <span class="tt">peers()</span> reports it.  <a href="structsnicholls_1_1transport__peer.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Fevent" id="r_snicholls_3A_3Atransport_5Fevent"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1transport__event.html">snicholls::transport_event</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One thing that happened to a transport after <span class="tt"><a class="el" href="#ggabedb3d1a4c8697539579f11c79d82974a7cef8a734855777c2a9d0caf42666e69" title="accepted, not filled">open()</a></span>, as <span class="tt">connect_events</span> slots are told it.  <a href="structsnicholls_1_1transport__event.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Fsubscription" id="r_snicholls_3A_3Atransport_5Fsubscription"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1transport__subscription.html">snicholls::transport_subscription</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What <span class="tt">connect</span> and <span class="tt">connect_events</span> hand back: a small copyable handle on one connected slot.  <a href="classsnicholls_1_1transport__subscription.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Ano_5Ftransport_5Fhandler" id="r_snicholls_3A_3Ano_5Ftransport_5Fhandler"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1no__transport__handler.html">snicholls::no_transport_handler</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The handler that does nothing: the default of a receiver that takes a handler type, so one built without a handler pays for none.  <a href="structsnicholls_1_1no__transport__handler.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Fcounters" id="r_snicholls_3A_3Atransport_5Fcounters"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1transport__counters.html">snicholls::transport_counters</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The totals every transport keeps, the same way.  <a href="classsnicholls_1_1transport__counters.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aonramp_5Fasset" id="r_snicholls_3A_3Aonramp_5Fasset"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1onramp__asset.html">snicholls::onramp_asset</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One asset a venue can deliver.  <a href="structsnicholls_1_1onramp__asset.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aonramp_5Fquote_5Frequest" id="r_snicholls_3A_3Aonramp_5Fquote_5Frequest"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1onramp__quote__request.html">snicholls::onramp_quote_request</a></td></tr>
@@ -1941,6 +1999,36 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A copyable, non-owning handle on a <span class="tt"><a class="el" href="classsnicholls_1_1message__sender__interface.html" title="The pure virtual twin of message_sender.">message_sender_interface</a></span>; it models the concept.  <a href="classsnicholls_1_1message__sender__ref.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Amemory_5Fmessage_5Fsender" id="r_snicholls_3A_3Amemory_5Fmessage_5Fsender"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1memory__message__sender.html">snicholls::memory_message_sender</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The reference message sender.  <a href="classsnicholls_1_1memory__message__sender.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Fsender_3C_20S_20_3E" id="r_snicholls_3A_3Atransport_5Fsender_3C_20S_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1transport__sender.html">snicholls::transport_sender&lt; S &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A sender of whole messages, chosen at run time: the virtual twin of <span class="tt"><a class="el" href="conceptsnicholls_1_1transport__sender__like.html" title="A sender of S messages: a transport_end with broadcast(m), send(m, to) and ping().">transport_sender_like</a></span>.  <a href="classsnicholls_1_1transport__sender.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Freceiver_3C_20S_20_3E" id="r_snicholls_3A_3Atransport_5Freceiver_3C_20S_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1transport__receiver.html">snicholls::transport_receiver&lt; S &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A receiver of whole messages, chosen at run time: the virtual twin of <span class="tt"><a class="el" href="conceptsnicholls_1_1transport__receiver__like.html" title="A receiver of S messages: a transport_end with connect(slot).">transport_receiver_like</a></span>.  <a href="classsnicholls_1_1transport__receiver.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Fsender_5Fadapter_3C_20Impl_2C_20S_20_3E" id="r_snicholls_3A_3Atransport_5Fsender_5Fadapter_3C_20Impl_2C_20S_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1transport__sender__adapter.html">snicholls::transport_sender_adapter&lt; Impl, S &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1transport__sender.html" title="A sender of whole messages, chosen at run time: the virtual twin of transport_sender_like.">transport_sender</a>&lt;S&gt;</span> implemented by forwarding to a model: built in place and held by value, or bound to one when <span class="tt">Impl</span> is a reference.  <a href="classsnicholls_1_1transport__sender__adapter.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Freceiver_5Fadapter_3C_20Impl_2C_20S_20_3E" id="r_snicholls_3A_3Atransport_5Freceiver_5Fadapter_3C_20Impl_2C_20S_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1transport__receiver__adapter.html">snicholls::transport_receiver_adapter&lt; Impl, S &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1transport__receiver.html" title="A receiver of whole messages, chosen at run time: the virtual twin of transport_receiver_like.">transport_receiver</a>&lt;S&gt;</span> implemented by forwarding to a model: built in place and held by value, or bound to one when <span class="tt">Impl</span> is a reference.  <a href="classsnicholls_1_1transport__receiver__adapter.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Aany_5Ftransport_5Fsender_3C_20S_20_3E" id="r_snicholls_3A_3Aany_5Ftransport_5Fsender_3C_20S_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1any__transport__sender.html">snicholls::any_transport_sender&lt; S &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A sender as a value: owns a <span class="tt">std::unique_ptr&lt;<a class="el" href="classsnicholls_1_1transport__sender.html" title="A sender of whole messages, chosen at run time: the virtual twin of transport_sender_like.">transport_sender</a>&lt;S&gt;&gt;</span> and models the concept.  <a href="classsnicholls_1_1any__transport__sender.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Aany_5Ftransport_5Freceiver_3C_20S_20_3E" id="r_snicholls_3A_3Aany_5Ftransport_5Freceiver_3C_20S_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1any__transport__receiver.html">snicholls::any_transport_receiver&lt; S &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A receiver as a value: owns a <span class="tt">std::unique_ptr&lt;<a class="el" href="classsnicholls_1_1transport__receiver.html" title="A receiver of whole messages, chosen at run time: the virtual twin of transport_receiver_like.">transport_receiver</a>&lt;S&gt;&gt;</span> and models the concept.  <a href="classsnicholls_1_1any__transport__receiver.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atransport_5Fspin_5Fpause" id="r_snicholls_3A_3Atransport_5Fspin_5Fpause"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1transport__spin__pause.html">snicholls::transport_spin_pause</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The kit's default pause: reads the steady clock until the time has passed. No thread, no sleep.  <a href="structsnicholls_1_1transport__spin__pause.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Amemory_5Ftransport_5Frecord" id="r_snicholls_3A_3Amemory_5Ftransport_5Frecord"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1memory__transport__record.html">snicholls::memory_transport_record</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One message put on a <span class="tt"><a class="el" href="classsnicholls_1_1memory__transport.html" title="The hub of an in-memory transport: its senders and receivers reach each other through it,...">memory_transport</a></span>, as its record keeps it.  <a href="structsnicholls_1_1memory__transport__record.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Amemory_5Ftransport_5Ffaults" id="r_snicholls_3A_3Amemory_5Ftransport_5Ffaults"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1memory__transport__faults.html">snicholls::memory_transport_faults</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a <span class="tt"><a class="el" href="classsnicholls_1_1memory__transport.html" title="The hub of an in-memory transport: its senders and receivers reach each other through it,...">memory_transport</a></span>'s faults have done so far.  <a href="structsnicholls_1_1memory__transport__faults.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Amemory_5Ftransport_3C_20S_20_3E" id="r_snicholls_3A_3Amemory_5Ftransport_3C_20S_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1memory__transport.html">snicholls::memory_transport&lt; S &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The hub of an in-memory transport: its senders and receivers reach each other through it, and it keeps the record and the faults.  <a href="classsnicholls_1_1memory__transport.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Amemory_5Ftransport_5Fsender_3C_20S_20_3E" id="r_snicholls_3A_3Amemory_5Ftransport_5Fsender_3C_20S_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1memory__transport__sender.html">snicholls::memory_transport_sender&lt; S &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The sending end of a <span class="tt"><a class="el" href="classsnicholls_1_1memory__transport.html" title="The hub of an in-memory transport: its senders and receivers reach each other through it,...">memory_transport</a></span>: models <span class="tt"><a class="el" href="conceptsnicholls_1_1transport__sender__like.html" title="A sender of S messages: a transport_end with broadcast(m), send(m, to) and ping().">transport_sender_like</a>&lt;S&gt;</span>.  <a href="classsnicholls_1_1memory__transport__sender.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Amemory_5Ftransport_5Freceiver_3C_20S_2C_20Handler_20_3E" id="r_snicholls_3A_3Amemory_5Ftransport_5Freceiver_3C_20S_2C_20Handler_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1memory__transport__receiver.html">snicholls::memory_transport_receiver&lt; S, Handler &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The receiving end of a <span class="tt"><a class="el" href="classsnicholls_1_1memory__transport.html" title="The hub of an in-memory transport: its senders and receivers reach each other through it,...">memory_transport</a></span>: models <span class="tt"><a class="el" href="conceptsnicholls_1_1transport__receiver__like.html" title="A receiver of S messages: a transport_end with connect(slot).">transport_receiver_like</a>&lt;S&gt;</span>, with a handler called directly.  <a href="classsnicholls_1_1memory__transport__receiver.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atyped_5Fsender_3C_20T_2C_20Codec_2C_20Sender_20_3E" id="r_snicholls_3A_3Atyped_5Fsender_3C_20T_2C_20Codec_2C_20Sender_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1typed__sender.html">snicholls::typed_sender&lt; T, Codec, Sender &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A sender of <span class="tt">T</span> values: a transport's sender and a codec, owned.  <a href="classsnicholls_1_1typed__sender.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atyped_5Freceiver_3C_20T_2C_20Codec_2C_20Receiver_20_3E" id="r_snicholls_3A_3Atyped_5Freceiver_3C_20T_2C_20Codec_2C_20Receiver_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1typed__receiver.html">snicholls::typed_receiver&lt; T, Codec, Receiver &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A receiver of <span class="tt">T</span> values: a transport's receiver and a codec, owned. The run-time form: slots.  <a href="classsnicholls_1_1typed__receiver.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atyped_5Fhandler_3C_20T_2C_20Codec_2C_20F_20_3E" id="r_snicholls_3A_3Atyped_5Fhandler_3C_20T_2C_20Codec_2C_20F_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1typed__handler.html">snicholls::typed_handler&lt; T, Codec, F &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A handler that decodes each message once and calls <span class="tt">F</span> with the value: typed delivery with no type erasure.  <a href="classsnicholls_1_1typed__handler.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aonramp_5Fprovider_5Finterface" id="r_snicholls_3A_3Aonramp_5Fprovider_5Finterface"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1onramp__provider__interface.html">snicholls::onramp_provider_interface</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pure virtual twin of <span class="tt"><a class="el" href="conceptsnicholls_1_1onramp__provider.html" title="An on-ramp provider: assets, quote, buy, order_status, withdraw, withdrawal_status,...">onramp_provider</a></span>.  <a href="classsnicholls_1_1onramp__provider__interface.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aonramp_5Fprovider_5Fadapter_3C_20O_20_3E" id="r_snicholls_3A_3Aonramp_5Fprovider_5Fadapter_3C_20O_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1onramp__provider__adapter.html">snicholls::onramp_provider_adapter&lt; O &gt;</a></td></tr>
@@ -2061,6 +2149,14 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A copyable, non-owning handle on a <span class="tt"><a class="el" href="classsnicholls_1_1uuid__generator__interface.html" title="The pure virtual twin of uuid_generator.">uuid_generator_interface</a></span>; it models the concept.  <a href="classsnicholls_1_1uuid__generator__ref.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Abasic_5Fuuid_5Fgenerator_3C_20Random_2C_20Clock_20_3E" id="r_snicholls_3A_3Abasic_5Fuuid_5Fgenerator_3C_20Random_2C_20Clock_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1basic__uuid__generator.html">snicholls::basic_uuid_generator&lt; Random, Clock &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The reference UUID generator over a random source and a clock.  <a href="classsnicholls_1_1basic__uuid__generator.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Avalue_5Fcodec_5Finterface_3C_20T_20_3E" id="r_snicholls_3A_3Avalue_5Fcodec_5Finterface_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1value__codec__interface.html">snicholls::value_codec_interface&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A codec of <span class="tt">T</span>, chosen at run time: the virtual twin of <span class="tt"><a class="el" href="conceptsnicholls_1_1value__codec.html" title="A codec of T: encode(value, out) replaces out with the value&#39;s bytes, and decode&lt;T&gt;(bytes) gives the ...">value_codec</a>&lt;C, T&gt;</span>.  <a href="classsnicholls_1_1value__codec__interface.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Avalue_5Fcodec_5Fadapter_3C_20T_2C_20Impl_20_3E" id="r_snicholls_3A_3Avalue_5Fcodec_5Fadapter_3C_20T_2C_20Impl_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1value__codec__adapter.html">snicholls::value_codec_adapter&lt; T, Impl &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1value__codec__interface.html" title="A codec of T, chosen at run time: the virtual twin of value_codec&lt;C, T&gt;.">value_codec_interface</a>&lt;T&gt;</span> implemented by forwarding to a model: held by value, or bound to one when <span class="tt">Impl</span> is a reference.  <a href="classsnicholls_1_1value__codec__adapter.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Aany_5Fvalue_5Fcodec_3C_20T_20_3E" id="r_snicholls_3A_3Aany_5Fvalue_5Fcodec_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1any__value__codec.html">snicholls::any_value_codec&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A codec of <span class="tt">T</span> as a value: owns a <span class="tt">std::unique_ptr&lt;<a class="el" href="classsnicholls_1_1value__codec__interface.html" title="A codec of T, chosen at run time: the virtual twin of value_codec&lt;C, T&gt;.">value_codec_interface</a>&lt;T&gt;&gt;</span> and models the concept.  <a href="classsnicholls_1_1any__value__codec.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Araw_5Fvalue_5Fcodec" id="r_snicholls_3A_3Araw_5Fvalue_5Fcodec"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1raw__value__codec.html">snicholls::raw_value_codec</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The reference value codec: the bytes of a trivially copyable value, as they are in memory.  <a href="structsnicholls_1_1raw__value__codec.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Awallet_5Fverifier_5Finterface" id="r_snicholls_3A_3Awallet_5Fverifier_5Finterface"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1wallet__verifier__interface.html">snicholls::wallet_verifier_interface</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pure virtual twin of <span class="tt"><a class="el" href="conceptsnicholls_1_1wallet__verifier.html" title="A wallet verifier: v.verify(request), on a const verifier.">wallet_verifier</a></span>.  <a href="classsnicholls_1_1wallet__verifier__interface.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Awallet_5Fverifier_5Fadapter_3C_20V_20_3E" id="r_snicholls_3A_3Awallet_5Fverifier_5Fadapter_3C_20V_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1wallet__verifier__adapter.html">snicholls::wallet_verifier_adapter&lt; V &gt;</a></td></tr>
@@ -2660,6 +2756,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The settings of Ruiz equilibration other than the iteration count.  <a href="structsnicholls_1_1optim_1_1ruiz__options.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aoverloaded_3C_20Fs_20_3E" id="r_snicholls_3A_3Aoverloaded_3C_20Fs_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1overloaded.html">snicholls::overloaded&lt; Fs &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An overload set built from several callables: <span class="tt"><a class="el" href="structsnicholls_1_1overloaded.html" title="An overload set built from several callables: overloaded{[](int) {...}, [](double) {....">overloaded</a>{[](int) {...}, [](double) {...}}</span>.  <a href="structsnicholls_1_1overloaded.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Apeer_5Faddress" id="r_snicholls_3A_3Apeer_5Faddress"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1peer__address.html">snicholls::peer_address</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One end of a message transport: an IPv4 or IPv6 address with its port, or an in-memory peer.  <a href="classsnicholls_1_1peer__address.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aphone_5Fnumber_5Ftext" id="r_snicholls_3A_3Aphone_5Fnumber_5Ftext"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1phone__number__text.html">snicholls::phone_number_text</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The canonical text of a phone number, or of its national number, in a small value (no allocation).  <a href="structsnicholls_1_1phone__number__text.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aphone_5Fnumber" id="r_snicholls_3A_3Aphone_5Fnumber"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1phone__number.html">snicholls::phone_number</a></td></tr>
@@ -3053,9 +3151,9 @@ Macros</h2></td></tr>
 <tr class="memdesc:gaa1583aa0ec8823339a420408e653e40a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Portable <span class="tt">?</span> as a statement, discarding the value: returns the error of <span class="tt">expr</span> if there is one.  <br /></td></tr>
 <tr class="memitem:ga4402bc98a6b5059cc7188522bf2c869a" id="r_ga4402bc98a6b5059cc7188522bf2c869a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4402bc98a6b5059cc7188522bf2c869a">SNICHOLLS_CORE_VERSION_MAJOR</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga4402bc98a6b5059cc7188522bf2c869a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Major version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;29</td></tr>
+<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;30</td></tr>
 <tr class="memdesc:gadf931df5254614d71dc7949035714742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minor version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;2</td></tr>
+<tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga1c04de6f815f1793a0d304d63ec0ea57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patch version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:ga1e7069d6d9a404d68423cd8a030af191" id="r_ga1e7069d6d9a404d68423cd8a030af191"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1e7069d6d9a404d68423cd8a030af191">SNICHOLLS_CORE_VERSION_CHECK</a>(major,  minor,  patch)</td></tr>
 <tr class="memdesc:ga1e7069d6d9a404d68423cd8a030af191"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode a version as one integer the preprocessor can compare.  <br /></td></tr>
@@ -3107,6 +3205,11 @@ Typedefs</h2></td></tr>
 <tr class="memdesc:gacf2c948c4a6b5227ee20aa9780c1324c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The visitor of <span class="tt">history()</span>: <span class="tt">fn(revision) -&gt; continue?</span>.  <br /></td></tr>
 <tr class="memitem:ga413e7488e7ce38423d40ce46de585649" id="r_ga413e7488e7ce38423d40ce46de585649"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga413e7488e7ce38423d40ce46de585649">snicholls::loop_time_point</a> = std::chrono::steady_clock::time_point</td></tr>
 <tr class="memdesc:ga413e7488e7ce38423d40ce46de585649"><td class="mdescLeft">&#160;</td><td class="mdescRight">The loop's time point: <span class="tt">std::chrono::steady_clock</span>'s.  <br /></td></tr>
+<tr class="memitem:gaccba10b4450e784ee287593a842ebb26" id="r_gaccba10b4450e784ee287593a842ebb26"><td class="memTemplParams" colspan="2">template&lt;typename S&gt; </td></tr>
+<tr class="memitem:gaccba10b4450e784ee287593a842ebb26 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaccba10b4450e784ee287593a842ebb26">snicholls::transport_slot</a> = std::function&lt;void(const S&amp;, const <a class="el" href="classsnicholls_1_1peer__address.html">peer_address</a>&amp;)&gt;</td></tr>
+<tr class="memdesc:gaccba10b4450e784ee287593a842ebb26"><td class="mdescLeft">&#160;</td><td class="mdescRight">The slot a receiver of <span class="tt">S</span> calls with each message and who sent it: the run-time form.  <br /></td></tr>
+<tr class="memitem:ga7079307f51f620a9673018057199e26e" id="r_ga7079307f51f620a9673018057199e26e"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga7079307f51f620a9673018057199e26e">snicholls::transport_event_slot</a> = std::function&lt;void(const <a class="el" href="structsnicholls_1_1transport__event.html">transport_event</a>&amp;)&gt;</td></tr>
+<tr class="memdesc:ga7079307f51f620a9673018057199e26e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The slot either end calls with each event.  <br /></td></tr>
 <tr class="memitem:ga2eda83dfafa98daf20de706092d97099" id="r_ga2eda83dfafa98daf20de706092d97099"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2eda83dfafa98daf20de706092d97099">snicholls::remote_file_sink</a> = <a class="el" href="classsnicholls_1_1function__ref.html">function_ref</a>&lt;<a class="el" href="#ga2a89bcb050e9fe9a48f6678e83cd99b2">capability_result</a>&lt;void&gt;(std::span&lt;const std::byte&gt;)&gt;</td></tr>
 <tr class="memdesc:ga2eda83dfafa98daf20de706092d97099"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where <span class="tt">fetch</span> streams a file: called once per chunk, in order. An error stops the fetch and is returned.  <br /></td></tr>
 <tr class="memitem:ga3ffabf4225f8fd963863337b3eb8b0d0" id="r_ga3ffabf4225f8fd963863337b3eb8b0d0"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga3ffabf4225f8fd963863337b3eb8b0d0">snicholls::isin_text</a> = <a class="el" href="structsnicholls_1_1inplace__string.html">inplace_string</a>&lt;12&gt;</td></tr>
@@ -3353,6 +3456,8 @@ Typedefs</h2></td></tr>
 <tr class="memitem:gab64702f991c1102c4f17d2651d2035dd" id="r_gab64702f991c1102c4f17d2651d2035dd"><td class="memTemplParams" colspan="2">template&lt;row R&gt; </td></tr>
 <tr class="memitem:gab64702f991c1102c4f17d2651d2035dd template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab64702f991c1102c4f17d2651d2035dd">snicholls::ml::row_value_t</a> = std::ranges::range_value_t&lt;R&gt;</td></tr>
 <tr class="memdesc:gab64702f991c1102c4f17d2651d2035dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number type of a row.  <br /></td></tr>
+<tr class="memitem:ga63fe831cd270b85a05620907798405b7" id="r_ga63fe831cd270b85a05620907798405b7"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga63fe831cd270b85a05620907798405b7">snicholls::peer_address_string</a> = <a class="el" href="structsnicholls_1_1inplace__string.html">inplace_string</a>&lt;58&gt;</td></tr>
+<tr class="memdesc:ga63fe831cd270b85a05620907798405b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The text of a <span class="tt"><a class="el" href="classsnicholls_1_1peer__address.html" title="One end of a message transport: an IPv4 or IPv6 address with its port, or an in-memory peer.">peer_address</a></span>, in place: at most 58 characters, no allocation.  <br /></td></tr>
 <tr class="memitem:ga6d4904d03735012430f69815baed610c" id="r_ga6d4904d03735012430f69815baed610c"><td class="memTemplParams" colspan="2">template&lt;typename S&gt; </td></tr>
 <tr class="memitem:ga6d4904d03735012430f69815baed610c template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6d4904d03735012430f69815baed610c">snicholls::code_unit_t</a> = typename <a class="el" href="structsnicholls_1_1code__unit.html">code_unit</a>&lt;S&gt;::type</td></tr>
 <tr class="memdesc:ga6d4904d03735012430f69815baed610c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The cv-unqualified code unit: char for const char*, std::byte for span&lt;const std::byte&gt;.  <br /></td></tr>
@@ -3495,6 +3600,24 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#gga7abe1f8229a39c9ada5daef347c4f6aaa18b43c6a536a8fe1362f7a3887936be6">snicholls::channel::sms</a> = 2
  }</td></tr>
 <tr class="memdesc:ga7abe1f8229a39c9ada5daef347c4f6aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">How a message travels.  <a href="#ga7abe1f8229a39c9ada5daef347c4f6aa">More...</a><br /></td></tr>
+<tr class="memitem:ga8a20995c4591b5548b5bcf414f7672ae" id="r_ga8a20995c4591b5548b5bcf414f7672ae"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga8a20995c4591b5548b5bcf414f7672ae">snicholls::transport_buffer_policy</a> : std::uint8_t { <a class="el" href="#gga8a20995c4591b5548b5bcf414f7672aea324a7590a91adf962f9b2a1d4ddaa6c9">snicholls::transport_buffer_policy::refuse</a>
+, <a class="el" href="#gga8a20995c4591b5548b5bcf414f7672aea9c45223965cfda2da60a15bf36168a34">snicholls::transport_buffer_policy::drop_oldest</a>
+, <a class="el" href="#gga8a20995c4591b5548b5bcf414f7672aeae84f7bc778d463464ff8c4479a1ad746">snicholls::transport_buffer_policy::keep_latest</a>
+ }</td></tr>
+<tr class="memdesc:ga8a20995c4591b5548b5bcf414f7672ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a transport with a queue of its own does with a message when the queue is full.  <a href="#ga8a20995c4591b5548b5bcf414f7672ae">More...</a><br /></td></tr>
+<tr class="memitem:gafa717394c4d06fb278e83ed439dd35f9" id="r_gafa717394c4d06fb278e83ed439dd35f9"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gafa717394c4d06fb278e83ed439dd35f9">snicholls::transport_event_kind</a> : std::uint8_t { <br />
+&#160;&#160;<a class="el" href="#ggafa717394c4d06fb278e83ed439dd35f9a3a50c5e41a1c3eee6dcddca9e04992e0">snicholls::transport_event_kind::opened</a>
+, <a class="el" href="#ggafa717394c4d06fb278e83ed439dd35f9a74edef55f05188dd1ad095fafc8516a0">snicholls::transport_event_kind::peer_joined</a>
+, <a class="el" href="#ggafa717394c4d06fb278e83ed439dd35f9ab1136558440f60b397220c4a76789b24">snicholls::transport_event_kind::peer_left</a>
+, <a class="el" href="#ggafa717394c4d06fb278e83ed439dd35f9a1c9a44eb2e8eaf3da1eb551da310cce7">snicholls::transport_event_kind::lost</a>
+, <br />
+&#160;&#160;<a class="el" href="#ggafa717394c4d06fb278e83ed439dd35f9acb5e100e5a9a3e7f6d1fd97512215282">snicholls::transport_event_kind::error</a>
+, <a class="el" href="#ggafa717394c4d06fb278e83ed439dd35f9adf911f0151f9ef021d410b4be5060972">snicholls::transport_event_kind::ping</a>
+, <a class="el" href="#ggafa717394c4d06fb278e83ed439dd35f9a6fdb087aa3fbfbcb8287a593a0919e61">snicholls::transport_event_kind::pong</a>
+, <a class="el" href="#ggafa717394c4d06fb278e83ed439dd35f9a349e686330723975502e9ef4f939a5ac">snicholls::transport_event_kind::closed</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:gafa717394c4d06fb278e83ed439dd35f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">What happened to a transport. Its name is <span class="tt">enum_name(kind)</span>.  <a href="#gafa717394c4d06fb278e83ed439dd35f9">More...</a><br /></td></tr>
 <tr class="memitem:gabedb3d1a4c8697539579f11c79d82974" id="r_gabedb3d1a4c8697539579f11c79d82974"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gabedb3d1a4c8697539579f11c79d82974">snicholls::order_status</a> : std::uint8_t { <br />
 &#160;&#160;<a class="el" href="#ggabedb3d1a4c8697539579f11c79d82974a7cef8a734855777c2a9d0caf42666e69">snicholls::order_status::open</a> = 1
 , <a class="el" href="#ggabedb3d1a4c8697539579f11c79d82974a62d82d7d763b37fb9d6a1c1f498ea562">snicholls::order_status::partially_filled</a> = 2
@@ -4257,6 +4380,12 @@ Enumerations</h2></td></tr>
 <br />
  }</td></tr>
 <tr class="memdesc:gac4c7d986d858470fc7fafa331cd88897"><td class="mdescLeft">&#160;</td><td class="mdescRight">How a line search ended.  <a href="#gac4c7d986d858470fc7fafa331cd88897">More...</a><br /></td></tr>
+<tr class="memitem:ga11229557b6d8058f8a0d294adb54c978" id="r_ga11229557b6d8058f8a0d294adb54c978"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga11229557b6d8058f8a0d294adb54c978">snicholls::peer_address_kind</a> : std::uint8_t { <a class="el" href="#gga11229557b6d8058f8a0d294adb54c978a334c4a4c42fdb79d7ebc3e73b517e6f8">snicholls::peer_address_kind::none</a>
+, <a class="el" href="#gga11229557b6d8058f8a0d294adb54c978a0485728ba5ed6951c7e858af6c1af7c3">snicholls::peer_address_kind::ipv4</a>
+, <a class="el" href="#gga11229557b6d8058f8a0d294adb54c978acc314cbc6ae71c0724390eb450bb969d">snicholls::peer_address_kind::ipv6</a>
+, <a class="el" href="#gga11229557b6d8058f8a0d294adb54c978af5ddaf0ca7929578b408c909429f68f2">snicholls::peer_address_kind::local</a>
+ }</td></tr>
+<tr class="memdesc:ga11229557b6d8058f8a0d294adb54c978"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which address a <span class="tt">peer_address</span> holds.  <a href="#ga11229557b6d8058f8a0d294adb54c978">More...</a><br /></td></tr>
 <tr class="memitem:ga75b1c852a5f0d917ca5f891fcee8de27" id="r_ga75b1c852a5f0d917ca5f891fcee8de27"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga75b1c852a5f0d917ca5f891fcee8de27">snicholls::phone_errc</a> : std::uint8_t { <br />
 &#160;&#160;<a class="el" href="#gga75b1c852a5f0d917ca5f891fcee8de27aa2e4822a98337283e39f7b60acf85ec9">snicholls::phone_errc::empty</a> = 1
 , <a class="el" href="#gga75b1c852a5f0d917ca5f891fcee8de27aba690d704eff24d5cbc3227c191202c6">snicholls::phone_errc::missing_country_code</a>
@@ -4820,6 +4949,9 @@ requires std::is_invocable_v&lt;F&amp;, const <a class="el" href="structsnicholl
 <tr class="memdesc:ga287b9df33ba4578616fed4e8e577e513"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <span class="tt">s</span> is an E.164 number written canonically: <span class="tt">+</span> and digits, a country calling code assigned in E.164 and a valid length (<span class="tt"><a class="el" href="phone__number_8hpp.html" title="snicholls::phone_number: a normalised E.164 telephone number.">phone_number.hpp</a></span>).  <br /></td></tr>
 <tr class="memitem:gaeed51e6ecd2f88dc9087277f04a82e34" id="r_gaeed51e6ecd2f88dc9087277f04a82e34"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#ga2a89bcb050e9fe9a48f6678e83cd99b2">capability_result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaeed51e6ecd2f88dc9087277f04a82e34">snicholls::validate</a> (const <a class="el" href="structsnicholls_1_1message.html">message</a> &amp;m) noexcept</td></tr>
 <tr class="memdesc:gaeed51e6ecd2f88dc9087277f04a82e34"><td class="mdescLeft">&#160;</td><td class="mdescRight">The checks every sender applies before sending.  <br /></td></tr>
+<tr class="memitem:gab362e8098b3c470633ccea3d709e2d94" id="r_gab362e8098b3c470633ccea3d709e2d94"><td class="memTemplParams" colspan="2">template&lt;typename H&gt; </td></tr>
+<tr class="memitem:gab362e8098b3c470633ccea3d709e2d94 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab362e8098b3c470633ccea3d709e2d94">snicholls::notify_transport_handler</a> (H &amp;handler, const <a class="el" href="structsnicholls_1_1transport__event.html">transport_event</a> &amp;event)</td></tr>
+<tr class="memdesc:gab362e8098b3c470633ccea3d709e2d94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells a handler an event, if it takes events: what a model with a handler calls for each one.  <br /></td></tr>
 <tr class="memitem:ga2ff7ad5d306914c6b61a221999239e0c" id="r_ga2ff7ad5d306914c6b61a221999239e0c"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2ff7ad5d306914c6b61a221999239e0c">snicholls::is_evm_address</a> (std::string_view s) noexcept</td></tr>
 <tr class="memdesc:ga2ff7ad5d306914c6b61a221999239e0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <span class="tt">s</span> is an EVM address: <span class="tt">0x</span> and 40 hex digits (the EIP-55 checksum is not checked).  <br /></td></tr>
 <tr class="memitem:gad1ce3ffa86d8b4eaf304d5d5561f4fa1" id="r_gad1ce3ffa86d8b4eaf304d5d5561f4fa1"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad1ce3ffa86d8b4eaf304d5d5561f4fa1">snicholls::same_value</a> (const <a class="el" href="classsnicholls_1_1money.html">money</a> &amp;a, const <a class="el" href="classsnicholls_1_1money.html">money</a> &amp;b) noexcept</td></tr>
@@ -5879,6 +6011,17 @@ template&lt;typename S&gt; </td></tr>
 requires detail::message_sender_probe&lt;Probe&gt;</td></tr>
 <tr class="memitem:ga92c1acfcec2a9ea47496e54cc501d24d template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structsnicholls_1_1capability__conformance__report.html">capability_conformance_report</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga92c1acfcec2a9ea47496e54cc501d24d">snicholls::run_message_sender_conformance</a> ()</td></tr>
 <tr class="memdesc:ga92c1acfcec2a9ea47496e54cc501d24d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs every check of the <span class="tt"><a class="el" href="conceptsnicholls_1_1message__sender.html" title="A message sender: s.send(m) and cs.supports(c).">message_sender</a></span> contract, each on a fresh <span class="tt">Probe</span>.  <br /></td></tr>
+<tr class="memitem:ga0078877fbcb8ca61553eb9b637bba199" id="r_ga0078877fbcb8ca61553eb9b637bba199"><td class="memTemplParams" colspan="2">template&lt;typename Sender, typename Receiver, typename S = typename Sender::message_type&gt; <br />
+requires transport_sender_like&lt;Sender, S&gt; &amp;&amp; transport_receiver_like&lt;Receiver, S&gt;</td></tr>
+<tr class="memitem:ga0078877fbcb8ca61553eb9b637bba199 template"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0078877fbcb8ca61553eb9b637bba199">snicholls::check_message_transport</a> (Sender &amp;sender, Receiver &amp;receiver, std::chrono::milliseconds patience=std::chrono::milliseconds(5000), <a class="el" href="classsnicholls_1_1function__ref.html">function_ref</a>&lt; void(std::chrono::milliseconds)&gt; pause=<a class="el" href="structsnicholls_1_1transport__spin__pause.html">transport_spin_pause</a>{})</td></tr>
+<tr class="memdesc:ga0078877fbcb8ca61553eb9b637bba199"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks a sender and a receiver, open and joined to each other, against the message transport contract.  <br /></td></tr>
+<tr class="memitem:ga58ede5759a18343a8c90116cd6131fcc" id="r_ga58ede5759a18343a8c90116cd6131fcc"><td class="memTemplParams" colspan="2">template&lt;typename S, typename Handler&gt; </td></tr>
+<tr class="memitem:ga58ede5759a18343a8c90116cd6131fcc template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classsnicholls_1_1memory__transport__receiver.html">memory_transport_receiver</a>&lt; S, Handler &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga58ede5759a18343a8c90116cd6131fcc">snicholls::make_memory_transport_receiver</a> (const <a class="el" href="classsnicholls_1_1memory__transport.html">memory_transport</a>&lt; S &gt; &amp;hub, Handler handler)</td></tr>
+<tr class="memdesc:ga58ede5759a18343a8c90116cd6131fcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">A receiver on <span class="tt">hub</span> that calls <span class="tt">handler</span> directly: the handler's type is deduced.  <br /></td></tr>
+<tr class="memitem:ga7c21b744b3a2a77da7988daaf49cb824" id="r_ga7c21b744b3a2a77da7988daaf49cb824"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Codec, typename F&gt; <br />
+requires value_codec&lt;Codec, T&gt; &amp;&amp; std::invocable&lt;F&amp;, const T&amp;, const <a class="el" href="classsnicholls_1_1peer__address.html">peer_address</a>&amp;&gt;</td></tr>
+<tr class="memitem:ga7c21b744b3a2a77da7988daaf49cb824 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classsnicholls_1_1typed__handler.html">typed_handler</a>&lt; T, Codec, F &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga7c21b744b3a2a77da7988daaf49cb824">snicholls::make_typed_handler</a> (Codec codec, F f)</td></tr>
+<tr class="memdesc:ga7c21b744b3a2a77da7988daaf49cb824"><td class="mdescLeft">&#160;</td><td class="mdescRight">A <span class="tt"><a class="el" href="classsnicholls_1_1typed__handler.html" title="A handler that decodes each message once and calls F with the value: typed delivery with no type eras...">typed_handler</a></span> of <span class="tt">T</span> with the codec's and the function's types deduced: <span class="tt"><a class="el" href="#ga7c21b744b3a2a77da7988daaf49cb824" title="A typed_handler of T with the codec&#39;s and the function&#39;s types deduced: make_typed_handler&lt;quote&gt;(raw...">make_typed_handler</a>&lt;quote&gt;(<a class="el" href="structsnicholls_1_1raw__value__codec.html" title="The reference value codec: the bytes of a trivially copyable value, as they are in memory.">raw_value_codec</a>{}, [](const quote&amp;, const <a class="el" href="classsnicholls_1_1peer__address.html" title="One end of a message transport: an IPv4 or IPv6 address with its port, or an in-memory peer.">peer_address</a>&amp;) {...})</span>.  <br /></td></tr>
 <tr class="memitem:ga5cca5f18c21b4247e9edf762790b7583" id="r_ga5cca5f18c21b4247e9edf762790b7583"><td class="memTemplParams" colspan="2"><a id="ga5cca5f18c21b4247e9edf762790b7583" name="ga5cca5f18c21b4247e9edf762790b7583"></a>
 template&lt;typename O&gt; </td></tr>
 <tr class="memitem:ga5cca5f18c21b4247e9edf762790b7583 template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><b>snicholls::onramp_provider_adapter</b> (O) -&gt; onramp_provider_adapter&lt; O &gt;</td></tr>
@@ -5986,6 +6129,10 @@ requires detail::uuid_generator_probe&lt;Probe&gt;</td></tr>
 <tr class="memdesc:ga1a62a5bf896a05f33dd821cea037a83d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs every check of the <span class="tt"><a class="el" href="conceptsnicholls_1_1uuid__generator.html" title="A UUID generator: g.v4() and g.v7(), each a capability_result&lt;uuid&gt;.">uuid_generator</a></span> contract, each on a fresh <span class="tt">Probe</span>.  <br /></td></tr>
 <tr class="memitem:gad0cc7e16b79c8f91daaf1421d4b787c7" id="r_gad0cc7e16b79c8f91daaf1421d4b787c7"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#gaa5b29abb5e9714918a90a176ef8fbf82">reference_uuid_generator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad0cc7e16b79c8f91daaf1421d4b787c7">snicholls::make_reference_uuid_generator</a> (std::uint64_t seed, <a class="el" href="namespacesnicholls.html#abc4c6886cdf55395afe165682eb1d706">utc_ms</a> start) noexcept</td></tr>
 <tr class="memdesc:gad0cc7e16b79c8f91daaf1421d4b787c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">A <span class="tt"><a class="el" href="#gaa5b29abb5e9714918a90a176ef8fbf82" title="The deterministic generator tests use: test_random_source (the random_source contract&#39;s seeded test d...">reference_uuid_generator</a></span> seeded with <span class="tt">seed</span>, its clock at <span class="tt">start</span>.  <br /></td></tr>
+<tr class="memitem:gad44bfa65a549d08637340b343056417b" id="r_gad44bfa65a549d08637340b343056417b"><td class="memTemplParams" colspan="2">template&lt;typename Codec, std::equality_comparable T&gt; <br />
+requires value_codec&lt;Codec, T&gt;</td></tr>
+<tr class="memitem:gad44bfa65a549d08637340b343056417b template"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad44bfa65a549d08637340b343056417b">snicholls::check_value_codec</a> (const Codec &amp;codec, const std::vector&lt; T &gt; &amp;values, const std::vector&lt; std::string &gt; &amp;not_values={})</td></tr>
+<tr class="memdesc:gad44bfa65a549d08637340b343056417b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks <span class="tt">codec</span> against the value codec contract with the values given.  <br /></td></tr>
 <tr class="memitem:ga35cb037cb5817bd88239547f6ab403e0" id="r_ga35cb037cb5817bd88239547f6ab403e0"><td class="memTemplParams" colspan="2"><a id="ga35cb037cb5817bd88239547f6ab403e0" name="ga35cb037cb5817bd88239547f6ab403e0"></a>
 template&lt;typename V&gt; </td></tr>
 <tr class="memitem:ga35cb037cb5817bd88239547f6ab403e0 template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><b>snicholls::wallet_verifier_adapter</b> (V) -&gt; wallet_verifier_adapter&lt; V &gt;</td></tr>
@@ -6798,6 +6945,10 @@ requires (N != std::dynamic_extent &amp;&amp; differentiable_objective&lt;F, T, 
 <tr class="memitem:gadcf75ea70089d9f3746e2700e1e359f2" id="r_gadcf75ea70089d9f3746e2700e1e359f2"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T, typename I&gt; </td></tr>
 <tr class="memitem:gadcf75ea70089d9f3746e2700e1e359f2 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadcf75ea70089d9f3746e2700e1e359f2">snicholls::optim::unscale_data</a> (const <a class="el" href="structsnicholls_1_1sparse_1_1csc__view.html">sparse::csc_view</a>&lt; T, I &gt; &amp;p, const <a class="el" href="structsnicholls_1_1sparse_1_1csc__view.html">sparse::csc_view</a>&lt; T, I &gt; &amp;a, std::type_identity_t&lt; std::span&lt; T &gt; &gt; q, std::type_identity_t&lt; std::span&lt; const T &gt; &gt; d, std::type_identity_t&lt; std::span&lt; const T &gt; &gt; e, std::type_identity_t&lt; T &gt; c) noexcept</td></tr>
 <tr class="memdesc:gadcf75ea70089d9f3746e2700e1e359f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restores the original data in place: <span class="tt">P = D⁻¹ P̄ D⁻¹ / c</span>, <span class="tt">A = E⁻¹ Ā D⁻¹</span>, <span class="tt">q = D⁻¹ q̄ / c</span>.  <br /></td></tr>
+<tr class="memitem:gaec7023037ddeb9ffc0460ce73fc8850d" id="r_gaec7023037ddeb9ffc0460ce73fc8850d"><td class="memItemLeft" align="right" valign="top">constexpr std::optional&lt; <a class="el" href="classsnicholls_1_1peer__address.html">peer_address</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaec7023037ddeb9ffc0460ce73fc8850d">snicholls::parse_peer_address</a> (std::string_view text) noexcept</td></tr>
+<tr class="memdesc:gaec7023037ddeb9ffc0460ce73fc8850d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads an address from text: <span class="tt">a.b.c.d:port</span>, <span class="tt">[ipv6]:port</span>, <span class="tt">[ipv6scope]:port</span> or <span class="tt">local:id</span>.  <br /></td></tr>
+<tr class="memitem:gad85264bf15f519214f0e9a35b6960f5d" id="r_gad85264bf15f519214f0e9a35b6960f5d"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad85264bf15f519214f0e9a35b6960f5d">snicholls::hash_value</a> (const <a class="el" href="classsnicholls_1_1peer__address.html">peer_address</a> &amp;a) noexcept</td></tr>
+<tr class="memdesc:gad85264bf15f519214f0e9a35b6960f5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">A well-mixed <span class="tt">std::size_t</span> of the kind, bytes, port and scope (what <span class="tt">std::hash&lt;<a class="el" href="classsnicholls_1_1peer__address.html" title="One end of a message transport: an IPv4 or IPv6 address with its port, or an in-memory peer.">peer_address</a>&gt;</span> returns).  <br /></td></tr>
 <tr class="memitem:ga839f8f7cc9e5b7e6430dd61efea2b2b2" id="r_ga839f8f7cc9e5b7e6430dd61efea2b2b2"><td class="memItemLeft" align="right" valign="top">constexpr std::to_chars_result&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga839f8f7cc9e5b7e6430dd61efea2b2b2">snicholls::to_chars</a> (char *first, char *last, const <a class="el" href="structsnicholls_1_1phone__number.html">phone_number</a> &amp;p) noexcept</td></tr>
 <tr class="memdesc:ga839f8f7cc9e5b7e6430dd61efea2b2b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the canonical text ("+" and the digits, no terminator) to [first, last).  <br /></td></tr>
 <tr class="memitem:ga5f499c0e40384a8149183332eb4ca539" id="r_ga5f499c0e40384a8149183332eb4ca539"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1phone__number__text.html">phone_number_text</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5f499c0e40384a8149183332eb4ca539">snicholls::to_text</a> (const <a class="el" href="structsnicholls_1_1phone__number.html">phone_number</a> &amp;p) noexcept</td></tr>
@@ -6828,6 +6979,9 @@ requires (!stage_spec&lt;Sink&gt;)</td></tr>
 <tr class="memitem:ga8a722f064fcb9141660f1d20d6711548" id="r_ga8a722f064fcb9141660f1d20d6711548"><td class="memTemplParams" colspan="2">template&lt;byte_viewable S&gt; </td></tr>
 <tr class="memitem:ga8a722f064fcb9141660f1d20d6711548 template"><td class="memItemLeft" align="right" valign="top">constexpr std::span&lt; const std::byte &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga8a722f064fcb9141660f1d20d6711548">snicholls::as_bytes_view</a> (const S &amp;s) noexcept</td></tr>
 <tr class="memdesc:ga8a722f064fcb9141660f1d20d6711548"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code units as read-only bytes, zero-copy (no terminator included).  <br /></td></tr>
+<tr class="memitem:gad3617760e067b5443f6fc918928f3218" id="r_gad3617760e067b5443f6fc918928f3218"><td class="memTemplParams" colspan="2">template&lt;constructible_from_bytes S&gt; </td></tr>
+<tr class="memitem:gad3617760e067b5443f6fc918928f3218 template"><td class="memItemLeft" align="right" valign="top">constexpr S&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad3617760e067b5443f6fc918928f3218">snicholls::from_bytes_view</a> (std::span&lt; const std::byte &gt; bytes) noexcept(!<a class="el" href="namespacesnicholls.html#a3e43668a25a7abbbba63e9e8624242dc">is_owning_sequence_v</a>&lt; S &gt;)</td></tr>
+<tr class="memdesc:gad3617760e067b5443f6fc918928f3218"><td class="mdescLeft">&#160;</td><td class="mdescRight">An <span class="tt">S</span> of the bytes given: the way back from <span class="tt"><a class="el" href="#ga8a722f064fcb9141660f1d20d6711548" title="The code units as read-only bytes, zero-copy (no terminator included).">as_bytes_view</a></span>.  <br /></td></tr>
 <tr class="memitem:gabc0f7023593dc226e39f57b7e2d80dc1" id="r_gabc0f7023593dc226e39f57b7e2d80dc1"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gabc0f7023593dc226e39f57b7e2d80dc1">snicholls::enumerator_name</a> (<a class="el" href="namespacesnicholls.html#a1233e9897a17b596f4838b5d21e92d74">code_unit_category</a> c) noexcept</td></tr>
 <tr class="memdesc:gabc0f7023593dc226e39f57b7e2d80dc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lower-case enumerator spelling, for tables and diagnostics.  <br /></td></tr>
 <tr class="memitem:gacb18d330a80f99a42e228bbfd9073bbe" id="r_gacb18d330a80f99a42e228bbfd9073bbe"><td class="memTemplParams" colspan="2">template&lt;typename S&gt; <br />
@@ -7569,6 +7723,21 @@ Variables</h2></td></tr>
 <tr class="memdesc:ga382a27f6f781ff6a53db5886a3ac0325"><td class="mdescLeft">&#160;</td><td class="mdescRight">The longest email address accepted (RFC 5321's path limit).  <br /></td></tr>
 <tr class="memitem:ga5c9da02e88471bc695756ced8ff34b1b" id="r_ga5c9da02e88471bc695756ced8ff34b1b"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5c9da02e88471bc695756ced8ff34b1b">snicholls::max_subject_length</a> = 998</td></tr>
 <tr class="memdesc:ga5c9da02e88471bc695756ced8ff34b1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The longest subject accepted (RFC 5322's line limit).  <br /></td></tr>
+<tr class="memitem:ga5949ff39c42335cffd7f3ac942e65456" id="r_ga5949ff39c42335cffd7f3ac942e65456"><td class="memTemplParams" colspan="2">template&lt;typename S&gt; </td></tr>
+<tr class="memitem:ga5949ff39c42335cffd7f3ac942e65456 template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5949ff39c42335cffd7f3ac942e65456">snicholls::is_transport_message_v</a> = transport_message&lt;S&gt;</td></tr>
+<tr class="memdesc:ga5949ff39c42335cffd7f3ac942e65456"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1transport__message.html" title="A message type, text or binary: byte_viewable, and made from received bytes (constructible_from_bytes...">transport_message</a>&lt;S&gt;</span> as a <span class="tt">bool</span>.  <br /></td></tr>
+<tr class="memitem:gab8296c360a5b109a79381ab168549fc9" id="r_gab8296c360a5b109a79381ab168549fc9"><td class="memTemplParams" colspan="2">template&lt;typename H, typename S&gt; </td></tr>
+<tr class="memitem:gab8296c360a5b109a79381ab168549fc9 template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab8296c360a5b109a79381ab168549fc9">snicholls::is_transport_handler_v</a> = transport_handler&lt;H, S&gt;</td></tr>
+<tr class="memdesc:gab8296c360a5b109a79381ab168549fc9"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1transport__handler.html" title="A handler of S messages: callable with (const S&amp;, const peer_address&amp;). The compile-time form of a sl...">transport_handler</a>&lt;H, S&gt;</span> as a <span class="tt">bool</span>.  <br /></td></tr>
+<tr class="memitem:gac4c62f8d18dd65a81b0bf017f7f5f8b5" id="r_gac4c62f8d18dd65a81b0bf017f7f5f8b5"><td class="memTemplParams" colspan="2">template&lt;typename H&gt; </td></tr>
+<tr class="memitem:gac4c62f8d18dd65a81b0bf017f7f5f8b5 template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gac4c62f8d18dd65a81b0bf017f7f5f8b5">snicholls::is_transport_event_handler_v</a> = transport_event_handler&lt;H&gt;</td></tr>
+<tr class="memdesc:gac4c62f8d18dd65a81b0bf017f7f5f8b5"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1transport__event__handler.html" title="A handler that also takes events: callable with (const transport_event&amp;).">transport_event_handler</a>&lt;H&gt;</span> as a <span class="tt">bool</span>.  <br /></td></tr>
+<tr class="memitem:ga399a4bbcffc99e5fa92429a2b0deb50d" id="r_ga399a4bbcffc99e5fa92429a2b0deb50d"><td class="memTemplParams" colspan="2">template&lt;typename T, typename S&gt; </td></tr>
+<tr class="memitem:ga399a4bbcffc99e5fa92429a2b0deb50d template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga399a4bbcffc99e5fa92429a2b0deb50d">snicholls::is_transport_sender_v</a> = transport_sender_like&lt;T, S&gt;</td></tr>
+<tr class="memdesc:ga399a4bbcffc99e5fa92429a2b0deb50d"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1transport__sender__like.html" title="A sender of S messages: a transport_end with broadcast(m), send(m, to) and ping().">transport_sender_like</a>&lt;T, S&gt;</span> as a <span class="tt">bool</span>.  <br /></td></tr>
+<tr class="memitem:gac4ed6e9aab90cc69f652ceb939b2a65e" id="r_gac4ed6e9aab90cc69f652ceb939b2a65e"><td class="memTemplParams" colspan="2">template&lt;typename T, typename S&gt; </td></tr>
+<tr class="memitem:gac4ed6e9aab90cc69f652ceb939b2a65e template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gac4ed6e9aab90cc69f652ceb939b2a65e">snicholls::is_transport_receiver_v</a> = transport_receiver_like&lt;T, S&gt;</td></tr>
+<tr class="memdesc:gac4ed6e9aab90cc69f652ceb939b2a65e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1transport__receiver__like.html" title="A receiver of S messages: a transport_end with connect(slot).">transport_receiver_like</a>&lt;T, S&gt;</span> as a <span class="tt">bool</span>.  <br /></td></tr>
 <tr class="memitem:ga750752cbf1b42e58d4749fbde048948d" id="r_ga750752cbf1b42e58d4749fbde048948d"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga750752cbf1b42e58d4749fbde048948d">snicholls::max_remote_name_length</a> = 255</td></tr>
 <tr class="memdesc:ga750752cbf1b42e58d4749fbde048948d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The longest name or prefix accepted, in bytes.  <br /></td></tr>
 <tr class="memitem:ga0b0df9440f0da4b11d27499f210ceb30" id="r_ga0b0df9440f0da4b11d27499f210ceb30"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0b0df9440f0da4b11d27499f210ceb30">snicholls::platform_tenant</a> = &quot;platform&quot;</td></tr>
@@ -7579,6 +7748,12 @@ Variables</h2></td></tr>
 <tr class="memitem:ga82efb87981d0159558e87b3529009df0" id="r_ga82efb87981d0159558e87b3529009df0"><td class="memTemplParams" colspan="2">template&lt;typename P&gt; </td></tr>
 <tr class="memitem:ga82efb87981d0159558e87b3529009df0 template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga82efb87981d0159558e87b3529009df0">snicholls::is_task_pool_like_v</a> = detail::is_task_pool_like&lt;std::remove_cv_t&lt;P&gt;&gt;::value</td></tr>
 <tr class="memdesc:ga82efb87981d0159558e87b3529009df0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <span class="tt">P</span> has a task pool's members: <span class="tt">submit(task)</span>, <span class="tt">wait_idle()</span>, <span class="tt">worker_count() const noexcept</span> returning <span class="tt">std::size_t</span>. The C++17 spelling of <span class="tt">task_pool_like</span>.  <br /></td></tr>
+<tr class="memitem:gafae11ba0a8cd71e832b82edeeba88aa7" id="r_gafae11ba0a8cd71e832b82edeeba88aa7"><td class="memTemplParams" colspan="2">template&lt;typename C, typename T&gt; </td></tr>
+<tr class="memitem:gafae11ba0a8cd71e832b82edeeba88aa7 template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gafae11ba0a8cd71e832b82edeeba88aa7">snicholls::is_value_codec_v</a> = value_codec&lt;C, T&gt;</td></tr>
+<tr class="memdesc:gafae11ba0a8cd71e832b82edeeba88aa7"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1value__codec.html" title="A codec of T: encode(value, out) replaces out with the value&#39;s bytes, and decode&lt;T&gt;(bytes) gives the ...">value_codec</a>&lt;C, T&gt;</span> as a <span class="tt">bool</span>.  <br /></td></tr>
+<tr class="memitem:gaeaf7d19d8ad39bc6bb2b86fd3e562a39" id="r_gaeaf7d19d8ad39bc6bb2b86fd3e562a39"><td class="memTemplParams" colspan="2">template&lt;typename C, typename T&gt; </td></tr>
+<tr class="memitem:gaeaf7d19d8ad39bc6bb2b86fd3e562a39 template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaeaf7d19d8ad39bc6bb2b86fd3e562a39">snicholls::is_viewing_value_codec_v</a> = viewing_value_codec&lt;C, T&gt;</td></tr>
+<tr class="memdesc:gaeaf7d19d8ad39bc6bb2b86fd3e562a39"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1viewing__value__codec.html" title="A codec of T that can also give a value&#39;s bytes in place: view(value), with no copy.">viewing_value_codec</a>&lt;C, T&gt;</span> as a <span class="tt">bool</span>.  <br /></td></tr>
 <tr class="memitem:gad1cbe8dd3842562ba177ffb3ab0f4c32" id="r_gad1cbe8dd3842562ba177ffb3ab0f4c32"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1containers_1_1full__extent__t.html">full_extent_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad1cbe8dd3842562ba177ffb3ab0f4c32">snicholls::containers::full_extent</a> {}</td></tr>
 <tr class="memdesc:gad1cbe8dd3842562ba177ffb3ab0f4c32"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt"><a class="el" href="structsnicholls_1_1containers_1_1full__extent__t.html" title="The tag that keeps a whole dimension in submdspan, std::full_extent_t.">full_extent_t</a></span> value, <span class="tt">std::full_extent</span>.  <br /></td></tr>
 <tr class="memitem:gaa3e239b78aa0331b9ce4868e0e967daf" id="r_gaa3e239b78aa0331b9ce4868e0e967daf"><td class="memItemLeft" align="right" valign="top">constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa3e239b78aa0331b9ce4868e0e967daf">snicholls::finance::max_business_day_search</a> = 366</td></tr>
@@ -8344,7 +8519,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;29</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;30</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -8362,7 +8537,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_PATCH&#160;&#160;&#160;2</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_PATCH&#160;&#160;&#160;0</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -10103,6 +10278,24 @@ template&lt;typename List, std::size_t N, std::size_t D = N&gt; </div>
 
 </div>
 </div>
+<a id="ga63fe831cd270b85a05620907798405b7" name="ga63fe831cd270b85a05620907798405b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga63fe831cd270b85a05620907798405b7">&#9670;&#160;</a></span>peer_address_string</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ga63fe831cd270b85a05620907798405b7">snicholls::peer_address_string</a> = <a class="el" href="structsnicholls_1_1inplace__string.html">inplace_string</a>&lt;58&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The text of a <span class="tt"><a class="el" href="classsnicholls_1_1peer__address.html" title="One end of a message transport: an IPv4 or IPv6 address with its port, or an in-memory peer.">peer_address</a></span>, in place: at most 58 characters, no allocation. </p>
+
+<p class="definition">Definition at line <a class="el" href="peer__address_8hpp_source.html#l00091">91</a> of file <a class="el" href="peer__address_8hpp_source.html">peer_address.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga12ba2c4f5dc8be293baead79fe63398b" name="ga12ba2c4f5dc8be293baead79fe63398b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga12ba2c4f5dc8be293baead79fe63398b">&#9670;&#160;</a></span>permission_id</h2>
 
@@ -11155,6 +11348,50 @@ template&lt;class E&gt; </div>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00356">356</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga7079307f51f620a9673018057199e26e" name="ga7079307f51f620a9673018057199e26e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7079307f51f620a9673018057199e26e">&#9670;&#160;</a></span>transport_event_slot</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ga7079307f51f620a9673018057199e26e">snicholls::transport_event_slot</a> = std::function&lt;void(const <a class="el" href="structsnicholls_1_1transport__event.html">transport_event</a>&amp;)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The slot either end calls with each event. </p>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2message__transport_8hpp_source.html#l00358">358</a> of file <a class="el" href="concepts_2message__transport_8hpp_source.html">message_transport.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gaccba10b4450e784ee287593a842ebb26" name="gaccba10b4450e784ee287593a842ebb26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaccba10b4450e784ee287593a842ebb26">&#9670;&#160;</a></span>transport_slot</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename S&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#gaccba10b4450e784ee287593a842ebb26">snicholls::transport_slot</a> = std::function&lt;void(const S&amp;, const <a class="el" href="classsnicholls_1_1peer__address.html">peer_address</a>&amp;)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The slot a receiver of <span class="tt">S</span> calls with each message and who sent it: the run-time form. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">S</td><td>The message type. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2message__transport_8hpp_source.html#l00354">354</a> of file <a class="el" href="concepts_2message__transport_8hpp_source.html">message_transport.hpp</a>.</p>
 
 </div>
 </div>
@@ -14500,6 +14737,42 @@ template&lt;template&lt; typename... &gt; class F, typename L1, typename L2&gt; 
 
 </div>
 </div>
+<a id="ga11229557b6d8058f8a0d294adb54c978" name="ga11229557b6d8058f8a0d294adb54c978"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga11229557b6d8058f8a0d294adb54c978">&#9670;&#160;</a></span>peer_address_kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga11229557b6d8058f8a0d294adb54c978">snicholls::peer_address_kind</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Which address a <span class="tt"><a class="el" href="classsnicholls_1_1peer__address.html" title="One end of a message transport: an IPv4 or IPv6 address with its port, or an in-memory peer.">peer_address</a></span> holds. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga11229557b6d8058f8a0d294adb54c978a334c4a4c42fdb79d7ebc3e73b517e6f8" name="gga11229557b6d8058f8a0d294adb54c978a334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>no address: a default-constructed value </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga11229557b6d8058f8a0d294adb54c978a0485728ba5ed6951c7e858af6c1af7c3" name="gga11229557b6d8058f8a0d294adb54c978a0485728ba5ed6951c7e858af6c1af7c3"></a>ipv4&#160;</td><td class="fielddoc"><p>four address bytes and a port </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga11229557b6d8058f8a0d294adb54c978acc314cbc6ae71c0724390eb450bb969d" name="gga11229557b6d8058f8a0d294adb54c978acc314cbc6ae71c0724390eb450bb969d"></a>ipv6&#160;</td><td class="fielddoc"><p>sixteen address bytes, a port and a scope (zone index) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga11229557b6d8058f8a0d294adb54c978af5ddaf0ca7929578b408c909429f68f2" name="gga11229557b6d8058f8a0d294adb54c978af5ddaf0ca7929578b408c909429f68f2"></a>local&#160;</td><td class="fielddoc"><p>a 64-bit identifier of a peer with no network address (an in-memory transport's end) </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="peer__address_8hpp_source.html#l00082">82</a> of file <a class="el" href="peer__address_8hpp_source.html">peer_address.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga75b1c852a5f0d917ca5f891fcee8de27" name="ga75b1c852a5f0d917ca5f891fcee8de27"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga75b1c852a5f0d917ca5f891fcee8de27">&#9670;&#160;</a></span>phone_errc</h2>
 
@@ -16097,6 +16370,85 @@ template&lt;template&lt; typename... &gt; class F, typename L1, typename L2&gt; 
 
 </div>
 </div>
+<a id="ga8a20995c4591b5548b5bcf414f7672ae" name="ga8a20995c4591b5548b5bcf414f7672ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8a20995c4591b5548b5bcf414f7672ae">&#9670;&#160;</a></span>transport_buffer_policy</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga8a20995c4591b5548b5bcf414f7672ae">snicholls::transport_buffer_policy</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>What a transport with a queue of its own does with a message when the queue is full. </p>
+<p>The names are <span class="tt">enum_name(policy)</span>. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga8a20995c4591b5548b5bcf414f7672aea324a7590a91adf962f9b2a1d4ddaa6c9" name="gga8a20995c4591b5548b5bcf414f7672aea324a7590a91adf962f9b2a1d4ddaa6c9"></a>refuse&#160;</td><td class="fielddoc"><p>the new message is not taken, and the caller is told: nothing already taken is lost </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8a20995c4591b5548b5bcf414f7672aea9c45223965cfda2da60a15bf36168a34" name="gga8a20995c4591b5548b5bcf414f7672aea9c45223965cfda2da60a15bf36168a34"></a>drop_oldest&#160;</td><td class="fielddoc"><p>the oldest waiting message makes room for it </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8a20995c4591b5548b5bcf414f7672aeae84f7bc778d463464ff8c4479a1ad746" name="gga8a20995c4591b5548b5bcf414f7672aeae84f7bc778d463464ff8c4479a1ad746"></a>keep_latest&#160;</td><td class="fielddoc"><p>one waiting message a key: a newer one with the same key replaces it where it waits </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2message__transport_8hpp_source.html#l00234">234</a> of file <a class="el" href="concepts_2message__transport_8hpp_source.html">message_transport.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gafa717394c4d06fb278e83ed439dd35f9" name="gafa717394c4d06fb278e83ed439dd35f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafa717394c4d06fb278e83ed439dd35f9">&#9670;&#160;</a></span>transport_event_kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#gafa717394c4d06fb278e83ed439dd35f9">snicholls::transport_event_kind</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>What happened to a transport. Its name is <span class="tt">enum_name(kind)</span>. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggafa717394c4d06fb278e83ed439dd35f9a3a50c5e41a1c3eee6dcddca9e04992e0" name="ggafa717394c4d06fb278e83ed439dd35f9a3a50c5e41a1c3eee6dcddca9e04992e0"></a>opened&#160;</td><td class="fielddoc"><p><span class="tt"><a class="el" href="#ggabedb3d1a4c8697539579f11c79d82974a7cef8a734855777c2a9d0caf42666e69" title="accepted, not filled">open()</a></span> succeeded </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafa717394c4d06fb278e83ed439dd35f9a74edef55f05188dd1ad095fafc8516a0" name="ggafa717394c4d06fb278e83ed439dd35f9a74edef55f05188dd1ad095fafc8516a0"></a>peer_joined&#160;</td><td class="fielddoc"><p>a peer is there: a connection was made, a new sender was heard from </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafa717394c4d06fb278e83ed439dd35f9ab1136558440f60b397220c4a76789b24" name="ggafa717394c4d06fb278e83ed439dd35f9ab1136558440f60b397220c4a76789b24"></a>peer_left&#160;</td><td class="fielddoc"><p>a peer went away in good order </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafa717394c4d06fb278e83ed439dd35f9a1c9a44eb2e8eaf3da1eb551da310cce7" name="ggafa717394c4d06fb278e83ed439dd35f9a1c9a44eb2e8eaf3da1eb551da310cce7"></a>lost&#160;</td><td class="fielddoc"><p>the far end went away or the connection failed </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafa717394c4d06fb278e83ed439dd35f9acb5e100e5a9a3e7f6d1fd97512215282" name="ggafa717394c4d06fb278e83ed439dd35f9acb5e100e5a9a3e7f6d1fd97512215282"></a>error&#160;</td><td class="fielddoc"><p>a message could not be handled (too large for the transport, not decodable): see <span class="tt">detail</span> </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafa717394c4d06fb278e83ed439dd35f9adf911f0151f9ef021d410b4be5060972" name="ggafa717394c4d06fb278e83ed439dd35f9adf911f0151f9ef021d410b4be5060972"></a>ping&#160;</td><td class="fielddoc"><p>a receiver was pinged: <span class="tt">peer</span> is the sender </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafa717394c4d06fb278e83ed439dd35f9a6fdb087aa3fbfbcb8287a593a0919e61" name="ggafa717394c4d06fb278e83ed439dd35f9a6fdb087aa3fbfbcb8287a593a0919e61"></a>pong&#160;</td><td class="fielddoc"><p>a sender's ping was answered: <span class="tt">peer</span> is the receiver </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggafa717394c4d06fb278e83ed439dd35f9a349e686330723975502e9ef4f939a5ac" name="ggafa717394c4d06fb278e83ed439dd35f9a349e686330723975502e9ef4f939a5ac"></a>closed&#160;</td><td class="fielddoc"><p><span class="tt">close()</span> of an open end: nothing more is sent or delivered </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2message__transport_8hpp_source.html#l00280">280</a> of file <a class="el" href="concepts_2message__transport_8hpp_source.html">message_transport.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga04587c556fd6ca8c8d13ca465bf59921" name="ga04587c556fd6ca8c8d13ca465bf59921"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga04587c556fd6ca8c8d13ca465bf59921">&#9670;&#160;</a></span>triangle</h2>
 
@@ -17629,7 +17981,7 @@ template&lt;byte_viewable S&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the code units as read-only bytes, zero-copy (no terminator included). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00188">188</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00192">192</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
 
 </div>
 </div>
@@ -20374,7 +20726,7 @@ template&lt;null_terminated_string S&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>a pointer suitable for a C API: s.c_str() / the array / the pointer itself; "" for a null C*. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00168">168</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00172">172</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
 
 </div>
 </div>
@@ -21167,6 +21519,62 @@ template&lt;typename Clock, typename Step&gt; </div>
 
 </div>
 </div>
+<a id="ga0078877fbcb8ca61553eb9b637bba199" name="ga0078877fbcb8ca61553eb9b637bba199"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0078877fbcb8ca61553eb9b637bba199">&#9670;&#160;</a></span>check_message_transport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Sender, typename Receiver, typename S = typename Sender::message_type&gt; <br />
+requires transport_sender_like&lt;Sender, S&gt; &amp;&amp; transport_receiver_like&lt;Receiver, S&gt;</div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; snicholls::check_message_transport </td>
+          <td>(</td>
+          <td class="paramtype">Sender &amp;</td>          <td class="paramname"><span class="paramname"><em>sender</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Receiver &amp;</td>          <td class="paramname"><span class="paramname"><em>receiver</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::chrono::milliseconds</td>          <td class="paramname"><span class="paramname"><em>patience</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::chrono::milliseconds(5000)</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classsnicholls_1_1function__ref.html">function_ref</a>&lt; void(std::chrono::milliseconds)&gt;</td>          <td class="paramname"><span class="paramname"><em>pause</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structsnicholls_1_1transport__spin__pause.html">transport_spin_pause</a>{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Checks a sender and a receiver, open and joined to each other, against the message transport contract. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Sender</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1transport__sender__like.html" title="A sender of S messages: a transport_end with broadcast(m), send(m, to) and ping().">transport_sender_like</a>&lt;S&gt;</span>. </td></tr>
+    <tr><td class="paramname">Receiver</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1transport__receiver__like.html" title="A receiver of S messages: a transport_end with connect(slot).">transport_receiver_like</a>&lt;S&gt;</span>. </td></tr>
+    <tr><td class="paramname">S</td><td>The message type; the sender's <span class="tt">message_type</span> unless given. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sender</td><td>The sender, open; closed on return. </td></tr>
+    <tr><td class="paramname">receiver</td><td>The receiver, open and reached by the sender's broadcasts; closed on return. </td></tr>
+    <tr><td class="paramname">patience</td><td>How long to wait for each thing that must happen. </td></tr>
+    <tr><td class="paramname">pause</td><td>How to let time pass: called with the time to wait. Only called during this call. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Every failed expectation, as text; empty when the pair keeps the contract. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="message__transport__conformance_8hpp_source.html#l00111">111</a> of file <a class="el" href="message__transport__conformance_8hpp_source.html">message_transport_conformance.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gaa132a6362ac4eb78e63a564469c6adb2" name="gaa132a6362ac4eb78e63a564469c6adb2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaa132a6362ac4eb78e63a564469c6adb2">&#9670;&#160;</a></span>check_random_source()</h2>
 
@@ -21288,6 +21696,55 @@ template&lt;typename Pool&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>Every failed expectation, as text; empty when the pool conforms. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="task__pool__conformance_8hpp_source.html#l00061">61</a> of file <a class="el" href="task__pool__conformance_8hpp_source.html">task_pool_conformance.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gad44bfa65a549d08637340b343056417b" name="gad44bfa65a549d08637340b343056417b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad44bfa65a549d08637340b343056417b">&#9670;&#160;</a></span>check_value_codec()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Codec, std::equality_comparable T&gt; <br />
+requires value_codec&lt;Codec, T&gt;</div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; snicholls::check_value_codec </td>
+          <td>(</td>
+          <td class="paramtype">const Codec &amp;</td>          <td class="paramname"><span class="paramname"><em>codec</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>values</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::string &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>not_values</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Checks <span class="tt">codec</span> against the value codec contract with the values given. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Codec</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1value__codec.html" title="A codec of T: encode(value, out) replaces out with the value&#39;s bytes, and decode&lt;T&gt;(bytes) gives the ...">value_codec</a>&lt;T&gt;</span>. </td></tr>
+    <tr><td class="paramname">T</td><td>The value type, comparable for equality. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">codec</td><td>The codec. </td></tr>
+    <tr><td class="paramname">values</td><td>Values that must each come back from their own bytes. </td></tr>
+    <tr><td class="paramname">not_values</td><td>Runs of bytes that are not a <span class="tt">T</span>: <span class="tt">decode&lt;T&gt;</span> must throw for each. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Every failed expectation, as text; empty when the codec conforms. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="value__codec__conformance_8hpp_source.html#l00068">68</a> of file <a class="el" href="value__codec__conformance_8hpp_source.html">value_codec_conformance.hpp</a>.</p>
 
 </div>
 </div>
@@ -28230,7 +28687,7 @@ template&lt;char_text S, class F&gt; </div>
 </div><div class="memdoc">
 
 <p>The report as human-readable text. </p>
-<div class="fragment"><div class="line"><a class="code hl_enumvalue" href="#gga05ce5db02909d4d9bfc0fb741a19b8f0acb5e100e5a9a3e7f6d1fd97512215282">error</a>: loading book desk-7: file not found</div>
+<div class="fragment"><div class="line"><a class="code hl_enumvalue" href="#ggafa717394c4d06fb278e83ed439dd35f9acb5e100e5a9a3e7f6d1fd97512215282">error</a>: loading book desk-7: file not found</div>
 <div class="line">  at book.cpp:12</div>
 <div class="line">  <a class="code hl_enumvalue" href="#ggabf150838e94b74b80e34a2e727ab66c1a5c18ef72771564b7f43c497dc507aeab">context</a> (innermost first):</div>
 <div class="line">    0: <a class="code hl_enumvalue" href="#ggabf150838e94b74b80e34a2e727ab66c1a77735406a7d7b36c2c1a0263212923ac">propagated</a> `read_file(path)` at book.cpp:20</div>
@@ -28239,9 +28696,9 @@ template&lt;char_text S, class F&gt; </div>
 <div class="line">    desk = desk-7</div>
 <div class="line">  stack:</div>
 <div class="line">    ...</div>
-<div class="ttc" id="agroup__core_html_gga05ce5db02909d4d9bfc0fb741a19b8f0acb5e100e5a9a3e7f6d1fd97512215282"><div class="ttname"><a href="#gga05ce5db02909d4d9bfc0fb741a19b8f0acb5e100e5a9a3e7f6d1fd97512215282">snicholls::error_level::error</a></div><div class="ttdeci">@ error</div><div class="ttdoc">ERROR (the default of log_err)</div><div class="ttdef"><b>Definition</b> <a href="traced_8hpp_source.html#l00055">traced.hpp:55</a></div></div>
 <div class="ttc" id="agroup__core_html_ggabf150838e94b74b80e34a2e727ab66c1a5c18ef72771564b7f43c497dc507aeab"><div class="ttname"><a href="#ggabf150838e94b74b80e34a2e727ab66c1a5c18ef72771564b7f43c497dc507aeab">snicholls::frame_kind::context</a></div><div class="ttdeci">@ context</div><div class="ttdoc">context(&quot;...&quot;): a sentence about what was being done.</div><div class="ttdef"><b>Definition</b> <a href="traced_8hpp_source.html#l00081">traced.hpp:81</a></div></div>
 <div class="ttc" id="agroup__core_html_ggabf150838e94b74b80e34a2e727ab66c1a77735406a7d7b36c2c1a0263212923ac"><div class="ttname"><a href="#ggabf150838e94b74b80e34a2e727ab66c1a77735406a7d7b36c2c1a0263212923ac">snicholls::frame_kind::propagated</a></div><div class="ttdeci">@ propagated</div><div class="ttdoc">SNICHOLLS_TRY(expr): the expression text, recorded automatically.</div><div class="ttdef"><b>Definition</b> <a href="traced_8hpp_source.html#l00082">traced.hpp:82</a></div></div>
+<div class="ttc" id="agroup__core_html_ggafa717394c4d06fb278e83ed439dd35f9acb5e100e5a9a3e7f6d1fd97512215282"><div class="ttname"><a href="#ggafa717394c4d06fb278e83ed439dd35f9acb5e100e5a9a3e7f6d1fd97512215282">snicholls::transport_event_kind::error</a></div><div class="ttdeci">@ error</div><div class="ttdoc">a message could not be handled (too large for the transport, not decodable): see detail</div><div class="ttdef"><b>Definition</b> <a href="concepts_2message__transport_8hpp_source.html#l00285">message_transport.hpp:285</a></div></div>
 </div><!-- fragment --><p> For an untraced error the second line is <span class="tt">logged at <a href="file:line">file:line</a></span>. Empty sections are omitted. Newlines, carriage returns and backslashes in the message, context frames, field keys and values are escaped (<span class="tt">\n</span>, <span class="tt">\r</span>, <span class="tt">\\</span>), so a value cannot forge a line; the stack is the only multi-line section. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">r</td><td>the report. </td></tr>
@@ -28306,6 +28763,57 @@ template&lt;typename D1, typename D2, typename Tau&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The forward rate. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="compounding_8hpp_source.html#l00134">134</a> of file <a class="el" href="compounding_8hpp_source.html">compounding.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gad3617760e067b5443f6fc918928f3218" name="gad3617760e067b5443f6fc918928f3218"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad3617760e067b5443f6fc918928f3218">&#9670;&#160;</a></span>from_bytes_view()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;constructible_from_bytes S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">S snicholls::from_bytes_view </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bytes</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>An <span class="tt">S</span> of the bytes given: the way back from <span class="tt"><a class="el" href="#ga8a722f064fcb9141660f1d20d6711548" title="The code units as read-only bytes, zero-copy (no terminator included).">as_bytes_view</a></span>. </p>
+<p>A view type (<span class="tt">std::string_view</span>, <span class="tt">std::span&lt;const std::byte&gt;</span>) refers to <span class="tt">bytes</span> and copies nothing; an owning type (<span class="tt">std::string</span>, <span class="tt">std::vector&lt;std::uint8_t&gt;</span>) copies them. <span class="tt"><a class="el" href="#gad3617760e067b5443f6fc918928f3218" title="An S of the bytes given: the way back from as_bytes_view.">from_bytes_view</a>&lt;S&gt;(as_bytes_view(s))</span> equals <span class="tt">s</span>.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">S</td><td>The type to make. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bytes</td><td>The bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The <span class="tt">S</span>. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>when <span class="tt">S</span> owns its bytes and cannot allocate them; nothing otherwise. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00228">228</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
 
 </div>
 </div>
@@ -29903,8 +30411,45 @@ template&lt;game V&gt; </div>
 
 </div>
 </div>
+<a id="gad85264bf15f519214f0e9a35b6960f5d" name="gad85264bf15f519214f0e9a35b6960f5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad85264bf15f519214f0e9a35b6960f5d">&#9670;&#160;</a></span>hash_value() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t snicholls::hash_value </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classsnicholls_1_1peer__address.html">peer_address</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A well-mixed <span class="tt">std::size_t</span> of the kind, bytes, port and scope (what <span class="tt">std::hash&lt;<a class="el" href="classsnicholls_1_1peer__address.html" title="One end of a message transport: an IPv4 or IPv6 address with its port, or an in-memory peer.">peer_address</a>&gt;</span> returns). </p>
+<p><span class="tt">constexpr</span>. Not portable across builds or architectures, like every <span class="tt">std::hash</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>The address. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The hash. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="peer__address_8hpp_source.html#l00455">455</a> of file <a class="el" href="peer__address_8hpp_source.html">peer_address.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gabcccfdb81915461937699bbebfaeaf35" name="gabcccfdb81915461937699bbebfaeaf35"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gabcccfdb81915461937699bbebfaeaf35">&#9670;&#160;</a></span>hash_value() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gabcccfdb81915461937699bbebfaeaf35">&#9670;&#160;</a></span>hash_value() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -29941,7 +30486,7 @@ template&lt;game V&gt; </div>
 </div>
 </div>
 <a id="ga2b3a361d268f95f0ea152b7357e3690e" name="ga2b3a361d268f95f0ea152b7357e3690e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga2b3a361d268f95f0ea152b7357e3690e">&#9670;&#160;</a></span>hash_value() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2b3a361d268f95f0ea152b7357e3690e">&#9670;&#160;</a></span>hash_value() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -37842,7 +38387,7 @@ template&lt;code_unit_sequence S&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the number of code units. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00090">90</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00094">94</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
 
 </div>
 </div>
@@ -39535,6 +40080,56 @@ template&lt;linalg::scalar T, std::size_t N&gt; </div>
 
 </div>
 </div>
+<a id="ga58ede5759a18343a8c90116cd6131fcc" name="ga58ede5759a18343a8c90116cd6131fcc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga58ede5759a18343a8c90116cd6131fcc">&#9670;&#160;</a></span>make_memory_transport_receiver()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename S, typename Handler&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsnicholls_1_1memory__transport__receiver.html">memory_transport_receiver</a>&lt; S, Handler &gt; snicholls::make_memory_transport_receiver </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classsnicholls_1_1memory__transport.html">memory_transport</a>&lt; S &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>hub</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Handler</td>          <td class="paramname"><span class="paramname"><em>handler</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A receiver on <span class="tt">hub</span> that calls <span class="tt">handler</span> directly: the handler's type is deduced. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">S</td><td>The hub's message type. </td></tr>
+    <tr><td class="paramname">Handler</td><td>The handler's type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hub</td><td>The hub. </td></tr>
+    <tr><td class="paramname">handler</td><td>The handler; held by value. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The receiver, closed. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="message__transport__reference_8hpp_source.html#l00996">996</a> of file <a class="el" href="message__transport__reference_8hpp_source.html">message_transport_reference.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gab46d7ada5fafd4185e802915bd35edbb" name="gab46d7ada5fafd4185e802915bd35edbb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gab46d7ada5fafd4185e802915bd35edbb">&#9670;&#160;</a></span>make_metric_field()</h2>
 
@@ -39941,6 +40536,58 @@ template&lt;class... Rs&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>the table. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="state__machine_8hpp_source.html#l00821">821</a> of file <a class="el" href="state__machine_8hpp_source.html">state_machine.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga7c21b744b3a2a77da7988daaf49cb824" name="ga7c21b744b3a2a77da7988daaf49cb824"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7c21b744b3a2a77da7988daaf49cb824">&#9670;&#160;</a></span>make_typed_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Codec, typename F&gt; <br />
+requires value_codec&lt;Codec, T&gt; &amp;&amp; std::invocable&lt;F&amp;, const T&amp;, const <a class="el" href="classsnicholls_1_1peer__address.html">peer_address</a>&amp;&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsnicholls_1_1typed__handler.html">typed_handler</a>&lt; T, Codec, F &gt; snicholls::make_typed_handler </td>
+          <td>(</td>
+          <td class="paramtype">Codec</td>          <td class="paramname"><span class="paramname"><em>codec</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">F</td>          <td class="paramname"><span class="paramname"><em>f</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A <span class="tt"><a class="el" href="classsnicholls_1_1typed__handler.html" title="A handler that decodes each message once and calls F with the value: typed delivery with no type eras...">typed_handler</a></span> of <span class="tt">T</span> with the codec's and the function's types deduced: <span class="tt"><a class="el" href="#ga7c21b744b3a2a77da7988daaf49cb824" title="A typed_handler of T with the codec&#39;s and the function&#39;s types deduced: make_typed_handler&lt;quote&gt;(raw...">make_typed_handler</a>&lt;quote&gt;(<a class="el" href="structsnicholls_1_1raw__value__codec.html" title="The reference value codec: the bytes of a trivially copyable value, as they are in memory.">raw_value_codec</a>{}, [](const quote&amp;, const <a class="el" href="classsnicholls_1_1peer__address.html" title="One end of a message transport: an IPv4 or IPv6 address with its port, or an in-memory peer.">peer_address</a>&amp;) {...})</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The value type; given. </td></tr>
+    <tr><td class="paramname">Codec</td><td>The codec's type; deduced. </td></tr>
+    <tr><td class="paramname">F</td><td>The function's type; deduced. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">codec</td><td>The codec. </td></tr>
+    <tr><td class="paramname">f</td><td>Called with each decoded value and who sent it. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The handler. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="message__transport__typed_8hpp_source.html#l00421">421</a> of file <a class="el" href="message__transport__typed_8hpp_source.html">message_transport_typed.hpp</a>.</p>
 
 </div>
 </div>
@@ -42448,6 +43095,55 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
+<a id="gab362e8098b3c470633ccea3d709e2d94" name="gab362e8098b3c470633ccea3d709e2d94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab362e8098b3c470633ccea3d709e2d94">&#9670;&#160;</a></span>notify_transport_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::notify_transport_handler </td>
+          <td>(</td>
+          <td class="paramtype">H &amp;</td>          <td class="paramname"><span class="paramname"><em>handler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1transport__event.html">transport_event</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>event</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tells a handler an event, if it takes events: what a model with a handler calls for each one. </p>
+<p>Decided at compile time: for a handler that is not callable with a <span class="tt"><a class="el" href="structsnicholls_1_1transport__event.html" title="One thing that happened to a transport after open(), as connect_events slots are told it.">transport_event</a></span> this is no code.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">H</td><td>The handler's type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handler</td><td>The handler. </td></tr>
+    <tr><td class="paramname">event</td><td>The event. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2message__transport_8hpp_source.html#l00465">465</a> of file <a class="el" href="concepts_2message__transport_8hpp_source.html">message_transport.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gab8d6fa57604017014bc4afa47bb3beda" name="gab8d6fa57604017014bc4afa47bb3beda"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gab8d6fa57604017014bc4afa47bb3beda">&#9670;&#160;</a></span>nt_apply_inverse_nonnegative()</h2>
 
@@ -44721,6 +45417,43 @@ requires std::is_arithmetic_v&lt;T&gt; &amp;&amp; (!std::same_as&lt;T, bool&gt;)
 <dl class="section return"><dt>Returns</dt><dd>The number, or <span class="tt">std::errc::invalid_argument</span> / <span class="tt">std::errc::result_out_of_range</span>. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="checked_8hpp_source.html#l00289">289</a> of file <a class="el" href="checked_8hpp_source.html">checked.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gaec7023037ddeb9ffc0460ce73fc8850d" name="gaec7023037ddeb9ffc0460ce73fc8850d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaec7023037ddeb9ffc0460ce73fc8850d">&#9670;&#160;</a></span>parse_peer_address()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="classsnicholls_1_1peer__address.html">peer_address</a> &gt; snicholls::parse_peer_address </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reads an address from text: <span class="tt">a.b.c.d:port</span>, <span class="tt">[ipv6]:port</span>, <span class="tt">[ipv6scope]:port</span> or <span class="tt">local:id</span>. </p>
+<p>Strict: the whole of <span class="tt">text</span> must be the address; numbers are decimal with no sign, space or leading zero; IPv6 groups are one to four hexadecimal digits in either case, with at most one <span class="tt">::</span>; the scope is a number.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The address, or <span class="tt">std::nullopt</span> when <span class="tt">text</span> is not one. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="peer__address_8hpp_source.html#l00390">390</a> of file <a class="el" href="peer__address_8hpp_source.html">peer_address.hpp</a>.</p>
 
 </div>
 </div>
@@ -59834,6 +60567,14 @@ template&lt;string_like S&gt; </div>
 <div class="line">    <span class="keyword">static_assert</span>(!<a class="code hl_concept" href="conceptsnicholls_1_1byte__viewable.html">snicholls::byte_viewable&lt;std::u16string&gt;</a>, <span class="stringliteral">&quot;wide text bytes are endian-dependent&quot;</span>);</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;  std::u16string is byte_viewable: &quot;</span> &lt;&lt; std::boolalpha &lt;&lt; snicholls::byte_viewable&lt;std::u16string&gt; &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line"> </div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;\nfrom_bytes_view, the way back: a view refers to the bytes, an owner copies them:\n&quot;</span>;</div>
+<div class="line">    <span class="keyword">const</span> std::span&lt;const std::byte&gt; arrived = <a class="code hl_function" href="#ga8a722f064fcb9141660f1d20d6711548">snicholls::as_bytes_view</a>(u8);</div>
+<div class="line">    check(<a class="code hl_function" href="#gad3617760e067b5443f6fc918928f3218">snicholls::from_bytes_view</a>&lt;std::vector&lt;std::uint8_t&gt;&gt;(arrived) == u8, <span class="stringliteral">&quot;std::vector&lt;std::uint8_t&gt; from bytes&quot;</span>);</div>
+<div class="line">    check(<a class="code hl_function" href="#gad3617760e067b5443f6fc918928f3218">snicholls::from_bytes_view</a>&lt;std::span&lt;const std::byte&gt;&gt;(arrived).data() == arrived.data(), <span class="stringliteral">&quot;std::span: nothing copied&quot;</span>);</div>
+<div class="line">    check(<a class="code hl_function" href="#gad3617760e067b5443f6fc918928f3218">snicholls::from_bytes_view&lt;std::string&gt;</a>(<a class="code hl_function" href="#ga8a722f064fcb9141660f1d20d6711548">snicholls::as_bytes_view</a>(<span class="stringliteral">&quot;AB&quot;</span>sv)) == <span class="stringliteral">&quot;AB&quot;</span>, <span class="stringliteral">&quot;std::string from bytes&quot;</span>);</div>
+<div class="line">    <span class="keyword">static_assert</span>(!<a class="code hl_concept" href="conceptsnicholls_1_1constructible__from__bytes.html">snicholls::constructible_from_bytes&lt;std::wstring&gt;</a> &amp;&amp; !<a class="code hl_concept" href="conceptsnicholls_1_1constructible__from__bytes.html">snicholls::constructible_from_bytes&lt;const char*&gt;</a>,</div>
+<div class="line">                  <span class="stringliteral">&quot;wide text and bare pointers cannot be made from received bytes&quot;</span>);</div>
+<div class="line"> </div>
 <div class="line">    std::cout &lt;&lt; (demo::ok ? <span class="stringliteral">&quot;\nOK\n&quot;</span> : <span class="stringliteral">&quot;\nFAILED\n&quot;</span>);</div>
 <div class="line">    <span class="keywordflow">return</span> demo::ok ? 0 : 1;</div>
 <div class="line">}</div>
@@ -59864,7 +60605,7 @@ template&lt;string_like S&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>a view of its code units. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00154">154</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="string__access_8hpp_source.html#l00158">158</a> of file <a class="el" href="string__access_8hpp_source.html">string_access.hpp</a>.</p>
 
 </div>
 </div>
@@ -68765,6 +69506,249 @@ template&lt;class E&gt; </div>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="result_8hpp_source.html#l00305">305</a> of file <a class="el" href="result_8hpp_source.html">result.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gac4c62f8d18dd65a81b0bf017f7f5f8b5" name="gac4c62f8d18dd65a81b0bf017f7f5f8b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac4c62f8d18dd65a81b0bf017f7f5f8b5">&#9670;&#160;</a></span>is_transport_event_handler_v</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool snicholls::is_transport_event_handler_v = transport_event_handler&lt;H&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="conceptsnicholls_1_1transport__event__handler.html" title="A handler that also takes events: callable with (const transport_event&amp;).">transport_event_handler</a>&lt;H&gt;</span> as a <span class="tt">bool</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">H</td><td>The handler. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2message__transport_8hpp_source.html#l00443">443</a> of file <a class="el" href="concepts_2message__transport_8hpp_source.html">message_transport.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gab8296c360a5b109a79381ab168549fc9" name="gab8296c360a5b109a79381ab168549fc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab8296c360a5b109a79381ab168549fc9">&#9670;&#160;</a></span>is_transport_handler_v</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename H, typename S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool snicholls::is_transport_handler_v = transport_handler&lt;H, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="conceptsnicholls_1_1transport__handler.html" title="A handler of S messages: callable with (const S&amp;, const peer_address&amp;). The compile-time form of a sl...">transport_handler</a>&lt;H, S&gt;</span> as a <span class="tt">bool</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">H</td><td>The handler. </td></tr>
+    <tr><td class="paramname">S</td><td>The message type. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2message__transport_8hpp_source.html#l00438">438</a> of file <a class="el" href="concepts_2message__transport_8hpp_source.html">message_transport.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga5949ff39c42335cffd7f3ac942e65456" name="ga5949ff39c42335cffd7f3ac942e65456"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5949ff39c42335cffd7f3ac942e65456">&#9670;&#160;</a></span>is_transport_message_v</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool snicholls::is_transport_message_v = transport_message&lt;S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="conceptsnicholls_1_1transport__message.html" title="A message type, text or binary: byte_viewable, and made from received bytes (constructible_from_bytes...">transport_message</a>&lt;S&gt;</span> as a <span class="tt">bool</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">S</td><td>The type. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2message__transport_8hpp_source.html#l00432">432</a> of file <a class="el" href="concepts_2message__transport_8hpp_source.html">message_transport.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gac4ed6e9aab90cc69f652ceb939b2a65e" name="gac4ed6e9aab90cc69f652ceb939b2a65e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac4ed6e9aab90cc69f652ceb939b2a65e">&#9670;&#160;</a></span>is_transport_receiver_v</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool snicholls::is_transport_receiver_v = transport_receiver_like&lt;T, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="conceptsnicholls_1_1transport__receiver__like.html" title="A receiver of S messages: a transport_end with connect(slot).">transport_receiver_like</a>&lt;T, S&gt;</span> as a <span class="tt">bool</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The receiver. </td></tr>
+    <tr><td class="paramname">S</td><td>The message type. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2message__transport_8hpp_source.html#l00455">455</a> of file <a class="el" href="concepts_2message__transport_8hpp_source.html">message_transport.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga399a4bbcffc99e5fa92429a2b0deb50d" name="ga399a4bbcffc99e5fa92429a2b0deb50d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga399a4bbcffc99e5fa92429a2b0deb50d">&#9670;&#160;</a></span>is_transport_sender_v</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool snicholls::is_transport_sender_v = transport_sender_like&lt;T, S&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="conceptsnicholls_1_1transport__sender__like.html" title="A sender of S messages: a transport_end with broadcast(m), send(m, to) and ping().">transport_sender_like</a>&lt;T, S&gt;</span> as a <span class="tt">bool</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The sender. </td></tr>
+    <tr><td class="paramname">S</td><td>The message type. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2message__transport_8hpp_source.html#l00449">449</a> of file <a class="el" href="concepts_2message__transport_8hpp_source.html">message_transport.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gafae11ba0a8cd71e832b82edeeba88aa7" name="gafae11ba0a8cd71e832b82edeeba88aa7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafae11ba0a8cd71e832b82edeeba88aa7">&#9670;&#160;</a></span>is_value_codec_v</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename C, typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool snicholls::is_value_codec_v = value_codec&lt;C, T&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="conceptsnicholls_1_1value__codec.html" title="A codec of T: encode(value, out) replaces out with the value&#39;s bytes, and decode&lt;T&gt;(bytes) gives the ...">value_codec</a>&lt;C, T&gt;</span> as a <span class="tt">bool</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">C</td><td>The codec. </td></tr>
+    <tr><td class="paramname">T</td><td>The value type. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2value__codec_8hpp_source.html#l00091">91</a> of file <a class="el" href="concepts_2value__codec_8hpp_source.html">value_codec.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gaeaf7d19d8ad39bc6bb2b86fd3e562a39" name="gaeaf7d19d8ad39bc6bb2b86fd3e562a39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaeaf7d19d8ad39bc6bb2b86fd3e562a39">&#9670;&#160;</a></span>is_viewing_value_codec_v</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename C, typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool snicholls::is_viewing_value_codec_v = viewing_value_codec&lt;C, T&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="conceptsnicholls_1_1viewing__value__codec.html" title="A codec of T that can also give a value&#39;s bytes in place: view(value), with no copy.">viewing_value_codec</a>&lt;C, T&gt;</span> as a <span class="tt">bool</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">C</td><td>The codec. </td></tr>
+    <tr><td class="paramname">T</td><td>The value type. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2value__codec_8hpp_source.html#l00098">98</a> of file <a class="el" href="concepts_2value__codec_8hpp_source.html">value_codec.hpp</a>.</p>
 
 </div>
 </div>

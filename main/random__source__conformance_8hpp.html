@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.29.2</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.30.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -128,7 +128,7 @@ Functions</h2></td></tr>
 <div class="line">    <span class="keywordflow">for</span> (<span class="keyword">const</span> std::string&amp; p : problems)</div>
 <div class="line">        std::printf(<span class="stringliteral">&quot;    %s\n&quot;</span>, p.c_str());</div>
 <div class="line">    <a class="code hl_class" href="classsnicholls_1_1unavailable__random__source.html">unavailable_random_source</a> down;</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#gga1c4910eedd32be601aa8e253473b94eba349e686330723975502e9ef4f939a5ac">closed</a> = <a class="code hl_function" href="group__core.html#gae7fea3ab579ea182a61b15f51d54d2b0">check_random_source_fails_closed</a>(down);              <span class="comment">// empty: it fails closed</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#ggafa717394c4d06fb278e83ed439dd35f9a349e686330723975502e9ef4f939a5ac">closed</a> = <a class="code hl_function" href="group__core.html#gae7fea3ab579ea182a61b15f51d54d2b0">check_random_source_fails_closed</a>(down);              <span class="comment">// empty: it fails closed</span></div>
 </div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="concepts_2random__source_8hpp.html" title="snicholls::random_source_like: a source of cryptographically secure random bytes, which fails closed.">concepts/random_source.hpp</a></span>, <span class="tt"><a class="el" href="interfaces_2random__source_8hpp.html" title="snicholls::random_source_interface, the virtual twin of random_source_like, and the adapters both way...">interfaces/random_source.hpp</a></span>, <span class="tt"><a class="el" href="random__source__reference_8hpp.html" title="Test doubles for random_source_like: test_random_source, deterministic from a seed,...">interfaces/random_source_reference.hpp</a></span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Implementations / variants.</b> One kit for every form.</p>
 <p><b>Guarantees.</b> No exception escapes the kit except <span class="tt">std::bad_alloc</span> from building its report. <b>C++17-clean.</b></p>

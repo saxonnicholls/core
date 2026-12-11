@@ -10,7 +10,7 @@ var searchData=
   ['enclosing_5fmark_7',['enclosing_mark',['../group__core.html#gga224371c45ed55cc808c0072b60380b40a7c0d3b1266ea70a6598de884ebff7a19',1,'snicholls::ml']]],
   ['end_8',['end',['../group__core.html#ggaaa3a7ee305c1e7219fb9191d683f3516a7f021a1415b86f2d013b2618fb31ae53',1,'snicholls::ml']]],
   ['erase_9',['erase',['../group__core.html#ggaf0f3cd725e9415f2d7350b869e159dada26eb25b14d930f9d5f59b2c50798a9a4',1,'snicholls']]],
-  ['error_10',['error',['../group__core.html#gga05ce5db02909d4d9bfc0fb741a19b8f0acb5e100e5a9a3e7f6d1fd97512215282',1,'snicholls']]],
+  ['error_10',['error',['../group__core.html#ggafa717394c4d06fb278e83ed439dd35f9acb5e100e5a9a3e7f6d1fd97512215282',1,'snicholls::error'],['../group__core.html#gga05ce5db02909d4d9bfc0fb741a19b8f0acb5e100e5a9a3e7f6d1fd97512215282',1,'snicholls::error']]],
   ['es256_11',['es256',['../group__core.html#gga6eb5f7f01814b60efa928c73a8a62b15a34f9b495caec6651a5bae4f17690cf93',1,'snicholls']]],
   ['es256k_12',['es256k',['../group__core.html#gga6eb5f7f01814b60efa928c73a8a62b15a8fc7e988423b5bcfa8d7e50f4c7c66ca',1,'snicholls']]],
   ['evaluation_5flimit_13',['evaluation_limit',['../group__core.html#ggac4c7d986d858470fc7fafa331cd88897acc111580e5820dbafbbbf6d76cd08dfd',1,'snicholls::optim']]],

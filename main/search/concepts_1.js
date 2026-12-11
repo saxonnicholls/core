@@ -7,8 +7,9 @@ var searchData=
   ['blas_5fbackend_4',['blas_backend',['../conceptsnicholls_1_1linalg_1_1blas__backend.html',1,'snicholls::linalg']]],
   ['boolean_5ftestable_5',['boolean_testable',['../conceptsnicholls_1_1boolean__testable.html',1,'snicholls']]],
   ['bpe_5fvocabulary_6',['bpe_vocabulary',['../conceptsnicholls_1_1ml_1_1bpe__vocabulary.html',1,'snicholls::ml']]],
-  ['byte_5forder_5fvalue_7',['byte_order_value',['../conceptsnicholls_1_1byte__order__value.html',1,'snicholls']]],
-  ['byte_5fsequence_8',['byte_sequence',['../conceptsnicholls_1_1byte__sequence.html',1,'snicholls']]],
-  ['byte_5ftype_9',['byte_type',['../conceptsnicholls_1_1byte__type.html',1,'snicholls']]],
-  ['byte_5fviewable_10',['byte_viewable',['../conceptsnicholls_1_1byte__viewable.html',1,'snicholls']]]
+  ['buffered_5ftransport_5fend_7',['buffered_transport_end',['../conceptsnicholls_1_1buffered__transport__end.html',1,'snicholls']]],
+  ['byte_5forder_5fvalue_8',['byte_order_value',['../conceptsnicholls_1_1byte__order__value.html',1,'snicholls']]],
+  ['byte_5fsequence_9',['byte_sequence',['../conceptsnicholls_1_1byte__sequence.html',1,'snicholls']]],
+  ['byte_5ftype_10',['byte_type',['../conceptsnicholls_1_1byte__type.html',1,'snicholls']]],
+  ['byte_5fviewable_11',['byte_viewable',['../conceptsnicholls_1_1byte__viewable.html',1,'snicholls']]]
 ];
