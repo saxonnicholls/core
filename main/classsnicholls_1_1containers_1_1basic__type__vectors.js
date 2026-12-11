@@ -12,7 +12,7 @@ var classsnicholls_1_1containers_1_1basic__type__vectors =
     [ "of", "classsnicholls_1_1containers_1_1basic__type__vectors.html#ad254ee47bbdea439735993c3808939e0", null ],
     [ "of", "classsnicholls_1_1containers_1_1basic__type__vectors.html#a902b94a82ea5bea575121eb8d6be8a6b", null ],
     [ "push_back", "classsnicholls_1_1containers_1_1basic__type__vectors.html#af18a6a8186f6e9da0956c7f5e3a0a7b2", null ],
-    [ "reserve", "classsnicholls_1_1containers_1_1basic__type__vectors.html#a327314fa1e8e6f2e87b0a93397de613c", null ],
+    [ "reserve", "classsnicholls_1_1containers_1_1basic__type__vectors.html#a79993d354f9ca00ff61b651665e6f63d", null ],
     [ "size", "classsnicholls_1_1containers_1_1basic__type__vectors.html#ab97d4ea3a2d70abd2cb62557829774d3", null ],
     [ "operator==", "classsnicholls_1_1containers_1_1basic__type__vectors.html#ae98aaefa269bc19a672699432bd16a54", null ]
 ];
