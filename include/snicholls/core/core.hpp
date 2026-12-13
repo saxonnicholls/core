@@ -134,6 +134,7 @@
 #include <snicholls/core/finance/cash_ladder.hpp>
 #include <snicholls/core/finance/compounding.hpp>
 #include <snicholls/core/finance/day_count.hpp>
+#include <snicholls/core/finance/instruments.hpp>
 #include <snicholls/core/finance/money_ratio.hpp>
 #include <snicholls/core/finance/option_kind.hpp>
 #include <snicholls/core/finance/option_pricing.hpp>
@@ -317,6 +318,7 @@
 #include <snicholls/core/meta/enums.hpp>
 #include <snicholls/core/meta/type_list.hpp>
 #include <snicholls/core/meta/type_name.hpp>
+#include <snicholls/core/meta/type_tree.hpp>
 #include <snicholls/core/meta/values.hpp>
 #include <snicholls/core/metric/angular.hpp>
 #include <snicholls/core/metric/binary.hpp>

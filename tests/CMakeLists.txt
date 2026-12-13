@@ -120,6 +120,7 @@ add_executable(snicholls_core_tests
     finance/cash_ladder_test.cpp
     finance/compounding_test.cpp
     finance/day_count_test.cpp
+    finance/instruments_test.cpp
     finance/money_ratio_test.cpp
     finance/option_kind_test.cpp
     finance/option_pricing_test.cpp
@@ -319,6 +320,7 @@ add_executable(snicholls_core_tests
     meta/enums_test.cpp
     meta/type_list_test.cpp
     meta/type_name_test.cpp
+    meta/type_tree_test.cpp
     meta/values_test.cpp
     metric/angular_test.cpp
     metric/binary_test.cpp

@@ -44,7 +44,7 @@ Coming from lodash? [lodash to snicholls-core](docs/LODASH.md) maps each of its 
   as `SNICHOLLS_TRY`) and `traced<E>`, `strong<T, Tag>`, `uuid` (v4, v5, v7), `decimal`, `uint256`,
   `inplace_string<N>`, checked arithmetic, `secret<T>`, E.164 phone numbers, ISO 3166 countries.
 - **Compile-time loops, types and algorithms:** `constexpr_for` and `constexpr_nest`, `type_list` (filter, products,
-  permutations), `thread_apply`, `zip`, `invoke_with`, and `fill`, `copy`, `iota`, `equal` and `reverse` usable at
+  permutations), `type_tree` (a tree whose shape is a list of types: parents, depths, leaves, paths), `thread_apply`, `zip`, `invoke_with`, and `fill`, `copy`, `iota`, `equal` and `reverse` usable at
   compile time from C++17.
 - **Reflection:** member counts, `tie` / `to_tuple` / `from_tuple` over plain aggregates (up to 256 members), enum
   names without a table, type names, and a classification of every string and byte-sequence type with zero-copy

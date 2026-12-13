@@ -3,9 +3,10 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
-## 0.31.0 - 2026-12-12
+## 0.31.0 - 2026-12-13
 
 A heterogeneous container for a closed set of kinds, one contiguous array per kind: ready for batching to a GPU.
+The shape of a tree whose levels are different types, and what a portfolio holds as such a tree.
 
 ### Added
 
@@ -19,6 +20,24 @@ A heterogeneous container for a closed set of kinds, one contiguous array per ki
   trivially copyable when every type is, so a batch goes to a device in one copy. From a `type_list`:
   `meta::rename_t<L, type_vectors>`. Replaces the `type_index`-keyed designs of the earlier libraries.
   - Benchmark (`benchmarks/containers/type_vectors_benchmark.cpp`, 3 kinds x 4,096 events, Release): one pass 12.3 us against 12.4 us for three vectors by hand, 27.3 us for a vector of `std::variant` and 12.7 us for a `type_index` map; filling 25.9 us against 27.0, 84.7 and 277 us (Xeon W-3245, Homebrew clang 23.1.3, median of 5, 2026-12-12).
+
+- **`meta/type_tree.hpp`**: a tree whose shape is a list of types. `tree_schema<child_of<Child, Parent>...>`, relation
+  by relation; `tree_of<Root, node<Kind, Children...>...>`, as the tree is drawn; `tree_chain<A, B, C>`, one line of
+  descent: three spellings of one schema. A root is its own parent. `tree_shape<Schema>` is everything that follows,
+  as types and constants: `kinds`, `kind_count`, `has_kind`, `parent_t`, `is_root`, `is_child_kind`, `index_of`,
+  `depth`, `height`, `child_kind_count`, `is_leaf_kind`, `root_kind_count`, `leaf_kind_count`, `descends_from`,
+  `children_t`, `leaf_kinds`, `root_kinds`, `path_t`, `trace_t`, `path_tuple_t`, `trace_tuple_t`, `for_each_kind`.
+  `node_id<Kind>` names a node by a number with its kind in its type. No storage and no updating: a container of
+  such a tree (ts-moveables' `concurrent_tree`) is built on it.
+- **`finance/instruments.hpp`** (`snicholls::finance::instruments`): what a portfolio holds, as the kinds of a typed
+  tree. The rows `portfolio`, `currency`, `holding<Kind>` (`cash`, `equity`, `fund`, `market_index`, `bond`,
+  `reference_rate`, `credit`, `fx_pair`, `commodity`, `crypto`) and `derivative<Underlying, Kind>` (`option`,
+  `future`, `forward_on`, `swap_on`, `warrant`, `cfd`, `perpetual`, each on what it is written on); `position`,
+  `is_holding_v`, `is_derivative_v`, `valued_at_profit_v`; `instrument_rules` (`down`: what a row takes from the row
+  it hangs from; `derive`: how it is valued; `up` and `sums`: what its parent adds up, in the security's currency as
+  far as the currency and in the portfolio's to the root), all `constexpr`; and `portfolio_shape`, 36 kinds. It
+  values positions from prices that are set and prices nothing.
+
 
 ## 0.30.0 - 2026-12-11
 
