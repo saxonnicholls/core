@@ -24,6 +24,8 @@ var dir_29295f7a0475da27ca0f0658a9af3f1a =
     [ "https_client.hpp", "interfaces_2https__client_8hpp.html", "interfaces_2https__client_8hpp" ],
     [ "https_client_conformance.hpp", "https__client__conformance_8hpp.html", "https__client__conformance_8hpp" ],
     [ "https_client_reference.hpp", "https__client__reference_8hpp.html", null ],
+    [ "json.hpp", "interfaces_2json_8hpp.html", "interfaces_2json_8hpp" ],
+    [ "json_conformance.hpp", "json__conformance_8hpp.html", "json__conformance_8hpp" ],
     [ "key_store.hpp", "interfaces_2key__store_8hpp.html", "interfaces_2key__store_8hpp" ],
     [ "key_store_conformance.hpp", "key__store__conformance_8hpp.html", "key__store__conformance_8hpp" ],
     [ "key_store_reference.hpp", "key__store__reference_8hpp.html", "key__store__reference_8hpp" ],

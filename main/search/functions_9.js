@@ -11,7 +11,16 @@ var searchData=
   ['joint_5fcalendar_8',['joint_calendar',['../business__day_8hpp.html#a0444bd1dfe5861ca41ec4f030dbf91b8',1,'snicholls::finance::joint_calendar(A, B) -&gt; joint_calendar&lt; A, B &gt;'],['../business__day_8hpp.html#aa72e7068cf4e58696ef6409e6c19deac',1,'snicholls::finance::joint_calendar(A, B, joint_rule) -&gt; joint_calendar&lt; A, B &gt;']]],
   ['jose_5fname_9',['jose_name',['../group__core.html#ga1764e54d5d254bd5ff3397678fa9e3f8',1,'snicholls']]],
   ['jpda_5fmarginals_10',['jpda_marginals',['../group__core.html#ga83c8493759d981c259208b50712b494a',1,'snicholls::tracking']]],
-  ['json_5fschema_5fgrammar_11',['json_schema_grammar',['../json__schema_8hpp.html#aa1bd18e9a9def32c06d68722dcbd6aba',1,'snicholls::ml']]],
-  ['json_5fschema_5fto_5fgbnf_12',['json_schema_to_gbnf',['../json__schema_8hpp.html#a86222555df2d6445d9d685f383cde4b5',1,'snicholls::ml']]],
-  ['jwa_5fconcat_5fkdf_13',['jwa_concat_kdf',['../group__core.html#ga2b515ba49594731b806ad3082696f29a',1,'snicholls']]]
+  ['json_5faccess_5ferror_11',['json_access_error',['../classsnicholls_1_1json__access__error.html#ad22df963a2b311c2ec7fd45157401530',1,'snicholls::json_access_error']]],
+  ['json_5fdouble_12',['json_double',['../group__core.html#ga314b40f1f693297a81e9622cb2edf714',1,'snicholls']]],
+  ['json_5fescape_13',['json_escape',['../group__core.html#ga02c56812b1e863fe0bb6e16ae15edee6',1,'snicholls']]],
+  ['json_5fkind_5fof_14',['json_kind_of',['../group__core.html#gadef1843e87d42de2256cd638acdf8212',1,'snicholls']]],
+  ['json_5fparse_5ferror_15',['json_parse_error',['../classsnicholls_1_1json__parse__error.html#a8bb69f029fefe2abd4d14705f36a86e7',1,'snicholls::json_parse_error']]],
+  ['json_5fschema_5fgrammar_16',['json_schema_grammar',['../json__schema_8hpp.html#aa1bd18e9a9def32c06d68722dcbd6aba',1,'snicholls::ml']]],
+  ['json_5fschema_5fto_5fgbnf_17',['json_schema_to_gbnf',['../json__schema_8hpp.html#a86222555df2d6445d9d685f383cde4b5',1,'snicholls::ml']]],
+  ['json_5fvalue_5fadapter_18',['json_value_adapter',['../classsnicholls_1_1json__value__adapter.html#a97f34e06923fd9d64185246344c01b7a',1,'snicholls::json_value_adapter']]],
+  ['json_5fvalue_5fcodec_19',['json_value_codec',['../classsnicholls_1_1json__value__codec.html#a121f2f3da22f02f688cc380ae48b9aaa',1,'snicholls::json_value_codec::json_value_codec() noexcept=default'],['../classsnicholls_1_1json__value__codec.html#a2eca6b935404be50832457f393e03743',1,'snicholls::json_value_codec::json_value_codec(json_codec_options options) noexcept']]],
+  ['json_5fvalue_5finterface_20',['json_value_interface',['../classsnicholls_1_1json__value__interface.html#ab60adea3745b39d832ef8930e4f891cd',1,'snicholls::json_value_interface']]],
+  ['json_5fwriter_21',['json_writer',['../classsnicholls_1_1json__writer.html#ab7fc637fb02d80f1d21b2c298a483266',1,'snicholls::json_writer']]],
+  ['jwa_5fconcat_5fkdf_22',['jwa_concat_kdf',['../group__core.html#ga2b515ba49594731b806ad3082696f29a',1,'snicholls']]]
 ];

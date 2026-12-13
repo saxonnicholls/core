@@ -10,6 +10,7 @@ var dir_b2855fe623a5df24d7ef1ef1e97484ee =
     [ "http_client.hpp", "concepts_2http__client_8hpp.html", "concepts_2http__client_8hpp" ],
     [ "http_handler.hpp", "concepts_2http__handler_8hpp.html", "concepts_2http__handler_8hpp" ],
     [ "https_client.hpp", "concepts_2https__client_8hpp.html", "concepts_2https__client_8hpp" ],
+    [ "json.hpp", "concepts_2json_8hpp.html", "concepts_2json_8hpp" ],
     [ "key_store.hpp", "concepts_2key__store_8hpp.html", "concepts_2key__store_8hpp" ],
     [ "key_value_store.hpp", "concepts_2key__value__store_8hpp.html", "concepts_2key__value__store_8hpp" ],
     [ "kv_backup.hpp", "concepts_2kv__backup_8hpp.html", null ],

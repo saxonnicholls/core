@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.31.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -137,7 +137,7 @@ $(function(){initNavTree('function__ref_8hpp_source.html','',''); });
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;</div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> R invoke(<span class="keywordtype">void</span>* <span class="keywordtype">object</span>, Args... args)</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    {</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        F&amp; f = *<span class="keyword">static_cast&lt;</span>F*<span class="keyword">&gt;</span>(object);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        F&amp; f = *<span class="keyword">static_cast&lt;</span>F*<span class="keyword">&gt;</span>(<a class="code hl_enumvalue" href="group__core.html#gga90515b33980767b49dc095e8afc6b0a1aa8cfde6331bd59eb2ac96f8911c4b666">object</a>);</div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::is_void_v&lt;R&gt;)</div>
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>            <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(f(std::forward&lt;Args&gt;(args)...));</div>
 <div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        <span class="keywordflow">else</span></div>
@@ -155,6 +155,7 @@ $(function(){initNavTree('function__ref_8hpp_source.html','',''); });
 <div class="ttc" id="aclasssnicholls_1_1function__ref_3_01R_07Args_8_8_8_08_4_html_a59021218620594e0e16476858f335d1a"><div class="ttname"><a href="classsnicholls_1_1function__ref_3_01R_07Args_8_8_8_08_4.html#a59021218620594e0e16476858f335d1a">snicholls::function_ref&lt; R(Args...)&gt;::operator()</a></div><div class="ttdeci">constexpr R operator()(Args... args) const</div><div class="ttdoc">Call the referenced callable.</div><div class="ttdef"><b>Definition</b> <a href="#l00093">function_ref.hpp:93</a></div></div>
 <div class="ttc" id="aclasssnicholls_1_1function__ref_3_01R_07Args_8_8_8_08_4_html_a7ed89b2e63e5885e905b5a21cf336dca"><div class="ttname"><a href="classsnicholls_1_1function__ref_3_01R_07Args_8_8_8_08_4.html#a7ed89b2e63e5885e905b5a21cf336dca">snicholls::function_ref&lt; R(Args...)&gt;::function_ref</a></div><div class="ttdeci">constexpr function_ref(F &amp;&amp;f) noexcept</div><div class="ttdoc">Refer to f. Implicit, like std::function_ref, so a callable passes straight to a parameter.</div><div class="ttdef"><b>Definition</b> <a href="#l00083">function_ref.hpp:83</a></div></div>
 <div class="ttc" id="aclasssnicholls_1_1function__ref_html"><div class="ttname"><a href="classsnicholls_1_1function__ref.html">snicholls::function_ref</a></div><div class="ttdoc">A non-owning reference to a callable; declared for every signature, defined for R(Args....</div><div class="ttdef"><b>Definition</b> <a href="#l00067">function_ref.hpp:67</a></div></div>
+<div class="ttc" id="agroup__core_html_gga90515b33980767b49dc095e8afc6b0a1aa8cfde6331bd59eb2ac96f8911c4b666"><div class="ttname"><a href="group__core.html#gga90515b33980767b49dc095e8afc6b0a1aa8cfde6331bd59eb2ac96f8911c4b666">snicholls::json_kind::object</a></div><div class="ttdeci">@ object</div><div class="ttdoc">Named values.</div><div class="ttdef"><b>Definition</b> <a href="concepts_2json_8hpp_source.html#l00086">json.hpp:86</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

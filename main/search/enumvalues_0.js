@@ -24,10 +24,11 @@ var searchData=
   ['april_21',['april',['../group__core.html#gga214996c78e99561fc1ab571ffd41050ba37d153a06c79e99e4de5889dbe2e7c57',1,'snicholls::calendar']]],
   ['arena_5ffull_22',['arena_full',['../byte__map_8hpp.html#a6b6e32d450688e8cf4d7c230843d62e8ae2fe5b985f9b6dc66873422326a7dfff',1,'snicholls::containers']]],
   ['arity_23',['arity',['../group__core.html#ggad3b4684d99ddf23675d64b35fd49071fa818a353ca0797d4ed19b5a8fe604fcdd',1,'snicholls']]],
-  ['ascending_24',['ascending',['../tensor__ops_8hpp.html#adc92105e791e317a2c5e6ecc1c1e2755a9c9ab624360885fcf93b7643c93b6748',1,'snicholls::ml']]],
-  ['asset_5fmismatch_25',['asset_mismatch',['../group__core.html#gga48cf907e74f9f4d068e7c1b3391ef716a5dbf19a1f88a7fdc7918b1373148b513',1,'asset_mismatchsnicholls::finance'],['../namespacesnicholls.html#a951e3bc71422bd60fd2d31c0350dafe2a5dbf19a1f88a7fdc7918b1373148b513',1,'snicholls::asset_mismatch']]],
-  ['august_26',['august',['../group__core.html#gga214996c78e99561fc1ab571ffd41050ba61a590f1b9b5548efbae70fd7bcf45b3',1,'snicholls::calendar']]],
-  ['automatic_27',['automatic',['../group__core.html#ggaf168b1291e2861199a712672e19db6f0a2bd9c0ed00116be1258e0cc66617d7c8',1,'snicholls']]],
-  ['avg_28',['avg',['../spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9ae322d423f075b0ab2daad27011d24909',1,'snicholls::ml']]],
-  ['away_5ffrom_5fzero_29',['away_from_zero',['../namespacesnicholls.html#a910d3f54886f387dee39fc21ad61a1fcaf57b85bd53ef406a47288439f1bed40b',1,'snicholls']]]
+  ['array_24',['array',['../group__core.html#gga90515b33980767b49dc095e8afc6b0a1af1f713c9e000f5d3f280adbd124df4f5',1,'snicholls']]],
+  ['ascending_25',['ascending',['../tensor__ops_8hpp.html#adc92105e791e317a2c5e6ecc1c1e2755a9c9ab624360885fcf93b7643c93b6748',1,'snicholls::ml']]],
+  ['asset_5fmismatch_26',['asset_mismatch',['../group__core.html#gga48cf907e74f9f4d068e7c1b3391ef716a5dbf19a1f88a7fdc7918b1373148b513',1,'asset_mismatchsnicholls::finance'],['../namespacesnicholls.html#a951e3bc71422bd60fd2d31c0350dafe2a5dbf19a1f88a7fdc7918b1373148b513',1,'snicholls::asset_mismatch']]],
+  ['august_27',['august',['../group__core.html#gga214996c78e99561fc1ab571ffd41050ba61a590f1b9b5548efbae70fd7bcf45b3',1,'snicholls::calendar']]],
+  ['automatic_28',['automatic',['../group__core.html#ggaf168b1291e2861199a712672e19db6f0a2bd9c0ed00116be1258e0cc66617d7c8',1,'snicholls']]],
+  ['avg_29',['avg',['../spatial_8hpp.html#a612941c0ca7f39ffdf43df4c172dbca9ae322d423f075b0ab2daad27011d24909',1,'snicholls::ml']]],
+  ['away_5ffrom_5fzero_30',['away_from_zero',['../namespacesnicholls.html#a910d3f54886f387dee39fc21ad61a1fcaf57b85bd53ef406a47288439f1bed40b',1,'snicholls']]]
 ];

@@ -11,8 +11,17 @@ var searchData=
   ['joint_5fcalendar_8',['joint_calendar',['../structsnicholls_1_1finance_1_1joint__calendar.html',1,'snicholls::finance']]],
   ['jp_9',['JP',['../structsnicholls_1_1country_1_1JP.html',1,'snicholls::country']]],
   ['jpy_10',['JPY',['../structsnicholls_1_1currency_1_1JPY.html',1,'snicholls::currency']]],
-  ['json_5fschema_5ferror_11',['json_schema_error',['../structsnicholls_1_1ml_1_1json__schema__error.html',1,'snicholls::ml']]],
-  ['json_5fschema_5foptions_12',['json_schema_options',['../structsnicholls_1_1ml_1_1json__schema__options.html',1,'snicholls::ml']]],
-  ['json_5fstring_13',['json_string',['../structsnicholls_1_1strings_1_1json__string.html',1,'snicholls::strings']]],
-  ['jump_5ftable_14',['jump_table',['../structsnicholls_1_1fsm_1_1jump__table.html',1,'snicholls::fsm']]]
+  ['json_5faccess_5ferror_11',['json_access_error',['../classsnicholls_1_1json__access__error.html',1,'snicholls']]],
+  ['json_5fcodec_5foptions_12',['json_codec_options',['../structsnicholls_1_1json__codec__options.html',1,'snicholls']]],
+  ['json_5fdouble_5ftext_13',['json_double_text',['../structsnicholls_1_1json__double__text.html',1,'snicholls']]],
+  ['json_5ferror_14',['json_error',['../structsnicholls_1_1json__error.html',1,'snicholls']]],
+  ['json_5fparse_5ferror_15',['json_parse_error',['../classsnicholls_1_1json__parse__error.html',1,'snicholls']]],
+  ['json_5fschema_5ferror_16',['json_schema_error',['../structsnicholls_1_1ml_1_1json__schema__error.html',1,'snicholls::ml']]],
+  ['json_5fschema_5foptions_17',['json_schema_options',['../structsnicholls_1_1ml_1_1json__schema__options.html',1,'snicholls::ml']]],
+  ['json_5fstring_18',['json_string',['../structsnicholls_1_1strings_1_1json__string.html',1,'snicholls::strings']]],
+  ['json_5fvalue_5fadapter_19',['json_value_adapter',['../classsnicholls_1_1json__value__adapter.html',1,'snicholls']]],
+  ['json_5fvalue_5fcodec_20',['json_value_codec',['../classsnicholls_1_1json__value__codec.html',1,'snicholls']]],
+  ['json_5fvalue_5finterface_21',['json_value_interface',['../classsnicholls_1_1json__value__interface.html',1,'snicholls']]],
+  ['json_5fwriter_22',['json_writer',['../classsnicholls_1_1json__writer.html',1,'snicholls']]],
+  ['jump_5ftable_23',['jump_table',['../structsnicholls_1_1fsm_1_1jump__table.html',1,'snicholls::fsm']]]
 ];

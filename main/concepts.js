@@ -117,6 +117,7 @@ var concepts =
       [ "http_client", "conceptsnicholls_1_1http__client.html", null ],
       [ "http_handler", "conceptsnicholls_1_1http__handler.html", null ],
       [ "https_client", "conceptsnicholls_1_1https__client.html", null ],
+      [ "json_value", "conceptsnicholls_1_1json__value.html", null ],
       [ "key_store", "conceptsnicholls_1_1key__store.html", null ],
       [ "kv_encoded_key", "conceptsnicholls_1_1kv__encoded__key.html", null ],
       [ "kv_byte_source", "conceptsnicholls_1_1kv__byte__source.html", null ],

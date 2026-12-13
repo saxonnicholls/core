@@ -26,13 +26,14 @@ var searchData=
   ['tq2_5f0_23',['tq2_0',['../group__core.html#gga9e0478b5793b0458c05dd05fe1c501ffa1d7d8c3a69ea0223716e36f44f406b8a',1,'snicholls::ml']]],
   ['trace_24',['trace',['../group__core.html#gga05ce5db02909d4d9bfc0fb741a19b8f0a04a75036e9d520bb983c5ed03b8d0182',1,'snicholls::trace'],['../group__core.html#ggaa8491777be1a32342edf0842eb626bd9a04a75036e9d520bb983c5ed03b8d0182',1,'tracesnicholls::tracking']]],
   ['trade_5ffill_25',['trade_fill',['../group__core.html#gga5e40b59cdcadeea11f23f6eed2b29115a49e1eb4f429b6513f2c2bcb37e0dbf22',1,'snicholls']]],
-  ['transfer_26',['transfer',['../group__core.html#gga1ad62f983a8aea632dc3d5eb6490519ea84a0f3455dcca894ace136be62efa292',1,'snicholls']]],
-  ['trimmed_27',['trimmed',['../classsnicholls_1_1uint256.html#ab558c65e3c331508f145ed8f12aebcd2a853600aa75baac4ae4d3b794b574ecec',1,'snicholls::uint256']]],
-  ['tron_28',['tron',['../namespacesnicholls.html#ac738eb3fbb88b7a0c120bf0474ad8876a26a86d0139455de4a29f5ae12309fd3b',1,'snicholls']]],
-  ['truncate_29',['truncate',['../group__core.html#gga3f99d4e0402ac25c5fea1a11976abe6aa244f58cf07c35fd48d7524b289551e5c',1,'snicholls']]],
-  ['truncated_30',['truncated',['../group__core.html#gga47eee4ec1c969572ea94e8fff5ecb0b4aac273a9aa2a7a6e63ef477fa7f6d1980',1,'snicholls::strings']]],
-  ['trunk_5fprefix_31',['trunk_prefix',['../group__core.html#gga75b1c852a5f0d917ca5f891fcee8de27a77bc73c6d96d298ca8b9c86149c6aec2',1,'snicholls']]],
-  ['tuesday_32',['tuesday',['../group__core.html#ggaebe9b203bc36d752130e3306d6683dc7a1a31a6f65cc993ff6bd9a5b85f0520b0',1,'snicholls::calendar']]],
-  ['type_5fmismatch_33',['type_mismatch',['../group__core.html#ggae13eae5030df3ed9f6a81bd11debf30fa570a4fa126d94bc89332b5f610420adf',1,'type_mismatchsnicholls::containers'],['../group__core.html#gga2c93cce5296eccc14d00ccd8b4b7b522a570a4fa126d94bc89332b5f610420adf',1,'snicholls::type_mismatch']]],
-  ['types_34',['types',['../group__core.html#ggad3b4684d99ddf23675d64b35fd49071fad14a8022b085f9ef19d479cbdd581127',1,'snicholls']]]
+  ['trailing_5fcharacters_26',['trailing_characters',['../group__core.html#gga0c391d9ae32ba1864726e822734a10f6ab5258611cabb969c8d0f9f98c63e6197',1,'snicholls']]],
+  ['transfer_27',['transfer',['../group__core.html#gga1ad62f983a8aea632dc3d5eb6490519ea84a0f3455dcca894ace136be62efa292',1,'snicholls']]],
+  ['trimmed_28',['trimmed',['../classsnicholls_1_1uint256.html#ab558c65e3c331508f145ed8f12aebcd2a853600aa75baac4ae4d3b794b574ecec',1,'snicholls::uint256']]],
+  ['tron_29',['tron',['../namespacesnicholls.html#ac738eb3fbb88b7a0c120bf0474ad8876a26a86d0139455de4a29f5ae12309fd3b',1,'snicholls']]],
+  ['truncate_30',['truncate',['../group__core.html#gga3f99d4e0402ac25c5fea1a11976abe6aa244f58cf07c35fd48d7524b289551e5c',1,'snicholls']]],
+  ['truncated_31',['truncated',['../group__core.html#gga47eee4ec1c969572ea94e8fff5ecb0b4aac273a9aa2a7a6e63ef477fa7f6d1980',1,'snicholls::strings']]],
+  ['trunk_5fprefix_32',['trunk_prefix',['../group__core.html#gga75b1c852a5f0d917ca5f891fcee8de27a77bc73c6d96d298ca8b9c86149c6aec2',1,'snicholls']]],
+  ['tuesday_33',['tuesday',['../group__core.html#ggaebe9b203bc36d752130e3306d6683dc7a1a31a6f65cc993ff6bd9a5b85f0520b0',1,'snicholls::calendar']]],
+  ['type_5fmismatch_34',['type_mismatch',['../group__core.html#ggae13eae5030df3ed9f6a81bd11debf30fa570a4fa126d94bc89332b5f610420adf',1,'type_mismatchsnicholls::containers'],['../group__core.html#gga2c93cce5296eccc14d00ccd8b4b7b522a570a4fa126d94bc89332b5f610420adf',1,'snicholls::type_mismatch']]],
+  ['types_35',['types',['../group__core.html#ggad3b4684d99ddf23675d64b35fd49071fad14a8022b085f9ef19d479cbdd581127',1,'snicholls']]]
 ];

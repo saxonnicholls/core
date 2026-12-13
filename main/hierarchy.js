@@ -51,6 +51,7 @@ var hierarchy =
     [ "snicholls::containers::ann_node", "structsnicholls_1_1containers_1_1ann__node.html", null ],
     [ "snicholls::containers::ann_storage", "structsnicholls_1_1containers_1_1ann__storage.html", null ],
     [ "snicholls::fsm::anonymous", "structsnicholls_1_1fsm_1_1anonymous.html", null ],
+    [ "snicholls::any_json_value", "classsnicholls_1_1any__json__value.html", null ],
     [ "snicholls::any_loop_clock", "classsnicholls_1_1any__loop__clock.html", null ],
     [ "snicholls::fn::any_of", "structsnicholls_1_1fn_1_1any__of.html", null ],
     [ "snicholls::any_random_source", "classsnicholls_1_1any__random__source.html", null ],
@@ -131,6 +132,7 @@ var hierarchy =
     [ "snicholls::bank_details", "structsnicholls_1_1bank__details.html", null ],
     [ "snicholls::basic_fixed_string&lt; CharT, N &gt;", "structsnicholls_1_1basic__fixed__string.html", null ],
     [ "snicholls::containers::intrusive_avl_tree&lt; T, Traits &gt;::basic_iterator&lt; Const &gt;", "classsnicholls_1_1containers_1_1intrusive__avl__tree_1_1basic__iterator.html", null ],
+    [ "snicholls::basic_json_value", "classsnicholls_1_1basic__json__value.html", null ],
     [ "snicholls::basic_memory_key_store&lt; Clock &gt;", "classsnicholls_1_1basic__memory__key__store.html", null ],
     [ "snicholls::basic_memory_onramp_provider&lt; Clock &gt;", "classsnicholls_1_1basic__memory__onramp__provider.html", null ],
     [ "snicholls::basic_memory_payment_provider&lt; Clock &gt;", "classsnicholls_1_1basic__memory__payment__provider.html", null ],
@@ -577,9 +579,13 @@ var hierarchy =
       [ "std::logic_error", null, [
         [ "snicholls::bad_result_access< void >", "classsnicholls_1_1bad__result__access_3_01void_01_4.html", null ],
         [ "snicholls::bad_result_access< E >", "classsnicholls_1_1bad__result__access.html", null ],
-        [ "snicholls::bad_result_access< void >", "classsnicholls_1_1bad__result__access_3_01void_01_4.html", null ]
+        [ "snicholls::bad_result_access< void >", "classsnicholls_1_1bad__result__access_3_01void_01_4.html", null ],
+        [ "std::out_of_range", null, [
+          [ "snicholls::json_access_error", "classsnicholls_1_1json__access__error.html", null ]
+        ] ]
       ] ],
       [ "std::runtime_error", null, [
+        [ "snicholls::json_parse_error", "classsnicholls_1_1json__parse__error.html", null ],
         [ "snicholls::utc_error", "structsnicholls_1_1utc__error.html", null ]
       ] ]
     ] ],
@@ -870,6 +876,7 @@ var hierarchy =
     [ "snicholls::iso_week_date", "structsnicholls_1_1iso__week__date.html", null ],
     [ "snicholls::fsm::dealing_event::issue", "structsnicholls_1_1fsm_1_1dealing__event_1_1issue.html", null ],
     [ "snicholls::country::IT", "structsnicholls_1_1country_1_1IT.html", null ],
+    [ "snicholls::any_json_value::iterator", "classsnicholls_1_1any__json__value_1_1iterator.html", null ],
     [ "snicholls::currency::ITL", "structsnicholls_1_1currency_1_1ITL.html", null ],
     [ "snicholls::metric::jaccard", "structsnicholls_1_1metric_1_1jaccard.html", null ],
     [ "snicholls::linalg::jacobi_preconditioner&lt; T &gt;", "structsnicholls_1_1linalg_1_1jacobi__preconditioner.html", null ],
@@ -882,9 +889,17 @@ var hierarchy =
     [ "snicholls::finance::joint_calendar&lt; A, B &gt;", "structsnicholls_1_1finance_1_1joint__calendar.html", null ],
     [ "snicholls::country::JP", "structsnicholls_1_1country_1_1JP.html", null ],
     [ "snicholls::currency::JPY", "structsnicholls_1_1currency_1_1JPY.html", null ],
+    [ "snicholls::json_codec_options", "structsnicholls_1_1json__codec__options.html", null ],
+    [ "snicholls::json_double_text", "structsnicholls_1_1json__double__text.html", null ],
+    [ "snicholls::json_error", "structsnicholls_1_1json__error.html", null ],
     [ "snicholls::ml::json_schema_error", "structsnicholls_1_1ml_1_1json__schema__error.html", null ],
     [ "snicholls::ml::json_schema_options", "structsnicholls_1_1ml_1_1json__schema__options.html", null ],
     [ "snicholls::strings::json_string", "structsnicholls_1_1strings_1_1json__string.html", null ],
+    [ "snicholls::json_value_codec", "classsnicholls_1_1json__value__codec.html", null ],
+    [ "snicholls::json_value_interface", "classsnicholls_1_1json__value__interface.html", [
+      [ "snicholls::json_value_adapter< J >", "classsnicholls_1_1json__value__adapter.html", null ]
+    ] ],
+    [ "snicholls::json_writer", "classsnicholls_1_1json__writer.html", null ],
     [ "snicholls::fsm::jump_table", "structsnicholls_1_1fsm_1_1jump__table.html", null ],
     [ "snicholls::signal::kaiser", "structsnicholls_1_1signal_1_1kaiser.html", null ],
     [ "snicholls::tracking::kalman_update&lt; T, N, M &gt;", "structsnicholls_1_1tracking_1_1kalman__update.html", null ],
@@ -1064,6 +1079,7 @@ var hierarchy =
     [ "snicholls::signal::mel_filterbank_options&lt; T &gt;", "structsnicholls_1_1signal_1_1mel__filterbank__options.html", null ],
     [ "snicholls::stats::member&lt; Member, Class &gt;", "structsnicholls_1_1stats_1_1member.html", null ],
     [ "snicholls::containers::member_avl_traits&lt; T, Hook, Key, Compare &gt;", "structsnicholls_1_1containers_1_1member__avl__traits.html", null ],
+    [ "snicholls::any_json_value::member_setter", "classsnicholls_1_1any__json__value_1_1member__setter.html", null ],
     [ "snicholls::game::memoized&lt; V &gt;", "classsnicholls_1_1game_1_1memoized.html", null ],
     [ "snicholls::memory_https_client", "classsnicholls_1_1memory__https__client.html", null ],
     [ "snicholls::memory_message_sender", "classsnicholls_1_1memory__message__sender.html", null ],

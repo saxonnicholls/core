@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.31.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -116,7 +116,7 @@ $(function(){initNavTree('functional_2sets_8hpp_source.html','',''); });
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keyword">namespace </span>detail::sets {</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <span class="keyword">template</span> &lt;<span class="keyword">class</span> A&gt;</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keyword">concept </span>array = <span class="keyword">requires</span> { std::tuple_size&lt;std::remove_cvref_t&lt;A&gt;&gt;::value; } &amp;&amp;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keyword">concept </span><a class="code hl_enumvalue" href="group__core.html#gga90515b33980767b49dc095e8afc6b0a1af1f713c9e000f5d3f280adbd124df4f5">array</a> = <span class="keyword">requires</span> { std::tuple_size&lt;std::remove_cvref_t&lt;A&gt;&gt;::value; } &amp;&amp;</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>                        std::is_same_v&lt;std::remove_cvref_t&lt;A&gt;,</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>                                       std::array&lt;typename std::remove_cvref_t&lt;A&gt;::value_type,</div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>                                                  std::tuple_size_v&lt;std::remove_cvref_t&lt;A&gt;&gt;&gt;&gt;;</div>
@@ -263,6 +263,7 @@ $(function(){initNavTree('functional_2sets_8hpp_source.html','',''); });
 <div class="ttc" id="agroup__core_html_ga9e5fc679f9a02c6004cc981906f7a5e7"><div class="ttname"><a href="group__core.html#ga9e5fc679f9a02c6004cc981906f7a5e7">snicholls::fn::intersection_on</a></div><div class="ttdeci">constexpr detail::sets::on_fn&lt; detail::sets::intersection_by_fn &gt; intersection_on</div><div class="ttdoc">intersection_on(key, xs, ys): intersection comparing key(x) == key(y) (lodash&#39;s intersectionBy).</div><div class="ttdef"><b>Definition</b> <a href="#l00216">sets.hpp:216</a></div></div>
 <div class="ttc" id="agroup__core_html_gaa6fdc272245b0b114958be23ed4436fc"><div class="ttname"><a href="group__core.html#gaa6fdc272245b0b114958be23ed4436fc">snicholls::fn::intersection_by</a></div><div class="ttdeci">constexpr detail::sets::intersection_by_fn intersection_by</div><div class="ttdoc">intersection_by(eq, xs, ys): intersection with eq(x, y) as the equality (lodash&#39;s intersectionWith).</div><div class="ttdef"><b>Definition</b> <a href="#l00213">sets.hpp:213</a></div></div>
 <div class="ttc" id="agroup__core_html_gabf50cc1f954bde78791883ee438e91c4"><div class="ttname"><a href="group__core.html#gabf50cc1f954bde78791883ee438e91c4">snicholls::fn::difference_on</a></div><div class="ttdeci">constexpr detail::sets::on_fn&lt; detail::sets::difference_by_fn &gt; difference_on</div><div class="ttdoc">difference_on(key, xs, ys): difference comparing key(x) == key(y) (lodash&#39;s differenceBy).</div><div class="ttdef"><b>Definition</b> <a href="#l00205">sets.hpp:205</a></div></div>
+<div class="ttc" id="agroup__core_html_gga90515b33980767b49dc095e8afc6b0a1af1f713c9e000f5d3f280adbd124df4f5"><div class="ttname"><a href="group__core.html#gga90515b33980767b49dc095e8afc6b0a1af1f713c9e000f5d3f280adbd124df4f5">snicholls::json_kind::array</a></div><div class="ttdeci">@ array</div><div class="ttdoc">A list of values.</div><div class="ttdef"><b>Definition</b> <a href="concepts_2json_8hpp_source.html#l00085">json.hpp:85</a></div></div>
 <div class="ttc" id="ainplace__vector_8hpp_html"><div class="ttname"><a href="inplace__vector_8hpp.html">inplace_vector.hpp</a></div><div class="ttdoc">containers::inplace_vector&lt;T, N&gt;: a vector of at most N elements stored in place, never allocating,...</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

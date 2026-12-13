@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.31.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -144,6 +144,8 @@ Files</h2></td></tr>
 <tr class="memdesc:concepts_2http__handler_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1http__handler.html" title="An HTTP handler: h.handle(request).">snicholls::http_handler</a></span>: anything that answers an HTTP request with a response, with no transport in sight. <br /></td></tr>
 <tr class="memitem:https_5Fclient_2Ehpp" id="r_https_5Fclient_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concepts_2https__client_8hpp.html">https_client.hpp</a></td></tr>
 <tr class="memdesc:concepts_2https__client_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1https__client.html" title="An HTTPS client: c.send(request).">snicholls::https_client</a></span>: one request out to a provider's API, one response back, held as data. <br /></td></tr>
+<tr class="memitem:json_2Ehpp" id="r_json_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concepts_2json_8hpp.html">json.hpp</a></td></tr>
+<tr class="memdesc:concepts_2json_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">json_value&lt;J&gt;</span>: what a JSON value is, as a concept that <span class="tt">nlohmann::json</span> models unchanged. <br /></td></tr>
 <tr class="memitem:key_5Fstore_2Ehpp" id="r_key_5Fstore_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concepts_2key__store_8hpp.html">key_store.hpp</a></td></tr>
 <tr class="memdesc:concepts_2key__store_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1key__store.html" title="A key store: create, rotate, retire, destroy, info, list.">snicholls::key_store</a></span>: anything that creates, rotates, retires and destroys signing keys, and never exports one. <br /></td></tr>
 <tr class="memitem:key_5Fvalue_5Fstore_2Ehpp" id="r_key_5Fvalue_5Fstore_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concepts_2key__value__store_8hpp.html">key_value_store.hpp</a></td></tr>
@@ -460,6 +462,10 @@ Files</h2></td></tr>
 <tr class="memdesc:https__client__conformance_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gafa09730970b51fa273417ce436b0fba8" title="Runs every check of the https_client contract, each on a fresh Probe.">snicholls::run_https_client_conformance</a></span>: the conformance kit of the <span class="tt">https_client</span> contract. <br /></td></tr>
 <tr class="memitem:https_5Fclient_5Freference_2Ehpp" id="r_https_5Fclient_5Freference_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="https__client__reference_8hpp.html">https_client_reference.hpp</a></td></tr>
 <tr class="memdesc:https__client__reference_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1memory__https__client.html" title="The reference client: an in-memory router by host, keeping what it sent.">snicholls::memory_https_client</a></span>, the standard-library reference <span class="tt">https_client</span>: an in-memory router by host; and recorded days (<span class="tt">cassette</span>, <span class="tt">recording_https_client</span>, <span class="tt">replay_https_client</span>). <br /></td></tr>
+<tr class="memitem:json_2Ehpp" id="r_json_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaces_2json_8hpp.html">json.hpp</a></td></tr>
+<tr class="memdesc:interfaces_2json_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">json_value_interface</span>: the JSON value contract behind virtual functions, <span class="tt">json_value_adapter&lt;J&gt;</span> over any model, and <span class="tt">any_json_value</span>, a value that holds any of them and is itself a model. <br /></td></tr>
+<tr class="memitem:json_5Fconformance_2Ehpp" id="r_json_5Fconformance_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="json__conformance_8hpp.html">json_conformance.hpp</a></td></tr>
+<tr class="memdesc:json__conformance_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">check_json_value&lt;J&gt;()</span>: drives any model of <span class="tt">json_value</span> through the contract and lists what failed. <br /></td></tr>
 <tr class="memitem:key_5Fstore_2Ehpp" id="r_key_5Fstore_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaces_2key__store_8hpp.html">key_store.hpp</a></td></tr>
 <tr class="memdesc:interfaces_2key__store_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1key__store__interface.html" title="The pure virtual twin of key_store.">snicholls::key_store_interface</a></span>: the pure virtual twin of <span class="tt">key_store</span>, and the adapters both ways. <br /></td></tr>
 <tr class="memitem:key_5Fstore_5Fconformance_2Ehpp" id="r_key_5Fstore_5Fconformance_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="key__store__conformance_8hpp.html">key_store_conformance.hpp</a></td></tr>
@@ -612,6 +618,12 @@ Files</h2></td></tr>
 <tr class="memdesc:invoke__with_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga4d7db73c9cddf303c1b5fb95d37368d7" title="Call the first callable of f whose parameter list the source can fill, chosen at run time.">snicholls::invoke_with</a></span> and <span class="tt">invoke_any</span>: call an overload set with arguments that exist only at run time. <br /></td></tr>
 <tr class="memitem:iterate_2Ehpp" id="r_iterate_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="iterate_8hpp.html">iterate.hpp</a></td></tr>
 <tr class="memdesc:iterate_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wolfram's iteration primitives, <span class="tt">constexpr</span>: <span class="tt">table</span>, <span class="tt">nest</span>, <span class="tt">nest_list</span>, <span class="tt">nest_while</span>, <span class="tt">fixed_point</span>, <span class="tt">fold_list</span>. <br /></td></tr>
+<tr class="memitem:json_5Fvalue_2Ehpp" id="r_json_5Fvalue_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="json__value_8hpp.html">json_value.hpp</a></td></tr>
+<tr class="memdesc:json__value_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">basic_json_value</span>: core's own JSON value, a model of <span class="tt">json_value</span> with no third-party header, whose <span class="tt">dump()</span> is byte for byte what <span class="tt">nlohmann::ordered_json</span> writes. <br /></td></tr>
+<tr class="memitem:json_5Fvalue_5Fcodec_2Ehpp" id="r_json_5Fvalue_5Fcodec_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="json__value__codec_8hpp.html">json_value_codec.hpp</a></td></tr>
+<tr class="memdesc:json__value__codec_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">json_value_codec</span>: a value codec that writes a plain struct, a number, a string or a list of them as JSON and reads it back, with no third-party header. <br /></td></tr>
+<tr class="memitem:json_5Fwriter_2Ehpp" id="r_json_5Fwriter_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="json__writer_8hpp.html">json_writer.hpp</a></td></tr>
+<tr class="memdesc:json__writer_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">json_writer</span>: JSON written straight into a string, with no tree; and the number and string forms every JSON in the family writes (<span class="tt">json_double</span>, <span class="tt">json_escape</span>). <br /></td></tr>
 <tr class="memitem:backend_2Ehpp" id="r_backend_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="backend_8hpp.html">backend.hpp</a></td></tr>
 <tr class="memdesc:backend_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The linear-algebra interface: the <span class="tt">linalg::backend</span> concepts and the free functions that check extents and call a backend, resolved at compile time. <br /></td></tr>
 <tr class="memitem:batched_2Ehpp" id="r_batched_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="batched_8hpp.html">batched.hpp</a></td></tr>
@@ -1070,6 +1082,8 @@ Concepts</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An HTTP handler: <span class="tt">h.handle(request)</span>. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Ahttps_5Fclient" id="r_snicholls_3A_3Ahttps_5Fclient"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1https__client.html">snicholls::https_client</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An HTTPS client: <span class="tt">c.send(request)</span>. <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Ajson_5Fvalue" id="r_snicholls_3A_3Ajson_5Fvalue"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1json__value.html">snicholls::json_value</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A JSON value: the part of <span class="tt">nlohmann::json</span>'s interface that code uses. See the file description. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Akey_5Fstore" id="r_snicholls_3A_3Akey_5Fstore"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1key__store.html">snicholls::key_store</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A key store: create, rotate, retire, destroy, info, list. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Akv_5Fencoded_5Fkey" id="r_snicholls_3A_3Akv_5Fencoded_5Fkey"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1kv__encoded__key.html">snicholls::kv_encoded_key</a></td></tr>
@@ -1387,6 +1401,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One request.  <a href="structsnicholls_1_1https__request.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Ahttps_5Fresponse" id="r_snicholls_3A_3Ahttps_5Fresponse"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1https__response.html">snicholls::https_response</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One response, whatever its status.  <a href="structsnicholls_1_1https__response.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Ajson_5Ferror" id="r_snicholls_3A_3Ajson_5Ferror"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1json__error.html">snicholls::json_error</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where and why text is not JSON.  <a href="structsnicholls_1_1json__error.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Akey_5Fspec" id="r_snicholls_3A_3Akey_5Fspec"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1key__spec.html">snicholls::key_spec</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What to create.  <a href="structsnicholls_1_1key__spec.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Akey_5Finfo" id="r_snicholls_3A_3Akey_5Finfo"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1key__info.html">snicholls::key_info</a></td></tr>
@@ -1959,6 +1975,12 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forwards to any client and records each exchange that got an answer.  <a href="classsnicholls_1_1recording__https__client.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Areplay_5Fhttps_5Fclient" id="r_snicholls_3A_3Areplay_5Fhttps_5Fclient"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1replay__https__client.html">snicholls::replay_https_client</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Answers from a recorded day.  <a href="classsnicholls_1_1replay__https__client.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Ajson_5Fvalue_5Finterface" id="r_snicholls_3A_3Ajson_5Fvalue_5Finterface"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1json__value__interface.html">snicholls::json_value_interface</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A JSON value behind virtual functions. See the file description.  <a href="classsnicholls_1_1json__value__interface.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Ajson_5Fvalue_5Fadapter_3C_20J_20_3E" id="r_snicholls_3A_3Ajson_5Fvalue_5Fadapter_3C_20J_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1json__value__adapter.html">snicholls::json_value_adapter&lt; J &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concept to interface: any model of <span class="tt"><a class="el" href="conceptsnicholls_1_1json__value.html" title="A JSON value: the part of nlohmann::json&#39;s interface that code uses. See the file description.">json_value</a></span>, held by value, behind <span class="tt"><a class="el" href="classsnicholls_1_1json__value__interface.html" title="A JSON value behind virtual functions. See the file description.">json_value_interface</a></span>.  <a href="classsnicholls_1_1json__value__adapter.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Aany_5Fjson_5Fvalue" id="r_snicholls_3A_3Aany_5Fjson_5Fvalue"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1any__json__value.html">snicholls::any_json_value</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interface to concept: a copyable JSON value that holds any <span class="tt"><a class="el" href="classsnicholls_1_1json__value__interface.html" title="A JSON value behind virtual functions. See the file description.">json_value_interface</a></span>, and is itself a model of <span class="tt"><a class="el" href="conceptsnicholls_1_1json__value.html" title="A JSON value: the part of nlohmann::json&#39;s interface that code uses. See the file description.">json_value</a></span>.  <a href="classsnicholls_1_1any__json__value.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Akey_5Fstore_5Finterface" id="r_snicholls_3A_3Akey_5Fstore_5Finterface"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1key__store__interface.html">snicholls::key_store_interface</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pure virtual twin of <span class="tt"><a class="el" href="conceptsnicholls_1_1key__store.html" title="A key store: create, rotate, retire, destroy, info, list.">key_store</a></span>.  <a href="classsnicholls_1_1key__store__interface.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Akey_5Fstore_5Fadapter_3C_20K_20_3E" id="r_snicholls_3A_3Akey_5Fstore_5Fadapter_3C_20K_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1key__store__adapter.html">snicholls::key_store_adapter&lt; K &gt;</a></td></tr>
@@ -2191,6 +2213,20 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">std::any</span> argument source: argument <span class="tt">i</span> is the object inside <span class="tt"><a class="el" href="structsnicholls_1_1any__source.html#a454597fa7b7e313f4a902eaf3a8ee1c8" title="The arguments.">args</a>[i]</span> when that holds exactly a <span class="tt">T</span>.  <a href="structsnicholls_1_1any__source.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Afixed_5Fpoint_5Fresult_3C_20T_20_3E" id="r_snicholls_3A_3Afixed_5Fpoint_5Fresult_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1fixed__point__result.html">snicholls::fixed_point_result&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What <span class="tt"><a class="el" href="#gabc5641db0fdd665b648a36e73f6a9eb1" title="FixedPoint[f, x]: apply f until two successive values are the same, at most limit times.">fixed_point</a></span> found: the value, and how many applications it took.  <a href="structsnicholls_1_1fixed__point__result.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Ajson_5Fparse_5Ferror" id="r_snicholls_3A_3Ajson_5Fparse_5Ferror"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1json__parse__error.html">snicholls::json_parse_error</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thrown by <span class="tt"><a class="el" href="classsnicholls_1_1basic__json__value.html#aa9ec6a41beef6babf77c70a9a4d0f495" title="Reads strict RFC 8259 JSON.">basic_json_value::parse</a></span> for text that is not JSON.  <a href="classsnicholls_1_1json__parse__error.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Ajson_5Faccess_5Ferror" id="r_snicholls_3A_3Ajson_5Faccess_5Ferror"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1json__access__error.html">snicholls::json_access_error</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thrown by <span class="tt">at</span> for a member or an element that is not there, and by <span class="tt">get&lt;T&gt;</span> on the wrong kind.  <a href="classsnicholls_1_1json__access__error.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Abasic_5Fjson_5Fvalue" id="r_snicholls_3A_3Abasic_5Fjson_5Fvalue"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1basic__json__value.html">snicholls::basic_json_value</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Core's JSON value. See the file description.  <a href="classsnicholls_1_1basic__json__value.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Ajson_5Fcodec_5Foptions" id="r_snicholls_3A_3Ajson_5Fcodec_5Foptions"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1json__codec__options.html">snicholls::json_codec_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">How <span class="tt"><a class="el" href="classsnicholls_1_1json__value__codec.html" title="A value codec whose bytes are JSON. See the file description.">json_value_codec</a></span> writes.  <a href="structsnicholls_1_1json__codec__options.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Ajson_5Fvalue_5Fcodec" id="r_snicholls_3A_3Ajson_5Fvalue_5Fcodec"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1json__value__codec.html">snicholls::json_value_codec</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A value codec whose bytes are JSON. See the file description.  <a href="classsnicholls_1_1json__value__codec.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Ajson_5Fdouble_5Ftext" id="r_snicholls_3A_3Ajson_5Fdouble_5Ftext"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1json__double__text.html">snicholls::json_double_text</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A double as JSON writes it, in a buffer of its own: <span class="tt"><a class="el" href="structsnicholls_1_1json__double__text.html#acc7ab1c9f5ef3e46785e16f379bdaa5d" title="The text.">view()</a></span> is the text.  <a href="structsnicholls_1_1json__double__text.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Ajson_5Fwriter" id="r_snicholls_3A_3Ajson_5Fwriter"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1json__writer.html">snicholls::json_writer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON written straight into a string: values, arrays and objects as they are named, commas by itself.  <a href="classsnicholls_1_1json__writer.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Alinalg_3A_3Ainline_5Fexecutor" id="r_snicholls_3A_3Alinalg_3A_3Ainline_5Fexecutor"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1linalg_1_1inline__executor.html">snicholls::linalg::inline_executor</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The executor that runs <span class="tt">f(0, n)</span> on the calling thread: no threads, the default.  <a href="structsnicholls_1_1linalg_1_1inline__executor.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Alinalg_3A_3Afixed_5Fmatrix_3C_20T_2C_20R_2C_20C_20_3E" id="r_snicholls_3A_3Alinalg_3A_3Afixed_5Fmatrix_3C_20T_2C_20R_2C_20C_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">snicholls::linalg::fixed_matrix&lt; T, R, C &gt;</a></td></tr>
@@ -3185,7 +3221,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:gaa1583aa0ec8823339a420408e653e40a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Portable <span class="tt">?</span> as a statement, discarding the value: returns the error of <span class="tt">expr</span> if there is one.  <br /></td></tr>
 <tr class="memitem:ga4402bc98a6b5059cc7188522bf2c869a" id="r_ga4402bc98a6b5059cc7188522bf2c869a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4402bc98a6b5059cc7188522bf2c869a">SNICHOLLS_CORE_VERSION_MAJOR</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga4402bc98a6b5059cc7188522bf2c869a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Major version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;31</td></tr>
+<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;32</td></tr>
 <tr class="memdesc:gadf931df5254614d71dc7949035714742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minor version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga1c04de6f815f1793a0d304d63ec0ea57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patch version of snicholls-core.  <br /></td></tr>
@@ -3618,6 +3654,36 @@ Enumerations</h2></td></tr>
 <br />
  }</td></tr>
 <tr class="memdesc:gaf656d96853bb5b22c8bdf16bb58e73d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">An HTTP method.  <a href="#gaf656d96853bb5b22c8bdf16bb58e73d4">More...</a><br /></td></tr>
+<tr class="memitem:ga90515b33980767b49dc095e8afc6b0a1" id="r_ga90515b33980767b49dc095e8afc6b0a1"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga90515b33980767b49dc095e8afc6b0a1">snicholls::json_kind</a> : std::uint8_t { <br />
+&#160;&#160;<a class="el" href="#gga90515b33980767b49dc095e8afc6b0a1a37a6259cc0c1dae299a7866489dff0bd">snicholls::json_kind::null</a>
+, <a class="el" href="#gga90515b33980767b49dc095e8afc6b0a1a84e2c64f38f78ba3ea5c905ab5a2da27">snicholls::json_kind::boolean</a>
+, <a class="el" href="#gga90515b33980767b49dc095e8afc6b0a1a157db7df530023575515d366c9b672e8">snicholls::json_kind::integer</a>
+, <a class="el" href="#gga90515b33980767b49dc095e8afc6b0a1a7383104b83254a99f5991d0ac77a6666">snicholls::json_kind::unsigned_integer</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga90515b33980767b49dc095e8afc6b0a1a374515b23d6f106696387776a6077d17">snicholls::json_kind::floating</a>
+, <a class="el" href="#gga90515b33980767b49dc095e8afc6b0a1ab45cffe084dd3d20d928bee85e7b0f21">snicholls::json_kind::string</a>
+, <a class="el" href="#gga90515b33980767b49dc095e8afc6b0a1af1f713c9e000f5d3f280adbd124df4f5">snicholls::json_kind::array</a>
+, <a class="el" href="#gga90515b33980767b49dc095e8afc6b0a1aa8cfde6331bd59eb2ac96f8911c4b666">snicholls::json_kind::object</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga90515b33980767b49dc095e8afc6b0a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a JSON value is.  <a href="#ga90515b33980767b49dc095e8afc6b0a1">More...</a><br /></td></tr>
+<tr class="memitem:ga0c391d9ae32ba1864726e822734a10f6" id="r_ga0c391d9ae32ba1864726e822734a10f6"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0c391d9ae32ba1864726e822734a10f6">snicholls::json_errc</a> : std::uint8_t { <br />
+&#160;&#160;<a class="el" href="#gga0c391d9ae32ba1864726e822734a10f6aac5ce2b4552243059b0276db843e7a43">snicholls::json_errc::unexpected_end</a>
+, <a class="el" href="#gga0c391d9ae32ba1864726e822734a10f6adf367fb990f1a76035e3c1884443d8ee">snicholls::json_errc::unexpected_character</a>
+, <a class="el" href="#gga0c391d9ae32ba1864726e822734a10f6a8372bfbdeec87a26f1af371b5a21ee12">snicholls::json_errc::invalid_number</a>
+, <a class="el" href="#gga0c391d9ae32ba1864726e822734a10f6ab3981ae3ab936912323debd148fa9237">snicholls::json_errc::invalid_string</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga0c391d9ae32ba1864726e822734a10f6adfbe9f088102373720f98a717625b626">snicholls::json_errc::invalid_escape</a>
+, <a class="el" href="#gga0c391d9ae32ba1864726e822734a10f6a5c2e94c9df04771db4f0f29f1e161d60">snicholls::json_errc::invalid_unicode</a>
+, <a class="el" href="#gga0c391d9ae32ba1864726e822734a10f6ab21de7b2b989cd74afd4fb49105320fb">snicholls::json_errc::invalid_utf8</a>
+, <a class="el" href="#gga0c391d9ae32ba1864726e822734a10f6a0d50d0f7a695d6469e537fb0367ef1ed">snicholls::json_errc::depth_exceeded</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga0c391d9ae32ba1864726e822734a10f6ab5258611cabb969c8d0f9f98c63e6197">snicholls::json_errc::trailing_characters</a>
+, <a class="el" href="#gga0c391d9ae32ba1864726e822734a10f6afa5e47d950821c242cdbf92cfcacccfc">snicholls::json_errc::needs_run_time</a>
+, <a class="el" href="#gga0c391d9ae32ba1864726e822734a10f6ac7537d6d48ecf261749c09a9f284bd45">snicholls::json_errc::rejected</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga0c391d9ae32ba1864726e822734a10f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Why text is not JSON.  <a href="#ga0c391d9ae32ba1864726e822734a10f6">More...</a><br /></td></tr>
 <tr class="memitem:ga1bd9cafcc1c899d658e91e900e9df863" id="r_ga1bd9cafcc1c899d658e91e900e9df863"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1bd9cafcc1c899d658e91e900e9df863">snicholls::key_state</a> : std::uint8_t { <a class="el" href="#gga1bd9cafcc1c899d658e91e900e9df863ac76a5e84e4bdee527e274ea30c680d79">snicholls::key_state::active</a> = 1
 , <a class="el" href="#gga1bd9cafcc1c899d658e91e900e9df863aa5597e8979d5ae6e4c58a4bc14cefd05">snicholls::key_state::retired</a> = 2
 , <a class="el" href="#gga1bd9cafcc1c899d658e91e900e9df863aff9a344674366cee6d23a1e3bda6c176">snicholls::key_state::destroyed</a> = 3
@@ -4923,6 +4989,12 @@ requires std::is_arithmetic_v&lt;T&gt; &amp;&amp; (!std::same_as&lt;T, bool&gt;)
 <tr class="memdesc:ga8d21a0910092f9a9ec92ad9f8389be29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a header can be sent as it is: a name of RFC 9110 token characters, a value with no CR, LF or NUL.  <br /></td></tr>
 <tr class="memitem:gaee179bfdc28423a9d2d1f27c7307ede8" id="r_gaee179bfdc28423a9d2d1f27c7307ede8"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#ga2a89bcb050e9fe9a48f6678e83cd99b2">capability_result</a>&lt; <a class="el" href="structsnicholls_1_1https__url.html">https_url</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaee179bfdc28423a9d2d1f27c7307ede8">snicholls::parse_https_url</a> (std::string_view url) noexcept</td></tr>
 <tr class="memdesc:gaee179bfdc28423a9d2d1f27c7307ede8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses <span class="tt"><a href="https://host">https://host</a>[:port][/path][?query]</span>.  <br /></td></tr>
+<tr class="memitem:gadef1843e87d42de2256cd638acdf8212" id="r_gadef1843e87d42de2256cd638acdf8212"><td class="memTemplParams" colspan="2">template&lt;json_value J&gt; </td></tr>
+<tr class="memitem:gadef1843e87d42de2256cd638acdf8212 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#ga90515b33980767b49dc095e8afc6b0a1">json_kind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadef1843e87d42de2256cd638acdf8212">snicholls::json_kind_of</a> (const J &amp;j)</td></tr>
+<tr class="memdesc:gadef1843e87d42de2256cd638acdf8212"><td class="mdescLeft">&#160;</td><td class="mdescRight">The kind of any model's value.  <br /></td></tr>
+<tr class="memitem:gadfa33eb7f345d5da723398de81885c38" id="r_gadfa33eb7f345d5da723398de81885c38"><td class="memTemplParams" colspan="2">template&lt;json_value J&gt; </td></tr>
+<tr class="memitem:gadfa33eb7f345d5da723398de81885c38 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; J, <a class="el" href="structsnicholls_1_1json__error.html">json_error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadfa33eb7f345d5da723398de81885c38">snicholls::try_parse</a> (std::string_view text)</td></tr>
+<tr class="memdesc:gadfa33eb7f345d5da723398de81885c38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses text into any model, without throwing for bad text.  <br /></td></tr>
 <tr class="memitem:ga8f7eeb3cc169b798f4c1ffd2fa91ce30" id="r_ga8f7eeb3cc169b798f4c1ffd2fa91ce30"><td class="memTemplParams" colspan="2">template&lt;kv_byte_source S&gt; <br />
 requires byte_viewable&lt;S&gt;</td></tr>
 <tr class="memitem:ga8f7eeb3cc169b798f4c1ffd2fa91ce30 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#gae2a5fa4c2dcf0018e7e823c72cefd04a">kv_bytes</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga8f7eeb3cc169b798f4c1ffd2fa91ce30">snicholls::kv_bytes_of</a> (const S &amp;s) noexcept</td></tr>
@@ -5995,6 +6067,9 @@ template&lt;typename C&gt; </td></tr>
 requires detail::https_client_probe&lt;Probe&gt;</td></tr>
 <tr class="memitem:gafa09730970b51fa273417ce436b0fba8 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structsnicholls_1_1capability__conformance__report.html">capability_conformance_report</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gafa09730970b51fa273417ce436b0fba8">snicholls::run_https_client_conformance</a> ()</td></tr>
 <tr class="memdesc:gafa09730970b51fa273417ce436b0fba8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs every check of the <span class="tt"><a class="el" href="conceptsnicholls_1_1https__client.html" title="An HTTPS client: c.send(request).">https_client</a></span> contract, each on a fresh <span class="tt">Probe</span>.  <br /></td></tr>
+<tr class="memitem:gae224d1452a6fa0262afd7828ec6fd701" id="r_gae224d1452a6fa0262afd7828ec6fd701"><td class="memTemplParams" colspan="2">template&lt;json_value J&gt; </td></tr>
+<tr class="memitem:gae224d1452a6fa0262afd7828ec6fd701 template"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae224d1452a6fa0262afd7828ec6fd701">snicholls::check_json_value</a> ()</td></tr>
+<tr class="memdesc:gae224d1452a6fa0262afd7828ec6fd701"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drives a model of <span class="tt"><a class="el" href="conceptsnicholls_1_1json__value.html" title="A JSON value: the part of nlohmann::json&#39;s interface that code uses. See the file description.">json_value</a></span> through the contract.  <br /></td></tr>
 <tr class="memitem:gae20bbba04a444f43baed676a13711ca0" id="r_gae20bbba04a444f43baed676a13711ca0"><td class="memTemplParams" colspan="2"><a id="gae20bbba04a444f43baed676a13711ca0" name="gae20bbba04a444f43baed676a13711ca0"></a>
 template&lt;typename K&gt; </td></tr>
 <tr class="memitem:gae20bbba04a444f43baed676a13711ca0 template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><b>snicholls::key_store_adapter</b> (K) -&gt; key_store_adapter&lt; K &gt;</td></tr>
@@ -6218,6 +6293,10 @@ requires detail::wallet_verifier_probe&lt;Probe&gt;</td></tr>
 <tr class="memitem:gaaadca775a5c214cfc3da894373e427d8" id="r_gaaadca775a5c214cfc3da894373e427d8"><td class="memTemplParams" colspan="2">template&lt;typename F, typename T, typename U, std::size_t N&gt; </td></tr>
 <tr class="memitem:gaaadca775a5c214cfc3da894373e427d8 template"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; T, N+1 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaaadca775a5c214cfc3da894373e427d8">snicholls::fold_list</a> (F &amp;&amp;f, T x, const std::array&lt; U, N &gt; &amp;list)</td></tr>
 <tr class="memdesc:gaaadca775a5c214cfc3da894373e427d8"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">FoldList[f, x, list]</span>: <span class="tt">{x, f(x, a0), f(f(x, a0), a1), ...}</span>, <span class="tt">N + 1</span> values.  <br /></td></tr>
+<tr class="memitem:ga314b40f1f693297a81e9622cb2edf714" id="r_ga314b40f1f693297a81e9622cb2edf714"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1json__double__text.html">json_double_text</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga314b40f1f693297a81e9622cb2edf714">snicholls::json_double</a> (double value) noexcept</td></tr>
+<tr class="memdesc:ga314b40f1f693297a81e9622cb2edf714"><td class="mdescLeft">&#160;</td><td class="mdescRight">A double as JSON, in the bytes <span class="tt">nlohmann::json</span> writes: <span class="tt">1.0</span>, <span class="tt">0.001</span>, <span class="tt">1e+20</span>, <span class="tt">-0.0</span>.  <br /></td></tr>
+<tr class="memitem:ga02c56812b1e863fe0bb6e16ae15edee6" id="r_ga02c56812b1e863fe0bb6e16ae15edee6"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga02c56812b1e863fe0bb6e16ae15edee6">snicholls::json_escape</a> (std::string &amp;out, std::string_view text)</td></tr>
+<tr class="memdesc:ga02c56812b1e863fe0bb6e16ae15edee6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends <span class="tt">text</span> as the body of a JSON string (without the quotes around it).  <br /></td></tr>
 <tr class="memitem:gaadbc16e6e7853c802ba1f818a4ba36f2" id="r_gaadbc16e6e7853c802ba1f818a4ba36f2"><td class="memTemplParams" colspan="2">template&lt;typename B, typename EX, typename LX, typename EY, typename LY&gt; <br />
 requires (scalar&lt;detail::value_t&lt;EX&gt;&gt; &amp;&amp; std::same_as&lt;detail::value_t&lt;EX&gt;, detail::value_t&lt;EY&gt;&gt;)</td></tr>
 <tr class="memitem:gaadbc16e6e7853c802ba1f818a4ba36f2 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; detail::value_t&lt; EX &gt;, <a class="el" href="#ga5022bc05054efff84b4729afa44d90a0">error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaadbc16e6e7853c802ba1f818a4ba36f2">snicholls::linalg::dot</a> (const B &amp;b, const <a class="el" href="classsnicholls_1_1containers_1_1md__span.html">md_span</a>&lt; EX, 1, LX &gt; &amp;x, const <a class="el" href="classsnicholls_1_1containers_1_1md__span.html">md_span</a>&lt; EY, 1, LY &gt; &amp;y)</td></tr>
@@ -7760,6 +7839,9 @@ Variables</h2></td></tr>
 <tr class="memdesc:gae1a69960bd150038ce736fe37d5d7279"><td class="mdescLeft">&#160;</td><td class="mdescRight">The format byte of the sealed envelope this contract defines.  <br /></td></tr>
 <tr class="memitem:ga77430598fc932bef109f05e4bc6c419e" id="r_ga77430598fc932bef109f05e4bc6c419e"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga77430598fc932bef109f05e4bc6c419e">snicholls::max_key_id_length</a> = 64</td></tr>
 <tr class="memdesc:ga77430598fc932bef109f05e4bc6c419e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The longest key id.  <br /></td></tr>
+<tr class="memitem:gad5e801cc6c0f47601319996905e69ba0" id="r_gad5e801cc6c0f47601319996905e69ba0"><td class="memTemplParams" colspan="2">template&lt;typename J&gt; </td></tr>
+<tr class="memitem:gad5e801cc6c0f47601319996905e69ba0 template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad5e801cc6c0f47601319996905e69ba0">snicholls::is_json_value_v</a> = json_value&lt;J&gt;</td></tr>
+<tr class="memdesc:gad5e801cc6c0f47601319996905e69ba0"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1json__value.html" title="A JSON value: the part of nlohmann::json&#39;s interface that code uses. See the file description.">json_value</a>&lt;J&gt;</span> as a trait.  <br /></td></tr>
 <tr class="memitem:gab727a396c95beb73e180507d60079d7f" id="r_gab727a396c95beb73e180507d60079d7f"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab727a396c95beb73e180507d60079d7f">snicholls::kv_digest_v1_tag</a> {&quot;crtp.kv.digest.v1\0&quot;, 18}</td></tr>
 <tr class="memdesc:gab727a396c95beb73e180507d60079d7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The domain tag that starts every <span class="tt"><a class="el" href="#ga3f0761c6b0254ac4fba998fedeb296c4" title="The digest of a range, crtp.kv.digest.v1: SHA-256 over its pairs in key order. A stable wire contract...">kv_digest_v1</a></span> stream, its terminating NUL included (18 bytes).  <br /></td></tr>
 <tr class="memitem:gac133de10671420fb8e442612adfc4cd7" id="r_gac133de10671420fb8e442612adfc4cd7"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; </td></tr>
@@ -8236,6 +8318,9 @@ Variables</h2></td></tr>
 <tr class="memdesc:ga5eeed23b103858067fd9fe0d9ef1d5b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The golden <span class="tt"><a class="el" href="#ga3f0761c6b0254ac4fba998fedeb296c4" title="The digest of a range, crtp.kv.digest.v1: SHA-256 over its pairs in key order. A stable wire contract...">kv_digest_v1</a></span> of the kit's four pairs ("" -&gt; "e", "a" -&gt; "", "ab" -&gt; "x", "b" -&gt; "y").  <br /></td></tr>
 <tr class="memitem:ga5d110e0a12e52e91c8460b02679e4eb9" id="r_ga5d110e0a12e52e91c8460b02679e4eb9"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5d110e0a12e52e91c8460b02679e4eb9">snicholls::wallet_conformance_message</a></td></tr>
 <tr class="memdesc:ga5d110e0a12e52e91c8460b02679e4eb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The sign-in message the kit has a wallet sign.  <br /></td></tr>
+<tr class="memitem:gab01843b9efa9359d31facca7c480ce7e" id="r_gab01843b9efa9359d31facca7c480ce7e"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gab01843b9efa9359d31facca7c480ce7e template"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; std::string_view, 0 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab01843b9efa9359d31facca7c480ce7e">snicholls::json_member_names</a> {}</td></tr>
+<tr class="memdesc:gab01843b9efa9359d31facca7c480ce7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The names of a plain struct's members, in order: specialise beside the struct to have it written as a JSON object. Left empty, the struct is written as an array.  <br /></td></tr>
 <tr class="memitem:gaec3c1e6de4213cbdbf5312e26266dbb9" id="r_gaec3c1e6de4213cbdbf5312e26266dbb9"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1reference__backend.html">reference_backend</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaec3c1e6de4213cbdbf5312e26266dbb9">snicholls::linalg::reference</a> {}</td></tr>
 <tr class="memdesc:gaec3c1e6de4213cbdbf5312e26266dbb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The reference backend, as a value to pass: <span class="tt">linalg::lu_factor(linalg::reference, a, pivots)</span>.  <br /></td></tr>
 <tr class="memitem:gac2eb77805639dc636d8f4ae8743362b3" id="r_gac2eb77805639dc636d8f4ae8743362b3"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
@@ -8567,7 +8652,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;31</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;32</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -13717,6 +13802,100 @@ template&lt;template&lt; typename... &gt; class F, typename L1, typename L2&gt; 
 </table>
 
 <p class="definition">Definition at line <a class="el" href="business__day_8hpp_source.html#l00309">309</a> of file <a class="el" href="business__day_8hpp_source.html">business_day.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga0c391d9ae32ba1864726e822734a10f6" name="ga0c391d9ae32ba1864726e822734a10f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0c391d9ae32ba1864726e822734a10f6">&#9670;&#160;</a></span>json_errc</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga0c391d9ae32ba1864726e822734a10f6">snicholls::json_errc</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Why text is not JSON. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga0c391d9ae32ba1864726e822734a10f6aac5ce2b4552243059b0276db843e7a43" name="gga0c391d9ae32ba1864726e822734a10f6aac5ce2b4552243059b0276db843e7a43"></a>unexpected_end&#160;</td><td class="fielddoc"><p>The text stopped inside a value. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c391d9ae32ba1864726e822734a10f6adf367fb990f1a76035e3c1884443d8ee" name="gga0c391d9ae32ba1864726e822734a10f6adf367fb990f1a76035e3c1884443d8ee"></a>unexpected_character&#160;</td><td class="fielddoc"><p>A character that cannot be there. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c391d9ae32ba1864726e822734a10f6a8372bfbdeec87a26f1af371b5a21ee12" name="gga0c391d9ae32ba1864726e822734a10f6a8372bfbdeec87a26f1af371b5a21ee12"></a>invalid_number&#160;</td><td class="fielddoc"><p>Not written as RFC 8259 writes a number (a leading zero, a bare sign), or too large. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c391d9ae32ba1864726e822734a10f6ab3981ae3ab936912323debd148fa9237" name="gga0c391d9ae32ba1864726e822734a10f6ab3981ae3ab936912323debd148fa9237"></a>invalid_string&#160;</td><td class="fielddoc"><p>A control character inside a string. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c391d9ae32ba1864726e822734a10f6adfbe9f088102373720f98a717625b626" name="gga0c391d9ae32ba1864726e822734a10f6adfbe9f088102373720f98a717625b626"></a>invalid_escape&#160;</td><td class="fielddoc"><p>A backslash followed by something that is not an escape. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c391d9ae32ba1864726e822734a10f6a5c2e94c9df04771db4f0f29f1e161d60" name="gga0c391d9ae32ba1864726e822734a10f6a5c2e94c9df04771db4f0f29f1e161d60"></a>invalid_unicode&#160;</td><td class="fielddoc"><p>A <span class="tt">\u</span> escape that is not four hex digits, or a surrogate without its pair. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c391d9ae32ba1864726e822734a10f6ab21de7b2b989cd74afd4fb49105320fb" name="gga0c391d9ae32ba1864726e822734a10f6ab21de7b2b989cd74afd4fb49105320fb"></a>invalid_utf8&#160;</td><td class="fielddoc"><p>Bytes that are not UTF-8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c391d9ae32ba1864726e822734a10f6a0d50d0f7a695d6469e537fb0367ef1ed" name="gga0c391d9ae32ba1864726e822734a10f6a0d50d0f7a695d6469e537fb0367ef1ed"></a>depth_exceeded&#160;</td><td class="fielddoc"><p>Arrays and objects nested deeper than the model reads. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c391d9ae32ba1864726e822734a10f6ab5258611cabb969c8d0f9f98c63e6197" name="gga0c391d9ae32ba1864726e822734a10f6ab5258611cabb969c8d0f9f98c63e6197"></a>trailing_characters&#160;</td><td class="fielddoc"><p>Something after the value. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c391d9ae32ba1864726e822734a10f6afa5e47d950821c242cdbf92cfcacccfc" name="gga0c391d9ae32ba1864726e822734a10f6afa5e47d950821c242cdbf92cfcacccfc"></a>needs_run_time&#160;</td><td class="fielddoc"><p>A number that cannot be converted exactly during compilation. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0c391d9ae32ba1864726e822734a10f6ac7537d6d48ecf261749c09a9f284bd45" name="gga0c391d9ae32ba1864726e822734a10f6ac7537d6d48ecf261749c09a9f284bd45"></a>rejected&#160;</td><td class="fielddoc"><p>The model refused the text and did not say why. </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2json_8hpp_source.html#l00091">91</a> of file <a class="el" href="concepts_2json_8hpp_source.html">json.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga90515b33980767b49dc095e8afc6b0a1" name="ga90515b33980767b49dc095e8afc6b0a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga90515b33980767b49dc095e8afc6b0a1">&#9670;&#160;</a></span>json_kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga90515b33980767b49dc095e8afc6b0a1">snicholls::json_kind</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>What a JSON value is. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga90515b33980767b49dc095e8afc6b0a1a37a6259cc0c1dae299a7866489dff0bd" name="gga90515b33980767b49dc095e8afc6b0a1a37a6259cc0c1dae299a7866489dff0bd"></a>null&#160;</td><td class="fielddoc"><p><span class="tt">null</span>. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90515b33980767b49dc095e8afc6b0a1a84e2c64f38f78ba3ea5c905ab5a2da27" name="gga90515b33980767b49dc095e8afc6b0a1a84e2c64f38f78ba3ea5c905ab5a2da27"></a>boolean&#160;</td><td class="fielddoc"><p><span class="tt">true</span> or <span class="tt">false</span>. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90515b33980767b49dc095e8afc6b0a1a157db7df530023575515d366c9b672e8" name="gga90515b33980767b49dc095e8afc6b0a1a157db7df530023575515d366c9b672e8"></a>integer&#160;</td><td class="fielddoc"><p>A negative integer, or one made from a signed type. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90515b33980767b49dc095e8afc6b0a1a7383104b83254a99f5991d0ac77a6666" name="gga90515b33980767b49dc095e8afc6b0a1a7383104b83254a99f5991d0ac77a6666"></a>unsigned_integer&#160;</td><td class="fielddoc"><p>An integer that is not negative. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90515b33980767b49dc095e8afc6b0a1a374515b23d6f106696387776a6077d17" name="gga90515b33980767b49dc095e8afc6b0a1a374515b23d6f106696387776a6077d17"></a>floating&#160;</td><td class="fielddoc"><p>A number with a fraction or an exponent. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90515b33980767b49dc095e8afc6b0a1ab45cffe084dd3d20d928bee85e7b0f21" name="gga90515b33980767b49dc095e8afc6b0a1ab45cffe084dd3d20d928bee85e7b0f21"></a>string&#160;</td><td class="fielddoc"><p>Text. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90515b33980767b49dc095e8afc6b0a1af1f713c9e000f5d3f280adbd124df4f5" name="gga90515b33980767b49dc095e8afc6b0a1af1f713c9e000f5d3f280adbd124df4f5"></a>array&#160;</td><td class="fielddoc"><p>A list of values. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90515b33980767b49dc095e8afc6b0a1aa8cfde6331bd59eb2ac96f8911c4b666" name="gga90515b33980767b49dc095e8afc6b0a1aa8cfde6331bd59eb2ac96f8911c4b666"></a>object&#160;</td><td class="fielddoc"><p>Named values. </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2json_8hpp_source.html#l00078">78</a> of file <a class="el" href="concepts_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -21596,6 +21775,44 @@ template&lt;typename T, std::size_t D&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">(lo + hi) / 2</span>. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="box_8hpp_source.html#l00185">185</a> of file <a class="el" href="box_8hpp_source.html">box.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gae224d1452a6fa0262afd7828ec6fd701" name="gae224d1452a6fa0262afd7828ec6fd701"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae224d1452a6fa0262afd7828ec6fd701">&#9670;&#160;</a></span>check_json_value()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;json_value J&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; snicholls::check_json_value </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Drives a model of <span class="tt"><a class="el" href="conceptsnicholls_1_1json__value.html" title="A JSON value: the part of nlohmann::json&#39;s interface that code uses. See the file description.">json_value</a></span> through the contract. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">J</td><td>The model. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>What failed, one line each; empty when the model conforms. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="json__conformance_8hpp_source.html#l00072">72</a> of file <a class="el" href="json__conformance_8hpp_source.html">json_conformance.hpp</a>.</p>
 
 </div>
 </div>
@@ -35908,6 +36125,126 @@ template&lt;std::size_t MaxTracks, std::size_t MaxDetections, linalg::scalar T&g
 <dl class="section return"><dt>Returns</dt><dd>Whether the marginals were formed. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="association_8hpp_source.html#l00166">166</a> of file <a class="el" href="association_8hpp_source.html">association.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga314b40f1f693297a81e9622cb2edf714" name="ga314b40f1f693297a81e9622cb2edf714"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga314b40f1f693297a81e9622cb2edf714">&#9670;&#160;</a></span>json_double()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1json__double__text.html">json_double_text</a> snicholls::json_double </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A double as JSON, in the bytes <span class="tt">nlohmann::json</span> writes: <span class="tt">1.0</span>, <span class="tt">0.001</span>, <span class="tt">1e+20</span>, <span class="tt">-0.0</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>The value. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Its text: digits by Grisu2, fixed notation from 1e-4 up to (not including) 1e15, an exponent of at least two digits outside that; <span class="tt">null</span> for a NaN or an infinity, which JSON cannot write. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="json__writer_8hpp_source.html#l00220">220</a> of file <a class="el" href="json__writer_8hpp_source.html">json_writer.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga02c56812b1e863fe0bb6e16ae15edee6" name="ga02c56812b1e863fe0bb6e16ae15edee6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga02c56812b1e863fe0bb6e16ae15edee6">&#9670;&#160;</a></span>json_escape()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::json_escape </td>
+          <td>(</td>
+          <td class="paramtype">std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>text</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Appends <span class="tt">text</span> as the body of a JSON string (without the quotes around it). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>The string to append to. </td></tr>
+    <tr><td class="paramname">text</td><td>The text; not checked to be UTF-8. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="json__writer_8hpp_source.html#l00286">286</a> of file <a class="el" href="json__writer_8hpp_source.html">json_writer.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gadef1843e87d42de2256cd638acdf8212" name="gadef1843e87d42de2256cd638acdf8212"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadef1843e87d42de2256cd638acdf8212">&#9670;&#160;</a></span>json_kind_of()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;json_value J&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ga90515b33980767b49dc095e8afc6b0a1">json_kind</a> snicholls::json_kind_of </td>
+          <td>(</td>
+          <td class="paramtype">const J &amp;</td>          <td class="paramname"><span class="paramname"><em>j</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The kind of any model's value. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">J</td><td>A model of <span class="tt"><a class="el" href="conceptsnicholls_1_1json__value.html" title="A JSON value: the part of nlohmann::json&#39;s interface that code uses. See the file description.">json_value</a></span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td>The value. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Its kind: an integer that <span class="tt">is_number_unsigned()</span> is <span class="tt">unsigned_integer</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2json_8hpp_source.html#l00162">162</a> of file <a class="el" href="concepts_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -61904,6 +62241,50 @@ template&lt;class F, class... A&gt; </div>
 
 </div>
 </div>
+<a id="gadfa33eb7f345d5da723398de81885c38" name="gadfa33eb7f345d5da723398de81885c38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadfa33eb7f345d5da723398de81885c38">&#9670;&#160;</a></span>try_parse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;json_value J&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; J, <a class="el" href="structsnicholls_1_1json__error.html">json_error</a> &gt; snicholls::try_parse </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parses text into any model, without throwing for bad text. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">J</td><td>A model of <span class="tt"><a class="el" href="conceptsnicholls_1_1json__value.html" title="A JSON value: the part of nlohmann::json&#39;s interface that code uses. See the file description.">json_value</a></span>. Where the model has a static <span class="tt"><a class="el" href="#gadfa33eb7f345d5da723398de81885c38" title="Parses text into any model, without throwing for bad text.">try_parse</a></span> of its own (the reference has), that is used and the error says where and why; otherwise <span class="tt">J::parse</span> is called and what it throws becomes <span class="tt"><a class="el" href="#gga0c391d9ae32ba1864726e822734a10f6ac7537d6d48ecf261749c09a9f284bd45" title="The model refused the text and did not say why.">json_errc::rejected</a></span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The value, or the error. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2json_8hpp_source.html#l00182">182</a> of file <a class="el" href="concepts_2json_8hpp_source.html">json.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga58876fa4aed8c556d5ece13cd9725bde" name="ga58876fa4aed8c556d5ece13cd9725bde"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga58876fa4aed8c556d5ece13cd9725bde">&#9670;&#160;</a></span>tuples()</h2>
 
@@ -69530,6 +69911,40 @@ template&lt;std::size_t N&gt; </div>
 
 </div>
 </div>
+<a id="gad5e801cc6c0f47601319996905e69ba0" name="gad5e801cc6c0f47601319996905e69ba0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad5e801cc6c0f47601319996905e69ba0">&#9670;&#160;</a></span>is_json_value_v</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename J&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool snicholls::is_json_value_v = json_value&lt;J&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="conceptsnicholls_1_1json__value.html" title="A JSON value: the part of nlohmann::json&#39;s interface that code uses. See the file description.">json_value</a>&lt;J&gt;</span> as a trait. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">J</td><td>The type. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="concepts_2json_8hpp_source.html#l00154">154</a> of file <a class="el" href="concepts_2json_8hpp_source.html">json.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gac133de10671420fb8e442612adfc4cd7" name="gac133de10671420fb8e442612adfc4cd7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gac133de10671420fb8e442612adfc4cd7">&#9670;&#160;</a></span>is_loop_clock_like_v</h2>
 
@@ -70025,6 +70440,40 @@ template&lt;typename C, typename T&gt; </div>
 <p><span class="tt"><a class="el" href="#gaf9d3caaeaac0f5658c95b994747e230d" title="join(mm): one carrier layer removed, mm &gt;&gt;= id.">join(mm)</a></span>: one carrier layer removed, <span class="tt">mm &gt;&gt;= id</span>. </p>
 
 <p class="definition">Definition at line <a class="el" href="typeclasses_8hpp_source.html#l00399">399</a> of file <a class="el" href="typeclasses_8hpp_source.html">typeclasses.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gab01843b9efa9359d31facca7c480ce7e" name="gab01843b9efa9359d31facca7c480ce7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab01843b9efa9359d31facca7c480ce7e">&#9670;&#160;</a></span>json_member_names</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;std::string_view, 0&gt; snicholls::json_member_names {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The names of a plain struct's members, in order: specialise beside the struct to have it written as a JSON object. Left empty, the struct is written as an array. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The struct. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="json__value__codec_8hpp_source.html#l00082">82</a> of file <a class="el" href="json__value__codec_8hpp_source.html">json_value_codec.hpp</a>.</p>
 
 </div>
 </div>
