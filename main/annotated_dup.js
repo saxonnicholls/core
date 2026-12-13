@@ -665,6 +665,32 @@ var annotated_dup =
         ] ]
       ] ],
       [ "finance", null, [
+        [ "instruments", null, [
+          [ "kinds", "namespacesnicholls_1_1finance_1_1instruments_1_1kinds.html", [
+            [ "cash", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1cash.html", null ],
+            [ "equity", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1equity.html", null ],
+            [ "fund", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1fund.html", null ],
+            [ "index", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1index.html", null ],
+            [ "bond", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1bond.html", null ],
+            [ "rate", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1rate.html", null ],
+            [ "credit", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1credit.html", null ],
+            [ "fx_pair", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1fx__pair.html", null ],
+            [ "commodity", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1commodity.html", null ],
+            [ "crypto", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1crypto.html", null ],
+            [ "option", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1option.html", null ],
+            [ "future", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1future.html", null ],
+            [ "forward", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1forward.html", null ],
+            [ "swap", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1swap.html", null ],
+            [ "warrant", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1warrant.html", null ],
+            [ "cfd", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1cfd.html", null ],
+            [ "perpetual", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1perpetual.html", null ]
+          ] ],
+          [ "portfolio", "structsnicholls_1_1finance_1_1instruments_1_1portfolio.html", "structsnicholls_1_1finance_1_1instruments_1_1portfolio" ],
+          [ "currency", "structsnicholls_1_1finance_1_1instruments_1_1currency.html", "structsnicholls_1_1finance_1_1instruments_1_1currency" ],
+          [ "holding", "structsnicholls_1_1finance_1_1instruments_1_1holding.html", "structsnicholls_1_1finance_1_1instruments_1_1holding" ],
+          [ "derivative", "structsnicholls_1_1finance_1_1instruments_1_1derivative.html", "structsnicholls_1_1finance_1_1instruments_1_1derivative" ],
+          [ "instrument_rules", "structsnicholls_1_1finance_1_1instruments_1_1instrument__rules.html", "structsnicholls_1_1finance_1_1instruments_1_1instrument__rules" ]
+        ] ],
         [ "taylor_model", "structsnicholls_1_1finance_1_1taylor__model.html", "structsnicholls_1_1finance_1_1taylor__model" ],
         [ "taylor_explain", "structsnicholls_1_1finance_1_1taylor__explain.html", "structsnicholls_1_1finance_1_1taylor__explain" ],
         [ "greeks", "structsnicholls_1_1finance_1_1greeks.html", "structsnicholls_1_1finance_1_1greeks" ],
@@ -866,7 +892,13 @@ var annotated_dup =
         [ "thread_none", "structsnicholls_1_1meta_1_1thread__none.html", null ],
         [ "thread_first", "structsnicholls_1_1meta_1_1thread__first.html", null ],
         [ "thread_at", "structsnicholls_1_1meta_1_1thread__at.html", null ],
-        [ "thread_range", "structsnicholls_1_1meta_1_1thread__range.html", null ]
+        [ "thread_range", "structsnicholls_1_1meta_1_1thread__range.html", null ],
+        [ "child_of", "structsnicholls_1_1meta_1_1child__of.html", null ],
+        [ "tree_schema", "structsnicholls_1_1meta_1_1tree__schema.html", null ],
+        [ "node", "structsnicholls_1_1meta_1_1node.html", null ],
+        [ "node_id", "structsnicholls_1_1meta_1_1node__id.html", "structsnicholls_1_1meta_1_1node__id" ],
+        [ "tree_shape", "structsnicholls_1_1meta_1_1tree__shape.html", null ],
+        [ "tree_shape&lt; tree_schema&lt; child_of&lt; Kinds, Parents &gt;... &gt; &gt;", "structsnicholls_1_1meta_1_1tree__shape_3_01tree__schema_3_01child__of_3_01Kinds_00_01Parents_01_4_8_8_8_01_4_01_4.html", "structsnicholls_1_1meta_1_1tree__shape_3_01tree__schema_3_01child__of_3_01Kinds_00_01Parents_01_4_8_8_8_01_4_01_4" ]
       ] ],
       [ "metric", null, [
         [ "cosine_distance", "structsnicholls_1_1metric_1_1cosine__distance.html", "structsnicholls_1_1metric_1_1cosine__distance" ],

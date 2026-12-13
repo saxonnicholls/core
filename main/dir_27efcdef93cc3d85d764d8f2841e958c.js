@@ -9,6 +9,7 @@ var dir_27efcdef93cc3d85d764d8f2841e958c =
     [ "cash_ladder.hpp", "cash__ladder_8hpp.html", "cash__ladder_8hpp" ],
     [ "compounding.hpp", "compounding_8hpp.html", "compounding_8hpp" ],
     [ "day_count.hpp", "finance_2day__count_8hpp.html", "finance_2day__count_8hpp" ],
+    [ "instruments.hpp", "instruments_8hpp.html", "instruments_8hpp" ],
     [ "money_ratio.hpp", "money__ratio_8hpp.html", "money__ratio_8hpp" ],
     [ "option_kind.hpp", "option__kind_8hpp.html", "option__kind_8hpp" ],
     [ "option_pricing.hpp", "option__pricing_8hpp.html", "option__pricing_8hpp" ],

@@ -66,6 +66,6 @@ var searchData=
   ['fst_63',['fst',['../group__core.html#ga4b169a8737de6e19679aad8de77e9688',1,'snicholls::fn']]],
   ['full_5fextent_64',['full_extent',['../group__core.html#gad1cbe8dd3842562ba177ffb3ab0f4c32',1,'snicholls::containers']]],
   ['function_65',['function',['../structsnicholls_1_1linalg_1_1function__operator.html#adb06231444075bd3fb8881bbc55e5a55',1,'snicholls::linalg::function_operator']]],
-  ['fx_66',['fx',['../structsnicholls_1_1geometry_1_1pinhole.html#a37abbe1fbb4bf85e21ae8145e09ca27d',1,'snicholls::geometry::pinhole']]],
+  ['fx_66',['fx',['../structsnicholls_1_1finance_1_1instruments_1_1currency.html#ae713c34deeed572229b3ad39c6a9d002',1,'snicholls::finance::instruments::currency::fx'],['../structsnicholls_1_1finance_1_1instruments_1_1holding.html#a69442b67d7db00325558338d2d79f0e0',1,'snicholls::finance::instruments::holding::fx'],['../structsnicholls_1_1finance_1_1instruments_1_1derivative.html#a606aa620aa3e6d0c60b8d26eec4f4296',1,'snicholls::finance::instruments::derivative::fx'],['../structsnicholls_1_1geometry_1_1pinhole.html#a37abbe1fbb4bf85e21ae8145e09ca27d',1,'snicholls::geometry::pinhole::fx']]],
   ['fy_67',['fy',['../structsnicholls_1_1geometry_1_1pinhole.html#a1b60d9dbac1469c7d937cf20836b4bf6',1,'snicholls::geometry::pinhole']]]
 ];

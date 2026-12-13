@@ -137,10 +137,11 @@ var searchData=
   ['sur_134',['SUR',['../structsnicholls_1_1currency_1_1SUR.html',1,'snicholls::currency']]],
   ['sv_135',['SV',['../structsnicholls_1_1country_1_1SV.html',1,'snicholls::country']]],
   ['svc_136',['SVC',['../structsnicholls_1_1currency_1_1SVC.html',1,'snicholls::currency']]],
-  ['sx_137',['SX',['../structsnicholls_1_1country_1_1SX.html',1,'snicholls::country']]],
-  ['sy_138',['SY',['../structsnicholls_1_1country_1_1SY.html',1,'snicholls::country']]],
-  ['symmetric_5fcsc_5foperator_139',['symmetric_csc_operator',['../structsnicholls_1_1linalg_1_1symmetric__csc__operator.html',1,'snicholls::linalg']]],
-  ['syp_140',['SYP',['../structsnicholls_1_1currency_1_1SYP.html',1,'snicholls::currency']]],
-  ['sz_141',['SZ',['../structsnicholls_1_1country_1_1SZ.html',1,'snicholls::country']]],
-  ['szl_142',['SZL',['../structsnicholls_1_1currency_1_1SZL.html',1,'snicholls::currency']]]
+  ['swap_137',['swap',['../structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1swap.html',1,'snicholls::finance::instruments::kinds']]],
+  ['sx_138',['SX',['../structsnicholls_1_1country_1_1SX.html',1,'snicholls::country']]],
+  ['sy_139',['SY',['../structsnicholls_1_1country_1_1SY.html',1,'snicholls::country']]],
+  ['symmetric_5fcsc_5foperator_140',['symmetric_csc_operator',['../structsnicholls_1_1linalg_1_1symmetric__csc__operator.html',1,'snicholls::linalg']]],
+  ['syp_141',['SYP',['../structsnicholls_1_1currency_1_1SYP.html',1,'snicholls::currency']]],
+  ['sz_142',['SZ',['../structsnicholls_1_1country_1_1SZ.html',1,'snicholls::country']]],
+  ['szl_143',['SZL',['../structsnicholls_1_1currency_1_1SZL.html',1,'snicholls::currency']]]
 ];

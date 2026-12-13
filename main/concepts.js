@@ -5,6 +5,9 @@ var concepts =
         [ "avl_traits", "conceptsnicholls_1_1containers_1_1avl__traits.html", null ]
       ] ],
       [ "finance", null, [
+        [ "instruments", null, [
+          [ "position", "conceptsnicholls_1_1finance_1_1instruments_1_1position.html", null ]
+        ] ],
         [ "flow_sequence", "conceptsnicholls_1_1finance_1_1flow__sequence.html", null ],
         [ "leg_sequence", "conceptsnicholls_1_1finance_1_1leg__sequence.html", null ]
       ] ],

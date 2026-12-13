@@ -24,6 +24,36 @@ var namespacesnicholls =
       [ "tron", "namespacesnicholls_1_1token_1_1tron.html", "namespacesnicholls_1_1token_1_1tron" ]
     ] ],
     [ "finance", null, [
+      [ "instruments", null, [
+        [ "kinds", "namespacesnicholls_1_1finance_1_1instruments_1_1kinds.html", "namespacesnicholls_1_1finance_1_1instruments_1_1kinds" ],
+        [ "portfolio", "structsnicholls_1_1finance_1_1instruments_1_1portfolio.html", "structsnicholls_1_1finance_1_1instruments_1_1portfolio" ],
+        [ "currency", "structsnicholls_1_1finance_1_1instruments_1_1currency.html", "structsnicholls_1_1finance_1_1instruments_1_1currency" ],
+        [ "holding", "structsnicholls_1_1finance_1_1instruments_1_1holding.html", "structsnicholls_1_1finance_1_1instruments_1_1holding" ],
+        [ "derivative", "structsnicholls_1_1finance_1_1instruments_1_1derivative.html", "structsnicholls_1_1finance_1_1instruments_1_1derivative" ],
+        [ "instrument_rules", "structsnicholls_1_1finance_1_1instruments_1_1instrument__rules.html", "structsnicholls_1_1finance_1_1instruments_1_1instrument__rules" ],
+        [ "position", "conceptsnicholls_1_1finance_1_1instruments_1_1position.html", null ],
+        [ "bond", "instruments_8hpp.html#a051ae676833f971ffe5e48bd3bf63c7d", null ],
+        [ "cash", "instruments_8hpp.html#a41db9e85cc01e0fadb42b20eb67b3b96", null ],
+        [ "cfd", "instruments_8hpp.html#a03da3e5b2647e00f819d4f99edb2b27a", null ],
+        [ "commodity", "instruments_8hpp.html#a5afb5f35148c9b8d0f62128d721a46b0", null ],
+        [ "credit", "instruments_8hpp.html#a953d8db0e7805fd9d8937a8d7db16003", null ],
+        [ "crypto", "instruments_8hpp.html#abf7906ad8180fd0e0009fb6d1a0f5a00", null ],
+        [ "equity", "instruments_8hpp.html#acd4bdfde341ded1f1396a24fc94b331a", null ],
+        [ "forward_on", "instruments_8hpp.html#a08b52e7d25d3c89c6f7b1cd455894889", null ],
+        [ "fund", "instruments_8hpp.html#a22d823b9a1b54b58fcd6aea088204c8d", null ],
+        [ "future", "instruments_8hpp.html#af1147322c334c3fdc7547e36ac1efbbb", null ],
+        [ "fx_pair", "instruments_8hpp.html#a85cbce45fff40da57ba7f96d0101cdc4", null ],
+        [ "market_index", "instruments_8hpp.html#a84bf2c00ee8c080cab884c9983ebafca", null ],
+        [ "option", "instruments_8hpp.html#affe15f80412ccd72c12a08be43a97997", null ],
+        [ "perpetual", "instruments_8hpp.html#a7ee1a46483cc86352b6297d4752bb6f3", null ],
+        [ "portfolio_shape", "group__core.html#gab2d0c4c010e17bd23f33565dcebc5a6d", null ],
+        [ "reference_rate", "instruments_8hpp.html#a9dd928d196f13cef7b271e16b2519d15", null ],
+        [ "swap_on", "instruments_8hpp.html#af8a77c44e8de9429239efeff4b541e09", null ],
+        [ "warrant", "instruments_8hpp.html#a2715d15a47650e896ddea5a3b2571e5b", null ],
+        [ "is_derivative_v", "instruments_8hpp.html#af95b2397bc0703192dacecccec96247c", null ],
+        [ "is_holding_v", "instruments_8hpp.html#a1d2aec7931c60bebfb3b924ec6d9c394", null ],
+        [ "valued_at_profit_v", "instruments_8hpp.html#ab6d2602ae24082510b9f11d95b05826c", null ]
+      ] ],
       [ "literals", "namespacesnicholls_1_1finance_1_1literals.html", [
         [ "operator\"\"_ratio", "namespacesnicholls_1_1finance_1_1literals.html#ad02ec80e1c61cb2bc6a80a23fbf578b9", null ]
       ] ],
