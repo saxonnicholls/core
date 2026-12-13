@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -124,7 +124,7 @@ Functions</h2></td></tr>
 <div class="fragment"><div class="line">    <span class="keyword">constexpr</span> sys_days from = sys_days{2026y / January / 1d};</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> new_year = [](sys_days d) { <span class="keywordflow">return</span> d == sys_days{2026y / January / 1d}; };</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> good = <a class="code hl_function" href="namespacesnicholls.html#a5ba9cc0a078dcfa360fc8c0da83138a8">snicholls::check_holiday_calendar</a>(<a class="code hl_struct" href="structsnicholls_1_1finance_1_1weekends__and__holidays.html">snicholls::finance::weekends_and_holidays</a>{new_year}, from, 365);</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#ggaf168b1291e2861199a712672e19db6f0ac7561db7a418dd39b2201dfe110ab4a4">never</a> = <a class="code hl_function" href="namespacesnicholls.html#a5ba9cc0a078dcfa360fc8c0da83138a8">snicholls::check_holiday_calendar</a>(<a class="code hl_struct" href="structsnicholls_1_1finance_1_1weekends__and__holidays.html">snicholls::finance::weekends_and_holidays</a>{[](sys_days) { <span class="keywordflow">return</span> <span class="keyword">true</span>; }}, from, 7);</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="group__core.html#ga205d119e9449590c4c7f49c621e60c70">never</a> = <a class="code hl_function" href="namespacesnicholls.html#a5ba9cc0a078dcfa360fc8c0da83138a8">snicholls::check_holiday_calendar</a>(<a class="code hl_struct" href="structsnicholls_1_1finance_1_1weekends__and__holidays.html">snicholls::finance::weekends_and_holidays</a>{[](sys_days) { <span class="keywordflow">return</span> <span class="keyword">true</span>; }}, from, 7);</div>
 </div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="concepts_2holiday__calendar_8hpp.html" title="snicholls::holiday_calendar: anything that says whether a day is a business day.">concepts/holiday_calendar.hpp</a></span>, <span class="tt"><a class="el" href="interfaces_2holiday__calendar_8hpp.html" title="snicholls::holiday_calendar_interface: the pure virtual twin of the holiday_calendar concept,...">interfaces/holiday_calendar.hpp</a></span>, <span class="tt"><a class="el" href="business__day_8hpp.html" title="Business-day adjustment rules (following, modified following, preceding, modified preceding,...">finance/business_day.hpp</a></span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Implementations.</b> Not applicable.</p>
 <p><b>Guarantees.</b> constexpr. O(n g) calls for a window of <span class="tt">n</span> days whose longest run of closed days is <span class="tt">g</span>.</p>

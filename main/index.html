@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -116,6 +116,7 @@ Foundations</h2>
 <ul>
 <li><b>Vocabulary types:</b> <span class="tt">overloaded</span> and <span class="tt">first_match</span>, <span class="tt">fixed_string</span>, <span class="tt">function_ref</span>, <span class="tt">result&lt;V, E&gt;</span> (Rust's <span class="tt">?</span> as <span class="tt">SNICHOLLS_TRY</span>) and <span class="tt">traced&lt;E&gt;</span>, <span class="tt">strong&lt;T, Tag&gt;</span>, <span class="tt">uuid</span> (v4, v5, v7), <span class="tt">decimal</span>, <span class="tt">uint256</span>, <span class="tt">inplace_string&lt;N&gt;</span>, checked arithmetic, <span class="tt">secret&lt;T&gt;</span>, E.164 phone numbers, ISO 3166 countries.</li>
 <li><b>JSON, with no third-party header:</b> <span class="tt">json_writer</span> (straight into a string, no tree), <span class="tt">basic_json_value</span> (reads strict RFC 8259, at compile time too), the <span class="tt">json_value</span> concept that <span class="tt">nlohmann::json</span> models unchanged, its virtual twin, a conformance kit, and a JSON <span class="tt">value_codec</span> for plain structs. The bytes are the ones nlohmann writes.</li>
+<li><b>The bits of a word, typed</b> (<span class="tt">bits/</span>): masks and fields, popcount, rank and select, reversal and palindromes, Morton and Gray codes, subsets and combinations with their ranks, division-free arithmetic, byte tests in a word, paths of up and down steps with barriers, and index arithmetic for trees held in an array. All <span class="tt">constexpr</span>.</li>
 <li><b>Compile-time loops, types and algorithms:</b> <span class="tt">constexpr_for</span> and <span class="tt">constexpr_nest</span>, <span class="tt">type_list</span> (filter, products, permutations), <span class="tt">type_tree</span> (a tree whose shape is a list of types: parents, depths, leaves, paths), <span class="tt">thread_apply</span>, <span class="tt">zip</span>, <span class="tt">invoke_with</span>, and <span class="tt">fill</span>, <span class="tt">copy</span>, <span class="tt">iota</span>, <span class="tt">equal</span> and <span class="tt">reverse</span> usable at compile time from C++17.</li>
 <li><b>Reflection:</b> member counts, <span class="tt">tie</span> / <span class="tt">to_tuple</span> / <span class="tt">from_tuple</span> over plain aggregates (up to 256 members), enum names without a table, type names, and a classification of every string and byte-sequence type with zero-copy access.</li>
 <li><b>Presentation:</b> colour, labels, number formats and tooltips declared once as compile-time attributes of a type (P&amp;L green up, red down), read by <span class="tt">acout</span>, thread-safe printing of any value, container or tuple, and exported as JSON for imgui and React.</li>
@@ -222,7 +223,7 @@ Tokenizer throughput</h2>
 Using it</h1>
 <p>As a git submodule, pinned to a release tag:</p>
 <div class="fragment"><div class="line">add_subdirectory(third_party/core EXCLUDE_FROM_ALL)</div>
-<div class="line">snicholls_core_require(0.32.0)</div>
+<div class="line">snicholls_core_require(0.33.0)</div>
 <div class="line">target_link_libraries(my_target PRIVATE snicholls::core)</div>
 <div class="line"> </div>
 <div class="line"># last line of the top-level CMakeLists.txt</div>

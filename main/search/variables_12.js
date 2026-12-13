@@ -103,5 +103,5 @@ var searchData=
   ['run_5freader_100',['run_reader',['../group__core.html#gaf348a3016e13c80422bb08bf26d1a34f',1,'snicholls::fn']]],
   ['run_5fstate_101',['run_state',['../group__core.html#gaccd957da103bd098ef59f34e6c384f6f',1,'snicholls::fn']]],
   ['run_5fwriter_102',['run_writer',['../group__core.html#ga8dd3f738333a3115963aaf641e16589d',1,'snicholls::fn']]],
-  ['rungs_103',['rungs',['../structsnicholls_1_1finance_1_1cash__ladder.html#af8aec75ecfba71a19c42e8bc74f35c77',1,'snicholls::finance::cash_ladder']]]
+  ['rungs_103',['rungs',['../structsnicholls_1_1bits_1_1touch__order.html#a4c4a460a0438a19d9cec098e91ffaf48',1,'snicholls::bits::touch_order::rungs'],['../structsnicholls_1_1finance_1_1cash__ladder.html#af8aec75ecfba71a19c42e8bc74f35c77',1,'snicholls::finance::cash_ladder::rungs']]]
 ];

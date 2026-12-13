@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -236,7 +236,7 @@ $(function(){initNavTree('ordering_8hpp_source.html','',''); });
 <div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>            elen[i] = 0;</div>
 <div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>            nv[i] = 1;</div>
 <div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>            w[i] = 1;</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>            parent[i] = <a class="code hl_enumvalue" href="group__core.html#ggadc161e1bb4e3c95fb1f92903c8e89da9a334c4a4c42fdb79d7ebc3e73b517e6f8">none</a>;</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>            <a class="code hl_function" href="group__core.html#ga15b77fd852036f2a97c653bffea079a2">parent</a>[i] = <a class="code hl_enumvalue" href="group__core.html#ggadc161e1bb4e3c95fb1f92903c8e89da9a334c4a4c42fdb79d7ebc3e73b517e6f8">none</a>;</div>
 <div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>            next[i] = <a class="code hl_variable" href="namespacesnicholls_1_1fn_1_1rust_1_1iter.html#a45a83fa3862cfc15826459c5d27f3803">last</a>[i] = hhead[i] = hnext[i] = <a class="code hl_enumvalue" href="group__core.html#ggadc161e1bb4e3c95fb1f92903c8e89da9a334c4a4c42fdb79d7ebc3e73b517e6f8">none</a>;</div>
 <div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>            degree[i] = len[i];</div>
 <div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        }</div>
@@ -354,7 +354,7 @@ $(function(){initNavTree('ordering_8hpp_source.html','',''); });
 <div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>                            <a class="code hl_function" href="namespacesnicholls.html#a872b1a407b105277d5f34e11de94a684">add</a>(j);</div>
 <div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>                        }</div>
 <div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>                        <a class="code hl_variable" href="group__core.html#gae75e00b6fc9a2e79e7741ae131fe4178">state</a>[e] = o::absorbed;</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>                        parent[e] = me;</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>                        <a class="code hl_function" href="group__core.html#ga15b77fd852036f2a97c653bffea079a2">parent</a>[e] = me;</div>
 <div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>                    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (state[e] == o::variable &amp;&amp; nv[e] &gt; 0) {</div>
 <div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>                        <span class="keywordflow">if</span> (pme2 &gt;= iwlen) {</div>
 <div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>                            <a class="code hl_variable" href="group__core.html#gae466863e79d08b66dede8a4f8609f805">compact</a>(pme1, pme2);</div>
@@ -398,7 +398,7 @@ $(function(){initNavTree('ordering_8hpp_source.html','',''); });
 <div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>                        iw[pn++] = e;</div>
 <div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>                    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="group__core.html#ggaf656d96853bb5b22c8bdf16bb58e73d4a93da65a9fd0004d9477aeac024e08e15">options</a>.aggressive) {</div>
 <div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>                        <a class="code hl_variable" href="group__core.html#gae75e00b6fc9a2e79e7741ae131fe4178">state</a>[e] = o::absorbed;</div>
-<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>                        parent[e] = me;</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>                        <a class="code hl_function" href="group__core.html#ga15b77fd852036f2a97c653bffea079a2">parent</a>[e] = me;</div>
 <div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>                    } <span class="keywordflow">else</span></div>
 <div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>                        iw[pn++] = e;</div>
 <div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>                }</div>
@@ -418,7 +418,7 @@ $(function(){initNavTree('ordering_8hpp_source.html','',''); });
 <div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>                    k += nvi;</div>
 <div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>                    nv[i] = 0;</div>
 <div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>                    <a class="code hl_variable" href="group__core.html#gae75e00b6fc9a2e79e7741ae131fe4178">state</a>[i] = o::merged;</div>
-<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>                    parent[i] = me;</div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>                    <a class="code hl_function" href="group__core.html#ga15b77fd852036f2a97c653bffea079a2">parent</a>[i] = me;</div>
 <div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>                    len[i] = elen[i] = 0;</div>
 <div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>                    <span class="keywordflow">continue</span>;</div>
 <div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>                }</div>
@@ -469,7 +469,7 @@ $(function(){initNavTree('ordering_8hpp_source.html','',''); });
 <div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>                            nv[x] += nv[y];   <span class="comment">// both negative while in Lme</span></div>
 <div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span>                            nv[y] = 0;</div>
 <div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>                            <a class="code hl_variable" href="group__core.html#gae75e00b6fc9a2e79e7741ae131fe4178">state</a>[y] = o::merged;</div>
-<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>                            parent[y] = x;</div>
+<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>                            <a class="code hl_function" href="group__core.html#ga15b77fd852036f2a97c653bffea079a2">parent</a>[y] = x;</div>
 <div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span>                            degree[x] = degree[y] &lt; degree[x] ? degree[y] : degree[x];</div>
 <div class="line"><a id="l00474" name="l00474"></a><span class="lineno">  474</span>                            len[y] = elen[y] = 0;</div>
 <div class="line"><a id="l00475" name="l00475"></a><span class="lineno">  475</span>                            hnext[prev] = hnext[y];</div>
@@ -511,12 +511,12 @@ $(function(){initNavTree('ordering_8hpp_source.html','',''); });
 <div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>            hhead[i] = <a class="code hl_enumvalue" href="group__core.html#ggadc161e1bb4e3c95fb1f92903c8e89da9a334c4a4c42fdb79d7ebc3e73b517e6f8">none</a>;</div>
 <div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span>        <span class="keywordflow">for</span> (J i = nn; i-- &gt; 0;)</div>
 <div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span>            <span class="keywordflow">if</span> (state[i] == o::merged) {</div>
-<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>                J r = parent[i];</div>
+<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>                J r = <a class="code hl_function" href="group__core.html#ga15b77fd852036f2a97c653bffea079a2">parent</a>[i];</div>
 <div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span>                <span class="keywordflow">while</span> (r != <a class="code hl_enumvalue" href="group__core.html#ggadc161e1bb4e3c95fb1f92903c8e89da9a334c4a4c42fdb79d7ebc3e73b517e6f8">none</a> &amp;&amp; state[r] == o::merged)</div>
-<div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span>                    r = parent[r];</div>
+<div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span>                    r = <a class="code hl_function" href="group__core.html#ga15b77fd852036f2a97c653bffea079a2">parent</a>[r];</div>
 <div class="line"><a id="l00517" name="l00517"></a><span class="lineno">  517</span>                <span class="keywordflow">for</span> (J x = i; x != r &amp;&amp; <a class="code hl_variable" href="group__core.html#gae75e00b6fc9a2e79e7741ae131fe4178">state</a>[x] == o::merged;) {</div>
-<div class="line"><a id="l00518" name="l00518"></a><span class="lineno">  518</span>                    <span class="keyword">const</span> J up = parent[x];</div>
-<div class="line"><a id="l00519" name="l00519"></a><span class="lineno">  519</span>                    parent[x] = r;</div>
+<div class="line"><a id="l00518" name="l00518"></a><span class="lineno">  518</span>                    <span class="keyword">const</span> J up = <a class="code hl_function" href="group__core.html#ga15b77fd852036f2a97c653bffea079a2">parent</a>[x];</div>
+<div class="line"><a id="l00519" name="l00519"></a><span class="lineno">  519</span>                    <a class="code hl_function" href="group__core.html#ga15b77fd852036f2a97c653bffea079a2">parent</a>[x] = r;</div>
 <div class="line"><a id="l00520" name="l00520"></a><span class="lineno">  520</span>                    x = up;</div>
 <div class="line"><a id="l00521" name="l00521"></a><span class="lineno">  521</span>                }</div>
 <div class="line"><a id="l00522" name="l00522"></a><span class="lineno">  522</span>                <span class="keywordflow">if</span> (r != <a class="code hl_enumvalue" href="group__core.html#ggadc161e1bb4e3c95fb1f92903c8e89da9a334c4a4c42fdb79d7ebc3e73b517e6f8">none</a>) {</div>
@@ -725,6 +725,7 @@ $(function(){initNavTree('ordering_8hpp_source.html','',''); });
 <div class="line"><a id="l00749" name="l00749"></a><span class="lineno">  749</span><span class="preprocessor">#endif </span><span class="comment">/* snicholls_core_sparse_ordering_hpp */</span><span class="preprocessor"></span></div>
 <div class="ttc" id="aclasssnicholls_1_1result__terminates_1_1result_html"><div class="ttname"><a href="classsnicholls_1_1result__terminates_1_1result.html">snicholls::result</a></div><div class="ttdoc">Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.</div><div class="ttdef"><b>Definition</b> <a href="result_8hpp_source.html#l01084">result.hpp:1085</a></div></div>
 <div class="ttc" id="acsc_8hpp_html"><div class="ttname"><a href="csc_8hpp.html">csc.hpp</a></div><div class="ttdoc">snicholls::sparse::csc_view and csc_matrix: compressed sparse column matrices over the caller&#39;s stora...</div></div>
+<div class="ttc" id="agroup__core_html_ga15b77fd852036f2a97c653bffea079a2"><div class="ttname"><a href="group__core.html#ga15b77fd852036f2a97c653bffea079a2">snicholls::bits::parent</a></div><div class="ttdeci">constexpr heap_index parent(heap_index i) noexcept</div><div class="ttdoc">The parent of i.</div><div class="ttdef"><b>Definition</b> <a href="tree__index_8hpp_source.html#l00091">tree_index.hpp:91</a></div></div>
 <div class="ttc" id="agroup__core_html_ga30d0852086488ea020a1ce4778d24462"><div class="ttname"><a href="group__core.html#ga30d0852086488ea020a1ce4778d24462">snicholls::sparse::amd</a></div><div class="ttdeci">constexpr result&lt; void, sparse_error &gt; amd(const csc_view&lt; T, I &gt; &amp;a, std::span&lt; std::remove_const_t&lt; I &gt; &gt; perm, std::span&lt; std::remove_const_t&lt; I &gt; &gt; work, amd_options options={}) noexcept</div><div class="ttdoc">The approximate minimum degree ordering of a symmetric matrix given as its upper triangle.</div><div class="ttdef"><b>Definition</b> <a href="#l00162">ordering.hpp:162</a></div></div>
 <div class="ttc" id="agroup__core_html_ga453227af48b32afbc6c42c021156551f"><div class="ttname"><a href="group__core.html#ga453227af48b32afbc6c42c021156551f">snicholls::ok</a></div><div class="ttdeci">constexpr ok_t&lt; void &gt; ok() noexcept</div><div class="ttdoc">Rust&#39;s Ok(()): the success of a snicholls::result&lt;void, E&gt;.</div><div class="ttdef"><b>Definition</b> <a href="result_8hpp_source.html#l00216">result.hpp:216</a></div></div>
 <div class="ttc" id="agroup__core_html_ga4dd7b635947e2dcdd7ef62d8500f5262"><div class="ttname"><a href="group__core.html#ga4dd7b635947e2dcdd7ef62d8500f5262">snicholls::sparse::is_valid</a></div><div class="ttdeci">constexpr bool is_valid(const csc_view&lt; T, I &gt; &amp;a) noexcept</div><div class="ttdoc">Whether a view is a well-formed CSC matrix: offsets from 0, non-decreasing, spans long enough,...</div><div class="ttdef"><b>Definition</b> <a href="csc_8hpp_source.html#l00141">csc.hpp:141</a></div></div>

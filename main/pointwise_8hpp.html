@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -173,8 +173,8 @@ requires detail::pointwise_operands&lt;L, R&gt;</td></tr>
 <div class="fragment"><div class="line">    <span class="comment">// A call spread from two legs, as functions of the spot price, added and scaled like numbers.</span></div>
 <div class="line">    <span class="keyword">constexpr</span> fn::pointwise call_100{[](<span class="keywordtype">double</span> s) { <span class="keywordflow">return</span> s &gt; 100 ? s - 100 : 0.0; }};</div>
 <div class="line">    <span class="keyword">constexpr</span> fn::pointwise call_110{[](<span class="keywordtype">double</span> s) { <span class="keywordflow">return</span> s &gt; 110 ? s - 110 : 0.0; }};</div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> spread = 2.0 * (call_100 - call_110);</div>
-<div class="line">    <span class="keyword">static_assert</span>(spread(90) == 0 &amp;&amp; spread(105) == 10 &amp;&amp; spread(130) == 20);</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__core.html#ga40a31f1c098900b44b3ef649f1889b8b">spread</a> = 2.0 * (call_100 - call_110);</div>
+<div class="line">    <span class="keyword">static_assert</span>(<a class="code hl_function" href="group__core.html#ga40a31f1c098900b44b3ef649f1889b8b">spread</a>(90) == 0 &amp;&amp; <a class="code hl_function" href="group__core.html#ga40a31f1c098900b44b3ef649f1889b8b">spread</a>(105) == 10 &amp;&amp; <a class="code hl_function" href="group__core.html#ga40a31f1c098900b44b3ef649f1889b8b">spread</a>(130) == 20);</div>
 </div><!-- fragment --><table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">here  </th><th class="markdownTableHeadNone"><span class="tt">(... )(x...)</span>  </th><th class="markdownTableHeadNone">Haskell  </th></tr>

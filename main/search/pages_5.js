@@ -12,7 +12,7 @@ var searchData=
   ['foundations_9',['Foundations',['../index.html#autotoc_md3',1,'']]],
   ['from_20combinators_10',['Parsers from combinators',['../patterns.html#autotoc_md76',1,'']]],
   ['from_20the_20model_20metrics_20that_20differentiate_11',['Jacobians from the model, metrics that differentiate',['../patterns.html#autotoc_md69',1,'']]],
-  ['function_12',['Function',['../lodash.html#autotoc_md118',1,'']]],
+  ['function_12',['Function',['../lodash.html#autotoc_md120',1,'']]],
   ['functional_20programming_13',['State machines and functional programming',['../index.html#autotoc_md5',1,'']]],
   ['functional_20programming_20at_20compile_20time_14',['Functional programming, at compile time',['../patterns.html#autotoc_md71',1,'']]],
   ['functionally_15',['Machines, functionally',['../patterns.html#autotoc_md37',1,'']]],

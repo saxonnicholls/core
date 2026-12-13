@@ -8,7 +8,7 @@ var searchData=
   ['machines_20functionally_5',['Machines, functionally',['../patterns.html#autotoc_md37',1,'']]],
   ['markets_6',['Money, time and markets',['../index.html#autotoc_md4',1,'']]],
   ['matching_7',['An interpreter: algebraic data types and pattern matching',['../patterns.html#autotoc_md78',1,'']]],
-  ['math_8',['Math',['../lodash.html#autotoc_md120',1,'']]],
+  ['math_8',['Math',['../lodash.html#autotoc_md122',1,'']]],
   ['math_3a_3aop_20duals_20and_20the_20symbolic_20tier_9',['One formula for every number: &lt;span class=&quot;tt&quot;&gt;math::op&lt;/span&gt;, duals and the symbolic tier',['../patterns.html#autotoc_md67',1,'']]],
   ['mathematics_20and_20numerics_10',['Mathematics and numerics',['../index.html#autotoc_md6',1,'']]],
   ['merge_11',['Statistics that merge',['../patterns.html#autotoc_md62',1,'']]],

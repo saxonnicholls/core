@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -643,7 +643,7 @@ $(function(){initNavTree('pivot_8hpp_source.html','',''); });
 <div class="line"><a id="l00689" name="l00689"></a><span class="lineno">  689</span>            <span class="keywordflow">for</span> (<span class="keyword">const</span> std::size_t c : caps)</div>
 <div class="line"><a id="l00690" name="l00690"></a><span class="lineno">  690</span>                total *= c;</div>
 <div class="line"><a id="l00691" name="l00691"></a><span class="lineno">  691</span>            std::vector&lt;cell_type&gt; cells(total, prototype_);</div>
-<div class="line"><a id="l00692" name="l00692"></a><span class="lineno">  692</span>            std::vector&lt;std::uint8_t&gt; touched(total, 0);</div>
+<div class="line"><a id="l00692" name="l00692"></a><span class="lineno">  692</span>            std::vector&lt;std::uint8_t&gt; <a class="code hl_function" href="group__core.html#gae392d2b8c666bb07662b3382a308201b">touched</a>(total, 0);</div>
 <div class="line"><a id="l00693" name="l00693"></a><span class="lineno">  693</span>            <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; cells_.size(); ++i) {</div>
 <div class="line"><a id="l00694" name="l00694"></a><span class="lineno">  694</span>                <span class="keywordflow">if</span> (touched_[i] == 0)</div>
 <div class="line"><a id="l00695" name="l00695"></a><span class="lineno">  695</span>                    <span class="keywordflow">continue</span>;</div>
@@ -658,7 +658,7 @@ $(function(){initNavTree('pivot_8hpp_source.html','',''); });
 <div class="line"><a id="l00704" name="l00704"></a><span class="lineno">  704</span>                    scale *= caps[k];</div>
 <div class="line"><a id="l00705" name="l00705"></a><span class="lineno">  705</span>                }</div>
 <div class="line"><a id="l00706" name="l00706"></a><span class="lineno">  706</span>                cells[j] = std::move(cells_[i]);</div>
-<div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span>                touched[j] = 1;</div>
+<div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span>                <a class="code hl_function" href="group__core.html#gae392d2b8c666bb07662b3382a308201b">touched</a>[j] = 1;</div>
 <div class="line"><a id="l00708" name="l00708"></a><span class="lineno">  708</span>            }</div>
 <div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span>            capacity_ = caps;</div>
 <div class="line"><a id="l00710" name="l00710"></a><span class="lineno">  710</span>            cells_ = std::move(cells);</div>
@@ -749,6 +749,7 @@ $(function(){initNavTree('pivot_8hpp_source.html','',''); });
 <div class="ttc" id="agroup__core_html_ga908b274c0cbe35b3e1192ee0c6641d07"><div class="ttname"><a href="group__core.html#ga908b274c0cbe35b3e1192ee0c6641d07">snicholls::attributes_of</a></div><div class="ttdeci">constexpr auto attributes_of(const T &amp;v) noexcept(noexcept(detail::attribute_lookup::of(v)))</div><div class="ttdoc">A value&#39;s attributes: what its type&#39;s attributes returns, or the empty set.</div><div class="ttdef"><b>Definition</b> <a href="attributes_8hpp_source.html#l00200">attributes.hpp:200</a></div></div>
 <div class="ttc" id="agroup__core_html_gab1366a52fc6758364b5de782e34cab51"><div class="ttname"><a href="group__core.html#gab1366a52fc6758364b5de782e34cab51">snicholls::ok</a></div><div class="ttdeci">constexpr ok_t&lt; std::decay_t&lt; V &gt; &gt; ok(V &amp;&amp;v) noexcept(std::is_nothrow_constructible_v&lt; std::decay_t&lt; V &gt;, V &gt;)</div><div class="ttdoc">Rust&#39;s Ok(v): a success tag holding v (decayed, moved or copied).</div><div class="ttdef"><b>Definition</b> <a href="result_8hpp_source.html#l00208">result.hpp:208</a></div></div>
 <div class="ttc" id="agroup__core_html_gac9ccdf4eaddcfeea9ce3e01da6d128f6"><div class="ttname"><a href="group__core.html#gac9ccdf4eaddcfeea9ce3e01da6d128f6">snicholls::splitmix64</a></div><div class="ttdeci">constexpr std::uint64_t splitmix64(std::uint64_t x) noexcept</div><div class="ttdoc">The splitmix64 integer mixer: a 64-bit permutation with good avalanche, for seeds and ids.</div><div class="ttdef"><b>Definition</b> <a href="wyhash_8hpp_source.html#l00103">wyhash.hpp:103</a></div></div>
+<div class="ttc" id="agroup__core_html_gae392d2b8c666bb07662b3382a308201b"><div class="ttname"><a href="group__core.html#gae392d2b8c666bb07662b3382a308201b">snicholls::bits::touched</a></div><div class="ttdeci">constexpr level_set touched(path p, const ladder&lt; N &gt; &amp;l) noexcept</div><div class="ttdoc">The rungs of a ladder a path touches.</div><div class="ttdef"><b>Definition</b> <a href="paths_8hpp_source.html#l00345">paths.hpp:345</a></div></div>
 <div class="ttc" id="agroup__core_html_gaf5f83e19d833505c326617980ef0578d"><div class="ttname"><a href="group__core.html#gaf5f83e19d833505c326617980ef0578d">snicholls::print_to</a></div><div class="ttdeci">void print_to(std::ostream &amp;os, const T &amp;value)</div><div class="ttdoc">Write any value as text to a stream: the engine behind acout&#39;s operator&lt;&lt;.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00910">acout.hpp:910</a></div></div>
 <div class="ttc" id="agroup__core_html_gafe10d0dc62abe084db35c73dcea36b44"><div class="ttname"><a href="group__core.html#gafe10d0dc62abe084db35c73dcea36b44">snicholls::stats::make_pivot</a></div><div class="ttdeci">pivot&lt; Row, Rows, Columns, Measures... &gt; make_pivot(const R &amp;rows)</div><div class="ttdoc">A pivot of rows in one pass: make_pivot&lt;trade, rows, columns, measures...&gt;(trades).</div><div class="ttdef"><b>Definition</b> <a href="#l00762">pivot.hpp:762</a></div></div>
 <div class="ttc" id="agroup__core_html_gga4bebf24768ac39ca4044a03970107887a3734a903022249b3010be1897042568e"><div class="ttname"><a href="group__core.html#gga4bebf24768ac39ca4044a03970107887a3734a903022249b3010be1897042568e">snicholls::remote_files_op::move</a></div><div class="ttdeci">@ move</div><div class="ttdoc">move: optional</div><div class="ttdef"><b>Definition</b> <a href="concepts_2remote__files_8hpp_source.html#l00096">remote_files.hpp:96</a></div></div>

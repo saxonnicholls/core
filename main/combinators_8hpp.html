@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -198,7 +198,7 @@ Variables</h2></td></tr>
 <td class="markdownTableBodyNone"><span class="tt">rotate_args(f)</span>, <span class="tt">swap_args(f)</span>  </td><td class="markdownTableBodyNone"><span class="tt">(a, b, c) -&gt; f(b, c, a)</span>; <span class="tt">flip(f)</span>  </td><td class="markdownTableBodyNone">argument reordering  </td></tr>
 </table>
 <div class="fragment"><div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> to_bp = [](<span class="keywordtype">double</span> r) { <span class="keywordflow">return</span> r * 10&#39;000.0; };</div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> spread = [](<span class="keywordtype">double</span> bid, <span class="keywordtype">double</span> <a class="code hl_variable" href="group__core.html#gae7ebf3b1ba4ee26a56e519092f8ee06f">ask</a>) { <span class="keywordflow">return</span> <a class="code hl_variable" href="group__core.html#gae7ebf3b1ba4ee26a56e519092f8ee06f">ask</a> - bid; };</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__core.html#ga40a31f1c098900b44b3ef649f1889b8b">spread</a> = [](<span class="keywordtype">double</span> bid, <span class="keywordtype">double</span> <a class="code hl_variable" href="group__core.html#gae7ebf3b1ba4ee26a56e519092f8ee06f">ask</a>) { <span class="keywordflow">return</span> <a class="code hl_variable" href="group__core.html#gae7ebf3b1ba4ee26a56e519092f8ee06f">ask</a> - bid; };</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// compose runs right to left, as in maths; pipe left to right, in the order the steps run.</span></div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> spread_bp = fn::compose(to_bp, spread);</div>

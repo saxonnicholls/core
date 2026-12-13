@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -153,7 +153,7 @@ Functions</h2></td></tr>
 <div class="line">std::size_t <a class="code hl_function" href="namespacesnicholls.html#adddab30c989f446c373aa1031ae4e0e2">fill</a>(sp::csc_view&lt;const double, const I&gt; a, std::span&lt;const I&gt; perm)</div>
 <div class="line">{</div>
 <div class="line">    <span class="keyword">const</span> std::size_t n = a.cols, nnz = a.nnz();</div>
-<div class="line">    std::vector&lt;I&gt; cp(n + 1), ri(nnz), work(2 * n), parent(n), counts(n), lp(n + 1);</div>
+<div class="line">    std::vector&lt;I&gt; cp(n + 1), ri(nnz), work(2 * n), <a class="code hl_function" href="group__core.html#ga15b77fd852036f2a97c653bffea079a2">parent</a>(n), counts(n), lp(n + 1);</div>
 <div class="line">    std::vector&lt;double&gt; vx(nnz);</div>
 <div class="line">    sp::csc_view&lt;double, I&gt; b{0, 0, cp, ri, vx};</div>
 <div class="line">    <span class="keywordflow">if</span> (!sp::symmetric_permute_upper(a, perm, b, std::span&lt;I&gt;(work)))</div>

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -191,7 +191,7 @@ U_s</span>, <span class="tt">dX_s += dY_sh W_h</span>; then <span class="tt">dA 
 <div class="fragment"><div class="line">    <span class="comment">// A frozen base, an adapter A (r x cols, Kaiming-uniform) and B (rows x r, zero): at first the layer is the base</span></div>
 <div class="line">    std::vector&lt;float&gt; a(rank * cols), b(rows * rank), da(a.size()), db(b.size());</div>
 <div class="line">    ml::lora_initialise&lt;float&gt;(a, b, cols, g);</div>
-<div class="line">    <span class="keyword">const</span> ml::lora_weights&lt;ml::dense_weights&lt;float&gt;, <span class="keywordtype">float</span>&gt; lw{{w, rows, cols}, a, b, <a class="code hl_enumvalue" href="group__core.html#gga3c675a762d07d5a302c88c82acd7a06da65dc5d2a03aac87b199cba2986986d05">rank</a>, ml::lora_scaling(4.0f, rank)};</div>
+<div class="line">    <span class="keyword">const</span> ml::lora_weights&lt;ml::dense_weights&lt;float&gt;, <span class="keywordtype">float</span>&gt; lw{{w, rows, cols}, a, b, <a class="code hl_function" href="group__core.html#ga71bd8710c7736e0a293e11bd3d6b4dec">rank</a>, ml::lora_scaling(4.0f, rank)};</div>
 <div class="line">    <span class="keyword">const</span> ml::lora_parameters&lt;float&gt; adapter{a, b, da, db};   <span class="comment">// what the optimiser sees: A and B, nothing of W</span></div>
 <div class="line">    std::vector&lt;float&gt; ma(a.size()), va(a.size()), mb(b.size()), vb(b.size());</div>
 <div class="line">    <span class="keywordflow">for</span> (std::uint64_t t = 1; t &lt;= 200; ++t) {</div>

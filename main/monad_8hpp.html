@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -184,7 +184,7 @@ Variables</h2></td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">map_maybe(f, xs)</span>, <span class="tt">cat_maybes(xs)</span>  </td><td class="markdownTableBodyNone">the values of the engaged results  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone"><span class="tt">mapMaybe</span>, <span class="tt">catMaybes</span>  </td></tr>
 </table>
-<div class="fragment"><div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> spread = [](<span class="keywordtype">double</span> bid, <span class="keywordtype">double</span> <a class="code hl_variable" href="group__core.html#gae7ebf3b1ba4ee26a56e519092f8ee06f">ask</a>) { <span class="keywordflow">return</span> <a class="code hl_variable" href="group__core.html#gae7ebf3b1ba4ee26a56e519092f8ee06f">ask</a> - bid; };</div>
+<div class="fragment"><div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__core.html#ga40a31f1c098900b44b3ef649f1889b8b">spread</a> = [](<span class="keywordtype">double</span> bid, <span class="keywordtype">double</span> <a class="code hl_variable" href="group__core.html#gae7ebf3b1ba4ee26a56e519092f8ee06f">ask</a>) { <span class="keywordflow">return</span> <a class="code hl_variable" href="group__core.html#gae7ebf3b1ba4ee26a56e519092f8ee06f">ask</a> - bid; };</div>
 <div class="line">    <span class="comment">// lift: a function of plain values, used on values that may be missing...</span></div>
 <div class="line">    <span class="keyword">constexpr</span> std::optional&lt;double&gt; bid = 1.0850, <a class="code hl_variable" href="group__core.html#gae7ebf3b1ba4ee26a56e519092f8ee06f">ask</a> = 1.0852, <a class="code hl_variable" href="namespacesnicholls_1_1fn_1_1ocaml_1_1option.html#a9e6bd410d52f788dd6aaef6b4bf692d6">none</a>{};</div>
 <div class="line">    <span class="keyword">static_assert</span>(fn::lift(spread)(bid, <a class="code hl_variable" href="group__core.html#gae7ebf3b1ba4ee26a56e519092f8ee06f">ask</a>).has_value());</div>

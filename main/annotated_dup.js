@@ -1,6 +1,35 @@
 var annotated_dup =
 [
     [ "snicholls", "namespacesnicholls.html", [
+      [ "bits", null, [
+        [ "bit_index", "structsnicholls_1_1bits_1_1bit__index.html", "structsnicholls_1_1bits_1_1bit__index" ],
+        [ "mask", "structsnicholls_1_1bits_1_1mask.html", "structsnicholls_1_1bits_1_1mask" ],
+        [ "power_of_two", "structsnicholls_1_1bits_1_1power__of__two.html", "structsnicholls_1_1bits_1_1power__of__two" ],
+        [ "mersenne", "structsnicholls_1_1bits_1_1mersenne.html", "structsnicholls_1_1bits_1_1mersenne" ],
+        [ "fixed_divisor", "classsnicholls_1_1bits_1_1fixed__divisor.html", "classsnicholls_1_1bits_1_1fixed__divisor" ],
+        [ "deinterleaved", "structsnicholls_1_1bits_1_1deinterleaved.html", "structsnicholls_1_1bits_1_1deinterleaved" ],
+        [ "morton", "structsnicholls_1_1bits_1_1morton.html", "structsnicholls_1_1bits_1_1morton" ],
+        [ "gray", "structsnicholls_1_1bits_1_1gray.html", "structsnicholls_1_1bits_1_1gray" ],
+        [ "path", "structsnicholls_1_1bits_1_1path.html", "structsnicholls_1_1bits_1_1path" ],
+        [ "extremes", "structsnicholls_1_1bits_1_1extremes.html", "structsnicholls_1_1bits_1_1extremes" ],
+        [ "level_set", "structsnicholls_1_1bits_1_1level__set.html", "structsnicholls_1_1bits_1_1level__set" ],
+        [ "ladder", "structsnicholls_1_1bits_1_1ladder.html", "structsnicholls_1_1bits_1_1ladder" ],
+        [ "eligibility", "structsnicholls_1_1bits_1_1eligibility.html", "structsnicholls_1_1bits_1_1eligibility" ],
+        [ "touch_order", "structsnicholls_1_1bits_1_1touch__order.html", "structsnicholls_1_1bits_1_1touch__order" ],
+        [ "set_bits", "classsnicholls_1_1bits_1_1set__bits.html", "classsnicholls_1_1bits_1_1set__bits" ],
+        [ "subsets", "classsnicholls_1_1bits_1_1subsets.html", "classsnicholls_1_1bits_1_1subsets" ],
+        [ "gray_step", "structsnicholls_1_1bits_1_1gray__step.html", "structsnicholls_1_1bits_1_1gray__step" ],
+        [ "gray_subsets", "classsnicholls_1_1bits_1_1gray__subsets.html", "classsnicholls_1_1bits_1_1gray__subsets" ],
+        [ "combinations", "classsnicholls_1_1bits_1_1combinations.html", "classsnicholls_1_1bits_1_1combinations" ],
+        [ "byte_flags", "structsnicholls_1_1bits_1_1byte__flags.html", "structsnicholls_1_1bits_1_1byte__flags" ],
+        [ "heap_index", "structsnicholls_1_1bits_1_1heap__index.html", "structsnicholls_1_1bits_1_1heap__index" ],
+        [ "root_path", "structsnicholls_1_1bits_1_1root__path.html", "structsnicholls_1_1bits_1_1root__path" ],
+        [ "kary_index", "structsnicholls_1_1bits_1_1kary__index.html", "structsnicholls_1_1bits_1_1kary__index" ],
+        [ "inorder_index", "structsnicholls_1_1bits_1_1inorder__index.html", "structsnicholls_1_1bits_1_1inorder__index" ],
+        [ "leaf_span", "structsnicholls_1_1bits_1_1leaf__span.html", "structsnicholls_1_1bits_1_1leaf__span" ],
+        [ "fenwick_index", "structsnicholls_1_1bits_1_1fenwick__index.html", "structsnicholls_1_1bits_1_1fenwick__index" ],
+        [ "segment_index", "structsnicholls_1_1bits_1_1segment__index.html", "structsnicholls_1_1bits_1_1segment__index" ]
+      ] ],
       [ "chain", null, [
         [ "ethereum", "structsnicholls_1_1chain_1_1ethereum.html", null ],
         [ "optimism", "structsnicholls_1_1chain_1_1optimism.html", null ],

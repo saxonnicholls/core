@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -463,10 +463,10 @@ $(function(){initNavTree('quant__iq__grids_8hpp_source.html','',''); });
 <div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>    {</div>
 <div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>        std::array&lt;std::uint8_t, 128&gt; s{};</div>
 <div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>        <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> i = 0; i &lt; 128; ++i) {</div>
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>            <span class="keywordtype">unsigned</span> parity = 0;</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>            <span class="keywordtype">unsigned</span> <a class="code hl_function" href="group__core.html#ga5377e2ae4779b9a0a0ed39823e1adbfe">parity</a> = 0;</div>
 <div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>            <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> b = 0; b &lt; 7; ++b)</div>
 <div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>                parity ^= (i &gt;&gt; b) &amp; 1u;</div>
-<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>            s[i] = <span class="keyword">static_cast&lt;</span>std::uint8_t<span class="keyword">&gt;</span>(i | (parity &lt;&lt; 7));</div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>            s[i] = <span class="keyword">static_cast&lt;</span>std::uint8_t<span class="keyword">&gt;</span>(i | (<a class="code hl_function" href="group__core.html#ga5377e2ae4779b9a0a0ed39823e1adbfe">parity</a> &lt;&lt; 7));</div>
 <div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>        }</div>
 <div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>        <span class="keywordflow">return</span> s;</div>
 <div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>    }</div>
@@ -513,6 +513,7 @@ $(function(){initNavTree('quant__iq__grids_8hpp_source.html','',''); });
 <div class="line"><a id="l00474" name="l00474"></a><span class="lineno">  474</span>} <span class="comment">// namespace snicholls::ml</span></div>
 <div class="line"><a id="l00475" name="l00475"></a><span class="lineno">  475</span> </div>
 <div class="line"><a id="l00476" name="l00476"></a><span class="lineno">  476</span><span class="preprocessor">#endif </span><span class="comment">// snicholls_core_ml_quant_iq_grids_hpp</span></div>
+<div class="ttc" id="agroup__core_html_ga5377e2ae4779b9a0a0ed39823e1adbfe"><div class="ttname"><a href="group__core.html#ga5377e2ae4779b9a0a0ed39823e1adbfe">snicholls::bits::parity</a></div><div class="ttdeci">constexpr bool parity(T x) noexcept</div><div class="ttdoc">Whether the number of set bits is odd.</div><div class="ttdef"><b>Definition</b> <a href="bits_8hpp_source.html#l00531">bits.hpp:531</a></div></div>
 <div class="ttc" id="aquant__iq__grids_8hpp_html_a0d02ebfe2ebc0a2adc4b0a9e00673269"><div class="ttname"><a href="quant__iq__grids_8hpp.html#a0d02ebfe2ebc0a2adc4b0a9e00673269">snicholls::ml::iq3s_grid_index</a></div><div class="ttdeci">constexpr std::array&lt; std::uint16_t, 512 &gt; iq3s_grid_index</div><div class="ttdoc">IQ3_S: the 512 points of its grid, 3 bits per coordinate of 4, ascending.</div><div class="ttdef"><b>Definition</b> <a href="#l00343">quant_iq_grids.hpp:343</a></div></div>
 <div class="ttc" id="aquant__iq__grids_8hpp_html_a1864d793331cc542857299655c079f71"><div class="ttname"><a href="quant__iq__grids_8hpp.html#a1864d793331cc542857299655c079f71">snicholls::ml::iq2xxs_grid</a></div><div class="ttdeci">constexpr std::array&lt; std::uint64_t, 256 &gt; iq2xxs_grid</div><div class="ttdoc">IQ2_XXS&#39;s grid as ggml-common.h&#39;s iq2xxs_grid: 8 bytes per point, each 8, 25 or 43.</div><div class="ttdef"><b>Definition</b> <a href="#l00428">quant_iq_grids.hpp:428</a></div></div>
 <div class="ttc" id="aquant__iq__grids_8hpp_html_a1cb4400a8b85b624a175f25556ca36a3"><div class="ttname"><a href="quant__iq__grids_8hpp.html#a1cb4400a8b85b624a175f25556ca36a3">snicholls::ml::iq3s_grid</a></div><div class="ttdeci">constexpr std::array&lt; std::uint32_t, 512 &gt; iq3s_grid</div><div class="ttdoc">IQ3_S&#39;s grid as ggml-common.h&#39;s iq3s_grid: 4 bytes per point, each odd, 1 to 15.</div><div class="ttdef"><b>Definition</b> <a href="#l00438">quant_iq_grids.hpp:438</a></div></div>

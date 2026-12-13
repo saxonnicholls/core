@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -198,7 +198,7 @@ Functions</h2></td></tr>
 <div class="line">    std::vector&lt;double&gt; pvx(kkt.nnz());</div>
 <div class="line">    sp::csc_view&lt;double, I&gt; k{0, 0, pcp, pri, pvx};</div>
 <div class="line">    <a class="code hl_function" href="group__core.html#gab1366a52fc6758364b5de782e34cab51">ok</a> &amp;= sp::symmetric_permute_upper(kkt.as_const(), std::span&lt;const I&gt;(perm), k, std::span&lt;I&gt;(pwork), std::span&lt;I&gt;(map)).is_ok();</div>
-<div class="line">    std::vector&lt;I&gt; parent(n), counts(n), lp(n + 1), iwork(3 * n);</div>
+<div class="line">    std::vector&lt;I&gt; <a class="code hl_function" href="group__core.html#ga15b77fd852036f2a97c653bffea079a2">parent</a>(n), counts(n), lp(n + 1), iwork(3 * n);</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> symbolic = sp::ldl_symbolic(k.as_const(), std::span&lt;I&gt;(parent), std::span&lt;I&gt;(counts), std::span&lt;I&gt;(lp), std::span&lt;I&gt;(iwork).first(n));</div>
 <div class="line">    <a class="code hl_function" href="group__core.html#gab1366a52fc6758364b5de782e34cab51">ok</a> &amp;= symbolic.is_ok();</div>
 <div class="line">    std::vector&lt;I&gt; li(symbolic ? symbolic-&gt;nnz : 0);</div>

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -167,7 +167,7 @@ Heuristics", and its code, read 2026-11-19): embeddings should be distributed as
 <div class="line">    a.standard_deviation(sd);</div>
 <div class="line">    a.variance(var);</div>
 <div class="line">    a.covariance(cov);</div>
-<div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_enumvalue" href="group__core.html#gga3c675a762d07d5a302c88c82acd7a06da65dc5d2a03aac87b199cba2986986d05">rank</a> = *a.effective_rank(backend, std::span&lt;double&gt;(work));</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_function" href="group__core.html#ga71bd8710c7736e0a293e11bd3d6b4dec">rank</a> = *a.effective_rank(backend, std::span&lt;double&gt;(work));</div>
 </div><!-- fragment --><div class="fragment"><div class="line">    <span class="comment">// SIGReg: 32 directions for this step, the statistic per direction averaged; two workers&#39; sums add</span></div>
 <div class="line">    <span class="keyword">const</span> ml::sigreg_quadrature&lt;double&gt; quad{};</div>
 <div class="line">    std::vector&lt;double&gt; directions(32 * d), sums(32 * 17 * 2), other(sums.size());</div>

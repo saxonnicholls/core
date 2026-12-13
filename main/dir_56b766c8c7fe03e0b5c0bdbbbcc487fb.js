@@ -1,5 +1,6 @@
 var dir_56b766c8c7fe03e0b5c0bdbbbcc487fb =
 [
+    [ "bits", "dir_b3f23e49f7d3895aff3dc96afbb03eb1.html", "dir_b3f23e49f7d3895aff3dc96afbb03eb1" ],
     [ "chain", "dir_8476232a7d078601e3056149f4067512.html", "dir_8476232a7d078601e3056149f4067512" ],
     [ "combinatorics", "dir_6cd60bf812791ae13d842d4412dda34a.html", "dir_6cd60bf812791ae13d842d4412dda34a" ],
     [ "concepts", "dir_b2855fe623a5df24d7ef1ef1e97484ee.html", "dir_b2855fe623a5df24d7ef1ef1e97484ee" ],

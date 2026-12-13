@@ -11,7 +11,7 @@ var searchData=
   ['classes_20and_20effects_8',['Type classes and effects',['../patterns.html#autotoc_md74',1,'']]],
   ['classics_20written_20in_20c_9',['Classics, written in C++',['../patterns.html#autotoc_md77',1,'']]],
   ['codec_20and_20a_20handler_20with_20no_20type_20erasure_10',['Messages: a transport, a codec, and a handler with no type erasure',['../patterns.html#autotoc_md31',1,'']]],
-  ['collection_11',['Collection',['../lodash.html#autotoc_md116',1,'']]],
+  ['collection_11',['Collection',['../lodash.html#autotoc_md118',1,'']]],
   ['combinators_12',['Parsers from combinators',['../patterns.html#autotoc_md76',1,'']]],
   ['compile_20time_13',['compile time',['../patterns.html#autotoc_md71',1,'Functional programming, at compile time'],['../patterns.html#autotoc_md83',1,'Signals at compile time']]],
   ['compiler_14',['Tables built by the compiler',['../patterns.html#autotoc_md52',1,'']]],

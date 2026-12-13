@@ -5,7 +5,7 @@ var searchData=
   ['if_20constexpr_20chains_2',['Overload sets, never &lt;span class=&quot;tt&quot;&gt;if constexpr&lt;/span&gt; chains',['../patterns.html#autotoc_md46',1,'']]],
   ['in_20c_3',['Classics, written in C++',['../patterns.html#autotoc_md77',1,'']]],
   ['in_20one_20build_4',['Two copies in one build',['../index.html#autotoc_md12',1,'']]],
-  ['in_20order_3a_20a_20waterfall_5',['Preferences tried in order: a waterfall',['../patterns.html#autotoc_md107',1,'']]],
+  ['in_20order_3a_20a_20waterfall_5',['Preferences tried in order: a waterfall',['../patterns.html#autotoc_md109',1,'']]],
   ['interface_20a_20backend_20chosen_20by_20type_6',['Linear algebra: one interface, a backend chosen by type',['../patterns.html#autotoc_md91',1,'']]],
   ['interop_7',['Interop',['../md__2home_2runner_2work_2core_2core_2RESULT__PLAN.html#autotoc_md21',1,'']]],
   ['interpreter_3a_20algebraic_20data_20types_20and_20pattern_20matching_8',['An interpreter: algebraic data types and pattern matching',['../patterns.html#autotoc_md78',1,'']]],

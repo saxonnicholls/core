@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['lang_0',['Lang',['../lodash.html#autotoc_md119',1,'']]],
+  ['lang_0',['Lang',['../lodash.html#autotoc_md121',1,'']]],
   ['layout_20guarantees_20tests_20result_5ftest_20cpp_1',['Layout guarantees (tests/result_test.cpp)',['../md__2home_2runner_2work_2core_2core_2RESULT__PLAN.html#autotoc_md19',1,'']]],
   ['laziness_2',['Folds, unfolds and laziness',['../patterns.html#autotoc_md73',1,'']]],
   ['leak_3',['Secrets do not leak',['../patterns.html#autotoc_md58',1,'']]],

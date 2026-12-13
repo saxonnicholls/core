@@ -52,5 +52,6 @@ var searchData=
   ['strong_2ehpp_49',['strong.hpp',['../strong_8hpp.html',1,'']]],
   ['struct_5ftuple_2ehpp_50',['struct_tuple.hpp',['../struct__tuple_8hpp.html',1,'']]],
   ['subsets_2ehpp_51',['subsets.hpp',['../subsets_8hpp.html',1,'']]],
-  ['swap_2ehpp_52',['swap.hpp',['../swap_8hpp.html',1,'']]]
+  ['swap_2ehpp_52',['swap.hpp',['../swap_8hpp.html',1,'']]],
+  ['swar_2ehpp_53',['swar.hpp',['../swar_8hpp.html',1,'']]]
 ];

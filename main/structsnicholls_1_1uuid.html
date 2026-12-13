@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -183,8 +183,8 @@ Friends</h2></td></tr>
 <div class="line">                            <span class="stringliteral">&quot;urn:uid:f81d4fae-7dec-11d0-a765-00a0c91e6bf6&quot;</span>, <span class="stringliteral">&quot;uf81d4fae&quot;</span>, <span class="stringliteral">&quot;f81d4fae-7dec&quot;</span>})</div>
 <div class="line">        check(!<a class="code hl_function" href="group__core.html#ga0134c30fee080aebbf47a0cc967d59f7">snicholls::parse_uuid</a>(bad, lenient), (std::string(<span class="stringliteral">&quot;rejects \&quot;&quot;</span>) + bad + <span class="stringliteral">&quot;\&quot;&quot;</span>).c_str());</div>
 <div class="line">    <a class="code hl_struct" href="structsnicholls_1_1uuid.html">uuid</a> out = <a class="code hl_function" href="#a68b54ea0a714eb264627888c67152831">uuid::max</a>();</div>
-<div class="line">    <span class="keyword">const</span> std::string_view prefix = <span class="stringliteral">&quot;f81d4fae-7dec-11d0-a765-00a0c91e6bf6,next&quot;</span>;</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> r = <a class="code hl_function" href="namespacesnicholls.html#aa15c01d0f0d9f2bf66b95f2bebb1cfa1">snicholls::from_chars</a>(prefix.data(), prefix.data() + prefix.size(), out);</div>
+<div class="line">    <span class="keyword">const</span> std::string_view <a class="code hl_function" href="group__core.html#ga91f2669fb8d357389cfa0e9e5823ec91">prefix</a> = <span class="stringliteral">&quot;f81d4fae-7dec-11d0-a765-00a0c91e6bf6,next&quot;</span>;</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> r = <a class="code hl_function" href="namespacesnicholls.html#aa15c01d0f0d9f2bf66b95f2bebb1cfa1">snicholls::from_chars</a>(<a class="code hl_function" href="group__core.html#ga91f2669fb8d357389cfa0e9e5823ec91">prefix</a>.data(), <a class="code hl_function" href="group__core.html#ga91f2669fb8d357389cfa0e9e5823ec91">prefix</a>.data() + <a class="code hl_function" href="group__core.html#ga91f2669fb8d357389cfa0e9e5823ec91">prefix</a>.size(), out);</div>
 <div class="line">    check(r.ec == std::errc{} &amp;&amp; *r.ptr == <span class="charliteral">&#39;,&#39;</span> &amp;&amp; out == a, <span class="stringliteral">&quot;from_chars parses a prefix&quot;</span>);</div>
 <div class="line"> </div>
 <div class="line">    std::puts(<span class="stringliteral">&quot;Special values, version, variant&quot;</span>);</div>

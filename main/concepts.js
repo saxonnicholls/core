@@ -1,6 +1,10 @@
 var concepts =
 [
     [ "snicholls", "namespacesnicholls.html", [
+      [ "bits", null, [
+        [ "word", "conceptsnicholls_1_1bits_1_1word.html", null ],
+        [ "signed_word", "conceptsnicholls_1_1bits_1_1signed__word.html", null ]
+      ] ],
       [ "containers", null, [
         [ "avl_traits", "conceptsnicholls_1_1containers_1_1avl__traits.html", null ]
       ] ],

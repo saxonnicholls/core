@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -144,19 +144,19 @@ Functions</h2></td></tr>
 <div class="fragment"><div class="line">    <span class="comment">// The model&#39;s forecast of each next value; the Doob decomposition splits the path into what it</span></div>
 <div class="line">    <span class="comment">// predicted (the compensator: the reversion a strategy can harvest) and what it could not.</span></div>
 <div class="line">    std::vector&lt;double&gt; forecast;</div>
-<div class="line">    <span class="keywordflow">for</span> (std::size_t t = 0; t + 1 &lt; spread.size(); ++t)</div>
+<div class="line">    <span class="keywordflow">for</span> (std::size_t t = 0; t + 1 &lt; <a class="code hl_function" href="group__core.html#ga40a31f1c098900b44b3ef649f1889b8b">spread</a>.size(); ++t)</div>
 <div class="line">        forecast.push_back(0.8 * spread[t]);</div>
 <div class="line">    <span class="keyword">const</span> st::doob_parts parts = st::doob_decomposition(spread, forecast);</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// Fade the spread: hold minus its last value. The P&amp;L is the martingale transform.</span></div>
 <div class="line">    std::vector&lt;double&gt; holding{0.0};</div>
-<div class="line">    <span class="keywordflow">for</span> (std::size_t t = 0; t + 1 &lt; spread.size(); ++t)</div>
+<div class="line">    <span class="keywordflow">for</span> (std::size_t t = 0; t + 1 &lt; <a class="code hl_function" href="group__core.html#ga40a31f1c098900b44b3ef649f1889b8b">spread</a>.size(); ++t)</div>
 <div class="line">        holding.push_back(-spread[t]);</div>
 <div class="line">    <span class="keyword">const</span> std::vector&lt;double&gt; pnl = st::martingale_transform(holding, spread);</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// Is the spread a martingale? Its increments have memory, so no.</span></div>
 <div class="line">    std::vector&lt;double&gt; moves;</div>
-<div class="line">    <span class="keywordflow">for</span> (std::size_t t = 1; t &lt; spread.size(); ++t)</div>
+<div class="line">    <span class="keywordflow">for</span> (std::size_t t = 1; t &lt; <a class="code hl_function" href="group__core.html#ga40a31f1c098900b44b3ef649f1889b8b">spread</a>.size(); ++t)</div>
 <div class="line">        moves.push_back(spread[t] - spread[t - 1]);</div>
 <div class="line">    <span class="keyword">const</span> st::test_result memory = st::ljung_box(moves, 5);</div>
 </div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="snell_8hpp.html" title="The Snell envelope: the value of stopping optimally on a finite Markov chain, its stopping region,...">stochastic/snell.hpp</a></span> for optimal stopping; <span class="tt"><a class="el" href="bootstrap_8hpp.html" title="The bootstrap, fast: resampling by indices, by multinomial or Poisson counts, balanced,...">stats/bootstrap.hpp</a></span> for the stationary bootstrap when the increments are dependent. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>

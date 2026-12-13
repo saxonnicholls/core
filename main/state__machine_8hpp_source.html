@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -1389,7 +1389,7 @@ $(function(){initNavTree('state__machine_8hpp_source.html','',''); });
 <div class="line"><a id="l01549" name="l01549"></a><span class="lineno"> 1549</span>                    items[k - 1] = std::move(items[k]);</div>
 <div class="line"><a id="l01550" name="l01550"></a><span class="lineno"> 1550</span>                items[--size] = item{};</div>
 <div class="line"><a id="l01551" name="l01551"></a><span class="lineno"> 1551</span>            }</div>
-<div class="line"><a id="l01552" name="l01552"></a><span class="lineno"> 1552</span>            <span class="keyword">constexpr</span> <span class="keywordtype">void</span> clear() noexcept</div>
+<div class="line"><a id="l01552" name="l01552"></a><span class="lineno"> 1552</span>            <span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group__core.html#gac32e5296a8b3a200f0e35d608e16d7cb">clear</a>() noexcept</div>
 <div class="line"><a id="l01553" name="l01553"></a><span class="lineno"> 1553</span>            {</div>
 <div class="line"><a id="l01554" name="l01554"></a><span class="lineno"> 1554</span>                <span class="keywordflow">for</span> (std::size_t k = 0; k &lt; size; ++k)</div>
 <div class="line"><a id="l01555" name="l01555"></a><span class="lineno"> 1555</span>                    items[k] = item{};</div>
@@ -2598,6 +2598,7 @@ $(function(){initNavTree('state__machine_8hpp_source.html','',''); });
 <div class="ttc" id="agroup__core_html_gab6e6ce34e79064fe9f1179d5e1312791"><div class="ttname"><a href="group__core.html#gab6e6ce34e79064fe9f1179d5e1312791">snicholls::fn::match</a></div><div class="ttdeci">constexpr detail::match_fn match</div><div class="ttdoc">match(value, cases...): the first case that accepts the value (a variant&#39;s alternative,...</div><div class="ttdef"><b>Definition</b> <a href="match_8hpp_source.html#l00335">match.hpp:335</a></div></div>
 <div class="ttc" id="agroup__core_html_gabaca49ddd27f6c0a50eb46780fd35a24"><div class="ttname"><a href="group__core.html#gabaca49ddd27f6c0a50eb46780fd35a24">snicholls::fsm::make_dispatch_table</a></div><div class="ttdeci">constexpr auto make_dispatch_table(SM &amp;machine) noexcept</div><div class="ttdoc">sml&#39;s make_dispatch_table: a function from a run-time id to the event type whose static id it is.</div><div class="ttdef"><b>Definition</b> <a href="#l02704">state_machine.hpp:2704</a></div></div>
 <div class="ttc" id="agroup__core_html_gabf4bd97f5161c5ad18e5b83759d0ad9b"><div class="ttname"><a href="group__core.html#gabf4bd97f5161c5ad18e5b83759d0ad9b">snicholls::fsm::H</a></div><div class="ttdeci">constexpr history_t H</div><div class="ttdoc">The history marker, written as sml writes it: state&lt;idle&gt;(H).</div><div class="ttdef"><b>Definition</b> <a href="#l00223">state_machine.hpp:223</a></div></div>
+<div class="ttc" id="agroup__core_html_gac32e5296a8b3a200f0e35d608e16d7cb"><div class="ttname"><a href="group__core.html#gac32e5296a8b3a200f0e35d608e16d7cb">snicholls::bits::clear</a></div><div class="ttdeci">constexpr T clear(T x, bit_index i) noexcept</div><div class="ttdoc">x with the bit at i cleared.</div><div class="ttdef"><b>Definition</b> <a href="bits_8hpp_source.html#l00243">bits.hpp:243</a></div></div>
 <div class="ttc" id="agroup__core_html_gac4def680874b424c16c39a60ba2e4a72"><div class="ttname"><a href="group__core.html#gac4def680874b424c16c39a60ba2e4a72">snicholls::fsm::make_transition_table</a></div><div class="ttdeci">constexpr transition_table&lt; meta::type_list&lt; Rs... &gt; &gt; make_transition_table(Rs... rows)</div><div class="ttdoc">The table: the rows in order, as sml&#39;s make_transition_table.</div><div class="ttdef"><b>Definition</b> <a href="#l00821">state_machine.hpp:821</a></div></div>
 <div class="ttc" id="agroup__core_html_gad0fb86ecb11ea09f8afd940283946eca"><div class="ttname"><a href="group__core.html#gad0fb86ecb11ea09f8afd940283946eca">snicholls::fsm::event</a></div><div class="ttdeci">constexpr event_t&lt; E &gt; event</div><div class="ttdoc">event&lt;E&gt;: the event E in a table.</div><div class="ttdef"><b>Definition</b> <a href="#l00638">state_machine.hpp:638</a></div></div>
 <div class="ttc" id="agroup__core_html_gad8c21990ea44dee11fc4d64c68e6f435"><div class="ttname"><a href="group__core.html#gad8c21990ea44dee11fc4d64c68e6f435">snicholls::fsm::exception</a></div><div class="ttdeci">constexpr event_t&lt; detail::exception_tag&lt; T &gt; &gt; exception</div><div class="ttdoc">exception&lt;E&gt;: runs when a guard or action throws an E; &lt;_&gt; for any exception.</div><div class="ttdef"><b>Definition</b> <a href="#l00668">state_machine.hpp:668</a></div></div>

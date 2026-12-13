@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.32.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -320,7 +320,7 @@ $(function(){initNavTree('kv__cells_8hpp_source.html','',''); });
 <div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>        <span class="keywordflow">return</span> pos_[i] &gt;= lo &amp;&amp; pos_[i] &lt; hi;</div>
 <div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>    }</div>
 <div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span> </div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    <span class="keyword">constexpr</span> <span class="keywordtype">void</span> clear(std::size_t i) <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    <span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group__core.html#gac32e5296a8b3a200f0e35d608e16d7cb">clear</a>(std::size_t i) <span class="keyword">noexcept</span></div>
 <div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    {</div>
 <div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>        pos_[i] = -1;</div>
 <div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>        shift_[i] = 0;</div>
@@ -427,6 +427,7 @@ $(function(){initNavTree('kv__cells_8hpp_source.html','',''); });
 <div class="ttc" id="aconceptsnicholls_1_1ml_1_1row_html"><div class="ttname"><a href="conceptsnicholls_1_1ml_1_1row.html">snicholls::ml::row</a></div><div class="ttdoc">A row of numbers: a contiguous, sized range whose elements are a math::math_number.</div><div class="ttdef"><b>Definition</b> <a href="row_8hpp_source.html#l00053">row.hpp:53</a></div></div>
 <div class="ttc" id="aconstexpr__math_8hpp_html_a0b16773df7354cfaf804d91b977b7b69"><div class="ttname"><a href="constexpr__math_8hpp.html#a0b16773df7354cfaf804d91b977b7b69">snicholls::math::sqrt</a></div><div class="ttdeci">constexpr real_t&lt; X &gt; sqrt(X x)</div><div class="ttdoc">The square root.</div><div class="ttdef"><b>Definition</b> <a href="constexpr__math_8hpp_source.html#l00771">constexpr_math.hpp:771</a></div></div>
 <div class="ttc" id="aconstexpr__math_8hpp_html_ac4e139fa17377290ae3a108f550d2b29"><div class="ttname"><a href="constexpr__math_8hpp.html#ac4e139fa17377290ae3a108f550d2b29">snicholls::math::log</a></div><div class="ttdeci">constexpr real_t&lt; X &gt; log(X x)</div><div class="ttdoc">The natural logarithm.</div><div class="ttdef"><b>Definition</b> <a href="constexpr__math_8hpp_source.html#l00717">constexpr_math.hpp:717</a></div></div>
+<div class="ttc" id="agroup__core_html_gac32e5296a8b3a200f0e35d608e16d7cb"><div class="ttname"><a href="group__core.html#gac32e5296a8b3a200f0e35d608e16d7cb">snicholls::bits::clear</a></div><div class="ttdeci">constexpr T clear(T x, bit_index i) noexcept</div><div class="ttdoc">x with the bit at i cleared.</div><div class="ttdef"><b>Definition</b> <a href="bits_8hpp_source.html#l00243">bits.hpp:243</a></div></div>
 <div class="ttc" id="agroup__core_html_gga4b154e8056588c9efea3626334d9451da1d623b89683f9ce4e074de1676d12416"><div class="ttname"><a href="group__core.html#gga4b154e8056588c9efea3626334d9451da1d623b89683f9ce4e074de1676d12416">snicholls::ml::logprob_reduction::sum</a></div><div class="ttdeci">@ sum</div><div class="ttdoc">Σ_t mask_t · logp_t: the sequence&#39;s log-probability (DPO, IPO, GRPO).</div><div class="ttdef"><b>Definition</b> <a href="logprobs_8hpp_source.html#l00084">logprobs.hpp:84</a></div></div>
 <div class="ttc" id="ajepa_8hpp_html_aad33c437f963d49acaaba7c70f7f347a"><div class="ttname"><a href="jepa_8hpp.html#aad33c437f963d49acaaba7c70f7f347a">snicholls::ml::valid</a></div><div class="ttdeci">constexpr bool valid(const jepa_predictor_config &amp;c) noexcept</div><div class="ttdoc">Whether a predictor&#39;s configuration is consistent: a valid, non-causal block, a depth,...</div><div class="ttdef"><b>Definition</b> <a href="jepa_8hpp_source.html#l00119">jepa.hpp:119</a></div></div>
 <div class="ttc" id="akv__cache_8hpp_html"><div class="ttname"><a href="kv__cache_8hpp.html">kv_cache.hpp</a></div><div class="ttdoc">snicholls::ml::kv_cache_view and kv_cache: the keys and values of every layer and key-value head,...</div></div>
