@@ -53,6 +53,7 @@ add_executable(snicholls_core_tests
     concepts/http_handler_test.cpp
     concepts/https_client_test.cpp
     concepts/key_store_test.cpp
+    concepts/json_test.cpp
     concepts/key_value_store_test.cpp
     concepts/kv_backup_test.cpp
     concepts/kv_cas_test.cpp
@@ -227,6 +228,8 @@ add_executable(snicholls_core_tests
     interfaces/key_store_conformance_test.cpp
     interfaces/key_store_reference_test.cpp
     interfaces/key_store_test.cpp
+    interfaces/json_conformance_test.cpp
+    interfaces/json_test.cpp
     interfaces/key_value_store_conformance_test.cpp
     interfaces/key_value_store_reference_test.cpp
     interfaces/key_value_store_test.cpp
@@ -298,6 +301,9 @@ add_executable(snicholls_core_tests
     interfaces/wallet_verifier_conformance_test.cpp
     interfaces/wallet_verifier_reference_test.cpp
     interfaces/wallet_verifier_test.cpp
+    json/json_value_codec_test.cpp
+    json/json_value_test.cpp
+    json/json_writer_test.cpp
     linalg/backend_test.cpp
     linalg/batched_test.cpp
     linalg/fixed_test.cpp

@@ -3,6 +3,37 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.32.0 - 2026-12-13
+
+One JSON contract for the family, and core's own model of it with no third-party header: what it writes is byte for
+byte what `nlohmann::json` writes.
+
+### Added
+
+- **`json/json_writer.hpp`**: `json_writer`, JSON written straight into a `std::string` as it is named (`begin_object`,
+  `key`, `member`, `value`, `begin_array`, `raw`), with no tree and one bit of state, to any depth; `json_double`, a
+  double as JSON in the bytes nlohmann writes (Grisu2 digits; `1.0`, `0.001`, `1e+20`, `1.5e-07`, `-0.0`; `null` for a
+  NaN or an infinity), `constexpr`; `json_escape`, the body of a JSON string. Checked against nlohmann over five
+  million doubles and 200,000 strings: no difference.
+- **`concepts/json.hpp`**: `json_value<J>`, the part of `nlohmann::json`'s interface that code uses (kinds, `size`,
+  `contains`, `at`, `get<T>`, iteration of an array, construction from scalars, `object()`, `array()`, `j[key] = v`,
+  `push_back`, `parse`, `dump`), so `nlohmann::json` and `nlohmann::ordered_json` model it unchanged; `json_kind`,
+  `json_kind_of`, `json_error`, `json_errc`, and `try_parse<J>`, which returns a `result` and does not throw.
+- **`json/json_value.hpp`**: `basic_json_value`, the reference model. Strict RFC 8259 (no comments, trailing commas or
+  leading zeros; well-formed UTF-8 only; nesting to 256), members kept in the order written, signed, unsigned and
+  floating-point numbers kept apart exactly as nlohmann keeps them, errors with the byte where they were noticed,
+  and `parse` and `dump` usable during compilation. `dump()` gives the bytes of `nlohmann::ordered_json`.
+- **`interfaces/json.hpp`**: `json_value_interface`, the contract behind virtual functions; `json_value_adapter<J>`
+  over any model; `any_json_value`, which holds any of them, is copyable and is itself a model. A child is returned
+  as a copy, so this is for boundaries and not for loops over large documents.
+- **`interfaces/json_conformance.hpp`**: `check_json_value<J>()`, the kit: round trips byte for byte, 34 texts that
+  must be refused, the kinds of number, escapes, duplicate names, depth, access, building, `try_parse`. It passes on
+  `basic_json_value` and `any_json_value` here, and on both nlohmann types.
+- **`json/json_value_codec.hpp`**: `json_value_codec`, a `value_codec` whose bytes are JSON, for numbers, text,
+  enumerations, optionals, vectors, arrays and plain structs (an object when `json_member_names<T>` names the
+  members, an array otherwise); `json_codec_options::big_integers_as_strings` for readers that hold numbers as
+  doubles. It passes `check_value_codec`.
+
 ## 0.31.0 - 2026-12-13
 
 A heterogeneous container for a closed set of kinds, one contiguous array per kind: ready for batching to a GPU.

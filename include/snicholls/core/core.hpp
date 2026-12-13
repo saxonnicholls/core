@@ -79,6 +79,7 @@
 #include <snicholls/core/concepts/http_handler.hpp>
 #include <snicholls/core/concepts/https_client.hpp>
 #include <snicholls/core/concepts/key_store.hpp>
+#include <snicholls/core/concepts/json.hpp>
 #include <snicholls/core/concepts/key_value_store.hpp>
 #include <snicholls/core/concepts/kv_backup.hpp>
 #include <snicholls/core/concepts/kv_cas.hpp>
@@ -225,6 +226,8 @@
 #include <snicholls/core/interfaces/key_store.hpp>
 #include <snicholls/core/interfaces/key_store_conformance.hpp>
 #include <snicholls/core/interfaces/key_store_reference.hpp>
+#include <snicholls/core/interfaces/json.hpp>
+#include <snicholls/core/interfaces/json_conformance.hpp>
 #include <snicholls/core/interfaces/key_value_store.hpp>
 #include <snicholls/core/interfaces/key_value_store_conformance.hpp>
 #include <snicholls/core/interfaces/key_value_store_reference.hpp>
@@ -296,6 +299,9 @@
 #include <snicholls/core/interfaces/wallet_verifier.hpp>
 #include <snicholls/core/interfaces/wallet_verifier_conformance.hpp>
 #include <snicholls/core/interfaces/wallet_verifier_reference.hpp>
+#include <snicholls/core/json/json_value.hpp>
+#include <snicholls/core/json/json_value_codec.hpp>
+#include <snicholls/core/json/json_writer.hpp>
 #include <snicholls/core/linalg/backend.hpp>
 #include <snicholls/core/linalg/batched.hpp>
 #include <snicholls/core/linalg/fixed.hpp>
