@@ -197,7 +197,7 @@ namespace snicholls {
                 else
                     w.end_array();
             } else {
-                static_assert(false, "snicholls::json_value_codec: this type has no JSON form (see the table in json_value_codec.hpp)");
+                static_assert(sizeof(T) == 0, "snicholls::json_value_codec: this type has no JSON form (see the table in json_value_codec.hpp)");
             }
         }
 
@@ -252,7 +252,7 @@ namespace snicholls {
                 std::size_t i = 0;
                 std::apply([&](auto&... member) { ((read(named ? j.at(names[i]) : j.at(i), member), ++i), ...); }, snicholls::tie(out));
             } else {
-                static_assert(false, "snicholls::json_value_codec: this type cannot be read from JSON (see the table in json_value_codec.hpp)");
+                static_assert(sizeof(T) == 0, "snicholls::json_value_codec: this type cannot be read from JSON (see the table in json_value_codec.hpp)");
             }
         }
 

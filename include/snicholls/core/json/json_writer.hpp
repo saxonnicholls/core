@@ -164,24 +164,24 @@ namespace snicholls {
             const std::uint64_t one = std::uint64_t{1} << shift;
             auto p1 = static_cast<std::uint32_t>(M_plus.f >> shift);
             std::uint64_t p2 = M_plus.f & (one - 1);
-            std::uint32_t pow10 = 1;
+            std::uint32_t tens = 1;
             int n = 1;
-            while (n < 10 && p1 >= pow10 * std::uint64_t{10}) {
-                pow10 *= 10;
+            while (n < 10 && p1 >= tens * std::uint64_t{10}) {
+                tens *= 10;
                 ++n;
             }
             while (n > 0) {
-                const std::uint32_t d = p1 / pow10;
-                p1 %= pow10;
+                const std::uint32_t d = p1 / tens;
+                p1 %= tens;
                 buf[len++] = static_cast<char>('0' + d);
                 --n;
                 const std::uint64_t rest = (std::uint64_t{p1} << shift) + p2;
                 if (rest <= delta) {
                     decimal_exponent += n;
-                    round_last(buf, len, dist, delta, rest, std::uint64_t{pow10} << shift);
+                    round_last(buf, len, dist, delta, rest, std::uint64_t{tens} << shift);
                     return;
                 }
-                pow10 /= 10;
+                tens /= 10;
             }
             int m = 0;
             for (;;) {
@@ -285,7 +285,7 @@ namespace snicholls {
     /// \param text The text; not checked to be UTF-8.
     constexpr void json_escape(std::string& out, std::string_view text)
     {
-        constexpr char hex[] = "0123456789abcdef";
+        constexpr char hex_digits[] = "0123456789abcdef";
         std::size_t clean = 0;                                   // the run of bytes that need nothing
         for (std::size_t i = 0; i != text.size(); ++i) {
             const auto c = static_cast<unsigned char>(text[i]);
@@ -304,8 +304,8 @@ namespace snicholls {
             case '\t': out.push_back('t'); break;
             default:
                 out.append("u00");
-                out.push_back(hex[c >> 4u]);
-                out.push_back(hex[c & 0xFu]);
+                out.push_back(hex_digits[c >> 4u]);
+                out.push_back(hex_digits[c & 0xFu]);
             }
         }
         out.append(text.substr(clean));

@@ -278,7 +278,7 @@ namespace snicholls {
                 if (is_string())
                     return text_;
             } else {
-                static_assert(false, "snicholls::basic_json_value::get<T>: T is bool, an integer, a floating-point type or std::string");
+                static_assert(sizeof(T) == 0, "snicholls::basic_json_value::get<T>: T is bool, an integer, a floating-point type or std::string");
             }
             throw json_access_error("snicholls::basic_json_value::get: the value is not of that kind, or does not fit");
         }

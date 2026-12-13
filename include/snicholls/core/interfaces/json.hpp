@@ -304,7 +304,7 @@ namespace snicholls {
             else if constexpr (std::same_as<T, std::string>)
                 return held_->as_string();
             else
-                static_assert(false, "snicholls::any_json_value::get<T>: T is bool, std::int64_t, std::uint64_t, double or std::string");
+                static_assert(sizeof(T) == 0, "snicholls::any_json_value::get<T>: T is bool, std::int64_t, std::uint64_t, double or std::string");
         }
 
         /// \brief What `value[key]` gives: assigning to it sets the member.
