@@ -24,13 +24,14 @@ using J = basic_json_value;
 
 static_assert(json_value<J> && is_json_value_v<J> && !is_json_value_v<int> && !is_json_value_v<std::string>);
 
-#if defined(__cpp_lib_constexpr_string) && __cpp_lib_constexpr_string >= 201907L && defined(__cpp_lib_constexpr_vector)
+// (Not with MSVC: its constant evaluator does not yet free this value's storage, and refuses the expression.)
+#if defined(__cpp_lib_constexpr_string) && __cpp_lib_constexpr_string >= 201907L && defined(__cpp_lib_constexpr_vector) && !defined(_MSC_VER)
 // ---- during compilation ----------------------------------------------------------------------------------------------
 static_assert(J::parse(R"({"a":[1,2,{"b":null}],"c":-3,"d":"x\n"})").at("a").size() == 3);
 static_assert(J::parse(R"({"a":[1,2,{"b":null}],"c":-3})").at("c").get<std::int64_t>() == -3);
 static_assert(J::parse("1.5").get<double>() == 1.5 && J::parse("-2.5e-3").get<double>() == -0.0025 && J::parse("1e22").get<double>() == 1e22);
 static_assert(J::parse(R"({"a":1,"b":[true,false,null],"s":"q\"\\"})").dump() == R"({"a":1,"b":[true,false,null],"s":"q\"\\"})");
-static_assert(J::parse(" [ 1 , 2.5 , \"x\" ] ").dump() == R"([1,2.5,"x"])" && J::parse(R"("é😀")").get<std::string>() == "\xc3\xa9\xf0\x9f\x98\x80");
+static_assert(J::parse(" [ 1 , 2.5 , \"x\" ] ").dump() == R"([1,2.5,"x"])" && J::parse(R"("\u00e9\ud83d\ude00")").get<std::string>() == "\xc3\xa9\xf0\x9f\x98\x80");
 static_assert(J::try_parse("[1,]").unwrap_err_unchecked() == json_error{json_errc::unexpected_character, 3});
 static_assert(J::try_parse("1e300").unwrap_err_unchecked().code == json_errc::needs_run_time);       // not exact at compile time
 static_assert([] {

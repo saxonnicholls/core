@@ -45,7 +45,8 @@
 /// **Dependencies.** `concepts/json.hpp`, `json/json_writer.hpp`, `result.hpp`; `<charconv>`, `<cstdlib>`,
 /// `<stdexcept>`, `<string>`, `<string_view>`, `<utility>`, `<vector>`.
 ///
-/// **Known issues.** A number with a fraction or an exponent is converted exactly during compilation only when it
+/// **Known issues.** Reading and writing during compilation works with GCC and Clang; MSVC's constant evaluator
+/// does not yet accept it (at run time MSVC is as the others). A number with a fraction or an exponent is converted exactly during compilation only when it
 /// has at most 15 significant digits and a power of ten of at most 22 (otherwise `json_errc::needs_run_time`); at
 /// run time every number is converted exactly. Two objects are equal when they have the same members in any order.
 /// A value nested deeper than the stack allows can be built by hand, and then cannot be dumped or destroyed.

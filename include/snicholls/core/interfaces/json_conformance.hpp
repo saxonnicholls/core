@@ -103,8 +103,8 @@ namespace snicholls {
         // ---- white space, escapes, pairs ----
         holds("white space around every token", [&] { return parse(" [ 1 ,\t{ \"a\" :\n[ ] } ]\r\n").dump() == R"([1,{"a":[]}])"; });
         holds("\\/ is read as /", [&] { return parse(R"("a\/b")").template get<std::string>() == "a/b"; });
-        holds("a \\u escape is read as UTF-8", [&] { return parse(R"("é€")").template get<std::string>() == "\xc3\xa9\xe2\x82\xac"; });
-        holds("a surrogate pair is one character", [&] { return parse(R"("😀")").template get<std::string>() == "\xf0\x9f\x98\x80"; });
+        holds("a \\u escape is read as UTF-8", [&] { return parse(R"("\u00e9\u20AC")").template get<std::string>() == "\xc3\xa9\xe2\x82\xac"; });
+        holds("a surrogate pair is one character", [&] { return parse(R"("\ud83d\ude00")").template get<std::string>() == "\xf0\x9f\x98\x80"; });
 
         // ---- not JSON: refused, by an exception derived from std::exception ----
         for (const std::string_view text : {

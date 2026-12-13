@@ -6,6 +6,12 @@ on:
     tags: [ 'v*' ]          # so a release tag is graded by the same matrix
   pull_request:
   workflow_dispatch:
+    inputs:
+      only:
+        description: 'Run every job, or one compiler alone (to fix a failure on it without waiting for the rest)'
+        type: choice
+        options: [all, windows]
+        default: all
 
 permissions:
   contents: read
@@ -22,6 +28,7 @@ env:
 # each release tag to its own /vX.Y.Z/, and the site's root to the newest release.
 jobs:
   build-and-test:
+    if: github.event_name != 'workflow_dispatch' || inputs.only == 'all'
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     # The ARM64 runners are the tightest on memory (macOS ARM64: 3 CPUs, 7 GB), so they build with 3 jobs
@@ -186,6 +193,7 @@ jobs:
           if-no-files-found: ignore
 
   docs:
+    if: github.event_name != 'workflow_dispatch' || inputs.only == 'all'
     name: Documentation (warnings are errors)
     runs-on: ubuntu-latest
     permissions:

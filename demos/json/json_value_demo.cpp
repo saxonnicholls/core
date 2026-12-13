@@ -32,7 +32,7 @@ basic_json_value order(std::string_view symbol, std::int64_t quantity)
 }
 //! [value]
 
-#if defined(__cpp_lib_constexpr_string) && __cpp_lib_constexpr_string >= 201907L && defined(__cpp_lib_constexpr_vector)
+#if defined(__cpp_lib_constexpr_string) && __cpp_lib_constexpr_string >= 201907L && defined(__cpp_lib_constexpr_vector) && !defined(_MSC_VER)
 // During compilation too: a configuration checked before the program exists
 static_assert(basic_json_value::parse(R"({"levels":[1,2,5],"name":"book"})").at("levels").size() == 3);
 #endif
