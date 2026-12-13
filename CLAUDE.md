@@ -165,7 +165,7 @@ integrity and consistency. The same twelve rules hold in every one of them.
   `snicholls::strings`: case conversion, trimming, padding, case-insensitive compare in ASCII; UTF-8 validation and
   coding; escaping for HTML, XML, JSON, URLs, CSV and SQL identifiers, the context a type); `math/` (`constexpr_math`, `roots`, `special`; `snicholls::math`); `ml/` (`row`, `activations`, `softmax`, `norm`,
   `minifloat`, `bpe`, `rope`, `attention`, `embedding`, `sampling`, `optim`, `quantize`; `snicholls::ml`); `functional/` (`combinators`, `curry`, `bind`, `typeclasses`, `instances`, `state`, `monad`, `fold`, `list`, `lazy`,
-  `match`, `recursion`, `tabulate`, `types`, `ocaml`, `rust`, `rust_iter`, `rewrite`, `pointwise`, `sets`; `snicholls::fn`); `combinatorics/` (`permutations`,
+  `match`, `recursion`, `tabulate`, `types`, `ocaml`, `rust`, `rust_iter`, `rewrite`, `pointwise`, `sets`; `snicholls::fn`); `bits/` (`bits`, `reverse`, `interleave`, `permute`, `fast_arithmetic`, `swar`, `paths`, `tree_index`; `snicholls::bits`, the bits of one word, typed); `combinatorics/` (`permutations`,
   `partition`, `assignment`); `hash/` (`fnv`, `wyhash`, `hash_combine`, `digest`, `sha1`, `sha2`, `sha3`,
   `ripemd160`, `blake2`, `blake3`, `crc`, `hmac`, `kdf`, `scrypt`, `secure`); `containers/`; `ids/` (`check_digits`: Luhn, ISIN, IBAN, LEI, CUSIP, SEDOL, GTIN / EAN-13); `game/` (`snicholls::game`); `finance/`
   (`day_count`, `year_fraction`, `business_day`, ...; `snicholls::finance`); `fsm/` (`state_machine`, `guards`, `persist`,
@@ -392,6 +392,12 @@ host Apple's TSan runtime traps before `main` in every instrumented binary, so T
 - `snicholls::fill`, `copy`, `iota`, `equal`, `reverse` (`algorithm.hpp`) in C++17 code that runs at compile time,
   in device code, and to clear a buffer without `memset`; called qualified. In C++20 host code the standard's are as
   good, and a large run-time copy is faster with `std::copy` (`memmove`).
+- **Bits go through `bits/`, never a hand-written shift and mask.** A position is a `bits::bit_index`, a set of
+  positions a `bits::mask<T>`; `std::popcount` and the rest of `<bit>` stay as they are. Rounding to a power of two is
+  `bits::ceil_power_of_two`, a remainder by one `bits::mod(x, power_of_two<T>{s})`, a hash to a bucket
+  `bits::fast_range`, a divisor found at run time `bits::fixed_divisor`; reversing is `bits::reverse` / `reverse_low`;
+  a byte searched for in a word is `bits::bytes_equal`; subsets and k-subsets are `bits::subsets` / `combinations`; a
+  tree in an array is walked with `bits::heap_index` and its kin. Never a local `round_up_pow2` or `reverse_bits`.
 - `overloaded{...}` for a lambda overload set in `std::visit`. `fixed_string` for a string as a non-type template
   parameter. `function_ref` for a non-owning callable parameter. `result<V, E>` where failure is a value rather
   than an exception.

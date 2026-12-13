@@ -37,6 +37,14 @@ add_executable(snicholls_core_tests
     version_test.cpp
     waterfall_test.cpp
     zip_test.cpp
+    bits/bits_test.cpp
+    bits/fast_arithmetic_test.cpp
+    bits/interleave_test.cpp
+    bits/paths_test.cpp
+    bits/permute_test.cpp
+    bits/reverse_test.cpp
+    bits/swar_test.cpp
+    bits/tree_index_test.cpp
     chain/chains_test.cpp
     combinatorics/assignment_test.cpp
     combinatorics/partition_test.cpp

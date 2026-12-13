@@ -677,6 +677,38 @@ Orderings come from `index_permutations` / `for_each_permutation`, never a hand-
 
 ---
 
+## Bits: one word, typed
+
+The bits of a word are worked on through `bits/`, never by a hand-written shift and mask: a position is a
+`bit_index`, a set of positions a `mask<T>`, and every result keeps the type of its word, so a 16-bit mask is not
+applied to a byte and nothing is promoted to `int` on the way.
+
+\snippet bits/bits_demo.cpp flags
+
+A word as a set or as a combination is walked with a range (`set_bits`, `subsets`, `combinations`) and numbered by
+`combination_rank`; two or three coordinates become one sortable key with `morton`:
+
+\snippet bits/permute_demo.cpp walk
+
+\snippet bits/interleave_demo.cpp morton
+
+A divisor that is a power of two, one less than one, or known before the numbers it divides is a type
+(`power_of_two`, `mersenne`, `fixed_divisor`), and a hash goes to a bucket with `fast_range`; never `%` on a hot path:
+
+\snippet bits/fast_arithmetic_demo.cpp divisors
+
+Bytes are searched a word at a time with `bytes_equal` and its kin; a walk of up and down steps is a `path`, and the
+barriers it touches are read from it; a tree in an array is navigated by `heap_index`, `inorder_index`,
+`fenwick_index` or `segment_index`, each its own type:
+
+\snippet bits/swar_demo.cpp scan
+
+\snippet bits/paths_demo.cpp barrier
+
+\snippet bits/tree_index_demo.cpp fenwick
+
+---
+
 ## Pipelines of stages
 
 \snippet pipeline/stages_demo.cpp demo

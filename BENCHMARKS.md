@@ -13,13 +13,13 @@ and commit the result. The "relative" column is each row's time over the fastest
 
 | | |
 | --- | --- |
-| date | 2026-12-11 |
+| date | 2026-12-13 |
 | machine | Intel(R) Xeon(R) W-3245 CPU @ 3.20GHz, 32 CPUs |
 | OS | Darwin 25.6.0 |
 | compiler | AppleClang 17.0.0.17000309 |
-| build | Release, `build-transport` |
-| min time per benchmark | 1.0 s |
-| this run | only `message_transport_reference`; other sections are from earlier runs |
+| build | Release, `build-bench` |
+| min time per benchmark | 0.5 s |
+| this run | only `reverse_benchmark`, `paths_benchmark`, `swar_benchmark`, `fast_arithmetic_benchmark`; other sections are from earlier runs |
 
 ## accumulators_benchmark
 
@@ -230,6 +230,19 @@ and commit the result. The "relative" column is each row's time over the fastest
 | `BM_OrderedSum_HandWritten` | 2.07 ms | 2.48x | 511.93 M/s |
 | `BM_OuterStep_Core` | 929.41 us | 1.11x | 1.14 G/s |
 | `BM_OuterStep_HandWritten` | 834.46 us | 1.00x | 1.27 G/s |
+
+## fast_arithmetic_benchmark
+
+`benchmarks/bits/fast_arithmetic_benchmark.cpp`
+
+| benchmark | time | relative | throughput |
+| --- | ---: | ---: | ---: |
+| `BM_Mod32_Core` | 2.18 us | 1.00x | 1.88 G/s |
+| `BM_Mod32_HandWritten` | 8.36 us | 3.84x | 490.30 M/s |
+| `BM_ModMersenne64_Core` | 16.85 us | 7.74x | 243.67 M/s |
+| `BM_ModMersenne64_HandWritten` | 26.16 us | 12.03x | 156.57 M/s |
+| `BM_Range64_Core` | 2.64 us | 1.21x | 1.55 G/s |
+| `BM_Range64_HandWritten` | 23.45 us | 10.78x | 174.81 M/s |
 
 ## fft_benchmark
 
@@ -551,6 +564,19 @@ and commit the result. The "relative" column is each row's time over the fastest
 | `BM_AdamW_Core` | 1.30 ms | 1.02x | 808.98 M/s |
 | `BM_AdamW_HandWritten` | 1.27 ms | 1.00x | 824.98 M/s |
 
+## paths_benchmark
+
+`benchmarks/bits/paths_benchmark.cpp`
+
+| benchmark | time | relative | throughput |
+| --- | ---: | ---: | ---: |
+| `BM_RunningExtremes_Core/64` | 38.52 us | 2.41x | 106.36 M/s |
+| `BM_RunningExtremes_Core/20` | 15.99 us | 1.00x | 256.11 M/s |
+| `BM_RunningExtremes_HandWritten/64` | 229.07 us | 14.32x | 17.88 M/s |
+| `BM_RunningExtremes_HandWritten/20` | 73.10 us | 4.57x | 56.04 M/s |
+| `BM_FirstHit_Core` | 37.05 us | 2.32x | 110.60 M/s |
+| `BM_FirstHit_HandWritten` | 219.49 us | 13.72x | 18.69 M/s |
+
 ## perfect_map_benchmark
 
 `benchmarks/containers/perfect_map_benchmark.cpp`
@@ -625,6 +651,17 @@ and commit the result. The "relative" column is each row's time over the fastest
 | `result_hand_propagate/10` | 11.95 us | 2.31x | 342.90 M/s |
 | `result_hand_propagate/50` | 20.22 us | 3.91x | 202.56 M/s |
 | `result_hand_propagate/100` | 12.41 us | 2.40x | 330.13 M/s |
+
+## reverse_benchmark
+
+`benchmarks/bits/reverse_benchmark.cpp`
+
+| benchmark | time | relative | throughput |
+| --- | ---: | ---: | ---: |
+| `BM_Reverse64_Core` | 1.66 us | 1.00x | 2.47 G/s |
+| `BM_Reverse64_HandWritten` | 73.34 us | 44.14x | 55.88 M/s |
+| `BM_ReverseLow24_Core` | 1.83 us | 1.10x | 2.24 G/s |
+| `BM_ReverseLow24_HandWritten` | 1.82 us | 1.09x | 2.25 G/s |
 
 ## ripemd160_benchmark
 
@@ -783,6 +820,17 @@ and commit the result. The "relative" column is each row's time over the fastest
 | `BM_Tie_HandWritten` | 3.57 us | 1.01x | 1.15 G/s |
 | `BM_FromTuple_Core` | 4.16 us | 1.18x | 993.66 M/s |
 | `BM_FromTuple_HandWritten` | 4.00 us | 1.13x | 1.03 G/s |
+
+## swar_benchmark
+
+`benchmarks/bits/swar_benchmark.cpp`
+
+| benchmark | time | relative | throughput |
+| --- | ---: | ---: | ---: |
+| `BM_CountByte_Core` | 3.72 us | 1.00x | 17.65 GB/s |
+| `BM_CountByte_HandWritten` | 13.52 us | 3.64x | 4.85 GB/s |
+| `BM_FindByte_Core` | 8.24 us | 2.22x | 7.95 GB/s |
+| `BM_FindByte_HandWritten` | 24.08 us | 6.48x | 2.72 GB/s |
 
 ## transformer_block_benchmark
 

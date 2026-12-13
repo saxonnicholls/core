@@ -63,6 +63,14 @@
 #include <snicholls/core/version.hpp>
 #include <snicholls/core/waterfall.hpp>
 #include <snicholls/core/zip.hpp>
+#include <snicholls/core/bits/bits.hpp>
+#include <snicholls/core/bits/fast_arithmetic.hpp>
+#include <snicholls/core/bits/interleave.hpp>
+#include <snicholls/core/bits/paths.hpp>
+#include <snicholls/core/bits/permute.hpp>
+#include <snicholls/core/bits/reverse.hpp>
+#include <snicholls/core/bits/swar.hpp>
+#include <snicholls/core/bits/tree_index.hpp>
 #include <snicholls/core/chain/chains.hpp>
 #include <snicholls/core/combinatorics/assignment.hpp>
 #include <snicholls/core/combinatorics/partition.hpp>
