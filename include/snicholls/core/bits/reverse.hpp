@@ -42,7 +42,7 @@
 /// **Known issues.** A palindrome here is a string of exactly `n` bits, leading zeros included: `0110` is one of
 /// four bits, though the number six written without them (`110`) is not.
 ///
-/// **Status.** Experimental; new, not yet released.
+/// **Status.** New in 0.33.0.
 
 #ifndef snicholls_core_bits_reverse_hpp
 #define snicholls_core_bits_reverse_hpp

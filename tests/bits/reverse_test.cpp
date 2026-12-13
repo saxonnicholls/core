@@ -137,8 +137,9 @@ TEST(BitsPalindrome, MirrorsArePalindromesAndFullWidthStepsAscend)
         }
         const auto next32 = next_palindrome(static_cast<u32>(x), 31);
         ASSERT_TRUE(next32.has_value() || (x & 0x7fffffffu) == 0x7fffffffu);
-        if (next32)
+        if (next32) {
             ASSERT_TRUE(is_palindrome(*next32, 31) && *next32 > (x & 0x7fffffffu));
+        }
     }
 }
 

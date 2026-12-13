@@ -68,7 +68,7 @@
 /// processor without BMI2 that applies one fixed mask to many words is better served by `delta_swap` steps worked
 /// out for that mask.
 ///
-/// **Status.** Experimental; new, not yet released.
+/// **Status.** New in 0.33.0.
 
 #ifndef snicholls_core_bits_bits_hpp
 #define snicholls_core_bits_bits_hpp

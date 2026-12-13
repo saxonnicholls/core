@@ -49,7 +49,7 @@
 /// **Known issues.** A 64-bit word has no wider word to interleave into: `interleave` takes 8-, 16- and 32-bit
 /// words, and `zip` or `morton<2, std::uint64_t>` weave two 32-bit halves inside a 64-bit word.
 ///
-/// **Status.** Experimental; new, not yet released.
+/// **Status.** New in 0.33.0.
 
 #ifndef snicholls_core_bits_interleave_hpp
 #define snicholls_core_bits_interleave_hpp

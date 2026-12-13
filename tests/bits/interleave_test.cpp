@@ -166,8 +166,9 @@ TEST(BitsGray, OneBitChangesAtEachStepAndTheCodeIsCyclicAndReflected)
         const auto next = static_cast<u16>(x + 1);
         const auto change = static_cast<u16>(to_gray(w).code ^ to_gray(next).code);
         ASSERT_TRUE(is_power_of_two(change)) << x;
-        if (next != 0)
+        if (next != 0) {
             ASSERT_EQ(lowest_set_index(change), gray_change(next)) << x;
+        }
     }
     for (unsigned n = 1; n <= 15; ++n) {
         const unsigned size = 1u << n;

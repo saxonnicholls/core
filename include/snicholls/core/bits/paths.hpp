@@ -55,7 +55,7 @@
 ///
 /// **Known issues.** A ladder has at most 32 rungs, strictly ascending.
 ///
-/// **Status.** Experimental; new, not yet released.
+/// **Status.** New in 0.33.0.
 
 #ifndef snicholls_core_bits_paths_hpp
 #define snicholls_core_bits_paths_hpp

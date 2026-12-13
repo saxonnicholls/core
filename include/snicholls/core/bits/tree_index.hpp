@@ -53,7 +53,7 @@
 /// **Known issues.** `for_each_segment_node` is for the bottom-up tree with the root at 1; when `n` is not a power
 /// of two that tree is still right for range queries, but node 1 is then not the whole range.
 ///
-/// **Status.** Experimental; new, not yet released.
+/// **Status.** New in 0.33.0.
 
 #ifndef snicholls_core_bits_tree_index_hpp
 #define snicholls_core_bits_tree_index_hpp

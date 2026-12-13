@@ -53,7 +53,7 @@
 ///
 /// **Known issues.** `subsets` and `gray_subsets` of a mask with 64 set bits never end in practice.
 ///
-/// **Status.** Experimental; new, not yet released.
+/// **Status.** New in 0.33.0.
 
 #ifndef snicholls_core_bits_permute_hpp
 #define snicholls_core_bits_permute_hpp

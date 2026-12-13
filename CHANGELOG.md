@@ -3,6 +3,40 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.33.0 - 2026-12-13
+
+The bits of one word, typed: the bit manipulation the family wrote by hand in many places, once.
+
+### Added
+
+- **`bits/`** (`snicholls::bits`), eight headers, all `constexpr`, each with tests, a demo and, where speed is
+  claimed, a benchmark. Built on `<bit>`; sources: Sean Anderson's "Bit Twiddling Hacks", Knuth's "Bitwise Tricks
+  and Techniques" (The Art of Computer Programming 4A, 7.1.3), Cover's enumerative coding, Lemire's fast range and
+  divisibility.
+  - `bits/bits.hpp`: the `word` concept, `bit_index` and `mask<T>`; `test` / `set` / `clear` / `flip` / `assign` by
+    index or mask; `field` / `with_field`; `compress` / `expand` (PEXT and PDEP where the build has BMI2); `mux`,
+    `majority`, `swap_bits`, `swap_fields`, `delta_swap`; `popcount`, `parity`, `rank`, `select`, lowest and highest
+    set bit; `sign_of`, `unsigned_abs`, `negate_if`, `branchless_min` / `max`, `sign_extend`; `is_power_of_two`,
+    `ceil_power_of_two`, `floor_log2`, `ceil_log2`, `floor_log10`; shifts and masks that take a count equal to the
+    width.
+  - `bits/reverse.hpp`: `reverse`, `reverse_low`, `reverse_bytes`; bit palindromes (`is_palindrome`, `mirror`,
+    `mirror_odd`, `next_palindrome`).
+  - `bits/interleave.hpp`: `interleave` / `deinterleave`, `zip` / `unzip`, `spread` / `squeeze`; `morton<2>` and
+    `morton<3>` codes; `gray<T>` with `to_gray` / `from_gray`.
+  - `bits/permute.hpp`: ranges `set_bits`, `subsets`, `gray_subsets`, `combinations<T>(n, k)`; `next_combination` /
+    `previous_combination`; enumerative coding: `combination_rank`, `combination_unrank`, `type_class_size`,
+    `sum_over_type_class`.
+  - `bits/fast_arithmetic.hpp`: `power_of_two<T>` and `mersenne<T>` divisors (`div`, `mod`, `align_up`,
+    `align_down`), `fixed_divisor` (a run-time 32-bit divisor without division), `fast_range`, `multiply_high`,
+    `average_floor` / `average_ceil`.
+  - `bits/swar.hpp`: `zero_bytes`, `bytes_equal`, `bytes_less`, `bytes_greater`, `bytes_between` over the bytes of a
+    word, exact for every value, with `count`, `first`, `last`.
+  - `bits/paths.hpp`: a path of up and down steps as a word: `excess`, `running_extremes`, `first_hit`, `touches`,
+    `crosses`, `stays_within`, `is_ballot`, `is_dyck`, `reflect_after_first_hit`; ladders of barriers (`ladder<N>`,
+    `touched`, `first_touches`, `order_of_touch`, `eligible`).
+  - `bits/tree_index.hpp`: index arithmetic for trees in an array, each layout its own type: `heap_index`,
+    `kary_index<K>`, `inorder_index`, `fenwick_index`, `segment_index`, `root_path`.
+
 ## 0.32.0 - 2026-12-13
 
 One JSON contract for the family, and core's own model of it with no third-party header: what it writes is byte for

@@ -62,7 +62,7 @@
 /// multiplications: `fixed_divisor` is for a divisor found at run time and used many times. `fixed_divisor` is
 /// 32-bit only.
 ///
-/// **Status.** Experimental; new, not yet released.
+/// **Status.** New in 0.33.0.
 
 #ifndef snicholls_core_bits_fast_arithmetic_hpp
 #define snicholls_core_bits_fast_arithmetic_hpp

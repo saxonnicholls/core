@@ -46,7 +46,7 @@
 /// **Known issues.** "First" is the least significant byte. A word read from memory with `memcpy` on a big-endian
 /// machine has its first byte in memory at the top: load it with `load_le`.
 ///
-/// **Status.** Experimental; new, not yet released.
+/// **Status.** New in 0.33.0.
 
 #ifndef snicholls_core_bits_swar_hpp
 #define snicholls_core_bits_swar_hpp

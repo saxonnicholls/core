@@ -46,6 +46,9 @@ Coming from lodash? [lodash to snicholls-core](docs/LODASH.md) maps each of its 
 - **JSON, with no third-party header:** `json_writer` (straight into a string, no tree), `basic_json_value` (reads
   strict RFC 8259, at compile time too), the `json_value` concept that `nlohmann::json` models unchanged, its virtual
   twin, a conformance kit, and a JSON `value_codec` for plain structs. The bytes are the ones nlohmann writes.
+- **The bits of a word, typed** (`bits/`): masks and fields, popcount, rank and select, reversal and palindromes,
+  Morton and Gray codes, subsets and combinations with their ranks, division-free arithmetic, byte tests in a word,
+  paths of up and down steps with barriers, and index arithmetic for trees held in an array. All `constexpr`.
 - **Compile-time loops, types and algorithms:** `constexpr_for` and `constexpr_nest`, `type_list` (filter, products,
   permutations), `type_tree` (a tree whose shape is a list of types: parents, depths, leaves, paths), `thread_apply`, `zip`, `invoke_with`, and `fill`, `copy`, `iota`, `equal` and `reverse` usable at
   compile time from C++17.
@@ -194,7 +197,7 @@ As a git submodule, pinned to a release tag:
 
 ```cmake
 add_subdirectory(third_party/core EXCLUDE_FROM_ALL)
-snicholls_core_require(0.32.0)
+snicholls_core_require(0.33.0)
 target_link_libraries(my_target PRIVATE snicholls::core)
 
 # last line of the top-level CMakeLists.txt

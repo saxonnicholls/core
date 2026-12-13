@@ -135,13 +135,16 @@ TEST(BitsTreeIndex, LevelOrderAgreesWithALinkedTreeOfEverySizeTried)
             if (i != 0) {
                 ASSERT_EQ(parent(at).value, t.parent[i]) << i;
                 const auto& family = t.children[t.parent[i]];
-                if (family.size() == 2)
+                if (family.size() == 2) {
                     ASSERT_EQ(sibling(at).value, family[0] == i ? family[1] : family[0]) << i;
+                }
             }
-            if (!t.children[i].empty())
+            if (!t.children[i].empty()) {
                 ASSERT_EQ(left(at).value, t.children[i][0]) << i;
-            if (t.children[i].size() == 2)
+            }
+            if (t.children[i].size() == 2) {
                 ASSERT_EQ(right(at).value, t.children[i][1]) << i;
+            }
             ASSERT_TRUE(level_first(depth(at)) <= at && at <= level_last(depth(at))) << i;
             ASSERT_TRUE(i == 0 || t.depth[level_first(depth(at)).value - 1] + 1 == t.depth[i]) << i;
             // The path of turns, followed through the links, arrives at the node
@@ -179,8 +182,9 @@ void check_kary(std::size_t size)
             ASSERT_EQ(child_number(child(at, c)), c);
             ASSERT_EQ(parent(child(at, c)), at);
         }
-        if (i != 0)
+        if (i != 0) {
             ASSERT_EQ(parent(at).value, t.parent[i]) << K << ' ' << i;
+        }
         ASSERT_LE(kary_level_first<K>(depth(at)).value, i);
         ASSERT_GT(kary_level_first<K>(depth(at) + 1).value, i);
     }
@@ -242,8 +246,9 @@ TEST(BitsTreeIndex, InOrderLayoutAgreesWithALinkedPerfectTree)
             const inorder_index at{i};
             ASSERT_EQ(height(at), t.height[i]) << levels << ' ' << i;
             ASSERT_EQ(is_leaf(at), t.left[i] == none);
-            if (i != t.root)
+            if (i != t.root) {
                 ASSERT_EQ(parent(at).value, t.parent[i]) << levels << ' ' << i;
+            }
             if (t.left[i] != none) {
                 ASSERT_EQ(left(at).value, t.left[i]) << levels << ' ' << i;
                 ASSERT_EQ(right(at).value, t.right[i]) << levels << ' ' << i;

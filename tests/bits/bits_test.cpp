@@ -279,8 +279,9 @@ void check_random(std::uint64_t seed, int rounds)
         ASSERT_TRUE(unary_agrees(x)) << +x;
         ASSERT_TRUE(indexed_agrees(x)) << +x;
         ASSERT_TRUE(masked_agrees(x, m, y)) << +x << ' ' << +m << ' ' << +y;
-        if (i % 16 == 0)
+        if (i % 16 == 0) {
             ASSERT_TRUE(fields_agree(x, y)) << +x << ' ' << +y;
+        }
     }
     for (const T x : {T{0}, T{1}, static_cast<T>(~T{0}), static_cast<T>(T{1} << (width_v<T> - 1))})
         for (const T m : {T{0}, T{1}, static_cast<T>(~T{0}), static_cast<T>(T{1} << (width_v<T> - 1))}) {
@@ -391,8 +392,9 @@ TEST(BitsSigns, WiderValuesAndSignExtension)
             const int low = static_cast<int>(x & ((1u << n) - 1u));
             const int expected = low >= (1 << (n - 1)) ? low - (1 << n) : low;
             ASSERT_EQ(sign_extend(static_cast<u16>(x), n), expected) << x << ' ' << n;
-            if (n <= 8)
+            if (n <= 8) {
                 ASSERT_EQ(sign_extend(static_cast<u8>(x), n), expected) << x << ' ' << n;
+            }
         }
     snicholls::stats::wyrand g(7);
     for (int i = 0; i < 20000; ++i) {

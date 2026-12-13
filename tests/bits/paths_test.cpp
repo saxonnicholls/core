@@ -111,8 +111,9 @@ void check_against_walk(path p)
         const unsigned t = slow_first_hit(p, level);
         ASSERT_EQ(first_hit(p, level), t) << p.steps << ' ' << p.length << ' ' << level;
         ASSERT_EQ(touches(p, level), t != never);
-        if (level != 0)
+        if (level != 0) {
             ASSERT_EQ(crosses(p, level), slow_first_hit(p, level > 0 ? level + 1 : level - 1) != never);
+        }
         const path r = reflect_after_first_hit(p, level);
         if (t == never) {
             ASSERT_EQ(r, p);
@@ -268,8 +269,9 @@ TEST(BitsPaths, LadderOfBarriersAgainstTheWalkAndEligibleCounts)
         for (unsigned j = 0; j < order.count; ++j) {
             ASSERT_TRUE(reached.contains(order.rungs[j]));
             listed.bits |= std::uint32_t{1} << order.rungs[j];
-            if (j > 0)
+            if (j > 0) {
                 ASSERT_LT(steps[order.rungs[j - 1]], steps[order.rungs[j]]);
+            }
         }
         ASSERT_EQ(listed, reached);
     };
