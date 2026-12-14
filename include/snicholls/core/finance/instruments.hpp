@@ -53,6 +53,15 @@
 /// A container that applies these as rows change (ts-moveables' `concurrent_tree`) keeps every level current. They
 /// are plain `constexpr` functions, so a table, a batch or a test applies them by hand.
 ///
+/// **More columns, or other levels above** (`core_rows`, `instruments_of`, `currency_subtree_of`,
+/// `portfolio_shape_of`). The shape is written once, over a rows policy that names the row of each level. A caller
+/// that needs more columns (realised profit, fees, sensitivities) writes rows that inherit from `holding` and
+/// `derivative` and a policy that names them: its rows are positions, by their `kind_type`, and the rules apply to
+/// them unchanged. A caller with levels of its own above the currency puts `currency_subtree_of<Rows>` under them.
+/// A set of rules that inherits from `instrument_rules` adds what its columns need.
+///
+/// \snippet finance/instruments_demo.cpp instruments_rows
+///
 /// **Relationships.** `meta/type_tree.hpp` (the shape); `finance/option_pricing.hpp`, `finance/black76.hpp`,
 /// `finance/bond.hpp`, `finance/swap.hpp` (the models whose answers are set here as prices). Group: \ref core.
 ///
@@ -65,7 +74,7 @@
 ///
 /// **Tests and demos.** `tests/finance/instruments_test.cpp`, `demos/finance/instruments_demo.cpp`.
 ///
-/// **Dependencies.** `meta/type_tree.hpp`; `<concepts>`, `<cstdint>`, `<tuple>`.
+/// **Dependencies.** `meta/type_tree.hpp`; `<concepts>`, `<cstdint>`, `<tuple>`, `<type_traits>`.
 ///
 /// **Known issues.** Values positions from prices that are set; it prices nothing. Realised profit, and cost in the
 /// portfolio's currency (profit from the exchange rate apart from the price), are not columns. Codes (ISIN, ticker)
@@ -73,7 +82,7 @@
 /// differences, and carry the rounding of each. `market_index`, `forward_on` and `swap_on` are named so because
 /// `index`, `forward` and `swap` are names of the C and C++ libraries.
 ///
-/// **Status.** New in 0.31.0.
+/// **Status.** New in 0.31.0. The rows policy, and positions by `kind_type`, in 0.34.0.
 
 #ifndef snicholls_core_finance_instruments_hpp
 #define snicholls_core_finance_instruments_hpp
@@ -83,6 +92,7 @@
 #include <concepts>
 #include <cstdint>
 #include <tuple>
+#include <type_traits>
 
 namespace snicholls::finance::instruments {
 
@@ -117,6 +127,8 @@ namespace snicholls::finance::instruments {
     /// \tparam Kind A tag from `kinds`: it makes `equity` and `bond` two kinds with the same columns.
     template <typename Kind>
     struct holding {
+        /// \brief The tag that names this kind of holding.
+        using kind_type = Kind;
         double quantity = 0;      ///< Set: how many; negative when short.
         double cost = 0;          ///< Set: what one was paid for, in price units.
         double price = 0;         ///< Set: what one is worth now, in price units.
@@ -140,6 +152,8 @@ namespace snicholls::finance::instruments {
     /// \tparam Kind       A tag from `kinds`: what sort of derivative.
     template <typename Underlying, typename Kind>
     struct derivative {
+        /// \brief The tag that names this kind of derivative.
+        using kind_type = Kind;
         /// \brief The kind this is written on.
         using underlying_type = Underlying;
         double quantity = 0;           ///< Set: how many contracts; negative when short.
@@ -225,46 +239,64 @@ namespace snicholls::finance::instruments {
     template <typename Underlying>
     using perpetual = derivative<Underlying, kinds::perpetual>;
 
-    /// \brief Whether `T` is a `holding`.
-    /// \tparam T Any type.
-    template <typename T>
-    inline constexpr bool is_holding_v = false;
     /// \cond
-    template <typename Kind>
-    inline constexpr bool is_holding_v<holding<Kind>> = true;
+    namespace detail {
+
+        template <typename T>
+        struct kind_of : std::type_identity<void> {};
+        template <typename T>
+            requires requires { typename T::kind_type; }
+        struct kind_of<T> : std::type_identity<typename T::kind_type> {};
+
+        template <typename T>
+        struct underlying_of : std::type_identity<void> {};
+        template <typename T>
+            requires requires { typename T::underlying_type; }
+        struct underlying_of<T> : std::type_identity<typename T::underlying_type> {};
+
+        template <typename Kind>
+        inline constexpr bool on_margin_v = false;
+        template <>
+        inline constexpr bool on_margin_v<kinds::future> = true;
+        template <>
+        inline constexpr bool on_margin_v<kinds::forward> = true;
+        template <>
+        inline constexpr bool on_margin_v<kinds::swap> = true;
+        template <>
+        inline constexpr bool on_margin_v<kinds::cfd> = true;
+        template <>
+        inline constexpr bool on_margin_v<kinds::perpetual> = true;
+
+    } // namespace detail
     /// \endcond
 
-    /// \brief Whether `T` is a `derivative`.
+    /// \brief The tag of a row's kind (`kinds::equity`, `kinds::option`): its `kind_type`, or `void` if it has none.
     /// \tparam T Any type.
     template <typename T>
-    inline constexpr bool is_derivative_v = false;
-    /// \cond
-    template <typename Underlying, typename Kind>
-    inline constexpr bool is_derivative_v<derivative<Underlying, Kind>> = true;
-    /// \endcond
+    using kind_of_t = typename detail::kind_of<T>::type;
 
-    /// \brief A row with the columns every position has: a `holding` or a `derivative`.
+    /// \brief Whether `T` is a `holding`, or a row that inherits from one and adds columns.
+    /// \tparam T Any type. It is one when it is, or publicly inherits from, `holding<T::kind_type>`.
+    template <typename T>
+    inline constexpr bool is_holding_v = std::derived_from<T, holding<kind_of_t<T>>>;
+
+    /// \brief Whether `T` is a `derivative`, or a row that inherits from one and adds columns.
+    /// \tparam T Any type. It is one when it is, or publicly inherits from,
+    ///           `derivative<T::underlying_type, T::kind_type>`.
+    template <typename T>
+    inline constexpr bool is_derivative_v = std::derived_from<T, derivative<typename detail::underlying_of<T>::type, kind_of_t<T>>>;
+
+    /// \brief A row with the columns every position has: a `holding` or a `derivative`, or a row that inherits from
+    /// one of them and adds columns of its own.
     /// \ingroup core
     /// \tparam T Any type.
     template <typename T>
     concept position = is_holding_v<T> || is_derivative_v<T>;
 
     /// \brief Whether a kind is worth its profit (`price - cost`) and not its price: what is held on margin.
-    /// \tparam T A position's type. True for a future, a forward, a swap, a CFD and a perpetual.
+    /// \tparam T A position's type. True for a future, a forward, a swap, a CFD and a perpetual, by its `kind_type`.
     template <typename T>
-    inline constexpr bool valued_at_profit_v = false;
-    /// \cond
-    template <typename Underlying>
-    inline constexpr bool valued_at_profit_v<future<Underlying>> = true;
-    template <typename Underlying>
-    inline constexpr bool valued_at_profit_v<forward_on<Underlying>> = true;
-    template <typename Underlying>
-    inline constexpr bool valued_at_profit_v<swap_on<Underlying>> = true;
-    template <typename Underlying>
-    inline constexpr bool valued_at_profit_v<cfd<Underlying>> = true;
-    template <typename Underlying>
-    inline constexpr bool valued_at_profit_v<perpetual<Underlying>> = true;
-    /// \endcond
+    inline constexpr bool valued_at_profit_v = is_derivative_v<T> && detail::on_margin_v<kind_of_t<T>>;
 
     /// \brief What a row takes from its parent, how it is valued, and what its parent adds up.
     /// \ingroup core
@@ -377,22 +409,132 @@ namespace snicholls::finance::instruments {
         }
     };
 
+    /// \brief The rows of this header, as a rows policy: what `portfolio_shape` is built over.
+    /// \ingroup core
+    ///
+    /// A rows policy names the row of each level: `portfolio`, `currency`, `holding<Kind>` and
+    /// `derivative<Underlying, Kind>`. A caller that wants more columns writes its own policy, whose `holding` and
+    /// `derivative` inherit from this header's, and takes the same shape and the same rules over its rows.
+    struct core_rows {
+        /// \brief The root's row.
+        using portfolio = instruments::portfolio;
+        /// \brief A security currency's row.
+        using currency = instruments::currency;
+        /// \brief The row of something held for itself.
+        /// \tparam Kind A tag from `kinds`.
+        template <typename Kind>
+        using holding = instruments::holding<Kind>;
+        /// \brief The row of something written on something else.
+        /// \tparam Underlying The row it hangs from.
+        /// \tparam Kind       A tag from `kinds`.
+        template <typename Underlying, typename Kind>
+        using derivative = instruments::derivative<Underlying, Kind>;
+    };
+
+    /// \brief The instruments over a rows policy: each kind's row, and the tree below a currency.
+    /// \ingroup core
+    /// \tparam Rows A rows policy: `core_rows`, or a caller's with the same four names.
+    ///
+    /// `instruments_of<core_rows>::equity` is `equity`; over a caller's policy it is the caller's row for a share.
+    template <typename Rows>
+    struct instruments_of {
+        /// \brief The root's row.
+        using portfolio = typename Rows::portfolio;
+        /// \brief A security currency's row.
+        using currency = typename Rows::currency;
+        /// \brief The policy's row for a holding of `Kind`.
+        /// \tparam Kind A tag from `kinds`.
+        template <typename Kind>
+        using holding = typename Rows::template holding<Kind>;
+        /// \brief The policy's row for a derivative of `Kind` on `Underlying`.
+        /// \tparam Underlying The row it hangs from.
+        /// \tparam Kind       A tag from `kinds`.
+        template <typename Underlying, typename Kind>
+        using derivative = typename Rows::template derivative<Underlying, Kind>;
+
+        /// \brief Money in a currency.
+        using cash = holding<kinds::cash>;
+        /// \brief A share, an ETF, an ADR.
+        using equity = holding<kinds::equity>;
+        /// \brief Units of a fund that is not listed.
+        using fund = holding<kinds::fund>;
+        /// \brief A market index.
+        using market_index = holding<kinds::index>;
+        /// \brief A bond.
+        using bond = holding<kinds::bond>;
+        /// \brief A reference interest rate.
+        using reference_rate = holding<kinds::rate>;
+        /// \brief A credit name or index.
+        using credit = holding<kinds::credit>;
+        /// \brief A pair of currencies.
+        using fx_pair = holding<kinds::fx_pair>;
+        /// \brief A commodity.
+        using commodity = holding<kinds::commodity>;
+        /// \brief A coin or a token.
+        using crypto = holding<kinds::crypto>;
+
+        /// \brief An option on `Underlying`.
+        /// \tparam Underlying What it is written on.
+        template <typename Underlying>
+        using option = derivative<Underlying, kinds::option>;
+        /// \brief A future on `Underlying`.
+        /// \tparam Underlying What it is written on.
+        template <typename Underlying>
+        using future = derivative<Underlying, kinds::future>;
+        /// \brief A forward on `Underlying`.
+        /// \tparam Underlying What it is written on.
+        template <typename Underlying>
+        using forward_on = derivative<Underlying, kinds::forward>;
+        /// \brief A swap on `Underlying`.
+        /// \tparam Underlying What it is written on.
+        template <typename Underlying>
+        using swap_on = derivative<Underlying, kinds::swap>;
+        /// \brief A warrant on `Underlying`.
+        /// \tparam Underlying What it is written on.
+        template <typename Underlying>
+        using warrant = derivative<Underlying, kinds::warrant>;
+        /// \brief A contract for difference on `Underlying`.
+        /// \tparam Underlying What it is written on.
+        template <typename Underlying>
+        using cfd = derivative<Underlying, kinds::cfd>;
+        /// \brief A perpetual future on `Underlying`.
+        /// \tparam Underlying What it is written on.
+        template <typename Underlying>
+        using perpetual = derivative<Underlying, kinds::perpetual>;
+
+        /// \brief A currency and everything that hangs from it, as a `meta::node`: the tree of the file
+        /// description below the root, written once.
+        using currency_subtree = meta::node<
+            currency,
+            cash,
+            meta::node<equity, option<equity>, future<equity>, warrant<equity>, cfd<equity>>,
+            fund,
+            meta::node<market_index, option<market_index>, meta::node<future<market_index>, option<future<market_index>>>>,
+            meta::node<bond, option<bond>, meta::node<future<bond>, option<future<bond>>>>,
+            meta::node<reference_rate, meta::node<future<reference_rate>, option<future<reference_rate>>>,
+                       meta::node<swap_on<reference_rate>, option<swap_on<reference_rate>>>>,
+            meta::node<credit, swap_on<credit>>,
+            meta::node<fx_pair, forward_on<fx_pair>, option<fx_pair>, swap_on<fx_pair>>,
+            meta::node<commodity, option<commodity>, meta::node<future<commodity>, option<future<commodity>>>>,
+            meta::node<crypto, perpetual<crypto>, future<crypto>, option<crypto>>>;
+    };
+
+    /// \brief A currency and everything that hangs from it, over a rows policy: a `meta::node` to put under a root
+    /// of the caller's, `meta::tree_of<firm, meta::node<book, currency_subtree_of<Rows>>>`.
+    /// \ingroup core
+    /// \tparam Rows A rows policy.
+    template <typename Rows>
+    using currency_subtree_of = typename instruments_of<Rows>::currency_subtree;
+
+    /// \brief The shape of a portfolio over a rows policy: the policy's `portfolio`, and its currencies below it.
+    /// \ingroup core
+    /// \tparam Rows A rows policy.
+    template <typename Rows>
+    using portfolio_shape_of = meta::tree_of<typename Rows::portfolio, currency_subtree_of<Rows>>;
+
     /// \brief The shape of a portfolio: what hangs from what. See the file description for the tree.
     /// \ingroup core
-    using portfolio_shape = meta::tree_of<
-        portfolio,
-        meta::node<currency,
-                   cash,
-                   meta::node<equity, option<equity>, future<equity>, warrant<equity>, cfd<equity>>,
-                   fund,
-                   meta::node<market_index, option<market_index>, meta::node<future<market_index>, option<future<market_index>>>>,
-                   meta::node<bond, option<bond>, meta::node<future<bond>, option<future<bond>>>>,
-                   meta::node<reference_rate, meta::node<future<reference_rate>, option<future<reference_rate>>>,
-                              meta::node<swap_on<reference_rate>, option<swap_on<reference_rate>>>>,
-                   meta::node<credit, swap_on<credit>>,
-                   meta::node<fx_pair, forward_on<fx_pair>, option<fx_pair>, swap_on<fx_pair>>,
-                   meta::node<commodity, option<commodity>, meta::node<future<commodity>, option<future<commodity>>>>,
-                   meta::node<crypto, perpetual<crypto>, future<crypto>, option<crypto>>>>;
+    using portfolio_shape = portfolio_shape_of<core_rows>;
 
 } // namespace snicholls::finance::instruments
 

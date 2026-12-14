@@ -3,6 +3,27 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.34.0 - 2026-12-14
+
+The instruments over a caller's rows: one shape and one set of rules, for rows with more columns.
+
+### Added
+
+- **`finance/instruments.hpp`: a rows policy.** `core_rows` names this header's rows (`portfolio`, `currency`,
+  `holding<Kind>`, `derivative<Underlying, Kind>`); `instruments_of<Rows>` gives each kind's row over a policy
+  (`instruments_of<Rows>::equity`, `::option<Underlying>`, ...); `currency_subtree_of<Rows>` is a currency and all
+  that hangs from it, as a `meta::node` to put under levels of the caller's own; `portfolio_shape_of<Rows>` is the
+  whole shape over a policy. A caller that needs more columns writes rows that inherit from `holding` and
+  `derivative`, and a policy that names them: the shape is not copied.
+- `holding<Kind>::kind_type` and `derivative<Underlying, Kind>::kind_type`; `kind_of_t<T>`.
+
+### Changed
+
+- `position`, `is_holding_v`, `is_derivative_v` and `valued_at_profit_v` hold for a row that publicly inherits from
+  `holding<Kind>` or `derivative<Underlying, Kind>`, not only for those types themselves, so `instrument_rules`
+  applies unchanged to rows with more columns. For this header's own rows nothing changes: `portfolio_shape` is
+  `portfolio_shape_of<core_rows>`, the same type as before.
+
 ## 0.33.0 - 2026-12-13
 
 The bits of one word, typed: the bit manipulation the family wrote by hand in many places, once.
