@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.34.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -93,18 +93,18 @@ $(function(){initNavTree('conceptsnicholls_1_1finance_1_1instruments_1_1position
 </div><!--header-->
 <div class="contents">
 
-<p>A row with the columns every position has: a <span class="tt">holding</span> or a <span class="tt">derivative</span>.  
+<p>A row with the columns every position has: a <span class="tt">holding</span> or a <span class="tt">derivative</span>, or a row that inherits from one of them and adds columns of its own.  
 <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="instruments_8hpp_source.html">snicholls/core/finance/instruments.hpp</a>&gt;</code></p>
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptsnicholls_1_1finance_1_1instruments_1_1position.html">snicholls::finance::instruments::position</a> =  <a class="code hl_variable" href="instruments_8hpp.html#a1d2aec7931c60bebfb3b924ec6d9c394">is_holding_v&lt;T&gt;</a> || <a class="code hl_variable" href="instruments_8hpp.html#af95b2397bc0703192dacecccec96247c">is_derivative_v&lt;T&gt;</a></div>
-<div class="ttc" id="aconceptsnicholls_1_1finance_1_1instruments_1_1position_html"><div class="ttname"><a href="conceptsnicholls_1_1finance_1_1instruments_1_1position.html">snicholls::finance::instruments::position</a></div><div class="ttdoc">A row with the columns every position has: a holding or a derivative.</div><div class="ttdef"><b>Definition</b> <a href="instruments_8hpp_source.html#l00250">instruments.hpp:250</a></div></div>
-<div class="ttc" id="ainstruments_8hpp_html_a1d2aec7931c60bebfb3b924ec6d9c394"><div class="ttname"><a href="instruments_8hpp.html#a1d2aec7931c60bebfb3b924ec6d9c394">snicholls::finance::instruments::is_holding_v</a></div><div class="ttdeci">constexpr bool is_holding_v</div><div class="ttdoc">Whether T is a holding.</div><div class="ttdef"><b>Definition</b> <a href="instruments_8hpp_source.html#l00231">instruments.hpp:231</a></div></div>
-<div class="ttc" id="ainstruments_8hpp_html_af95b2397bc0703192dacecccec96247c"><div class="ttname"><a href="instruments_8hpp.html#af95b2397bc0703192dacecccec96247c">snicholls::finance::instruments::is_derivative_v</a></div><div class="ttdeci">constexpr bool is_derivative_v</div><div class="ttdoc">Whether T is a derivative.</div><div class="ttdef"><b>Definition</b> <a href="instruments_8hpp_source.html#l00240">instruments.hpp:240</a></div></div>
+<div class="ttc" id="aconceptsnicholls_1_1finance_1_1instruments_1_1position_html"><div class="ttname"><a href="conceptsnicholls_1_1finance_1_1instruments_1_1position.html">snicholls::finance::instruments::position</a></div><div class="ttdoc">A row with the columns every position has: a holding or a derivative, or a row that inherits from one...</div><div class="ttdef"><b>Definition</b> <a href="instruments_8hpp_source.html#l00294">instruments.hpp:294</a></div></div>
+<div class="ttc" id="ainstruments_8hpp_html_a1d2aec7931c60bebfb3b924ec6d9c394"><div class="ttname"><a href="instruments_8hpp.html#a1d2aec7931c60bebfb3b924ec6d9c394">snicholls::finance::instruments::is_holding_v</a></div><div class="ttdeci">constexpr bool is_holding_v</div><div class="ttdoc">Whether T is a holding, or a row that inherits from one and adds columns.</div><div class="ttdef"><b>Definition</b> <a href="instruments_8hpp_source.html#l00281">instruments.hpp:281</a></div></div>
+<div class="ttc" id="ainstruments_8hpp_html_af95b2397bc0703192dacecccec96247c"><div class="ttname"><a href="instruments_8hpp.html#af95b2397bc0703192dacecccec96247c">snicholls::finance::instruments::is_derivative_v</a></div><div class="ttdeci">constexpr bool is_derivative_v</div><div class="ttdoc">Whether T is a derivative, or a row that inherits from one and adds columns.</div><div class="ttdef"><b>Definition</b> <a href="instruments_8hpp_source.html#l00287">instruments.hpp:287</a></div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>A row with the columns every position has: a <span class="tt">holding</span> or a <span class="tt">derivative</span>. </p>
+<div class="textblock"><p>A row with the columns every position has: a <span class="tt">holding</span> or a <span class="tt">derivative</span>, or a row that inherits from one of them and adds columns of its own. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>Any type. </td></tr>
@@ -112,7 +112,7 @@ $(function(){initNavTree('conceptsnicholls_1_1finance_1_1instruments_1_1position
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00250">250</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00294">294</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

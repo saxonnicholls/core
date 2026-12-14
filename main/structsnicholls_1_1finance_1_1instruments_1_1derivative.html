@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.34.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -100,6 +100,8 @@ $(function(){initNavTree('structsnicholls_1_1finance_1_1instruments_1_1derivativ
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
+<tr class="memitem:aff51dc3d5752fd3df76e580f7e9b279c" id="r_aff51dc3d5752fd3df76e580f7e9b279c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff51dc3d5752fd3df76e580f7e9b279c">kind_type</a> = Kind</td></tr>
+<tr class="memdesc:aff51dc3d5752fd3df76e580f7e9b279c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tag that names this kind of derivative.  <br /></td></tr>
 <tr class="memitem:a20ed64ec914557e8cbfc9d44ab30f5aa" id="r_a20ed64ec914557e8cbfc9d44ab30f5aa"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a20ed64ec914557e8cbfc9d44ab30f5aa">underlying_type</a> = Underlying</td></tr>
 <tr class="memdesc:a20ed64ec914557e8cbfc9d44ab30f5aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">The kind this is written on.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -153,8 +155,28 @@ struct snicholls::finance::instruments::derivative&lt; Underlying, Kind &gt;</di
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00142">142</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00154">154</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
+<a id="aff51dc3d5752fd3df76e580f7e9b279c" name="aff51dc3d5752fd3df76e580f7e9b279c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff51dc3d5752fd3df76e580f7e9b279c">&#9670;&#160;</a></span>kind_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Underlying, typename Kind&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="structsnicholls_1_1finance_1_1instruments_1_1derivative.html">snicholls::finance::instruments::derivative</a>&lt; Underlying, Kind &gt;::kind_type = Kind</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The tag that names this kind of derivative. </p>
+
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00156">156</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a20ed64ec914557e8cbfc9d44ab30f5aa" name="a20ed64ec914557e8cbfc9d44ab30f5aa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a20ed64ec914557e8cbfc9d44ab30f5aa">&#9670;&#160;</a></span>underlying_type</h2>
 
@@ -171,7 +193,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>The kind this is written on. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00144">144</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00158">158</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -223,7 +245,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>Set: accrued per unit, in price units (a perpetual's funding). </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00149">149</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00163">163</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -243,7 +265,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>The profit of what hangs from it, in its currency. Summed. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00152">152</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00166">166</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -263,7 +285,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>What hangs from it is worth, in its currency. Summed. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00151">151</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00165">165</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -282,7 +304,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 </div><div class="memdoc">
 <p>Set: a call, or a put. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00160">160</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00174">174</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -302,7 +324,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>Set: the premium paid, or the entry price for what is held on margin. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00146">146</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00160">160</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -322,7 +344,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>Set: the expiry as yyyymmdd; 0 for none (a perpetual, a CFD). </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00159">159</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00173">173</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -342,7 +364,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>Taken from its underlying, which took it from its currency. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00150">150</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00164">164</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -362,7 +384,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>Derived: the profit of the same, in its currency. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00154">154</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00168">168</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -382,7 +404,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>Derived: itself and what hangs from it, in its currency. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00153">153</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00167">167</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -402,7 +424,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>Set: the contract size. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00148">148</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00162">162</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -422,7 +444,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>Derived: <span class="tt"><a class="el" href="#a5d90280c25a4d1a95ea8d3f6a3e5e52b" title="Derived: the profit of the same, in its currency.">local_pnl</a></span> in the portfolio's currency. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00156">156</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00170">170</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -442,7 +464,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>Set: what one is worth now, in price units. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00147">147</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00161">161</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -462,7 +484,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>Set: how many contracts; negative when short. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00145">145</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00159">159</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -482,7 +504,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>Set: the strike, where there is one. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00158">158</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00172">172</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -502,7 +524,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>Taken from its underlying. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00157">157</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00171">171</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -522,7 +544,7 @@ template&lt;typename Underlying, typename Kind&gt; </div>
 
 <p>Derived: <span class="tt"><a class="el" href="#af9a10be10664dddb7d8fbb9380a2eb0a" title="Derived: itself and what hangs from it, in its currency.">local_value</a></span> in the portfolio's currency. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00155">155</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00169">169</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>

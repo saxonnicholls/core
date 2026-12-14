@@ -718,7 +718,9 @@ var annotated_dup =
           [ "currency", "structsnicholls_1_1finance_1_1instruments_1_1currency.html", "structsnicholls_1_1finance_1_1instruments_1_1currency" ],
           [ "holding", "structsnicholls_1_1finance_1_1instruments_1_1holding.html", "structsnicholls_1_1finance_1_1instruments_1_1holding" ],
           [ "derivative", "structsnicholls_1_1finance_1_1instruments_1_1derivative.html", "structsnicholls_1_1finance_1_1instruments_1_1derivative" ],
-          [ "instrument_rules", "structsnicholls_1_1finance_1_1instruments_1_1instrument__rules.html", "structsnicholls_1_1finance_1_1instruments_1_1instrument__rules" ]
+          [ "instrument_rules", "structsnicholls_1_1finance_1_1instruments_1_1instrument__rules.html", "structsnicholls_1_1finance_1_1instruments_1_1instrument__rules" ],
+          [ "core_rows", "structsnicholls_1_1finance_1_1instruments_1_1core__rows.html", "structsnicholls_1_1finance_1_1instruments_1_1core__rows" ],
+          [ "instruments_of", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of" ]
         ] ],
         [ "taylor_model", "structsnicholls_1_1finance_1_1taylor__model.html", "structsnicholls_1_1finance_1_1taylor__model" ],
         [ "taylor_explain", "structsnicholls_1_1finance_1_1taylor__explain.html", "structsnicholls_1_1finance_1_1taylor__explain" ],

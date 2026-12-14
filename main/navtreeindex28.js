@@ -1,5 +1,10 @@
 var NAVTREEINDEX28 =
 {
+"structsnicholls_1_1country_1_1CH.html":[11,0,0,4,42],
+"structsnicholls_1_1country_1_1CI.html":[11,0,0,4,43],
+"structsnicholls_1_1country_1_1CK.html":[11,0,0,4,44],
+"structsnicholls_1_1country_1_1CL.html":[11,0,0,4,45],
+"structsnicholls_1_1country_1_1CM.html":[11,0,0,4,46],
 "structsnicholls_1_1country_1_1CN.html":[11,0,0,4,47],
 "structsnicholls_1_1country_1_1CO.html":[11,0,0,4,48],
 "structsnicholls_1_1country_1_1CR.html":[11,0,0,4,49],
@@ -244,10 +249,5 @@ var NAVTREEINDEX28 =
 "structsnicholls_1_1currency_1_1ARP.html":[11,0,0,5,13],
 "structsnicholls_1_1currency_1_1ARP.html#a549c5bd5027ec84c27a8d8674d8d9623":[11,0,0,5,13,0],
 "structsnicholls_1_1currency_1_1ARS.html":[11,0,0,5,14],
-"structsnicholls_1_1currency_1_1ARS.html#ae2b8d8f0778e67a8282cdc52e0241097":[11,0,0,5,14,0],
-"structsnicholls_1_1currency_1_1ARY.html":[11,0,0,5,15],
-"structsnicholls_1_1currency_1_1ARY.html#af14b87d46049db8c226d716b349507c4":[11,0,0,5,15,0],
-"structsnicholls_1_1currency_1_1ATS.html":[11,0,0,5,16],
-"structsnicholls_1_1currency_1_1ATS.html#aff04a5d0fa683e770cf17622663ef2c5":[11,0,0,5,16,0],
-"structsnicholls_1_1currency_1_1AUD.html":[11,0,0,5,17]
+"structsnicholls_1_1currency_1_1ARS.html#ae2b8d8f0778e67a8282cdc52e0241097":[11,0,0,5,14,0]
 };

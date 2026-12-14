@@ -411,6 +411,7 @@ var hierarchy =
     [ "snicholls::ml::conv_transpose_shape&lt; Rank &gt;", "structsnicholls_1_1ml_1_1conv__transpose__shape.html", null ],
     [ "snicholls::conversion", "structsnicholls_1_1conversion.html", null ],
     [ "snicholls::currency::COP", "structsnicholls_1_1currency_1_1COP.html", null ],
+    [ "snicholls::finance::instruments::core_rows", "structsnicholls_1_1finance_1_1instruments_1_1core__rows.html", null ],
     [ "snicholls::game::core_violation&lt; T &gt;", "structsnicholls_1_1game_1_1core__violation.html", null ],
     [ "snicholls::fsm::corporate_action_lifecycle", "structsnicholls_1_1fsm_1_1corporate__action__lifecycle.html", null ],
     [ "snicholls::metric::cosine_distance", "structsnicholls_1_1metric_1_1cosine__distance.html", null ],
@@ -870,6 +871,7 @@ var hierarchy =
     [ "snicholls::insecure_test_encryptor", "classsnicholls_1_1insecure__test__encryptor.html", null ],
     [ "snicholls::fsm::trade_event::instruct", "structsnicholls_1_1fsm_1_1trade__event_1_1instruct.html", null ],
     [ "snicholls::finance::instruments::instrument_rules", "structsnicholls_1_1finance_1_1instruments_1_1instrument__rules.html", null ],
+    [ "snicholls::finance::instruments::instruments_of&lt; Rows &gt;", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html", null ],
     [ "std::integral_constant", null, [
       [ "snicholls::member_count< S >", "structsnicholls_1_1member__count.html", null ],
       [ "snicholls::permutation_count< N, R >", "structsnicholls_1_1permutation__count.html", null ]

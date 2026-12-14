@@ -5,7 +5,7 @@ var searchData=
   ['map_5ft_2',['map_t',['../namespacesnicholls_1_1fn_1_1types.html#a53ce063b7790a8a0481aa0f4959dcfeb',1,'snicholls::fn::types']]],
   ['mapped_5ftype_3',['mapped_type',['../structsnicholls_1_1constexpr__map.html#a210000167fc5c9caa6a7318279235c4c',1,'snicholls::constexpr_map::mapped_type'],['../classsnicholls_1_1containers_1_1dense__id__map.html#a40f7d3c8cec211fec506a2f42b8c1400',1,'snicholls::containers::dense_id_map::mapped_type'],['../classsnicholls_1_1containers_1_1flat__id__map.html#a343e4299902202ce82d9160ac9e406f6',1,'snicholls::containers::flat_id_map::mapped_type']]],
   ['mapping_5ftype_4',['mapping_type',['../classsnicholls_1_1containers_1_1md__span.html#a01473989719caa72d241a6924b73678f',1,'snicholls::containers::md_span::mapping_type'],['../classsnicholls_1_1linalg_1_1md__span.html#a01473989719caa72d241a6924b73678f',1,'snicholls::linalg::md_span::mapping_type']]],
-  ['market_5findex_5',['market_index',['../instruments_8hpp.html#a84bf2c00ee8c080cab884c9983ebafca',1,'snicholls::finance::instruments']]],
+  ['market_5findex_5',['market_index',['../structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a8f3018b1b8f3ccf4c7ed7e56d782b3bb',1,'snicholls::finance::instruments::instruments_of::market_index'],['../instruments_8hpp.html#a84bf2c00ee8c080cab884c9983ebafca',1,'snicholls::finance::instruments::market_index']]],
   ['matrix_5fview_6',['matrix_view',['../group__core.html#gad57508b817350326f8dc379ffb98e74a',1,'snicholls::linalg']]],
   ['memory_5fkey_5fstore_7',['memory_key_store',['../group__core.html#ga2b001f484c689104e4bd621eb1394b4e',1,'snicholls']]],
   ['memory_5fonramp_5fprovider_8',['memory_onramp_provider',['../group__core.html#ga77212c87d624769c4f05e4b970f51af2',1,'snicholls']]],

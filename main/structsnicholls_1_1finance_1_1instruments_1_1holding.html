@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.34.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -98,6 +98,11 @@ $(function(){initNavTree('structsnicholls_1_1finance_1_1instruments_1_1holding.h
 
 <p><code>#include &lt;<a class="el" href="instruments_8hpp_source.html">snicholls/core/finance/instruments.hpp</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a8c893329abb61a6b9d7699177178d2f8" id="r_a8c893329abb61a6b9d7699177178d2f8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c893329abb61a6b9d7699177178d2f8">kind_type</a> = Kind</td></tr>
+<tr class="memdesc:a8c893329abb61a6b9d7699177178d2f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tag that names this kind of holding.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a6f06e3e3a3706091fd49452dfa9738ec" id="r_a6f06e3e3a3706091fd49452dfa9738ec"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f06e3e3a3706091fd49452dfa9738ec">operator==</a> (const <a class="el" href="structsnicholls_1_1finance_1_1instruments_1_1holding.html">holding</a> &amp;) const noexcept=default</td></tr>
@@ -139,8 +144,29 @@ struct snicholls::finance::instruments::holding&lt; Kind &gt;</div><p>Something 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00119">119</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00129">129</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
+<a id="a8c893329abb61a6b9d7699177178d2f8" name="a8c893329abb61a6b9d7699177178d2f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c893329abb61a6b9d7699177178d2f8">&#9670;&#160;</a></span>kind_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Kind&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="structsnicholls_1_1finance_1_1instruments_1_1holding.html">snicholls::finance::instruments::holding</a>&lt; Kind &gt;::kind_type = Kind</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The tag that names this kind of holding. </p>
+
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00131">131</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a6f06e3e3a3706091fd49452dfa9738ec" name="a6f06e3e3a3706091fd49452dfa9738ec"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6f06e3e3a3706091fd49452dfa9738ec">&#9670;&#160;</a></span>operator==()</h2>
 
@@ -188,7 +214,7 @@ template&lt;typename Kind&gt; </div>
 
 <p>Set: accrued per unit, in price units (a bond's interest, a dividend due). </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00124">124</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00136">136</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -208,7 +234,7 @@ template&lt;typename Kind&gt; </div>
 
 <p>The profit of what hangs from it, in its currency. Summed. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00127">127</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00139">139</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -228,7 +254,7 @@ template&lt;typename Kind&gt; </div>
 
 <p>What hangs from it is worth, in its currency. Summed. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00126">126</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00138">138</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -248,7 +274,7 @@ template&lt;typename Kind&gt; </div>
 
 <p>Set: what one was paid for, in price units. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00121">121</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00133">133</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -268,7 +294,7 @@ template&lt;typename Kind&gt; </div>
 
 <p>Taken from its currency. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00125">125</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00137">137</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -288,7 +314,7 @@ template&lt;typename Kind&gt; </div>
 
 <p>Derived: the profit of the same, in its currency. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00129">129</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00141">141</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -308,7 +334,7 @@ template&lt;typename Kind&gt; </div>
 
 <p>Derived: itself and what hangs from it, in its currency. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00128">128</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00140">140</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -328,7 +354,7 @@ template&lt;typename Kind&gt; </div>
 
 <p>Set: the contract size, or the value of one price unit. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00123">123</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00135">135</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -347,7 +373,7 @@ template&lt;typename Kind&gt; </div>
 </div><div class="memdoc">
 <p>Derived: <span class="tt"><a class="el" href="#a60fbbb4fc6a4c77282dfc9bc698cf78a" title="Derived: the profit of the same, in its currency.">local_pnl</a></span> in the portfolio's currency. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00131">131</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00143">143</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -367,7 +393,7 @@ template&lt;typename Kind&gt; </div>
 
 <p>Set: what one is worth now, in price units. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00122">122</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00134">134</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -387,7 +413,7 @@ template&lt;typename Kind&gt; </div>
 
 <p>Set: how many; negative when short. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00120">120</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00132">132</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -407,7 +433,7 @@ template&lt;typename Kind&gt; </div>
 
 <p>Derived: <span class="tt"><a class="el" href="#a9437b86cc63ab49de1a9eb13c1281225" title="Derived: itself and what hangs from it, in its currency.">local_value</a></span> in the portfolio's currency. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00130">130</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00142">142</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>

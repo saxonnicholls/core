@@ -88,7 +88,7 @@ var searchData=
   ['march_85',['march',['../group__core.html#gga214996c78e99561fc1ab571ffd41050ba4061838f4395ef541fb1b3f07e42bc21',1,'snicholls::calendar']]],
   ['margin_86',['margin',['../structsnicholls_1_1ml_1_1bradley__terry.html#a6c82b3a1ba851af392a475ada76ff982',1,'snicholls::ml::bradley_terry']]],
   ['margin_5fcall_87',['margin_call',['../group__core.html#ggaf012a44bad56cf52754d2093ba36943baaafc1104de71285a950a8d9f17e139df',1,'snicholls']]],
-  ['market_5findex_88',['market_index',['../instruments_8hpp.html#a84bf2c00ee8c080cab884c9983ebafca',1,'snicholls::finance::instruments']]],
+  ['market_5findex_88',['market_index',['../structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a8f3018b1b8f3ccf4c7ed7e56d782b3bb',1,'snicholls::finance::instruments::instruments_of::market_index'],['../instruments_8hpp.html#a84bf2c00ee8c080cab884c9983ebafca',1,'snicholls::finance::instruments::market_index']]],
   ['market_5fmove_89',['market_move',['../structsnicholls_1_1finance_1_1market__move.html',1,'snicholls::finance']]],
   ['markets_90',['Money, time and markets',['../index.html#autotoc_md4',1,'']]],
   ['markov_5fchain_91',['markov_chain',['../classsnicholls_1_1stochastic_1_1markov__chain.html',1,'snicholls::stochastic::markov_chain'],['../classsnicholls_1_1stochastic_1_1markov__chain.html#aa9751a87b8d1882b4e4f16dd42c5f7cd',1,'snicholls::stochastic::markov_chain::markov_chain()']]],

@@ -1,5 +1,6 @@
 var structsnicholls_1_1finance_1_1instruments_1_1holding =
 [
+    [ "kind_type", "structsnicholls_1_1finance_1_1instruments_1_1holding.html#a8c893329abb61a6b9d7699177178d2f8", null ],
     [ "operator==", "structsnicholls_1_1finance_1_1instruments_1_1holding.html#a6f06e3e3a3706091fd49452dfa9738ec", null ],
     [ "accrued", "structsnicholls_1_1finance_1_1instruments_1_1holding.html#a698d70a7a97dd04b3d647f245dc7d3d4", null ],
     [ "below_pnl", "structsnicholls_1_1finance_1_1instruments_1_1holding.html#ace2e843fd7385d4f137641d9b645953a", null ],

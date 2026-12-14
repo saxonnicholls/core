@@ -134,7 +134,7 @@ var searchData=
   ['optimal_5fomega_131',['optimal_omega',['../group__core.html#ga281e4db5b803d412cc31bb6114bd9a94',1,'snicholls::tracking']]],
   ['optimisation_20sparse_20systems_20and_20distances_132',['Optimisation, sparse systems and distances',['../patterns.html#autotoc_md95',1,'']]],
   ['optimism_133',['optimism',['../structsnicholls_1_1chain_1_1optimism.html',1,'snicholls::chain']]],
-  ['option_134',['option',['../structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1option.html',1,'snicholls::finance::instruments::kinds::option'],['../instruments_8hpp.html#affe15f80412ccd72c12a08be43a97997',1,'snicholls::finance::instruments::option']]],
+  ['option_134',['option',['../structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1option.html',1,'snicholls::finance::instruments::kinds::option'],['../structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#ac7f9bacfb0833ffc76d648b847adca95',1,'snicholls::finance::instruments::instruments_of::option'],['../instruments_8hpp.html#affe15f80412ccd72c12a08be43a97997',1,'snicholls::finance::instruments::option']]],
   ['option_5fkind_135',['option_kind',['../group__core.html#gaf470dc4989996d28fba6103b5cadf2a4',1,'snicholls::finance']]],
   ['option_5fkind_2ehpp_136',['option_kind.hpp',['../option__kind_8hpp.html',1,'']]],
   ['option_5fpricing_2ehpp_137',['option_pricing.hpp',['../option__pricing_8hpp.html',1,'']]],

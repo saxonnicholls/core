@@ -733,7 +733,7 @@ var searchData=
   ['swap_5fargs_730',['swap_args',['../group__core.html#ga210d184b592f44b2c4080ef28026e0bf',1,'snicholls::fn']]],
   ['swap_5fbits_731',['swap_bits',['../group__core.html#ga0df4216318f5fcfc4c0714b12285af41',1,'snicholls::bits']]],
   ['swap_5ffields_732',['swap_fields',['../group__core.html#ga474031c797f96ce71b5722a80f6f2409',1,'snicholls::bits']]],
-  ['swap_5fon_733',['swap_on',['../instruments_8hpp.html#af8a77c44e8de9429239efeff4b541e09',1,'snicholls::finance::instruments']]],
+  ['swap_5fon_733',['swap_on',['../structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a872118e478a003111672fd7edf390652',1,'snicholls::finance::instruments::instruments_of::swap_on'],['../instruments_8hpp.html#af8a77c44e8de9429239efeff4b541e09',1,'snicholls::finance::instruments::swap_on']]],
   ['swap_5fpv_734',['swap_pv',['../group__core.html#ga926113c4d0fbe8a619283d750ed7533d',1,'snicholls::finance']]],
   ['swap_5franges_735',['swap_ranges',['../namespacesnicholls.html#a8acbb8e3c940ce1acbb4b129d40702c7',1,'snicholls']]],
   ['swaption_5fblack_736',['swaption_black',['../group__core.html#ga1cb640e398b79becd507981fec20e781',1,'snicholls::finance']]],

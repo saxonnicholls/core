@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.33.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.34.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -1181,7 +1181,7 @@ Concepts</h2></td></tr>
 <tr class="memitem:snicholls_3A_3Afinance_3A_3Aflow_5Fsequence" id="r_snicholls_3A_3Afinance_3A_3Aflow_5Fsequence"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1finance_1_1flow__sequence.html">snicholls::finance::flow_sequence</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A contiguous sequence of <span class="tt">timed_flow</span>s: a <span class="tt">std::span</span>, a <span class="tt">std::array</span>, a <span class="tt">std::vector</span>, a C array. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Afinance_3A_3Ainstruments_3A_3Aposition" id="r_snicholls_3A_3Afinance_3A_3Ainstruments_3A_3Aposition"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1finance_1_1instruments_1_1position.html">snicholls::finance::instruments::position</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A row with the columns every position has: a <span class="tt">holding</span> or a <span class="tt">derivative</span>. <br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A row with the columns every position has: a <span class="tt">holding</span> or a <span class="tt">derivative</span>, or a row that inherits from one of them and adds columns of its own. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Afinance_3A_3Aleg_5Fsequence" id="r_snicholls_3A_3Afinance_3A_3Aleg_5Fsequence"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1finance_1_1leg__sequence.html">snicholls::finance::leg_sequence</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A contiguous sequence of <span class="tt">accrual_period</span>s: a span, an array, a vector. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Afsm_3A_3Aguard_5For_5Faction" id="r_snicholls_3A_3Afsm_3A_3Aguard_5For_5Faction"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1fsm_1_1guard__or__action.html">snicholls::fsm::guard_or_action</a></td></tr>
@@ -1801,6 +1801,10 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Something written on something else: an option, a future, a swap.  <a href="structsnicholls_1_1finance_1_1instruments_1_1derivative.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Afinance_3A_3Ainstruments_3A_3Ainstrument_5Frules" id="r_snicholls_3A_3Afinance_3A_3Ainstruments_3A_3Ainstrument_5Frules"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1finance_1_1instruments_1_1instrument__rules.html">snicholls::finance::instruments::instrument_rules</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a row takes from its parent, how it is valued, and what its parent adds up.  <a href="structsnicholls_1_1finance_1_1instruments_1_1instrument__rules.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Afinance_3A_3Ainstruments_3A_3Acore_5Frows" id="r_snicholls_3A_3Afinance_3A_3Ainstruments_3A_3Acore_5Frows"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1finance_1_1instruments_1_1core__rows.html">snicholls::finance::instruments::core_rows</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rows of this header, as a rows policy: what <span class="tt"><a class="el" href="#gaad487dd698ee50177ea68f6d18ae013c" title="The shape of a portfolio: what hangs from what. See the file description for the tree.">portfolio_shape</a></span> is built over.  <a href="structsnicholls_1_1finance_1_1instruments_1_1core__rows.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Afinance_3A_3Ainstruments_3A_3Ainstruments_5Fof_3C_20Rows_20_3E" id="r_snicholls_3A_3Afinance_3A_3Ainstruments_3A_3Ainstruments_5Fof_3C_20Rows_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html">snicholls::finance::instruments::instruments_of&lt; Rows &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The instruments over a rows policy: each kind's row, and the tree below a currency.  <a href="structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Afinance_3A_3Avanilla_5Foption_3C_20T_20_3E" id="r_snicholls_3A_3Afinance_3A_3Avanilla_5Foption_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1finance_1_1vanilla__option.html">snicholls::finance::vanilla_option&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A vanilla option and its market: the inputs of Black-Scholes-Merton.  <a href="structsnicholls_1_1finance_1_1vanilla__option.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Afinance_3A_3Abinomial_5Fprice_3C_20Steps_2C_20T_20_3E" id="r_snicholls_3A_3Afinance_3A_3Abinomial_5Fprice_3C_20Steps_2C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1finance_1_1binomial__price.html">snicholls::finance::binomial_price&lt; Steps, T &gt;</a></td></tr>
@@ -3295,7 +3299,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:gaa1583aa0ec8823339a420408e653e40a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Portable <span class="tt">?</span> as a statement, discarding the value: returns the error of <span class="tt">expr</span> if there is one.  <br /></td></tr>
 <tr class="memitem:ga4402bc98a6b5059cc7188522bf2c869a" id="r_ga4402bc98a6b5059cc7188522bf2c869a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4402bc98a6b5059cc7188522bf2c869a">SNICHOLLS_CORE_VERSION_MAJOR</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga4402bc98a6b5059cc7188522bf2c869a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Major version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;33</td></tr>
+<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;34</td></tr>
 <tr class="memdesc:gadf931df5254614d71dc7949035714742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minor version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga1c04de6f815f1793a0d304d63ec0ea57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patch version of snicholls-core.  <br /></td></tr>
@@ -3379,8 +3383,14 @@ Typedefs</h2></td></tr>
 <tr class="memitem:gadc08b9cd8947842b086af89c244490e1" id="r_gadc08b9cd8947842b086af89c244490e1"><td class="memTemplParams" colspan="2">template&lt;flow_sequence Flows&gt; </td></tr>
 <tr class="memitem:gadc08b9cd8947842b086af89c244490e1 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadc08b9cd8947842b086af89c244490e1">snicholls::finance::flow_value_t</a> = typename detail::flow_element_t&lt;Flows&gt;::value_type</td></tr>
 <tr class="memdesc:gadc08b9cd8947842b086af89c244490e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number type of a flow sequence's times and amounts.  <br /></td></tr>
-<tr class="memitem:gab2d0c4c010e17bd23f33565dcebc5a6d" id="r_gab2d0c4c010e17bd23f33565dcebc5a6d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab2d0c4c010e17bd23f33565dcebc5a6d">snicholls::finance::instruments::portfolio_shape</a></td></tr>
-<tr class="memdesc:gab2d0c4c010e17bd23f33565dcebc5a6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The shape of a portfolio: what hangs from what. See the file description for the tree.  <br /></td></tr>
+<tr class="memitem:gabeda92fbbfd5fadb9737e4e74cee6cfd" id="r_gabeda92fbbfd5fadb9737e4e74cee6cfd"><td class="memTemplParams" colspan="2">template&lt;typename Rows&gt; </td></tr>
+<tr class="memitem:gabeda92fbbfd5fadb9737e4e74cee6cfd template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gabeda92fbbfd5fadb9737e4e74cee6cfd">snicholls::finance::instruments::currency_subtree_of</a> = typename <a class="el" href="structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html">instruments_of</a>&lt;Rows&gt;::currency_subtree</td></tr>
+<tr class="memdesc:gabeda92fbbfd5fadb9737e4e74cee6cfd"><td class="mdescLeft">&#160;</td><td class="mdescRight">A currency and everything that hangs from it, over a rows policy: a <span class="tt"><a class="el" href="structsnicholls_1_1meta_1_1node.html" title="A kind with the kinds that hang from it, for tree_of: node&lt;stock, option, warrant&gt;.">meta::node</a></span> to put under a root of the caller's, <span class="tt"><a class="el" href="#ga7be996eca061f3aa04dd010552346ac9" title="A schema written as the tree is drawn: tree_of&lt;Root, node&lt;Kind, Children...&gt;, Leaf,...">meta::tree_of</a>&lt;firm, <a class="el" href="structsnicholls_1_1meta_1_1node.html" title="A kind with the kinds that hang from it, for tree_of: node&lt;stock, option, warrant&gt;.">meta::node</a>&lt;book, <a class="el" href="#gabeda92fbbfd5fadb9737e4e74cee6cfd" title="A currency and everything that hangs from it, over a rows policy: a meta::node to put under a root of...">currency_subtree_of</a>&lt;Rows&gt;&gt;&gt;</span>.  <br /></td></tr>
+<tr class="memitem:gaff3826a75fedbc8c7b507e28063e4ee2" id="r_gaff3826a75fedbc8c7b507e28063e4ee2"><td class="memTemplParams" colspan="2">template&lt;typename Rows&gt; </td></tr>
+<tr class="memitem:gaff3826a75fedbc8c7b507e28063e4ee2 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaff3826a75fedbc8c7b507e28063e4ee2">snicholls::finance::instruments::portfolio_shape_of</a> = <a class="el" href="#ga7be996eca061f3aa04dd010552346ac9">meta::tree_of</a>&lt;typename Rows::portfolio, <a class="el" href="#gabeda92fbbfd5fadb9737e4e74cee6cfd">currency_subtree_of</a>&lt;Rows&gt;&gt;</td></tr>
+<tr class="memdesc:gaff3826a75fedbc8c7b507e28063e4ee2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The shape of a portfolio over a rows policy: the policy's <span class="tt"><a class="el" href="structsnicholls_1_1finance_1_1instruments_1_1portfolio.html" title="The root: everything, in the portfolio&#39;s currency.">portfolio</a></span>, and its currencies below it.  <br /></td></tr>
+<tr class="memitem:gaad487dd698ee50177ea68f6d18ae013c" id="r_gaad487dd698ee50177ea68f6d18ae013c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaad487dd698ee50177ea68f6d18ae013c">snicholls::finance::instruments::portfolio_shape</a> = <a class="el" href="#gaff3826a75fedbc8c7b507e28063e4ee2">portfolio_shape_of</a>&lt;<a class="el" href="structsnicholls_1_1finance_1_1instruments_1_1core__rows.html">core_rows</a>&gt;</td></tr>
+<tr class="memdesc:gaad487dd698ee50177ea68f6d18ae013c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The shape of a portfolio: what hangs from what. See the file description for the tree.  <br /></td></tr>
 <tr class="memitem:ga3d392d9fc505940ead1c6ad0863af25a" id="r_ga3d392d9fc505940ead1c6ad0863af25a"><td class="memTemplParams" colspan="2">template&lt;leg_sequence Leg&gt; </td></tr>
 <tr class="memitem:ga3d392d9fc505940ead1c6ad0863af25a template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga3d392d9fc505940ead1c6ad0863af25a">snicholls::finance::leg_value_t</a> = typename detail::period_element_t&lt;Leg&gt;::value_type</td></tr>
 <tr class="memdesc:ga3d392d9fc505940ead1c6ad0863af25a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number type of a leg's times.  <br /></td></tr>
@@ -9153,7 +9163,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;33</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;34</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -9959,6 +9969,32 @@ template&lt;linalg::scalar T&gt; </div>
 <p>CRC-64/XZ (the ECMA-182 polynomial, reflected): check value <span class="tt">0x995DC9BBDF1939FA</span>. </p>
 
 <p class="definition">Definition at line <a class="el" href="crc_8hpp_source.html#l00153">153</a> of file <a class="el" href="crc_8hpp_source.html">crc.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gabeda92fbbfd5fadb9737e4e74cee6cfd" name="gabeda92fbbfd5fadb9737e4e74cee6cfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabeda92fbbfd5fadb9737e4e74cee6cfd">&#9670;&#160;</a></span>currency_subtree_of</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Rows&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#gabeda92fbbfd5fadb9737e4e74cee6cfd">snicholls::finance::instruments::currency_subtree_of</a> = typename <a class="el" href="structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html">instruments_of</a>&lt;Rows&gt;::currency_subtree</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>A currency and everything that hangs from it, over a rows policy: a <span class="tt"><a class="el" href="structsnicholls_1_1meta_1_1node.html" title="A kind with the kinds that hang from it, for tree_of: node&lt;stock, option, warrant&gt;.">meta::node</a></span> to put under a root of the caller's, <span class="tt"><a class="el" href="#ga7be996eca061f3aa04dd010552346ac9" title="A schema written as the tree is drawn: tree_of&lt;Root, node&lt;Kind, Children...&gt;, Leaf,...">meta::tree_of</a>&lt;firm, <a class="el" href="structsnicholls_1_1meta_1_1node.html" title="A kind with the kinds that hang from it, for tree_of: node&lt;stock, option, warrant&gt;.">meta::node</a>&lt;book, <a class="el" href="#gabeda92fbbfd5fadb9737e4e74cee6cfd" title="A currency and everything that hangs from it, over a rows policy: a meta::node to put under a root of...">currency_subtree_of</a>&lt;Rows&gt;&gt;&gt;</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Rows</td><td>A rows policy. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00527">527</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>
@@ -11119,46 +11155,47 @@ template&lt;template&lt; typename... &gt; class F, typename List, std::size_t R 
 
 </div>
 </div>
-<a id="gab2d0c4c010e17bd23f33565dcebc5a6d" name="gab2d0c4c010e17bd23f33565dcebc5a6d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gab2d0c4c010e17bd23f33565dcebc5a6d">&#9670;&#160;</a></span>portfolio_shape</h2>
+<a id="gaad487dd698ee50177ea68f6d18ae013c" name="gaad487dd698ee50177ea68f6d18ae013c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaad487dd698ee50177ea68f6d18ae013c">&#9670;&#160;</a></span>portfolio_shape</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#gab2d0c4c010e17bd23f33565dcebc5a6d">snicholls::finance::instruments::portfolio_shape</a></td>
+          <td class="memname">using <a class="el" href="#gaad487dd698ee50177ea68f6d18ae013c">snicholls::finance::instruments::portfolio_shape</a> = <a class="el" href="#gaff3826a75fedbc8c7b507e28063e4ee2">portfolio_shape_of</a>&lt;<a class="el" href="structsnicholls_1_1finance_1_1instruments_1_1core__rows.html">core_rows</a>&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line"> <a class="code hl_typedef" href="#ga7be996eca061f3aa04dd010552346ac9">meta::tree_of</a>&lt;</div>
-<div class="line">        <a class="code hl_struct" href="structsnicholls_1_1finance_1_1instruments_1_1portfolio.html">portfolio</a>,</div>
-<div class="line">        <a class="code hl_struct" href="structsnicholls_1_1meta_1_1node.html">meta::node</a>&lt;<a class="code hl_struct" href="structsnicholls_1_1finance_1_1instruments_1_1currency.html">currency</a>,</div>
-<div class="line">                   <a class="code hl_typedef" href="instruments_8hpp.html#a41db9e85cc01e0fadb42b20eb67b3b96">cash</a>,</div>
-<div class="line">                   <a class="code hl_struct" href="structsnicholls_1_1meta_1_1node.html">meta::node&lt;equity, option&lt;equity&gt;</a>, <a class="code hl_typedef" href="instruments_8hpp.html#af1147322c334c3fdc7547e36ac1efbbb">future&lt;equity&gt;</a>, <a class="code hl_typedef" href="instruments_8hpp.html#a2715d15a47650e896ddea5a3b2571e5b">warrant&lt;equity&gt;</a>, <a class="code hl_typedef" href="instruments_8hpp.html#a03da3e5b2647e00f819d4f99edb2b27a">cfd&lt;equity&gt;</a>&gt;,</div>
-<div class="line">                   <a class="code hl_typedef" href="instruments_8hpp.html#a22d823b9a1b54b58fcd6aea088204c8d">fund</a>,</div>
-<div class="line">                   <a class="code hl_struct" href="structsnicholls_1_1meta_1_1node.html">meta::node&lt;market_index, option&lt;market_index&gt;</a>, <a class="code hl_struct" href="structsnicholls_1_1meta_1_1node.html">meta::node&lt;future&lt;market_index&gt;</a>, <a class="code hl_typedef" href="instruments_8hpp.html#affe15f80412ccd72c12a08be43a97997">option&lt;future&lt;market_index&gt;</a>&gt;&gt;&gt;,</div>
-<div class="line">                   <a class="code hl_struct" href="structsnicholls_1_1meta_1_1node.html">meta::node&lt;bond, option&lt;bond&gt;</a>, <a class="code hl_struct" href="structsnicholls_1_1meta_1_1node.html">meta::node&lt;future&lt;bond&gt;</a>, <a class="code hl_typedef" href="instruments_8hpp.html#affe15f80412ccd72c12a08be43a97997">option&lt;future&lt;bond&gt;</a>&gt;&gt;&gt;,</div>
-<div class="line">                   <a class="code hl_struct" href="structsnicholls_1_1meta_1_1node.html">meta::node&lt;reference_rate, meta::node&lt;future&lt;reference_rate&gt;</a>, <a class="code hl_typedef" href="instruments_8hpp.html#affe15f80412ccd72c12a08be43a97997">option&lt;future&lt;reference_rate&gt;</a>&gt;&gt;,</div>
-<div class="line">                              <a class="code hl_struct" href="structsnicholls_1_1meta_1_1node.html">meta::node&lt;swap_on&lt;reference_rate&gt;</a>, <a class="code hl_typedef" href="instruments_8hpp.html#affe15f80412ccd72c12a08be43a97997">option&lt;swap_on&lt;reference_rate&gt;</a>&gt;&gt;&gt;,</div>
-<div class="line">                   <a class="code hl_struct" href="structsnicholls_1_1meta_1_1node.html">meta::node&lt;credit, swap_on&lt;credit&gt;</a>&gt;,</div>
-<div class="line">                   <a class="code hl_struct" href="structsnicholls_1_1meta_1_1node.html">meta::node&lt;fx_pair, forward_on&lt;fx_pair&gt;</a>, <a class="code hl_typedef" href="instruments_8hpp.html#affe15f80412ccd72c12a08be43a97997">option&lt;fx_pair&gt;</a>, <a class="code hl_typedef" href="instruments_8hpp.html#af8a77c44e8de9429239efeff4b541e09">swap_on&lt;fx_pair&gt;</a>&gt;,</div>
-<div class="line">                   <a class="code hl_struct" href="structsnicholls_1_1meta_1_1node.html">meta::node&lt;commodity, option&lt;commodity&gt;</a>, <a class="code hl_struct" href="structsnicholls_1_1meta_1_1node.html">meta::node&lt;future&lt;commodity&gt;</a>, <a class="code hl_typedef" href="instruments_8hpp.html#affe15f80412ccd72c12a08be43a97997">option&lt;future&lt;commodity&gt;</a>&gt;&gt;&gt;,</div>
-<div class="line">                   <a class="code hl_struct" href="structsnicholls_1_1meta_1_1node.html">meta::node&lt;crypto, perpetual&lt;crypto&gt;</a>, <a class="code hl_typedef" href="instruments_8hpp.html#af1147322c334c3fdc7547e36ac1efbbb">future&lt;crypto&gt;</a>, <a class="code hl_typedef" href="instruments_8hpp.html#affe15f80412ccd72c12a08be43a97997">option&lt;crypto&gt;</a>&gt;&gt;&gt;</div>
-<div class="ttc" id="agroup__core_html_ga7be996eca061f3aa04dd010552346ac9"><div class="ttname"><a href="#ga7be996eca061f3aa04dd010552346ac9">snicholls::meta::tree_of</a></div><div class="ttdeci">typename detail::tree_rooted&lt; node&lt; Root, Children... &gt; &gt;::type tree_of</div><div class="ttdoc">A schema written as the tree is drawn: tree_of&lt;Root, node&lt;Kind, Children...&gt;, Leaf,...</div><div class="ttdef"><b>Definition</b> <a href="type__tree_8hpp_source.html#l00124">type_tree.hpp:124</a></div></div>
-<div class="ttc" id="ainstruments_8hpp_html_a03da3e5b2647e00f819d4f99edb2b27a"><div class="ttname"><a href="instruments_8hpp.html#a03da3e5b2647e00f819d4f99edb2b27a">snicholls::finance::instruments::cfd</a></div><div class="ttdeci">derivative&lt; Underlying, kinds::cfd &gt; cfd</div><div class="ttdoc">A contract for difference on Underlying: worth its profit.</div><div class="ttdef"><b>Definition</b> <a href="instruments_8hpp_source.html#l00222">instruments.hpp:222</a></div></div>
-<div class="ttc" id="ainstruments_8hpp_html_a22d823b9a1b54b58fcd6aea088204c8d"><div class="ttname"><a href="instruments_8hpp.html#a22d823b9a1b54b58fcd6aea088204c8d">snicholls::finance::instruments::fund</a></div><div class="ttdeci">holding&lt; kinds::fund &gt; fund</div><div class="ttdoc">Units of a fund that is not listed.</div><div class="ttdef"><b>Definition</b> <a href="instruments_8hpp_source.html#l00190">instruments.hpp:190</a></div></div>
-<div class="ttc" id="ainstruments_8hpp_html_a2715d15a47650e896ddea5a3b2571e5b"><div class="ttname"><a href="instruments_8hpp.html#a2715d15a47650e896ddea5a3b2571e5b">snicholls::finance::instruments::warrant</a></div><div class="ttdeci">derivative&lt; Underlying, kinds::warrant &gt; warrant</div><div class="ttdoc">A warrant on Underlying.</div><div class="ttdef"><b>Definition</b> <a href="instruments_8hpp_source.html#l00218">instruments.hpp:218</a></div></div>
-<div class="ttc" id="ainstruments_8hpp_html_a41db9e85cc01e0fadb42b20eb67b3b96"><div class="ttname"><a href="instruments_8hpp.html#a41db9e85cc01e0fadb42b20eb67b3b96">snicholls::finance::instruments::cash</a></div><div class="ttdeci">holding&lt; kinds::cash &gt; cash</div><div class="ttdoc">Money in a currency: quantity at a price of 1.</div><div class="ttdef"><b>Definition</b> <a href="instruments_8hpp_source.html#l00188">instruments.hpp:188</a></div></div>
-<div class="ttc" id="ainstruments_8hpp_html_af1147322c334c3fdc7547e36ac1efbbb"><div class="ttname"><a href="instruments_8hpp.html#af1147322c334c3fdc7547e36ac1efbbb">snicholls::finance::instruments::future</a></div><div class="ttdeci">derivative&lt; Underlying, kinds::future &gt; future</div><div class="ttdoc">A future on Underlying: worth its profit.</div><div class="ttdef"><b>Definition</b> <a href="instruments_8hpp_source.html#l00206">instruments.hpp:206</a></div></div>
-<div class="ttc" id="ainstruments_8hpp_html_af8a77c44e8de9429239efeff4b541e09"><div class="ttname"><a href="instruments_8hpp.html#af8a77c44e8de9429239efeff4b541e09">snicholls::finance::instruments::swap_on</a></div><div class="ttdeci">derivative&lt; Underlying, kinds::swap &gt; swap_on</div><div class="ttdoc">A swap on Underlying: worth its profit.</div><div class="ttdef"><b>Definition</b> <a href="instruments_8hpp_source.html#l00214">instruments.hpp:214</a></div></div>
-<div class="ttc" id="ainstruments_8hpp_html_affe15f80412ccd72c12a08be43a97997"><div class="ttname"><a href="instruments_8hpp.html#affe15f80412ccd72c12a08be43a97997">snicholls::finance::instruments::option</a></div><div class="ttdeci">derivative&lt; Underlying, kinds::option &gt; option</div><div class="ttdoc">An option on Underlying.</div><div class="ttdef"><b>Definition</b> <a href="instruments_8hpp_source.html#l00202">instruments.hpp:202</a></div></div>
-<div class="ttc" id="astructsnicholls_1_1finance_1_1instruments_1_1currency_html"><div class="ttname"><a href="structsnicholls_1_1finance_1_1instruments_1_1currency.html">snicholls::finance::instruments::currency</a></div><div class="ttdoc">A security currency: what is held in it, in it and in the portfolio&#39;s currency.</div><div class="ttdef"><b>Definition</b> <a href="instruments_8hpp_source.html#l00104">instruments.hpp:104</a></div></div>
-<div class="ttc" id="astructsnicholls_1_1finance_1_1instruments_1_1portfolio_html"><div class="ttname"><a href="structsnicholls_1_1finance_1_1instruments_1_1portfolio.html">snicholls::finance::instruments::portfolio</a></div><div class="ttdoc">The root: everything, in the portfolio&#39;s currency.</div><div class="ttdef"><b>Definition</b> <a href="instruments_8hpp_source.html#l00091">instruments.hpp:91</a></div></div>
-<div class="ttc" id="astructsnicholls_1_1meta_1_1node_html"><div class="ttname"><a href="structsnicholls_1_1meta_1_1node.html">snicholls::meta::node</a></div><div class="ttdoc">A kind with the kinds that hang from it, for tree_of: node&lt;stock, option, warrant&gt;.</div><div class="ttdef"><b>Definition</b> <a href="type__tree_8hpp_source.html#l00081">type_tree.hpp:81</a></div></div>
-</div><!-- fragment -->
+
 <p>The shape of a portfolio: what hangs from what. See the file description for the tree. </p>
 
-<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00382">382</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00537">537</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gaff3826a75fedbc8c7b507e28063e4ee2" name="gaff3826a75fedbc8c7b507e28063e4ee2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaff3826a75fedbc8c7b507e28063e4ee2">&#9670;&#160;</a></span>portfolio_shape_of</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Rows&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#gaff3826a75fedbc8c7b507e28063e4ee2">snicholls::finance::instruments::portfolio_shape_of</a> = <a class="el" href="#ga7be996eca061f3aa04dd010552346ac9">meta::tree_of</a>&lt;typename Rows::portfolio, <a class="el" href="#gabeda92fbbfd5fadb9737e4e74cee6cfd">currency_subtree_of</a>&lt;Rows&gt;&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The shape of a portfolio over a rows policy: the policy's <span class="tt"><a class="el" href="structsnicholls_1_1finance_1_1instruments_1_1portfolio.html" title="The root: everything, in the portfolio&#39;s currency.">portfolio</a></span>, and its currencies below it. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Rows</td><td>A rows policy. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="instruments_8hpp_source.html#l00533">533</a> of file <a class="el" href="instruments_8hpp_source.html">instruments.hpp</a>.</p>
 
 </div>
 </div>

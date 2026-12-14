@@ -1,5 +1,6 @@
 var structsnicholls_1_1finance_1_1instruments_1_1derivative =
 [
+    [ "kind_type", "structsnicholls_1_1finance_1_1instruments_1_1derivative.html#aff51dc3d5752fd3df76e580f7e9b279c", null ],
     [ "underlying_type", "structsnicholls_1_1finance_1_1instruments_1_1derivative.html#a20ed64ec914557e8cbfc9d44ab30f5aa", null ],
     [ "operator==", "structsnicholls_1_1finance_1_1instruments_1_1derivative.html#a43851d7d440f62cbf8e10c75f24ab366", null ],
     [ "accrued", "structsnicholls_1_1finance_1_1instruments_1_1derivative.html#a63f0339d48dec8f47e3d897168a1d122", null ],

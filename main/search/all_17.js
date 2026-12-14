@@ -19,7 +19,7 @@ var searchData=
   ['warmup_5fcosine_16',['warmup_cosine',['../optim_8hpp.html#abc22950fb3b977d56a374da808fb9b8f',1,'snicholls::ml']]],
   ['warmup_5fwarmdown_17',['warmup_warmdown',['../optim_8hpp.html#a6953b34148339c34aeba41204e217fd6',1,'snicholls::ml']]],
   ['warning_18',['warning',['../group__core.html#gga05ce5db02909d4d9bfc0fb741a19b8f0a7b83d3f08fa392b79e3f553b585971cd',1,'snicholls']]],
-  ['warrant_19',['warrant',['../structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1warrant.html',1,'snicholls::finance::instruments::kinds::warrant'],['../instruments_8hpp.html#a2715d15a47650e896ddea5a3b2571e5b',1,'snicholls::finance::instruments::warrant']]],
+  ['warrant_19',['warrant',['../structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1warrant.html',1,'snicholls::finance::instruments::kinds::warrant'],['../structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a17629316f639dce8309004f1d5ef47de',1,'snicholls::finance::instruments::instruments_of::warrant'],['../instruments_8hpp.html#a2715d15a47650e896ddea5a3b2571e5b',1,'snicholls::finance::instruments::warrant']]],
   ['waterfall_20',['waterfall',['../patterns.html#autotoc_md109',1,'Preferences tried in order: a waterfall'],['../group__core.html#ga10c20c405142d87f855afd20ad2a2983',1,'snicholls::wf::waterfall(T... tiers)'],['../group__core.html#ga3f9062b9a6f5bea59e0f6d3b49b8ce72',1,'snicholls::wf::waterfall(std::vector&lt; any_tier&lt; Q, Ctx, Detail, E &gt; &gt; tiers)']]],
   ['waterfall_2ehpp_21',['waterfall.hpp',['../waterfall_8hpp.html',1,'']]],
   ['waterfall_5foutcome_22',['waterfall_outcome',['../structsnicholls_1_1wf_1_1waterfall__outcome.html',1,'snicholls::wf']]],
