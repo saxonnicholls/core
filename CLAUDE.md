@@ -177,7 +177,8 @@ integrity and consistency. The same twelve rules hold in every one of them.
   `transition`, `measurement`, `kalman`, `unscented`, `association`, `mixture`, `fusion`, `discrete`, `metrics`;
   `snicholls::tracking`, the primitives of the Stone Soup port);
   `metric/` (`concepts`, `minkowski`, `angular`, `binary`, `geodesic`, `statistical`, `string`, `sets`;
-  `snicholls::metric`, distances as plug-in values over any point type); `signal/` (`complex`, `fft`,
+  `snicholls::metric`, distances as plug-in values over any point type); `twin/` (`twin_key`, `twin_bindings`, `twin_selection`: an implementation of any interface made by name,
+  `<interface, implementation>`, and chosen by what it says it can do; JSON's bindings in `interfaces/json_twin.hpp`); `signal/` (`complex`, `fft`,
   `window`, `stft`, `mel`, `dct`, `convolve`, `fir`, `iir`, `resample`, `hilbert`, `goertzel`; `snicholls::signal`, SIGNAL.md). A new trait or concept goes in `meta/`, never in a library above core.
 - Keep the tree neat: a header joins an area when one fits, and moves with `scripts/move_header.py <old> <new>`,
   which takes its test, demo and benchmark along and rewrites every include, guard and registration. CMake lists

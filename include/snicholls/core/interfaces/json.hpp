@@ -28,11 +28,22 @@
 /// **Relationships.** The concept twin `concepts/json.hpp`; the reference `json/json_value.hpp`; the kit
 /// `interfaces/json_conformance.hpp`. Group: \ref core.
 ///
-/// **Guarantees.** The adapter forwards to the model and adds nothing. `any_json_value` is copyable (a deep copy)
-/// and never empty: default-constructed it is null, held by the reference model.
+/// **The twin's name.** `json_value_interface::twin_name()` is `"json_value"`: implementations are bound and made by
+/// that name (`twin/twin_bindings.hpp`, `interfaces/json_twin.hpp`). A value made by name is null; `parse_same` reads
+/// text with the same model, so a model chosen at run time can make every other value too.
 ///
-/// **Errors.** What the model throws: an exception derived from `std::exception` for a missing member, the wrong
-/// kind, or text that is not JSON.
+/// **Guarantees.** The adapter checks before it calls the model: the kind before `get<T>`, the range before a
+/// narrowing read, that a member or an element is there before `at`. `any_json_value` is copyable (a deep copy) and
+/// never empty: default-constructed it is null, held by the reference model.
+///
+/// **Errors.** Only core's three types cross the interface, whatever the model: `json_parse_error` for text that is
+/// not JSON, `json_access_error` for a member or an element that is not there and a value read as the wrong kind or
+/// out of range (`uint64` max read as an `int64`, `2.7` read as an integer, `-1` read as unsigned), and
+/// `json_conversion_error` for a value that cannot cross models (deeper than the model reads) or be written (bytes
+/// that are not UTF-8). The adapter catches whatever the model throws and throws the type for the operation it called;
+/// no shim, and no knowledge of any model. `std::bad_alloc` passes through. The cost: a parse error from a model with
+/// no `try_parse` of its own says neither where nor why (`json_errc::rejected`, offset 0). Through the concept, with
+/// no virtual call, a model's own exceptions reach the caller, by design.
 ///
 /// **Performance.** A virtual call and, for a child, an allocation and a copy of that child.
 ///
@@ -43,7 +54,8 @@
 ///
 /// **Known issues.** As the concept: the members of an object cannot be listed through the interface.
 ///
-/// **Status.** New in 0.32.0. Experimental until core-adapters passes the kit on nlohmann.
+/// **Status.** New in 0.32.0. The twin name, `parse_same`, the checked reads and core's errors only in 0.36.0.
+/// Experimental until core-adapters 0.2.0 passes the kit on nlohmann (`check_json_twins`).
 
 #ifndef snicholls_core_interfaces_json_hpp
 #define snicholls_core_interfaces_json_hpp
@@ -53,7 +65,9 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <memory>
+#include <new>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -65,6 +79,12 @@ namespace snicholls {
     class json_value_interface {
     public:
         virtual ~json_value_interface() = default;
+
+        /// \brief The twin's name: implementations are bound and made by it.
+        /// \return `"json_value"`.
+        [[nodiscard]] static constexpr std::string_view twin_name() noexcept { return "json_value"; }
+        /// \brief What models of this interface differ in: their capabilities, declared where each is bound.
+        using capability = json_capability;
 
         /// \brief What the value is.
         /// \return Its kind.
@@ -79,41 +99,56 @@ namespace snicholls {
         /// \brief A copy of the member of that name.
         /// \param key The name.
         /// \return A handle that owns the copy.
-        /// \throws An exception derived from `std::exception` when there is no such member.
+        /// \throws json_access_error when the value is not an object or has no such member.
         [[nodiscard]] virtual std::unique_ptr<json_value_interface> member(std::string_view key) const = 0;
         /// \brief A copy of the element at that place.
         /// \param index The place, from 0.
         /// \return A handle that owns the copy.
-        /// \throws An exception derived from `std::exception` when there is no such element.
+        /// \throws json_access_error when the value is not an array or is shorter.
         [[nodiscard]] virtual std::unique_ptr<json_value_interface> element(std::size_t index) const = 0;
         /// \brief The value as a `bool`.
         /// \return The boolean.
+        /// \throws json_access_error when it is not a boolean.
         [[nodiscard]] virtual bool as_boolean() const = 0;
         /// \brief The value as a signed integer.
         /// \return The integer.
+        /// \throws json_access_error when it is not an integer, or does not fit.
         [[nodiscard]] virtual std::int64_t as_integer() const = 0;
         /// \brief The value as an unsigned integer.
         /// \return The integer.
+        /// \throws json_access_error when it is not an integer, or is negative.
         [[nodiscard]] virtual std::uint64_t as_unsigned() const = 0;
-        /// \brief The value as a double.
+        /// \brief The value as a double: any number.
         /// \return The number.
+        /// \throws json_access_error when it is not a number.
         [[nodiscard]] virtual double as_floating() const = 0;
         /// \brief The value as text.
         /// \return The string.
+        /// \throws json_access_error when it is not a string.
         [[nodiscard]] virtual std::string as_string() const = 0;
-        /// \brief Adds or replaces a member: `value[key] = v`.
+        /// \brief Adds or replaces a member: `value[key] = v`. A null value becomes an object first.
         /// \param key The name.
         /// \param v   The member's value, of any model.
+        /// \throws json_access_error when the value is neither null nor an object; json_conversion_error when `v`
+        ///         cannot be held by this model.
         virtual void set(std::string_view key, const json_value_interface& v) = 0;
-        /// \brief Appends an element.
+        /// \brief Appends an element. A null value becomes an array first.
         /// \param v The element, of any model.
+        /// \throws json_access_error when the value is neither null nor an array; json_conversion_error when `v`
+        ///         cannot be held by this model.
         virtual void append(const json_value_interface& v) = 0;
         /// \brief The value as text, with no white space.
         /// \return The JSON.
+        /// \throws json_conversion_error when the value cannot be written as JSON (bytes that are not UTF-8).
         [[nodiscard]] virtual std::string dump() const = 0;
         /// \brief A copy of the value, of the same model.
         /// \return A handle that owns the copy.
         [[nodiscard]] virtual std::unique_ptr<json_value_interface> clone() const = 0;
+        /// \brief Reads text with this value's model: how a model chosen at run time makes any value.
+        /// \param text The text.
+        /// \return A new value of the same model.
+        /// \throws json_parse_error when the text is not JSON.
+        [[nodiscard]] virtual std::unique_ptr<json_value_interface> parse_same(std::string_view text) const = 0;
 
     protected:
         json_value_interface() = default;
@@ -124,12 +159,47 @@ namespace snicholls {
         json_value_interface& operator=(const json_value_interface&) = default;
     };
 
+    namespace detail {
+        // Which of core's errors a failure in an operation becomes.
+        enum class json_failure : std::uint8_t { parse, access, conversion };
+
+        // Runs f. Core's three errors and std::bad_alloc pass through; anything else the model throws becomes the
+        // error of the operation: the one place a model's exception is translated, for every model.
+        template <json_failure Failure, typename F>
+        decltype(auto) json_guard(const char* what, F&& f)
+        {
+            try {
+                return std::forward<F>(f)();
+            } catch (const json_parse_error&) {
+                throw;
+            } catch (const json_access_error&) {
+                throw;
+            } catch (const json_conversion_error&) {
+                throw;
+            } catch (const std::bad_alloc&) {
+                throw;
+            } catch (...) {
+                if constexpr (Failure == json_failure::parse)
+                    throw json_parse_error(json_error{json_errc::rejected, 0});
+                else if constexpr (Failure == json_failure::access)
+                    throw json_access_error(what);
+                else
+                    throw json_conversion_error(what);
+            }
+        }
+    } // namespace detail
+
     /// \brief Concept to interface: any model of `json_value`, held by value, behind `json_value_interface`.
     /// \ingroup core
     /// \tparam J The model.
+    ///
+    /// Checks before it calls the model, and throws only core's errors (see the file description).
     template <json_value J>
     class json_value_adapter final : public json_value_interface {
     public:
+        /// \brief The model.
+        using model_type = J;
+
         /// \brief An adapter that holds `value`.
         /// \param value The value; null when omitted.
         explicit json_value_adapter(J value = J{}) : value_(std::move(value)) {}
@@ -140,37 +210,145 @@ namespace snicholls {
         /// \copydoc value() const
         [[nodiscard]] J& value() noexcept { return value_; }
 
-        [[nodiscard]] json_kind kind() const override { return json_kind_of(value_); }
-        [[nodiscard]] std::size_t size() const override { return static_cast<std::size_t>(value_.size()); }
-        [[nodiscard]] bool contains(std::string_view key) const override { return value_.contains(std::string(key)); }
+        [[nodiscard]] json_kind kind() const override
+        {
+            return access("snicholls::json_value_adapter::kind: not a JSON value", [&] { return json_kind_of(value_); });
+        }
+        [[nodiscard]] std::size_t size() const override
+        {
+            return access("snicholls::json_value_adapter::size", [&] { return static_cast<std::size_t>(value_.size()); });
+        }
+        [[nodiscard]] bool contains(std::string_view key) const override
+        {
+            return access("snicholls::json_value_adapter::contains", [&] { return value_.is_object() && bool(value_.contains(std::string(key))); });
+        }
         [[nodiscard]] std::unique_ptr<json_value_interface> member(std::string_view key) const override
         {
-            return std::make_unique<json_value_adapter>(J(value_.at(std::string(key))));
+            constexpr const char* what = "snicholls::json_value_adapter::member: no such member";
+            return access(what, [&] {
+                if (!value_.is_object() || !value_.contains(std::string(key)))
+                    throw json_access_error(what);
+                return std::unique_ptr<json_value_interface>(std::make_unique<json_value_adapter>(J(value_.at(std::string(key)))));
+            });
         }
         [[nodiscard]] std::unique_ptr<json_value_interface> element(std::size_t index) const override
         {
-            return std::make_unique<json_value_adapter>(J(value_.at(index)));
+            constexpr const char* what = "snicholls::json_value_adapter::element: no such element";
+            return access(what, [&] {
+                if (!value_.is_array() || index >= static_cast<std::size_t>(value_.size()))
+                    throw json_access_error(what);
+                return std::unique_ptr<json_value_interface>(std::make_unique<json_value_adapter>(J(value_.at(index))));
+            });
         }
-        [[nodiscard]] bool as_boolean() const override { return value_.template get<bool>(); }
-        [[nodiscard]] std::int64_t as_integer() const override { return value_.template get<std::int64_t>(); }
-        [[nodiscard]] std::uint64_t as_unsigned() const override { return value_.template get<std::uint64_t>(); }
-        [[nodiscard]] double as_floating() const override { return value_.template get<double>(); }
-        [[nodiscard]] std::string as_string() const override { return value_.template get<std::string>(); }
-        void set(std::string_view key, const json_value_interface& v) override { value_[std::string(key)] = from(v); }
-        void append(const json_value_interface& v) override { value_.push_back(from(v)); }
-        [[nodiscard]] std::string dump() const override { return value_.dump(); }
+        [[nodiscard]] bool as_boolean() const override
+        {
+            constexpr const char* what = "snicholls::json_value_adapter::as_boolean: not a boolean";
+            return access(what, [&] { return value_.is_boolean() ? value_.template get<bool>() : throw json_access_error(what); });
+        }
+        [[nodiscard]] std::int64_t as_integer() const override
+        {
+            constexpr const char* what = "snicholls::json_value_adapter::as_integer: not an integer, or does not fit";
+            return access(what, [&]() -> std::int64_t {
+                if (value_.is_number_unsigned()) {
+                    const std::uint64_t u = value_.template get<std::uint64_t>();
+                    if (u <= static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max()))
+                        return static_cast<std::int64_t>(u);
+                } else if (value_.is_number_integer()) {
+                    return value_.template get<std::int64_t>();
+                }
+                throw json_access_error(what);
+            });
+        }
+        [[nodiscard]] std::uint64_t as_unsigned() const override
+        {
+            constexpr const char* what = "snicholls::json_value_adapter::as_unsigned: not an integer, or negative";
+            return access(what, [&]() -> std::uint64_t {
+                if (value_.is_number_unsigned())
+                    return value_.template get<std::uint64_t>();
+                if (value_.is_number_integer())
+                    if (const std::int64_t v = value_.template get<std::int64_t>(); v >= 0)
+                        return static_cast<std::uint64_t>(v);
+                throw json_access_error(what);
+            });
+        }
+        [[nodiscard]] double as_floating() const override
+        {
+            constexpr const char* what = "snicholls::json_value_adapter::as_floating: not a number";
+            return access(what, [&] {
+                return value_.is_number_integer() || value_.is_number_float() ? value_.template get<double>() : throw json_access_error(what);
+            });
+        }
+        [[nodiscard]] std::string as_string() const override
+        {
+            constexpr const char* what = "snicholls::json_value_adapter::as_string: not a string";
+            return access(what, [&] { return value_.is_string() ? value_.template get<std::string>() : throw json_access_error(what); });
+        }
+        void set(std::string_view key, const json_value_interface& v) override
+        {
+            constexpr const char* what = "snicholls::json_value_adapter::set: not an object";
+            J member = from(v);
+            access(what, [&] {
+                if (!value_.is_null() && !value_.is_object())
+                    throw json_access_error(what);
+                value_[std::string(key)] = std::move(member);
+            });
+        }
+        void append(const json_value_interface& v) override
+        {
+            constexpr const char* what = "snicholls::json_value_adapter::append: not an array";
+            J element = from(v);
+            access(what, [&] {
+                if (!value_.is_null() && !value_.is_array())
+                    throw json_access_error(what);
+                value_.push_back(std::move(element));
+            });
+        }
+        [[nodiscard]] std::string dump() const override
+        {
+            return detail::json_guard<detail::json_failure::conversion>("snicholls::json_value_adapter::dump: cannot be written as JSON",
+                                                                        [&] { return std::string(value_.dump()); });
+        }
         [[nodiscard]] std::unique_ptr<json_value_interface> clone() const override
         {
             return std::make_unique<json_value_adapter>(value_);
         }
+        [[nodiscard]] std::unique_ptr<json_value_interface> parse_same(std::string_view text) const override
+        {
+            return std::make_unique<json_value_adapter>(parse(text));
+        }
 
     private:
+        template <typename F>
+        static decltype(auto) access(const char* what, F&& f)
+        {
+            return detail::json_guard<detail::json_failure::access>(what, std::forward<F>(f));
+        }
+
+        // Text read with this model: where and why from the model's own try_parse, if it has one
+        static J parse(std::string_view text)
+        {
+            return detail::json_guard<detail::json_failure::parse>("", [&] {
+                auto r = try_parse<J>(text);
+                if (r.is_err())
+                    throw json_parse_error(r.unwrap_err_unchecked());
+                return std::move(r).unwrap_unchecked();
+            });
+        }
+
         // A value of this model from any model: its own as it is, another's through its text
         static J from(const json_value_interface& v)
         {
             if (const auto* same = dynamic_cast<const json_value_adapter*>(&v))
                 return same->value_;
-            return J::parse(v.dump());
+            constexpr const char* what = "snicholls::json_value_adapter: the value cannot be held by this model";
+            const std::string text = v.dump();
+            return detail::json_guard<detail::json_failure::conversion>(what, [&] {
+                try {
+                    return J(J::parse(text));
+                } catch (const json_parse_error&) {   // valid JSON this model will not read (too deep): a conversion
+                    throw json_conversion_error(what);
+                }
+            });
         }
 
         J value_;
@@ -233,6 +411,12 @@ namespace snicholls {
         /// \return The value.
         /// \throws json_parse_error when the text is not JSON.
         [[nodiscard]] static any_json_value parse(std::string_view text) { return of(basic_json_value::parse(text)); }
+        /// \brief Reads text with this value's model, whichever that is: how values of a model chosen at run time
+        ///        are made.
+        /// \param text The text.
+        /// \return The value, of the same model as this one.
+        /// \throws json_parse_error when the text is not JSON.
+        [[nodiscard]] any_json_value parse_like(std::string_view text) const { return any_json_value(held_->parse_same(text)); }
 
         /// \brief The value behind the interface.
         /// \return A reference to it, good while this value is.

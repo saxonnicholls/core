@@ -17,7 +17,9 @@
 #include <gtest/gtest.h>
 
 #include <cstdint>
+#include <stdexcept>
 #include <string>
+#include <type_traits>
 
 namespace {
 
@@ -59,6 +61,34 @@ TEST(ConceptsJson, TheKindOfAnyModel)
     EXPECT_EQ(json_kind_of(basic_json_value("s")), json_kind::string);
     EXPECT_EQ(json_kind_of(basic_json_value::array()), json_kind::array);
     EXPECT_EQ(json_kind_of(any_json_value::object()), json_kind::object);
+}
+
+// A model holding a kind of its own, as nlohmann's binary: none of JSON's predicates holds for an object
+struct own_kind : basic_json_value {
+    using basic_json_value::basic_json_value;
+    own_kind() = default;
+    own_kind(basic_json_value v) : basic_json_value(std::move(v)) {}   // NOLINT(google-explicit-constructor)
+    static own_kind object() { return own_kind(basic_json_value::object()); }
+    static own_kind array() { return own_kind(basic_json_value::array()); }
+    static own_kind parse(const std::string& text) { return own_kind(basic_json_value::parse(text)); }
+    bool is_object() const { return false; }
+};
+
+TEST(ConceptsJson, AKindThatIsNotJsonIsRefused)
+{
+    EXPECT_THROW((void)json_kind_of(own_kind::object()), json_access_error);
+    EXPECT_EQ(json_kind_of(own_kind::array()), json_kind::array);
+}
+
+TEST(ConceptsJson, TheContractsErrorsAreStandardExceptions)
+{
+    static_assert(std::is_base_of_v<std::runtime_error, json_parse_error> && std::is_base_of_v<std::out_of_range, json_access_error> &&
+                  std::is_base_of_v<std::runtime_error, json_conversion_error>);
+    const json_parse_error parse_error(json_error{json_errc::trailing_characters, 3});
+    EXPECT_EQ(parse_error.error.offset, std::size_t{3});
+    EXPECT_STREQ(json_conversion_error(std::string("too deep")).what(), "too deep");
+    EXPECT_STREQ(json_access_error("missing").what(), "missing");
+    static_assert(static_cast<int>(json_capability::compile_time_parse) < 64);
 }
 
 TEST(ConceptsJson, TryParseUsesTheModelsOwnOrCatchesWhatParseThrows)

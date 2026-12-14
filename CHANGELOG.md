@@ -3,6 +3,61 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.36.0 - 2026-12-14
+
+Named twins: an implementation of any interface is made by name, `<interface, implementation>`, at compile time or
+run time, with a default, and chosen by what it says it can do. JSON is the first user, and only core's errors now
+cross its virtual interface, whatever the model.
+
+### Added
+
+- **`twin/twin_key.hpp`**: an interface names its twin with `static constexpr twin_name()` (`has_twin_name<I>`,
+  `twin_name_v<I>`; lower snake case, checked at compile time). `basic_twin_key<S>`, a `std::pair<S, S>` of
+  `<interface, implementation>` over any string-like `S`; `parse_twin_key("json_value:nlohmann")` and `to_text`, where
+  an empty implementation (`json_value`) is the default; `twin_error` / `twin_errc`, errors as values.
+- **`twin/twin_bindings.hpp`**: `twin_bindings<Interface, named<"core", A>, named<"fast", B>...>`, the implementations
+  a program can make, fixed at compile time (no registration at start-up), the first the default; `twin_table<...>`
+  over every interface. Making at three levels: `make<"json_value", "core">()` with no lookup and an unbound name a
+  compile error; `make<"json_value">(name)` by one perfect-hash lookup; `make(key)` / `make_from_text(text)` when
+  both names are known only at run time, giving a `twin_handle` that owns by type erasure and checks its interface
+  (`as<I>()`, `release_as<I>()`). An unknown name is an error, never the default. `check_every_binding` runs an
+  interface's kit on every bound implementation, made by name. No common base class anywhere.
+- **`twin/twin_selection.hpp`**: each implementation says when it should be chosen (`twin_selection`: the interface's
+  capabilities it provides, whether this build can use it, the run-time feature bits it needs, its rank, an optional
+  cost model over `twin_facts`), as a `selection` member or a `twin_selection_traits` specialisation.
+  `twin_select<Bindings>(request)` chooses at run time and gives the key; `twin_selected_t<Bindings, request>` chooses
+  at compile time and is a type; `twin_explain` gives every candidate and why. Deterministic: preference, then rank,
+  then name.
+- **`interfaces/json_twin.hpp`**: `core_json_bindings` (`"json_value"`, core's model as `"core"`, the default);
+  `json_model_selection<J>`, what a model says about itself; `check_json_twins<Bindings>()`, the kit over every bound
+  model directly, strictly through the interface on a value made by name, and on every capability it claims.
+- `json_capability` (`keeps_member_order`, `sorts_members`, `deep_nesting`, `compile_time_parse`) and
+  `json_conversion_error`, beside `json_parse_error` and `json_access_error`, all three now in `concepts/json.hpp`.
+- `json_value_interface::parse_same` and `any_json_value::parse_like`: a model chosen at run time reads text into
+  values of its own kind. `json_value_adapter<J>::model_type`.
+- The JSON kit: one body for both paths (`check_json_value_with<J>(maker, options)`, `json_model_maker`,
+  `json_interface_maker`); `json_kit_options::core_errors`, which asks for core's exact errors and checked reads;
+  `check_json_interface(prototype)`; `check_json_claims`.
+
+### Changed
+
+- **Only core's three errors cross the JSON virtual interface.** `json_value_adapter` checks the kind and the range
+  before it reads (`uint64` max as an `int64`, `2.7` as an integer and `-1` as unsigned now throw
+  `json_access_error` instead of what the model returns), checks that a member or an element is there, and turns
+  anything else a model throws into the error of the operation it called: `json_parse_error`, `json_access_error` or
+  `json_conversion_error` (a value too deep for the model it crosses into, bytes that are not UTF-8). No shim; no
+  knowledge of any model. Through the concept a model's own exceptions still reach the caller, by design.
+- `json_kind_of` throws `json_access_error` for a value that is none of JSON's kinds (nlohmann's `binary` and
+  `discarded`), where it said `object`.
+- `json_parse_error` and `json_access_error` moved from `json/json_value.hpp` to `concepts/json.hpp`, unchanged; code
+  that includes either header sees them as before.
+
+### Fixed
+
+- Four documentation claims of tests that did not exist (`concepts/json.hpp`, `interfaces/json.hpp`,
+  `json/json_value.hpp`, `interfaces/json_conformance.hpp`) now say where the tests are: core's own, and
+  core-adapters' from its 0.2.0.
+
 ## 0.35.0 - 2026-12-14
 
 Draws for simulation: Poisson counts and correlated Gaussian noise, reproducible per seed; `consteval` where it buys a guarantee.

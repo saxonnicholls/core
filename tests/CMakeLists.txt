@@ -238,6 +238,7 @@ add_executable(snicholls_core_tests
     interfaces/key_store_test.cpp
     interfaces/json_conformance_test.cpp
     interfaces/json_test.cpp
+    interfaces/json_twin_test.cpp
     interfaces/key_value_store_conformance_test.cpp
     interfaces/key_value_store_reference_test.cpp
     interfaces/key_value_store_test.cpp
@@ -500,6 +501,9 @@ add_executable(snicholls_core_tests
     tracking/mixture_test.cpp
     tracking/transition_test.cpp
     tracking/unscented_test.cpp
+    twin/twin_bindings_test.cpp
+    twin/twin_key_test.cpp
+    twin/twin_selection_test.cpp
 )
 target_link_libraries(snicholls_core_tests PRIVATE snicholls::core snicholls::core_conformance GTest::gtest_main GTest::gmock)
 # The portability fixtures (tests/fixtures/), read at run time by the same tests on every platform

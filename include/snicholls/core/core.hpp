@@ -236,6 +236,7 @@
 #include <snicholls/core/interfaces/key_store_reference.hpp>
 #include <snicholls/core/interfaces/json.hpp>
 #include <snicholls/core/interfaces/json_conformance.hpp>
+#include <snicholls/core/interfaces/json_twin.hpp>
 #include <snicholls/core/interfaces/key_value_store.hpp>
 #include <snicholls/core/interfaces/key_value_store_conformance.hpp>
 #include <snicholls/core/interfaces/key_value_store_reference.hpp>
@@ -497,5 +498,8 @@
 #include <snicholls/core/tracking/mixture.hpp>
 #include <snicholls/core/tracking/transition.hpp>
 #include <snicholls/core/tracking/unscented.hpp>
+#include <snicholls/core/twin/twin_bindings.hpp>
+#include <snicholls/core/twin/twin_key.hpp>
+#include <snicholls/core/twin/twin_selection.hpp>
 
 #endif /* snicholls_core_core_hpp */

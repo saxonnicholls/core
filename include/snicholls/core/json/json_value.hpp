@@ -25,7 +25,8 @@
 /// integer 0; an integer too large for 64 bits is a double; a number too large for a double is refused); the same value for
 /// every number; duplicate keys keep
 /// the first position and the last value; and `dump()` gives the same bytes as `nlohmann::ordered_json`, and as
-/// `nlohmann::json` once members are in sorted order. core-adapters tests the two against each other.
+/// `nlohmann::json` once members are in sorted order. From core-adapters 0.2.0, its tests run `check_json_twins`
+/// (`interfaces/json_twin.hpp`) over this model and nlohmann's and compare their output.
 ///
 /// **Relationships.** `concepts/json.hpp`, `interfaces/json.hpp`, `json/json_writer.hpp`,
 /// `interfaces/json_conformance.hpp`. Group: \ref core.
@@ -73,25 +74,6 @@
 #include <vector>
 
 namespace snicholls {
-
-    /// \brief Thrown by `basic_json_value::parse` for text that is not JSON.
-    /// \ingroup core
-    class json_parse_error : public std::runtime_error {
-    public:
-        /// \brief An error for `error`.
-        /// \param e Where and why.
-        explicit json_parse_error(json_error e) : std::runtime_error("snicholls: the text is not JSON"), error(e) {}
-        json_error error;   ///< Where and why.
-    };
-
-    /// \brief Thrown by `at` for a member or an element that is not there, and by `get<T>` on the wrong kind.
-    /// \ingroup core
-    class json_access_error : public std::out_of_range {
-    public:
-        /// \brief An error with a message.
-        /// \param what What was asked for.
-        explicit json_access_error(const char* what) : std::out_of_range(what) {}
-    };
 
     /// \brief Core's JSON value. See the file description.
     /// \ingroup core

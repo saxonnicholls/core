@@ -167,6 +167,7 @@ if(NOT WIN32)
 endif()
 snicholls_core_add_benchmark(tracking_generated_benchmark tracking/generated_benchmark.cpp)
 snicholls_core_add_benchmark(tracking_kalman_benchmark tracking/kalman_benchmark.cpp)
+snicholls_core_add_benchmark(twin_bindings_benchmark twin/twin_bindings_benchmark.cpp)
 
 # The BPE benchmark reads the committed tokenizer fixture
 target_compile_definitions(snicholls_core_bpe_benchmark PRIVATE SNICHOLLS_CORE_FIXTURE_DIR="${PROJECT_SOURCE_DIR}/tests/fixtures")

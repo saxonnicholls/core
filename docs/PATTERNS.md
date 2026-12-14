@@ -77,6 +77,31 @@ message-transport, value-codec, remote-file, task-pool, clock, time-zone and UUI
 
 **Not for** a helper with one obvious implementation: write the function.
 
+### Made by name, chosen by what it can do: named twins
+
+**Problem.** The twin says how a capability is used, not how an implementation is *made*: a program that reads "use
+nlohmann" from a configuration file, or wants the fastest implementation that keeps member order, needs a way to make
+one without a factory per interface.
+
+**Pieces.** The interface names its twin (`static constexpr twin_name()`); a program binds the implementations it can
+make, at compile time, the first the default (`twin_bindings<I, named<"core", A>, named<"fast", B>>`), and gathers
+every interface's bindings in a `twin_table`. An implementation's address is `<interface, implementation>`
+(`twin_key`, text `json_value:nlohmann`). It is made with no lookup when both names are known at compile time, by one
+perfect hash when only the implementation's is run-time, or into a `twin_handle` when neither is. Each implementation
+says when it should be chosen (`twin_selection`); `twin_select` and `twin_selected_t` choose, at run time or compile
+time, and `twin_explain` says why. `check_every_binding` runs the kit on every implementation a program can make, and
+the kit checks every capability an implementation claims. No common base class anywhere: bindings are type lists, the
+handle owns by type erasure.
+
+\snippet twin/twin_bindings_demo.cpp bindings
+
+\snippet twin/twin_selection_demo.cpp selection
+
+\snippet interfaces/json_twin_demo.cpp twin
+
+**Not for** choosing among implementations loaded at run time from shared libraries: that is operating-system work,
+for the libraries above core.
+
 ---
 
 ## Messages: a transport, a codec, and a handler with no type erasure
