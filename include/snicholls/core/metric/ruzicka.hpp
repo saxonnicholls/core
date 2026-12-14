@@ -47,7 +47,7 @@
 ///
 /// **Known issues.** A NaN coordinate gives NaN. Not differentiable where `aᵢ = bᵢ` (a min and a max meet).
 ///
-/// **Status.** Experimental, new in 0.36.1.
+/// **Status.** Experimental, new in 0.37.0.
 
 #ifndef snicholls_core_metric_ruzicka_hpp
 #define snicholls_core_metric_ruzicka_hpp
