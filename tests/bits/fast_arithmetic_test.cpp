@@ -115,7 +115,13 @@ TEST(BitsFastArithmetic, MultiplyHighIsTheUpperHalfOfTheProduct)
         const u64 mid = ((al * bl) >> 32) + ((ah * bl) & 0xffffffffu) + ((al * bh) & 0xffffffffu);
         const u64 high = ah * bh + ((ah * bl) >> 32) + ((al * bh) >> 32) + (mid >> 32);
         ASSERT_EQ(multiply_high(a, b), high);
-        ASSERT_EQ(multiply_high(static_cast<unsigned long>(a), static_cast<unsigned long>(b)), multiply_high(static_cast<unsigned long long>(a), static_cast<unsigned long long>(b)));
+        // unsigned long is 64 bits on Linux and macOS and 32 on Windows: it agrees with the type of its own width
+        if (sizeof(unsigned long) == 8) {
+            ASSERT_EQ(multiply_high(static_cast<unsigned long>(a), static_cast<unsigned long>(b)), high);
+        } else {
+            ASSERT_EQ(multiply_high(static_cast<unsigned long>(a), static_cast<unsigned long>(b)),
+                      multiply_high(static_cast<u32>(a), static_cast<u32>(b)));
+        }
     }
 }
 
