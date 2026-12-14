@@ -340,6 +340,7 @@
 #include <snicholls/core/metric/concepts.hpp>
 #include <snicholls/core/metric/geodesic.hpp>
 #include <snicholls/core/metric/minkowski.hpp>
+#include <snicholls/core/metric/ruzicka.hpp>
 #include <snicholls/core/metric/sets.hpp>
 #include <snicholls/core/metric/statistical.hpp>
 #include <snicholls/core/metric/string.hpp>

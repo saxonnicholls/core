@@ -342,6 +342,7 @@ add_executable(snicholls_core_tests
     metric/concepts_test.cpp
     metric/geodesic_test.cpp
     metric/minkowski_test.cpp
+    metric/ruzicka_test.cpp
     metric/sets_test.cpp
     metric/statistical_test.cpp
     metric/string_test.cpp
