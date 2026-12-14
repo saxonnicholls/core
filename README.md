@@ -281,4 +281,5 @@ standard - are in `CLAUDE.md`.
 
 ## Licence
 
-MIT. Copyright 2010-2026 Saxon Nicholls.
+MIT. Copyright 2010-2026 Saxon Nicholls. `finance/holiday_calendars.hpp` is derived from QuantLib and keeps QuantLib's modified BSD
+licence: see `THIRD_PARTY_NOTICES.md`.

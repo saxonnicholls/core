@@ -4,6 +4,11 @@
 //
 //  Copyright 2010-2026 Saxon Herschel Nicholls
 //
+//  The holiday rules and date tables below are derived from QuantLib 1.44 (ql/time/calendars/):
+//  Copyright (C) 2000-2026 the QuantLib authors (RiskMap srl, StatPro Italia srl, Ferdinando Ametrano and others;
+//  the full list is in THIRD_PARTY_NOTICES.md). Redistributed under QuantLib's modified BSD licence, whose
+//  conditions and disclaimer are reproduced in THIRD_PARTY_NOTICES.md at the root of this repository.
+//
 
 /// \file
 /// \brief Market holiday calendars as types, with QuantLib 1.44's rules: the United States, the United Kingdom,
@@ -73,6 +78,9 @@
 /// is closed; kept, as QuantLib has it. QuantLib's `isEndOfMonth` is true on a closed day whose next business day is
 /// in the next month; `is_end_of_month` (`finance/business_day.hpp`) is true only on a business day, and
 /// `advance_months` uses QuantLib's test.
+///
+/// **Licence.** The rules and tables are derived from QuantLib 1.44 and redistributed under its modified BSD
+/// licence; the notice is in `THIRD_PARTY_NOTICES.md`.
 ///
 /// **Status.** New in 0.37.0, experimental.
 
