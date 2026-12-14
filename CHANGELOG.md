@@ -3,6 +3,18 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.37.0 - unreleased
+
+### Added
+
+- **`finance/option_pricing.hpp`: a binomial tree whose steps are chosen at run time.** `binomial(o, work, style)`
+  rolls the CRR tree of `binomial<Steps>` back in place over the caller's `steps + 1` values (`constexpr`,
+  `noexcept`, no allocation); `binomial(o, steps, style)` allocates that workspace and `binomial_averaged(o, steps,
+  style)` is the mean of the N- and N+1-step trees, the usual reference value. Value, delta and gamma off the tree;
+  node prices restart from `exp` below the smallest normal number, so a `float` tree of 20,000 steps keeps its deep
+  nodes. Too small a workspace, or zero or `SIZE_MAX` steps, gives an empty result. `binomial<Steps>` and the
+  run-time tree share their setup and their delta and gamma.
+
 ## 0.36.1 - 2026-12-15
 
 core can be taken with vcpkg, and every build proves it.
