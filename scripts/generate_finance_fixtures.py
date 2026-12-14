@@ -5,11 +5,14 @@
 #
 #  Copyright 2010-2026 Saxon Herschel Nicholls
 #
-"""Generate the oracle fixtures for include/snicholls/core/finance/day_count.hpp and finance/business_day.hpp
-(tests/fixtures/finance/day_count.txt and business_day.txt).
+"""Generate the QuantLib oracle fixtures of finance/: day counts, business days and market calendars
+(tests/fixtures/finance/).
 
-Every expected value comes from QuantLib's Python package, pinned to QUANTLIB_VERSION below, never from core:
+Every expected value comes from QuantLib's Python package, pinned to QUANTLIB_VERSION below, never from core.
+Three groups, each checked by its own CTest:
 
+basic (generated.finance_fixtures_up_to_date): finance/day_count.hpp's first five conventions and
+finance/business_day.hpp's adjustment rules.
 - day_count.txt: for each pair of dates, `dayCount` and `yearFraction` of Actual360, Actual365Fixed,
   Thirty360(BondBasis), Thirty360(European) and ActualActual(ISDA). The pairs are every ordered pair of a set of
   month ends, leap days and year ends in 2023 and 2024, and pseudo-random pairs (fixed seed) over 1901 to 2198,
@@ -21,15 +24,41 @@ Every expected value comes from QuantLib's Python package, pinned to QUANTLIB_VE
   in 2023 to 2026 and of a TARGET holiday. TARGET's weekday holidays over those years are listed in the file
   (`holiday` lines), so the test builds the same calendar from them: the holidays are test data, not core's.
 
-    ./scripts/generate_finance_fixtures.py           rewrite the fixtures (needs QuantLib==1.44)
-    ./scripts/generate_finance_fixtures.py --check   exit 1 if the committed fixtures differ from this script's
-                                                     output; skipped (exit 0) without QuantLib 1.44
+day_counts (generated.day_count_fixtures_up_to_date): the other conventions of finance/day_count.hpp,
+finance/business_252.hpp and ACT/ACT ICMA accrued interest (finance/bond.hpp).
+- day_count_quantlib.txt: 200 rows a convention (about 60 between month ends, February ends and 30ths, the rest
+  pseudo-random over 1902 to 2197, a fifth reversed): `dayCount` and `yearFraction`, `E` where QuantLib throws.
+  ActualActual(ISMA) and Actual365Fixed(Canadian) rows carry a reference period (regular, before and after the
+  dates, under a fortnight, reversed, or none for ISMA: '-'); Thirty360(ISDA) rows a termination date or '-'.
+- day_count_icma_schedule.txt: ActualActual(ISMA, schedule) over QuantLib Schedules with short and long stubs and
+  tenors of 1 month to 3 years: start, end, the fraction (`E` where QuantLib throws, `inf` where it divides by zero
+  coupons a year) and the coupon dates with the quasi-coupon dates of irregular periods in place, computed as
+  QuantLib's ActualActual::ISMA_Impl does from the Schedule's own `isRegular` and the calendar's `advance`.
+- business_252.txt: Business252(Brazil(Settlement)), 200 rows.
+- bond_accrued_icma.txt: FixedRateBond with ActualActual(ISMA, schedule), regular coupons: the coupon period, its
+  amount per 100 and `BondFunctions.accruedAmount` at a settlement inside it.
 
-Format: tab-separated, '#' starts a comment.
+calendars (generated.holiday_calendar_fixtures_up_to_date): finance/holiday_calendars.hpp.
+- holiday_calendars_holidays.txt: every weekday holiday 1990 to 2060 of every calendar (`holidayList`).
+- holiday_calendars_weekend_business_days.txt: every Saturday and Sunday 1990 to 2060 a calendar opens.
+- holiday_calendars_business_days.txt: `businessDaysBetween`, 64 pseudo-random rows a calendar.
+- holiday_calendars_adjust.txt: `adjust` under every convention, `isEndOfMonth`, `endOfMonth` and `advance` by a
+  number of months with and without the end-of-month rule, 64 rows a calendar, two thirds of them near a month end
+  or a holiday.
+- holiday_calendars_easter.txt: the day of the year of Western Easter Monday 1901 to 2199, QuantLib's table read
+  through UnitedKingdom(Exchange), whose only Monday holiday from 22 March to 26 April is Easter Monday.
+
+    ./scripts/generate_finance_fixtures.py                   rewrite every fixture (needs QuantLib==1.44)
+    ./scripts/generate_finance_fixtures.py --check [group]   exit 1 if the committed fixtures of the group (all
+                                                             without one) differ from this script's output;
+                                                             skipped (exit 0) without QuantLib 1.44
+
+Format: tab-separated, '#' starts a comment; dates are ISO 8601.
   day_count.txt:    start end, then days and year fraction for act_360, act_365_fixed, thirty_360, thirty_e_360,
                     act_act_isda (12 fields).
   business_day.txt: `holiday date` lines, then `calendar date unadjusted following modified_following preceding
                     modified_preceding` lines, calendar `weekends` or `target`.
+  The others: the header line of each file names its fields.
 """
 import datetime
 import pathlib
@@ -101,10 +130,344 @@ def business_day(ql):
     return "".join(lines)
 
 
+def fraction(f):
+    """A year fraction as the fixture writes it: 17 significant digits, `inf` for an infinity."""
+    return "inf" if f == float("inf") else ("-inf" if f == float("-inf") else "%.17g" % f)
+
+
+def random_date(ql, rng, first=(1, 1, 1902), last=(31, 12, 2197)):
+    return ql.Date(rng.randint(ql.Date(*first).serialNumber(), ql.Date(*last).serialNumber()))
+
+
+def date_pairs(ql, rng, n=200, edges_wanted=60, required=()):
+    """n pairs: the required ones, pairs of month ends, February ends and 30ths, then random pairs; a fifth reversed."""
+    edges = []
+    for y in (2023, 2024, 2100):
+        for m in range(1, 13):
+            last = ql.Date.endOfMonth(ql.Date(1, m, y)).dayOfMonth()
+            for d in sorted({1, 28, 29, 30, last}):
+                if d <= last:
+                    edges.append(ql.Date(d, m, y))
+    pairs = [(ql.Date(*a), ql.Date(*b)) for a, b in required]
+    while len(pairs) < edges_wanted:
+        a = rng.choice(edges)
+        b = rng.choice([e for e in edges if 0 <= e.serialNumber() - a.serialNumber() <= 800])
+        pairs.append((a, b))
+    while len(pairs) < n:
+        a = random_date(ql, rng)
+        span = rng.choice((rng.randint(0, 40), rng.randint(0, 400), rng.randint(0, 4000)))
+        b = ql.Date(min(a.serialNumber() + span, ql.Date(31, 12, 2197).serialNumber()))
+        pairs.append((a, b))
+    return [(b, a) if i % 5 == 4 else (a, b) for i, (a, b) in enumerate(pairs)]
+
+
+def try_fraction(dc, *dates):
+    try:
+        return fraction(dc.yearFraction(*dates))
+    except RuntimeError:
+        return "E"
+
+
+def day_count_conventions(ql):
+    """day_count_quantlib.txt: the conventions after core's first five, 200 rows each."""
+    two_date = [
+        ("actual_360_inclusive", ql.Actual360(True)),
+        ("actual_365_fixed_no_leap", ql.Actual365Fixed(ql.Actual365Fixed.NoLeap)),
+        ("actual_366", ql.Actual366()),
+        ("actual_366_inclusive", ql.Actual366(True)),
+        ("actual_365_25", ql.Actual36525()),
+        ("actual_365_25_inclusive", ql.Actual36525(True)),
+        ("actual_364", ql.Actual364()),
+        ("actual_actual_afb", ql.ActualActual(ql.ActualActual.AFB)),
+        ("thirty_360_usa", ql.Thirty360(ql.Thirty360.USA)),
+        ("thirty_360_italian", ql.Thirty360(ql.Thirty360.Italian)),
+        ("thirty_360_nasd", ql.Thirty360(ql.Thirty360.NASD)),
+        ("thirty_365", ql.Thirty365()),
+        ("simple", ql.SimpleDayCounter()),
+        ("one", ql.OneDayCounter()),
+    ]
+    # the cases a review found: 30/360 US 2023-02-28 -> 2023-03-31 is 30 days; 30/365 2024-09-30 -> 2024-10-31 is 30
+    required = [((28, 2, 2023), (31, 3, 2023)), ((30, 9, 2024), (31, 10, 2024)), ((29, 2, 2024), (31, 3, 2024)),
+                ((28, 2, 2023), (28, 2, 2024)), ((31, 1, 2024), (29, 2, 2024))]
+    lines = [HEADER.format(QUANTLIB_VERSION),
+             "# The reference period is given only where the convention reads it (ISMA, Canadian), the termination date\n"
+             "# only for Thirty360(ISDA); '-' is none. E: QuantLib throws.\n",
+             "# convention\tstart\tend\tref_start\tref_end\ttermination\tday_count\tyear_fraction\n"]
+
+    def row(name, a, b, rs, re, term, days, yf):
+        lines.append("\t".join([name, iso(a), iso(b), rs and iso(rs) or "-", re and iso(re) or "-",
+                                term and iso(term) or "-", str(days), yf]) + "\n")
+
+    for k, (name, dc) in enumerate(two_date):
+        rng = random.Random(20261215 + k)
+        for a, b in date_pairs(ql, rng, required=required):
+            row(name, a, b, None, None, None, dc.dayCount(a, b), fraction(dc.yearFraction(a, b)))
+
+    rng = random.Random(20261216)
+    for i, (a, b) in enumerate(date_pairs(ql, rng, required=required)):
+        term = None if i % 3 == 0 else (b if i % 3 == 1 else ql.Date(min(b.serialNumber() + rng.randint(1, 3000),
+                                                                        ql.Date(31, 12, 2197).serialNumber())))
+        if i % 7 == 6 and term is not None:   # a termination date at February's end
+            term = ql.Date.endOfMonth(ql.Date(1, 2, rng.choice((2023, 2024, 2028))))
+        dc = ql.Thirty360(ql.Thirty360.ISDA, term) if term is not None else ql.Thirty360(ql.Thirty360.ISDA)
+        row("thirty_360_isda", a, b, None, None, term, dc.dayCount(a, b), fraction(dc.yearFraction(a, b)))
+
+    def reference_rows(name, dc, seed, tenors, kinds):
+        rng = random.Random(seed)
+        for i in range(200):
+            months = rng.choice(tenors)
+            rs = random_date(ql, rng, last=(31, 12, 2150))
+            re = rs + ql.Period(months, ql.Months)
+            length = re.serialNumber() - rs.serialNumber()
+            kind = kinds[i % len(kinds)]
+            if kind == "inside":
+                a = rs + rng.randint(0, length)
+                b = rs + rng.randint(0, length)
+            elif kind == "long_first":
+                a = rs - rng.randint(1, 2 * length)
+                b = rs + rng.randint(0, length)
+            elif kind == "long_last":
+                a = rs + rng.randint(0, length - 1)
+                b = re + rng.randint(1, 3 * length)
+            elif kind == "straddle":   # starts before and ends after: QuantLib's ISMA throws
+                a = rs - rng.randint(1, length)
+                b = re + rng.randint(1, length)
+            elif kind == "short":       # a reference period under a fortnight
+                re = rs + rng.randint(1, 14)
+                a, b = rs, rs + rng.randint(1, 60)
+            elif kind == "reversed":    # the reference period's end before its start
+                rs, re = re, rs
+                a, b = re, re + rng.randint(1, length)
+            elif kind == "none":
+                a = rs
+                b = rs + rng.randint(1, 800)
+                rs = re = None
+            if i % 5 == 4:
+                a, b = b, a
+            dates = (a, b) if rs is None else (a, b, rs, re)
+            row(name, a, b, rs, re, None, dc.dayCount(a, b), try_fraction(dc, *dates))
+
+    reference_rows("actual_actual_isma", ql.ActualActual(ql.ActualActual.ISMA), 20261217, (1, 2, 3, 4, 6, 12),
+                   ("inside", "long_first", "long_last", "inside", "straddle", "short", "reversed", "none"))
+    reference_rows("actual_365_fixed_canadian", ql.Actual365Fixed(ql.Actual365Fixed.Canadian), 20261218,
+                   (1, 2, 3, 4, 6, 12, 24), ("inside", "long_last", "inside", "short", "reversed", "long_first"))
+    return "".join(lines)
+
+
+def schedule_dates(ql, schedule):
+    """ActualActual::ISMA_Impl's getListOfPeriodDatesIncludingQuasiPayments, from QuantLib's own Schedule."""
+    dates = list(schedule.dates())
+    cal, tenor, conv, eom = schedule.calendar(), schedule.tenor(), schedule.businessDayConvention(), schedule.endOfMonth()
+    n = len(dates)
+    out = list(dates)
+    if not schedule.hasIsRegular() or not schedule.isRegular(1):
+        notional_first = cal.advance(dates[1], -tenor, conv, eom)
+        out[0] = notional_first
+        if notional_first > dates[0]:
+            out.insert(0, cal.advance(notional_first, -tenor, conv, eom))
+    if not schedule.hasIsRegular() or not schedule.isRegular(n - 1):
+        notional_last = cal.advance(dates[n - 2], tenor, conv, eom)
+        out[len(out) - 1] = notional_last
+        if notional_last < schedule.endDate():
+            out.append(cal.advance(notional_last, tenor, conv, eom))
+    return out
+
+
+def icma_schedule(ql):
+    """day_count_icma_schedule.txt: ActualActual(ISMA, schedule) over schedules with stubs."""
+    rng = random.Random(20261219)
+    tenors = [ql.Period(1, ql.Months), ql.Period(3, ql.Months), ql.Period(6, ql.Months), ql.Period(12, ql.Months),
+              ql.Period(2, ql.Years), ql.Period(3, ql.Years)]
+    lines = [HEADER.format(QUANTLIB_VERSION),
+             "# E: QuantLib throws (a date outside the schedule); inf: QuantLib divides by zero coupons a year.\n",
+             "# start\tend\tyear_fraction\tcoupon dates (quasi-coupon dates in place, ';'-separated)\n"]
+    for k in range(30):
+        tenor = tenors[k % len(tenors)]
+        effective = random_date(ql, rng, first=(1, 1, 1990), last=(31, 12, 2060))
+        months = tenor.length() * (12 if tenor.units() == ql.Years else 1)
+        termination = effective + ql.Period(months * rng.randint(2, 8), ql.Months) + rng.randint(-20, 20)
+        calendar = (ql.NullCalendar(), ql.TARGET())[k % 2]
+        convention = (ql.Unadjusted, ql.ModifiedFollowing)[k % 2]
+        rule = (ql.DateGeneration.Backward, ql.DateGeneration.Forward)[(k // 2) % 2]
+        schedule = ql.Schedule(effective, termination, tenor, calendar, convention, convention, rule, k % 3 == 0)
+        dc = ql.ActualActual(ql.ActualActual.ISMA, schedule)
+        coupons = ";".join(iso(d) for d in schedule_dates(ql, schedule))
+        first, last = schedule.startDate().serialNumber(), schedule.endDate().serialNumber()
+        for i in range(10):
+            a = ql.Date(rng.randint(first - (40 if i == 9 else 0), last))
+            b = ql.Date(rng.randint(a.serialNumber(), last + (40 if i == 8 else 0)))
+            if i % 4 == 3:
+                a, b = b, a
+            lines.append("\t".join([iso(a), iso(b), try_fraction(dc, a, b), coupons]) + "\n")
+    return "".join(lines)
+
+
+def business_252(ql):
+    """business_252.txt: Business252 over Brazil's settlement calendar."""
+    dc = ql.Business252(ql.Brazil(ql.Brazil.Settlement))
+    rng = random.Random(20261220)
+    lines = [HEADER.format(QUANTLIB_VERSION), "# Business252(Brazil(Settlement))\n",
+             "# start\tend\tday_count\tyear_fraction\n"]
+    for a, b in date_pairs(ql, rng, n=200, edges_wanted=40):
+        if a.year() < 1990 or b.year() < 1990:   # Brazil's rules are QuantLib's for 1990 on, where core is tested
+            a, b = ql.Date(a.serialNumber() + 40000), ql.Date(b.serialNumber() + 40000)
+        if a.year() > 2150 or b.year() > 2150:
+            a, b = ql.Date(a.serialNumber() - 60000), ql.Date(b.serialNumber() - 60000)
+        lines.append("\t".join([iso(a), iso(b), str(dc.dayCount(a, b)), fraction(dc.yearFraction(a, b))]) + "\n")
+    return "".join(lines)
+
+
+def bond_accrued_icma(ql):
+    """bond_accrued_icma.txt: accrued interest of fixed-rate bonds under ActualActual(ISMA, schedule)."""
+    rng = random.Random(20261221)
+    lines = [HEADER.format(QUANTLIB_VERSION),
+             "# FixedRateBond(0, 100, schedule, [rate], ActualActual(ISMA, schedule)), NullCalendar, Unadjusted, regular\n"
+             "# coupons; the coupon period holding the settlement, its amount and BondFunctions.accruedAmount.\n",
+             "# last\tnext\tsettle\tcoupon\taccrued\n"]
+    for k in range(25):
+        months = (1, 3, 6, 12)[k % 4]
+        effective = random_date(ql, rng, first=(1, 1, 1995), last=(31, 12, 2050))
+        termination = effective + ql.Period(months * rng.randint(2, 12), ql.Months)
+        schedule = ql.Schedule(effective, termination, ql.Period(months, ql.Months), ql.NullCalendar(), ql.Unadjusted,
+                               ql.Unadjusted, ql.DateGeneration.Backward, k % 5 == 0)
+        rate = rng.choice((0.0125, 0.03, 0.04375, 0.05, 0.0725))
+        bond = ql.FixedRateBond(0, 100.0, schedule, [rate], ql.ActualActual(ql.ActualActual.ISMA, schedule))
+        coupons = [ql.as_fixed_rate_coupon(c) for c in bond.cashflows() if ql.as_fixed_rate_coupon(c) is not None]
+        for _ in range(4):
+            c = rng.choice(coupons)
+            start, end = c.accrualStartDate(), c.accrualEndDate()
+            settle = ql.Date(rng.randint(start.serialNumber() + 1, end.serialNumber() - 1))
+            ql.Settings.instance().evaluationDate = settle
+            accrued = ql.BondFunctions.accruedAmount(bond, settle)
+            lines.append("\t".join([iso(start), iso(end), iso(settle), fraction(c.amount()), fraction(accrued)]) + "\n")
+    return "".join(lines)
+
+
+def calendars(ql):
+    """The calendars of finance/holiday_calendars.hpp, by the names the fixtures use."""
+    us, uk, de, kr = ql.UnitedStates, ql.UnitedKingdom, ql.Germany, ql.SouthKorea
+    return [
+        ("us_settlement", us(us.Settlement)), ("us_nyse", us(us.NYSE)), ("us_government_bond", us(us.GovernmentBond)),
+        ("us_sofr", us(us.SOFR)), ("us_federal_reserve", us(us.FederalReserve)),
+        ("uk_settlement", uk(uk.Settlement)), ("uk_exchange", uk(uk.Exchange)), ("uk_metals", uk(uk.Metals)),
+        ("target", ql.TARGET()), ("south_korea_settlement", kr(kr.Settlement)), ("south_korea_krx", kr(kr.KRX)),
+        ("germany_settlement", de(de.Settlement)), ("germany_fse", de(de.FrankfurtStockExchange)),
+        ("germany_xetra", de(de.Xetra)), ("germany_eurex", de(de.Eurex)),
+        ("germany_euwax", de(4)),   # Germany::Euwax, which the Python bindings do not name
+        ("switzerland", ql.Switzerland()), ("canada_settlement", ql.Canada(ql.Canada.Settlement)),
+        ("canada_tsx", ql.Canada(ql.Canada.TSX)), ("australia_settlement", ql.Australia(ql.Australia.Settlement)),
+        ("australia_asx", ql.Australia(ql.Australia.ASX)), ("brazil_settlement", ql.Brazil(ql.Brazil.Settlement)),
+        ("brazil_exchange", ql.Brazil(ql.Brazil.Exchange)), ("japan", ql.Japan()),
+        ("hong_kong", ql.HongKong(ql.HongKong.HKEx)), ("singapore", ql.Singapore(ql.Singapore.SGX)),
+        ("china_sse", ql.China(ql.China.SSE)), ("china_ib", ql.China(ql.China.IB)),
+        ("weekends_only", ql.WeekendsOnly()), ("null", ql.NullCalendar()),
+        ("joint_holidays", ql.JointCalendar(us(us.NYSE), ql.TARGET(), ql.JoinHolidays)),
+        ("joint_business_days", ql.JointCalendar(us(us.NYSE), ql.TARGET(), ql.JoinBusinessDays)),
+    ]
+
+
+CALENDAR_HEADER = HEADER + "# {}\n"
+
+
+def calendar_holidays(ql):
+    first, last = ql.Date(1, 1, 1990), ql.Date(31, 12, 2060)
+    lines = [CALENDAR_HEADER.format(QUANTLIB_VERSION, "Every weekday holiday 1990 to 2060 (holidayList, weekends excluded)."),
+             "# calendar\tdate\n"]
+    for name, cal in calendars(ql):
+        lines += ["%s\t%s\n" % (name, iso(d)) for d in ql.Calendar.holidayList(cal, first, last, False)]
+    return "".join(lines)
+
+
+def calendar_weekends(ql):
+    lines = [CALENDAR_HEADER.format(QUANTLIB_VERSION, "Every Saturday or Sunday 1990 to 2060 a calendar counts as a business day."),
+             "# calendar\tdate\n"]
+    first, last = ql.Date(1, 1, 1990).serialNumber(), ql.Date(31, 12, 2060).serialNumber()
+    for name, cal in calendars(ql):
+        if name == "null":
+            continue
+        for s in range(first, last + 1):
+            d = ql.Date(s)
+            if d.weekday() in (ql.Saturday, ql.Sunday) and cal.isBusinessDay(d):
+                lines.append("%s\t%s\n" % (name, iso(d)))
+    return "".join(lines)
+
+
+def calendar_business_days(ql):
+    rng = random.Random(20261222)
+    lines = [CALENDAR_HEADER.format(QUANTLIB_VERSION, "businessDaysBetween(from, to, include_first, include_last), 64 rows a calendar."),
+             "# calendar\tfrom\tto\tinclude_first\tinclude_last\tresult\n"]
+    for name, cal in calendars(ql):
+        for _ in range(64):
+            a = random_date(ql, rng, first=(1, 1, 1990), last=(31, 12, 2060))
+            b = ql.Date(min(max(a.serialNumber() + rng.randint(-400, 400), ql.Date(1, 1, 1990).serialNumber()),
+                            ql.Date(31, 12, 2060).serialNumber()))
+            f, l = rng.randint(0, 1), rng.randint(0, 1)
+            lines.append("\t".join([name, iso(a), iso(b), str(f), str(l),
+                                    str(cal.businessDaysBetween(a, b, bool(f), bool(l)))]) + "\n")
+    return "".join(lines)
+
+
+def calendar_adjust(ql):
+    rng = random.Random(20261223)
+    conventions = [("following", ql.Following), ("modified_following", ql.ModifiedFollowing),
+                   ("preceding", ql.Preceding), ("modified_preceding", ql.ModifiedPreceding),
+                   ("unadjusted", ql.Unadjusted), ("half_month_modified_following", ql.HalfMonthModifiedFollowing),
+                   ("nearest", ql.Nearest)]
+    lines = [CALENDAR_HEADER.format(QUANTLIB_VERSION,
+                                    "adjust(date, convention), isEndOfMonth(date), endOfMonth(date) and advance(date, months,\n"
+                                    "# Months, convention, end_of_month), 64 rows a calendar: a third random, a third near a month\n"
+                                    "# end, a third near a holiday."),
+             "# calendar\tdate\tconvention\tadjusted\tis_end_of_month\tend_of_month\tmonths\tend_of_month_rule\tadvanced\n"]
+    holidays = {}
+    for name, cal in calendars(ql):
+        hs = list(ql.Calendar.holidayList(cal, ql.Date(1, 1, 1991), ql.Date(31, 12, 2059), False))
+        for i in range(64):
+            pick = i % 3
+            if pick == 0 or (pick == 2 and not hs):
+                d = random_date(ql, rng, first=(1, 1, 1991), last=(31, 12, 2059))
+            elif pick == 1:
+                d = ql.Date.endOfMonth(random_date(ql, rng, first=(1, 1, 1991), last=(31, 12, 2059))) + rng.randint(-3, 2)
+            else:
+                d = rng.choice(hs) + rng.randint(-2, 2)
+            label, convention = conventions[i % len(conventions)]
+            months = rng.choice((0, 1, -1, 2, 3, -3, 6, 12, -12, 24, rng.randint(-60, 60)))
+            eom = rng.randint(0, 1)
+            lines.append("\t".join([name, iso(d), label, iso(cal.adjust(d, convention)), str(int(cal.isEndOfMonth(d))),
+                                    iso(cal.endOfMonth(d)), str(months), str(eom),
+                                    iso(cal.advance(d, months, ql.Months, convention, bool(eom)))]) + "\n")
+    return "".join(lines)
+
+
+def calendar_easter(ql):
+    uk = ql.UnitedKingdom(ql.UnitedKingdom.Exchange)
+    lines = [CALENDAR_HEADER.format(QUANTLIB_VERSION, "Day of the year of Western Easter Monday, 1901 to 2199."),
+             "# year\teaster_monday\n"]
+    for y in range(1901, 2200):
+        mondays = [d for d in ql.Calendar.holidayList(uk, ql.Date(22, 3, y), ql.Date(26, 4, y), False)
+                   if d.weekday() == ql.Monday]
+        assert len(mondays) == 1, (y, mondays)
+        lines.append("%d\t%d\n" % (y, mondays[0].dayOfYear()))
+    return "".join(lines)
+
+
+GROUPS = {
+    "basic": {"day_count.txt": day_count, "business_day.txt": business_day},
+    "day_counts": {"day_count_quantlib.txt": day_count_conventions, "day_count_icma_schedule.txt": icma_schedule,
+                   "business_252.txt": business_252, "bond_accrued_icma.txt": bond_accrued_icma},
+    "calendars": {"holiday_calendars_holidays.txt": calendar_holidays,
+                  "holiday_calendars_weekend_business_days.txt": calendar_weekends,
+                  "holiday_calendars_business_days.txt": calendar_business_days,
+                  "holiday_calendars_adjust.txt": calendar_adjust, "holiday_calendars_easter.txt": calendar_easter},
+}
+
+
 def main():
-    check = sys.argv[1:] == ["--check"]
-    if sys.argv[1:] and not check:
-        sys.exit("usage: generate_finance_fixtures.py [--check]")
+    args = sys.argv[1:]
+    check = bool(args) and args[0] == "--check"
+    groups = args[1:] if check else args
+    if any(g not in GROUPS for g in groups):
+        sys.exit("usage: generate_finance_fixtures.py [--check] [" + " | ".join(GROUPS) + " ...]")
+    groups = groups or list(GROUPS)
     try:
         import QuantLib as ql
     except ImportError:
@@ -114,10 +477,10 @@ def main():
             print(f"finance fixtures: skipped, QuantLib=={QUANTLIB_VERSION} is not installed")
             return 0
         sys.exit(f"generate_finance_fixtures: needs QuantLib=={QUANTLIB_VERSION}")
-    files = {"day_count.txt": day_count(ql), "business_day.txt": business_day(ql)}
+    files = {n: make(ql) for g in groups for n, make in GROUPS[g].items()}
     if check:
-        differ = [n for n, t in files.items() if (OUT / n).read_text(encoding="utf-8") != t]
-        print("finance fixtures: " + ("DIFFER: " + ", ".join(differ) if differ else "up to date"))
+        differ = [n for n, t in files.items() if not (OUT / n).exists() or (OUT / n).read_text(encoding="utf-8") != t]
+        print("finance fixtures (" + ", ".join(groups) + "): " + ("DIFFER: " + ", ".join(differ) if differ else "up to date"))
         return 1 if differ else 0
     OUT.mkdir(parents=True, exist_ok=True)
     for n, t in files.items():

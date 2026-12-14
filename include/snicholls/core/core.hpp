@@ -138,11 +138,13 @@
 #include <snicholls/core/finance/bachelier.hpp>
 #include <snicholls/core/finance/black76.hpp>
 #include <snicholls/core/finance/bond.hpp>
+#include <snicholls/core/finance/business_252.hpp>
 #include <snicholls/core/finance/business_day.hpp>
 #include <snicholls/core/finance/cash_flow.hpp>
 #include <snicholls/core/finance/cash_ladder.hpp>
 #include <snicholls/core/finance/compounding.hpp>
 #include <snicholls/core/finance/day_count.hpp>
+#include <snicholls/core/finance/holiday_calendars.hpp>
 #include <snicholls/core/finance/instruments.hpp>
 #include <snicholls/core/finance/money_ratio.hpp>
 #include <snicholls/core/finance/option_kind.hpp>
