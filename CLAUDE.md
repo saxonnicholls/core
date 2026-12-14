@@ -197,12 +197,12 @@ integrity and consistency. The same twelve rules hold in every one of them.
   `harbour_beacons`, `option_risk`, `functional_report`). They mirror no header, so `check_mirror.py` does not look
   there (Demos, below).
 
-## The family is pinned at 0.28.0; core moves on (Saxon, 2026-11-28)
+## The family's core version (Saxon, 2026-12-14)
 
-**The family stays pinned at v0.28.0** while core releases 0.29.0 and later: Saxon released the freeze for core
-alone ("happy to release core 0.29.0 - just leave the rest of the repos pinned to 0.28.0"). A new core release does
-not sweep the family; a consumer moves to it only when it needs something new, and the next family-wide sweep is
-Saxon's call. New work is still written up in `internal/proposals/core.md` before it is built.
+The core tag the whole family pins is set in the owner's private `internal/REPO_LAYOUT.md`, section 4 ("One version
+of everything"); that table is the authority, not this file. A core release does not move the family by itself: a
+sweep to a new tag is Saxon's call, and then the release moves through its consumers in dependency order (below).
+New work is still written up in `internal/proposals/core.md` before it is built.
 
 ## Versioning and the diamond (MUST)
 
