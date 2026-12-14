@@ -59,7 +59,7 @@
 /// **Known issues.** The 2-D models use the upper-left 2 x 2 block of the rotation, as Stone Soup does (a roll or
 /// pitch is ignored in the plane).
 ///
-/// **Status.** Experimental, new in 0.19.0; the generic `h` in 0.29.0.
+/// **Status.** Experimental, new in 0.19.0; the generic `h` in 0.29.0; `mapping` and `velocity_mapping` in 0.35.0.
 
 #ifndef snicholls_core_tracking_measurement_hpp
 #define snicholls_core_tracking_measurement_hpp
@@ -225,6 +225,7 @@ namespace snicholls::tracking {
         static_assert(detail::measurement::valid_map<N, Map>(), "snicholls::tracking::linear_gaussian: a mapped index is outside the state");
         using value_type = T;                                         ///< The number type.
         static constexpr std::size_t state_dim = N;                   ///< The state dimension.
+        static constexpr auto mapping = Map;          ///< The state components measured, in measurement order (Stone Soup's `mapping`).
         static constexpr std::size_t measurement_dim = Map.size();    ///< The measurement dimension.
         static constexpr geometry::angle_kinds<measurement_dim> kinds{};  ///< All linear.
         linalg::fixed_matrix<T, measurement_dim, measurement_dim> noise{};  ///< `R`.
@@ -277,6 +278,7 @@ namespace snicholls::tracking {
         static_assert(Map.size() == 2 && detail::measurement::valid_map<N, Map>(), "snicholls::tracking::bearing: map (x, y) inside the state");
         using value_type = T;                          ///< The number type.
         static constexpr std::size_t state_dim = N;    ///< The state dimension.
+        static constexpr auto mapping = Map;           ///< The state's position components, x first (Stone Soup's `mapping`).
         static constexpr std::size_t measurement_dim = 1;  ///< The measurement dimension.
         static constexpr geometry::angle_kinds<1> kinds{geometry::angle_kind::bearing};  ///< A bearing.
         linalg::fixed_matrix<T, 1, 1> noise{};          ///< `R`, the bearing variance.
@@ -316,6 +318,7 @@ namespace snicholls::tracking {
         static_assert(Map.size() == 2 && detail::measurement::valid_map<N, Map>(), "snicholls::tracking::bearing_range: map (x, y) inside the state");
         using value_type = T;                          ///< The number type.
         static constexpr std::size_t state_dim = N;    ///< The state dimension.
+        static constexpr auto mapping = Map;           ///< The state's position components, x first (Stone Soup's `mapping`).
         static constexpr std::size_t measurement_dim = 2;  ///< The measurement dimension.
         static constexpr geometry::angle_kinds<2> kinds{geometry::angle_kind::bearing, geometry::angle_kind::linear};  ///< Bearing, range.
         linalg::fixed_matrix<T, 2, 2> noise{};          ///< `R`.
@@ -364,6 +367,7 @@ namespace snicholls::tracking {
         static_assert(Map.size() == 3 && detail::measurement::valid_map<N, Map>(), "snicholls::tracking::elevation_bearing: map (x, y, z) inside the state");
         using value_type = T;                          ///< The number type.
         static constexpr std::size_t state_dim = N;    ///< The state dimension.
+        static constexpr auto mapping = Map;           ///< The state's position components, x first (Stone Soup's `mapping`).
         static constexpr std::size_t measurement_dim = 2;  ///< The measurement dimension.
         static constexpr geometry::angle_kinds<2> kinds{geometry::angle_kind::elevation, geometry::angle_kind::bearing};  ///< Elevation, bearing.
         linalg::fixed_matrix<T, 2, 2> noise{};          ///< `R`.
@@ -404,6 +408,7 @@ namespace snicholls::tracking {
         static_assert(Map.size() == 3 && detail::measurement::valid_map<N, Map>(), "snicholls::tracking::elevation_bearing_range: map (x, y, z) inside the state");
         using value_type = T;                          ///< The number type.
         static constexpr std::size_t state_dim = N;    ///< The state dimension.
+        static constexpr auto mapping = Map;           ///< The state's position components, x first (Stone Soup's `mapping`).
         static constexpr std::size_t measurement_dim = 3;  ///< The measurement dimension.
         static constexpr geometry::angle_kinds<3> kinds{geometry::angle_kind::elevation, geometry::angle_kind::bearing, geometry::angle_kind::linear};  ///< Elevation, bearing, range.
         linalg::fixed_matrix<T, 3, 3> noise{};          ///< `R`.
@@ -455,6 +460,8 @@ namespace snicholls::tracking {
                       "snicholls::tracking::bearing_range_rate: map 2 or 3 position and as many velocity components inside the state");
         using value_type = T;                          ///< The number type.
         static constexpr std::size_t state_dim = N;    ///< The state dimension.
+        static constexpr auto mapping = Map;           ///< The state's position components, x first (Stone Soup's `mapping`).
+        static constexpr auto velocity_mapping = VelMap;  ///< The state's velocity components (Stone Soup's `velocity_mapping`).
         static constexpr std::size_t measurement_dim = 3;  ///< The measurement dimension.
         static constexpr geometry::angle_kinds<3> kinds{geometry::angle_kind::bearing, geometry::angle_kind::linear, geometry::angle_kind::linear};  ///< Bearing, range, range rate.
         linalg::fixed_matrix<T, 3, 3> noise{};          ///< `R`.

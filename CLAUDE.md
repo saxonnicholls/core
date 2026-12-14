@@ -411,6 +411,13 @@ host Apple's TSan runtime traps before `main` in every instrumented binary, so T
   `fn::rust::slice::windows` / `chunks` and `fn::rust::iter::enumerate` / `step_by` over spans. Rules rewritten to a
   normal form, over values or the caller's trees: `functional/rewrite.hpp`; functions added and compared as values:
   `fn::pointwise`.
+- `consteval` for what only makes sense at compile time: checking a literal (`"..."_uuid`, a `consteval`
+  constructor from a string literal), building a fixed table (`static_map`, `perfect_map`, `index_permutations`),
+  a type-level answer. Everything a running program or a GPU kernel may call is `constexpr` (CUDA calls `constexpr`
+  functions on the device, never `consteval` ones). When both are wanted, a `constexpr` worker with a thin
+  `consteval` front for literals, as `uuid` does. A builder whose only caller initialises a `constexpr` variable
+  gains nothing from `consteval`; a heavy floating-point table the caller may build at run time (the mel filters)
+  stays `constexpr`.
 - `constexpr_map` for a table known when the program is written (an enumeration's names), looked up both ways.
 - A collection of mixed kinds known when the program is written is `containers::type_vectors<Ts...>` (one array
   per kind; `inplace_type_vectors<N, Ts...>` allocates nothing and copies to a device as bytes): `for_each` with

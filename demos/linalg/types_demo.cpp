@@ -54,6 +54,9 @@ int main()
     std::printf("  sign %d, log |det| %.4f, det %.4f\n", d.sign, d.log_abs, d.value());
     ok = ok && std::abs(d.value() + 6.0) < 1e-12;
 
+    // A wrapper promises what core promises: noexcept exactly when the number type's arithmetic cannot throw.
+    ok = ok && la::nothrow_scalar_v<double> && la::nothrow_scalar<float>::value;
+
     std::printf(ok ? "linalg types demo: ok\n" : "linalg types demo: FAILED\n");
     return ok ? 0 : 1;
 }

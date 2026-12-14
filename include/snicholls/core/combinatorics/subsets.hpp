@@ -128,8 +128,11 @@ namespace snicholls {
     /// \tparam N The number of positions.
     /// \tparam K The size of each combination.
     /// \return `combination_count_v<N, K>` rows, lexicographic.
+    ///
+    /// `consteval`: the table is built by the compiler wherever it is called, never by the running program. To walk
+    /// combinations at run time without a table, use `for_each_combination`.
     template <std::size_t N, std::size_t K>
-    [[nodiscard]] constexpr std::array<std::array<std::size_t, K>, combination_count_v<N, K>> index_combinations() noexcept
+    [[nodiscard]] consteval std::array<std::array<std::size_t, K>, combination_count_v<N, K>> index_combinations() noexcept
     {
         std::array<std::array<std::size_t, K>, combination_count_v<N, K>> rows{};
         std::size_t next = 0;

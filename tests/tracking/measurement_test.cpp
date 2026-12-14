@@ -56,6 +56,8 @@ static_assert(tr::measurement_model<brg> && !tr::linear_measurement_model<brg> &
 static_assert(tr::measurement_model<br> && !tr::linear_measurement_model<br> && tr::reversible_measurement_model<br>);
 static_assert(tr::measurement_model<eb> && !tr::linear_measurement_model<eb> && !tr::reversible_measurement_model<eb>);
 static_assert(tr::measurement_model<ebr> && !tr::linear_measurement_model<ebr> && tr::reversible_measurement_model<ebr>);
+static_assert(lin::mapping == pos2 && brg::mapping == pos2 && br::mapping == pos2 && eb::mapping == pos3 && ebr::mapping == pos3);
+static_assert(brr2::mapping == pos2 && brr2::velocity_mapping == vel2 && brr3::mapping == pos3 && brr3::velocity_mapping == vel3);
 static_assert(tr::measurement_model<brr2> && tr::measurement_model<brr3> && !tr::linear_measurement_model<brr3> && !tr::reversible_measurement_model<brr2>);
 // A model without kinds is not one
 struct no_kinds {

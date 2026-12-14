@@ -3,6 +3,35 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.35.0 - 2026-12-14
+
+Draws for simulation: Poisson counts and correlated Gaussian noise, reproducible per seed; `consteval` where it buys a guarantee.
+
+### Added
+
+- **`stats/poisson.hpp`: `stats::poisson(g, lambda)`**, a Poisson(λ) count for any `0 <= λ < 2^52`: inversion below
+  10 (one uniform), Hörmann's PTRS from 10 (two uniforms an attempt, about 1.1 attempts). `constexpr`; every
+  operation after the uniforms is core's own arithmetic, so a seed gives the same counts on every platform (pinned
+  in the tests, checked under Apple Clang with libc++ and GCC with libstdc++). NumPy's `random.poisson` in method.
+- **`stats/multivariate_normal.hpp`: `stats::multivariate_normal(sampler, g, mean, cov)`** returns
+  `result<fixed_vector<T, N>, linalg::error>` (`not_positive_definite`, with no normals drawn), and
+  `multivariate_normal_factored(sampler, g, mean, l)` draws from a factor computed once. The draw is `μ + L z` with
+  `z[0]` to `z[N - 1]` taken from any `normal_sampler` in that order.
+- `stats::uniform_vector<M>(g)`: `M` `uniform_real` draws in index order (NumPy's `rand(M)`).
+- `linalg::nothrow_scalar<T>` / `nothrow_scalar_v<T>`: the public form of the condition behind every conditional
+  `noexcept` in `linalg` and `tracking`, so a wrapper can promise what core promises.
+- `tracking/measurement.hpp`: every model exposes `static constexpr auto mapping` (Stone Soup's
+  `measurement_model.mapping`), and `bearing_range_rate` also `velocity_mapping`.
+
+### Changed
+
+- **`index_permutations<N, R>()` and `index_combinations<N, K>()` are `consteval`**: the table is built by the
+  compiler wherever it is called, never by the running program (a call in run-time code used to build it there,
+  40,320 rows for `index_permutations<8>()` in a Debug build). `for_each_permutation` and `for_each_combination` stay
+  `constexpr`, the run-time walk with no table. The rest of core was reviewed for the same case: literals and
+  fixed-table constructors were already `consteval`; the remaining `constexpr` functions that throw check
+  run-time input.
+
 ## 0.34.0 - 2026-12-14
 
 The instruments over a caller's rows: one shape and one set of rules, for rows with more columns.

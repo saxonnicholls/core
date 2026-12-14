@@ -70,6 +70,7 @@ int main()
     ok &= check(near(where[0], 2000, 1e-9) && near(where[2], 1500, 1e-9) && where[1] == 0 && where[3] == 0, "inverse(measure(x)) is x's position");
     ok &= check(near(h(1, 0), std::sqrt(0.5), 1e-15) && h(0, 1) == 0 && h(1, 3) == 0 && near(h(0, 0) * 1000 + h(0, 2) * 1000, 0, 1e-15), "range rows are the unit line of sight");
     ok &= check(radar.covariance()(1, 1) == 25, "covariance() is R");
+    ok &= check(decltype(radar)::mapping == xy, "mapping names the state's (x, y): Stone Soup's measurement_model.mapping");
 
     // A position sensor: H gathers (x, y), its inverse fills them
     const tr::linear_gaussian<double, 4, xy> gps{{{4, 0, 0, 4}}};
@@ -96,6 +97,7 @@ int main()
     ok &= check(near(zr[2], 13, 1e-13) && radar3.covariance()(2, 2) == 1, "range is unchanged by the sensor's attitude");
     const auto back3 = radar3.inverse(zr);
     ok &= check(near(back3[0], 4, 1e-12) && near(back3[2], 5, 1e-12) && near(back3[4], 13, 1e-12), "the 3-D radar's inverse recovers the position");
+    ok &= check(decltype(doppler)::mapping == xyz && decltype(doppler)::velocity_mapping == vxyz, "mapping and velocity_mapping");
     ok &= check(near(zd[2], 12.0 / 13, 1e-15) && near(zd[1], 13, 1e-14) && near(zd[0], ze[1], 1e-15) && doppler.covariance()(2, 2) == 0.01, "range rate is the velocity along the line of sight");
     const auto je = eo.jacobian(aircraft);
     const auto jr = radar3.jacobian(aircraft);

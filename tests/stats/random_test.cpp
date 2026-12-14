@@ -223,3 +223,16 @@ TEST(StatsRandomSample, EveryElementIsDrawnAndASeedReproduces)
 }
 
 } // namespace
+
+TEST(StatsRandomUniformVector, IsUniformRealDrawnInIndexOrder)
+{
+    stats::wyrand g(12), h(12);
+    const auto u = stats::uniform_vector<5>(g);
+    for (const double x : u) {
+        EXPECT_EQ(x, stats::uniform_real(h));
+        EXPECT_TRUE(x >= 0 && x < 1);
+    }
+    EXPECT_EQ(g, h);
+    static_assert(noexcept(stats::uniform_vector<3>(g)));
+    static_assert([] { stats::wyrand w(1); return stats::uniform_vector<2>(w)[1] < 1; }());
+}

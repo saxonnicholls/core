@@ -460,8 +460,10 @@ add_executable(snicholls_core_tests
     stats/bootstrap_test.cpp
     stats/covariance_test.cpp
     stats/low_discrepancy_test.cpp
+    stats/multivariate_normal_test.cpp
     stats/normal_test.cpp
     stats/pivot_test.cpp
+    stats/poisson_test.cpp
     stats/random_test.cpp
     stats/ransac_test.cpp
     stats/resample_test.cpp

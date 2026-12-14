@@ -147,6 +147,22 @@ namespace snicholls::linalg {
         }
     } // namespace detail
 
+    /// \brief Whether `T`'s arithmetic, comparisons and copies cannot throw: the condition of every conditional `noexcept` in `snicholls::linalg`.
+    ///
+    /// True for `float` and `double`; false for an allocating multiprecision type, whose `bad_alloc` must propagate
+    /// rather than terminate. A wrapper around core's linear algebra writes `noexcept(linalg::nothrow_scalar_v<T>)`
+    /// to promise exactly what core promises.
+    /// \ingroup core
+    /// \tparam T The number type.
+    template <typename T>
+    struct nothrow_scalar : std::bool_constant<detail::nothrow_scalar<T>> {};
+
+    /// \brief `nothrow_scalar<T>::value`.
+    /// \ingroup core
+    /// \tparam T The number type.
+    template <typename T>
+    inline constexpr bool nothrow_scalar_v = detail::nothrow_scalar<T>;
+
     /// \brief The status that reports this error.
     /// \ingroup core
     /// \param e The error.

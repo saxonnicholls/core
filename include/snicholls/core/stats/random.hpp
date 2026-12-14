@@ -46,7 +46,7 @@
 /// **Known issues.** wyrand's period is 2^64, ample for resampling and Monte Carlo, not for
 /// cryptography.
 ///
-/// **Status.** New in 0.5.0; `shuffled`, `sample` and `sample_size` new in 0.29.0.
+/// **Status.** New in 0.5.0; `shuffled`, `sample` and `sample_size` new in 0.29.0; `uniform_vector` new in 0.35.0.
 
 #ifndef snicholls_core_stats_random_hpp
 #define snicholls_core_stats_random_hpp
@@ -198,6 +198,21 @@ namespace snicholls::stats {
     [[nodiscard]] constexpr double uniform_real(G& g) noexcept(noexcept(g()))
     {
         return static_cast<double>(random_u64(g) >> 11) * 0x1.0p-53;
+    }
+
+    /// \brief `M` uniform doubles in `[0, 1)`, drawn in index order: NumPy's `rand(M)`.
+    /// \ingroup core
+    /// \tparam M The count.
+    /// \tparam G The generator's type.
+    /// \param g The generator: `M` calls of `uniform_real`, element 0 first.
+    /// \return The draws.
+    template <std::size_t M, full_range_generator G>
+    [[nodiscard]] constexpr std::array<double, M> uniform_vector(G& g) noexcept(noexcept(g()))
+    {
+        std::array<double, M> u{};
+        for (double& x : u)
+            x = uniform_real(g);
+        return u;
     }
 
     /// \brief Shuffle in place, uniformly (Fisher-Yates with `uniform_index`): the same order everywhere for the same state.

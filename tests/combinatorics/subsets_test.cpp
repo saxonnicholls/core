@@ -53,4 +53,12 @@ TEST(Subsets, CombinationsAreDistinctIncreasingAndComplete)
     EXPECT_EQ(seen.size(), 210u);
 }
 
+TEST(Subsets, IndexCombinationsCalledAtRunTimeIsTheCompilersTable)
+{
+    // consteval: this call is evaluated by the compiler even here, in code that runs.
+    const auto table = snicholls::index_combinations<6, 2>();
+    EXPECT_EQ(table.size(), 15u);
+    EXPECT_EQ(table.back(), (std::array<std::size_t, 2>{4, 5}));
+}
+
 } // namespace

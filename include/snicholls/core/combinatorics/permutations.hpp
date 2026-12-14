@@ -144,8 +144,11 @@ namespace snicholls {
     /// \tparam N The number of positions.
     /// \tparam R The length of each ordering.
     /// \return `permutation_count_v<N, R>` rows, in lexicographic order.
+    ///
+    /// `consteval`: the table is built by the compiler wherever it is called, never by the running program. To walk
+    /// orderings at run time without a table, use `for_each_permutation`.
     template <std::size_t N, std::size_t R = N>
-    [[nodiscard]] constexpr std::array<std::array<std::size_t, R>, permutation_count_v<N, R>> index_permutations() noexcept
+    [[nodiscard]] consteval std::array<std::array<std::size_t, R>, permutation_count_v<N, R>> index_permutations() noexcept
     {
         std::array<std::array<std::size_t, R>, permutation_count_v<N, R>> rows{};
         std::size_t next = 0;

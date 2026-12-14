@@ -33,6 +33,8 @@ static_assert(!la::scalar<int> && !la::scalar<std::uint8_t> && !la::scalar<bool>
 static_assert(sizeof(la::error) == 1 && sizeof(la::status) == 1 && std::is_trivially_copyable_v<la::signed_log_det<double>>);
 static_assert(la::to_status(la::error::singular) == la::status::singular);
 static_assert(la::to_status(la::error::not_positive_definite) == la::status::not_positive_definite);
+static_assert(la::nothrow_scalar_v<float> && la::nothrow_scalar_v<double> && la::nothrow_scalar<double>::value);
+static_assert(la::nothrow_scalar_v<long double> == la::detail::nothrow_scalar<long double>);
 static_assert(la::to_status(la::error::did_not_converge) == la::status::did_not_converge);
 static_assert(la::to_status(la::error::dimension_mismatch) == la::status::dimension_mismatch);
 static_assert(la::to_status(la::error::aliased) == la::status::aliased);

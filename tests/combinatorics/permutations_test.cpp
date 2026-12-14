@@ -123,4 +123,12 @@ TEST(Permutations, ValuesNeedOnlyBeCopyable)
     EXPECT_EQ(rows[1][1], "a");
 }
 
+TEST(Permutations, IndexPermutationsCalledAtRunTimeIsTheCompilersTable)
+{
+    // consteval: this call is evaluated by the compiler even here, in code that runs.
+    const auto table = index_permutations<4>();
+    EXPECT_EQ(table.size(), 24u);
+    EXPECT_EQ(table.back(), (std::array<std::size_t, 4>{3, 2, 1, 0}));
+}
+
 } // namespace
