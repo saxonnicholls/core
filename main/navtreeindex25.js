@@ -1,5 +1,11 @@
 var NAVTREEINDEX25 =
 {
+"namespacesnicholls_1_1math_1_1op.html#a3205c0b475006119c960df614665f4e2":[9,0,0,6,0,21],
+"namespacesnicholls_1_1math_1_1op.html#a35764201603f7d739278d4467a242671":[9,0,0,6,0,34],
+"namespacesnicholls_1_1math_1_1op.html#a3edf586c7927ee4f9776053ecabf1e40":[9,0,0,6,0,1],
+"namespacesnicholls_1_1math_1_1op.html#a41c5f4acd78d5d0345e9e395185bb4eb":[9,0,0,6,0,20],
+"namespacesnicholls_1_1math_1_1op.html#a44959704c89085276bea3899bbbf0e51":[9,0,0,6,0,0],
+"namespacesnicholls_1_1math_1_1op.html#a4a3a87738d916659efaab5edb055c5e2":[9,0,0,6,0,16],
 "namespacesnicholls_1_1math_1_1op.html#a4d1367efe19728bae477051a2a41d87f":[9,0,0,6,0,19],
 "namespacesnicholls_1_1math_1_1op.html#a4d3191c4d3b1ff12ee2736abc1c62e74":[9,0,0,6,0,25],
 "namespacesnicholls_1_1math_1_1op.html#a4f3cbe4e2f8ee322beb6d353e9584537":[9,0,0,6,0,40],
@@ -30,7 +36,7 @@ var NAVTREEINDEX25 =
 "namespacesnicholls_1_1math_1_1op.html#aede61fac6c71b56bf90116c22cdf5a71":[9,0,0,6,0,7],
 "namespacesnicholls_1_1math_1_1op.html#af46400dc2b3e07f3c4fa1e477fb2c0e1":[9,0,0,6,0,3],
 "namespacesnicholls_1_1math_1_1op.html#aff76f60692e8ed977200c50f538f33b7":[9,0,0,6,0,11],
-"namespacesnicholls_1_1print__operators.html":[8,0,491],
+"namespacesnicholls_1_1print__operators.html":[8,0,493],
 "namespacesnicholls_1_1print__operators.html#a670a618204e381448bf488b8d3cdeab8":[9,0,0,0,0],
 "namespacesnicholls_1_1signal.html":[9,0,0,7],
 "namespacesnicholls_1_1signal.html#a09497148dda44856fda8e7b91fb69d9e":[9,0,0,7,116],
@@ -158,7 +164,7 @@ var NAVTREEINDEX25 =
 "native_8hpp.html":[8,0,387],
 "nf4_8hpp.html":[8,0,345],
 "norm_8hpp.html":[8,0,346],
-"normal_8hpp.html":[8,0,424],
+"normal_8hpp.html":[8,0,425],
 "object__pool_8hpp.html":[8,0,74],
 "ocaml_8hpp.html":[8,0,125],
 "offset__ptr_8hpp.html":[8,0,75],
@@ -170,7 +176,7 @@ var NAVTREEINDEX25 =
 "ordering_8hpp.html":[8,0,418],
 "overloaded_8hpp.html":[8,0,394],
 "owen_8hpp.html":[8,0,139],
-"pad_8hpp.html":[8,0,437],
+"pad_8hpp.html":[8,0,439],
 "pages.html":[],
 "partition_8hpp.html":[8,0,18],
 "patch_8hpp.html":[8,0,348],
@@ -243,11 +249,5 @@ var NAVTREEINDEX25 =
 "perfect__map_8hpp.html":[8,0,76],
 "permutations_8hpp.html":[8,0,19],
 "permute_8hpp.html":[8,0,8],
-"persist_8hpp.html":[8,0,112],
-"phone__number_8hpp.html":[8,0,396],
-"pivot_8hpp.html":[8,0,425],
-"pointwise_8hpp.html":[8,0,126],
-"pointwise_8hpp.html#a084ce9ea5f8bee96af1d1605b758a501":[9,0,0,5,52],
-"pointwise_8hpp.html#a0c2d9d4d08a0a4059fa676acdc1e21cf":[9,0,0,5,48],
-"pointwise_8hpp.html#a34cbeae9742c9585137041f1d61ddc68":[9,0,0,5,60]
+"persist_8hpp.html":[8,0,112]
 };

@@ -285,6 +285,7 @@ var hierarchy =
       [ "snicholls::is_owning_sequence< S >", "structsnicholls_1_1is__owning__sequence.html", null ],
       [ "snicholls::is_text_code_unit< C >", "structsnicholls_1_1is__text__code__unit.html", null ],
       [ "snicholls::is_text_sequence< S >", "structsnicholls_1_1is__text__sequence.html", null ],
+      [ "snicholls::linalg::nothrow_scalar< T >", "structsnicholls_1_1linalg_1_1nothrow__scalar.html", null ],
       [ "snicholls::meta::tree_shape< tree_schema< child_of< Kinds, Parents >... > >::hangs_from< Kind >::test< Child >", "structsnicholls_1_1meta_1_1tree__shape_3_01tree__schema_3_01child__of_3_01Kinds_00_01Parents_01_f4279be226a931a811cca25bc5d055e6.html", null ],
       [ "snicholls::meta::tree_shape< tree_schema< child_of< Kinds, Parents >... > >::leaf_test< Kind >", "structsnicholls_1_1meta_1_1tree__shape_3_01tree__schema_3_01child__of_3_01Kinds_00_01Parents_01_4_8_8_8_01_4_01_4_1_1leaf__test.html", null ],
       [ "snicholls::meta::tree_shape< tree_schema< child_of< Kinds, Parents >... > >::root_test< Kind >", "structsnicholls_1_1meta_1_1tree__shape_3_01tree__schema_3_01child__of_3_01Kinds_00_01Parents_01_4_8_8_8_01_4_01_4_1_1root__test.html", null ]

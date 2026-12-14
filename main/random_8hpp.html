@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.34.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.35.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -144,6 +144,9 @@ requires (G::max() == std::numeric_limits&lt;std::uint32_t&gt;::max())</td></tr>
 <tr class="memitem:ga4985e2a83e6d6f215e3e7034182b2f02" id="r_ga4985e2a83e6d6f215e3e7034182b2f02"><td class="memTemplParams" colspan="2">template&lt;full_range_generator G&gt; </td></tr>
 <tr class="memitem:ga4985e2a83e6d6f215e3e7034182b2f02 template"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga4985e2a83e6d6f215e3e7034182b2f02">snicholls::stats::uniform_real</a> (G &amp;g) noexcept(noexcept(g()))</td></tr>
 <tr class="memdesc:ga4985e2a83e6d6f215e3e7034182b2f02"><td class="mdescLeft">&#160;</td><td class="mdescRight">A uniform double in <span class="tt">[0, 1)</span> with 53 random bits.  <br /></td></tr>
+<tr class="memitem:ga1f2a1cdb3e5eb4b71a40608f4165be35" id="r_ga1f2a1cdb3e5eb4b71a40608f4165be35"><td class="memTemplParams" colspan="2">template&lt;std::size_t M, full_range_generator G&gt; </td></tr>
+<tr class="memitem:ga1f2a1cdb3e5eb4b71a40608f4165be35 template"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; double, M &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga1f2a1cdb3e5eb4b71a40608f4165be35">snicholls::stats::uniform_vector</a> (G &amp;g) noexcept(noexcept(g()))</td></tr>
+<tr class="memdesc:ga1f2a1cdb3e5eb4b71a40608f4165be35"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">M</span> uniform doubles in <span class="tt">[0, 1)</span>, drawn in index order: NumPy's <span class="tt">rand(M)</span>.  <br /></td></tr>
 <tr class="memitem:gaebe3960a0286178c3f247a80dab15130" id="r_gaebe3960a0286178c3f247a80dab15130"><td class="memTemplParams" colspan="2">template&lt;typename T, full_range_generator G&gt; </td></tr>
 <tr class="memitem:gaebe3960a0286178c3f247a80dab15130 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#gaebe3960a0286178c3f247a80dab15130">snicholls::stats::shuffle</a> (std::span&lt; T &gt; values, G &amp;g) noexcept(noexcept(g()) &amp;&amp;std::is_nothrow_swappable_v&lt; T &gt;)</td></tr>
 <tr class="memdesc:gaebe3960a0286178c3f247a80dab15130"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shuffle in place, uniformly (Fisher-Yates with <span class="tt"><a class="el" href="group__core.html#ga994076086c4d4ef3f1d8877fe5bd0929" title="An unbiased index in [0, n) (Lemire&#39;s nearly divisionless method): one draw almost always.">uniform_index</a></span>): the same order everywhere for the same state.  <br /></td></tr>
@@ -166,6 +169,7 @@ requires (K &lt;= N)</td></tr>
 <div class="line">    stats::wyrand g(2026);</div>
 <div class="line">    <span class="keyword">const</span> std::uint64_t die = stats::uniform_index(g, 6) + 1;   <span class="comment">// 1 .. 6, unbiased</span></div>
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> u = stats::uniform_real(g);                     <span class="comment">// [0, 1), 53 bits</span></div>
+<div class="line">    <span class="keyword">const</span> std::array&lt;double, 3&gt; xyz = stats::uniform_vector&lt;3&gt;(g);  <span class="comment">// three of them, element 0 first</span></div>
 <div class="line"> </div>
 <div class="line">    std::array&lt;int, 5&gt; deck{1, 2, 3, 4, 5};</div>
 <div class="line">    stats::shuffle(std::span&lt;int&gt;(deck), g);</div>
@@ -187,7 +191,7 @@ requires (K &lt;= N)</td></tr>
 <p><b>Tests and demos.</b> <span class="tt">tests/stats/random_test.cpp</span>, <span class="tt">demos/stats/random_demo.cpp</span>.</p>
 <p><b>Dependencies.</b> <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;cassert&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;cstdint&gt;</span>, <span class="tt">&lt;limits&gt;</span>, <span class="tt">&lt;random&gt;</span> (for the concept only), <span class="tt">&lt;ranges&gt;</span>, <span class="tt">&lt;span&gt;</span>, <span class="tt">&lt;type_traits&gt;</span>, <span class="tt">&lt;utility&gt;</span>, <span class="tt"><a class="el" href="wide__mul_8hpp.html" title="snicholls::detail::umul128: the full 128-bit product of two 64-bit integers, constexpr and portable.">detail/wide_mul.hpp</a></span>, <span class="tt"><a class="el" href="wyhash_8hpp.html" title="wyhash final version 4.3: a fast 64-bit hash, usable at compile time and the same on every machine.">hash/wyhash.hpp</a></span>.</p>
 <p><b>Known issues.</b> wyrand's period is 2^64, ample for resampling and Monte Carlo, not for cryptography.</p>
-<p><b>Status.</b> New in 0.5.0; <span class="tt">shuffled</span>, <span class="tt">sample</span> and <span class="tt">sample_size</span> new in 0.29.0. </p>
+<p><b>Status.</b> New in 0.5.0; <span class="tt">shuffled</span>, <span class="tt">sample</span> and <span class="tt">sample_size</span> new in 0.29.0; <span class="tt">uniform_vector</span> new in 0.35.0. </p>
 
 <p class="definition">Definition in file <a class="el" href="random_8hpp_source.html">random.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>

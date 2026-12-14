@@ -15,10 +15,11 @@ var searchData=
   ['phone_5fnumber_2ehpp_12',['phone_number.hpp',['../phone__number_8hpp.html',1,'']]],
   ['pivot_2ehpp_13',['pivot.hpp',['../pivot_8hpp.html',1,'']]],
   ['pointwise_2ehpp_14',['pointwise.hpp',['../pointwise_8hpp.html',1,'']]],
-  ['pooling_2ehpp_15',['pooling.hpp',['../pooling_8hpp.html',1,'']]],
-  ['preference_2ehpp_16',['preference.hpp',['../preference_8hpp.html',1,'']]],
-  ['pretokenize_2ehpp_17',['pretokenize.hpp',['../pretokenize_8hpp.html',1,'']]],
-  ['probe_2ehpp_18',['probe.hpp',['../probe_8hpp.html',1,'']]],
-  ['properties_2ehpp_19',['properties.hpp',['../properties_8hpp.html',1,'']]],
-  ['prox_2ehpp_20',['prox.hpp',['../prox_8hpp.html',1,'']]]
+  ['poisson_2ehpp_15',['poisson.hpp',['../poisson_8hpp.html',1,'']]],
+  ['pooling_2ehpp_16',['pooling.hpp',['../pooling_8hpp.html',1,'']]],
+  ['preference_2ehpp_17',['preference.hpp',['../preference_8hpp.html',1,'']]],
+  ['pretokenize_2ehpp_18',['pretokenize.hpp',['../pretokenize_8hpp.html',1,'']]],
+  ['probe_2ehpp_19',['probe.hpp',['../probe_8hpp.html',1,'']]],
+  ['properties_2ehpp_20',['properties.hpp',['../properties_8hpp.html',1,'']]],
+  ['prox_2ehpp_21',['prox.hpp',['../prox_8hpp.html',1,'']]]
 ];

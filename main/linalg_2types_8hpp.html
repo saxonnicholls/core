@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.34.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.35.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -111,6 +111,8 @@ $(function(){initNavTree('linalg_2types_8hpp.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:snicholls_3A_3Alinalg_3A_3Anothrow_5Fscalar_3C_20T_20_3E" id="r_snicholls_3A_3Alinalg_3A_3Anothrow_5Fscalar_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1linalg_1_1nothrow__scalar.html">snicholls::linalg::nothrow_scalar&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <span class="tt">T</span>'s arithmetic, comparisons and copies cannot throw: the condition of every conditional <span class="tt">noexcept</span> in <span class="tt">snicholls::linalg</span>.  <a href="structsnicholls_1_1linalg_1_1nothrow__scalar.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Alinalg_3A_3Asigned_5Flog_5Fdet_3C_20T_20_3E" id="r_snicholls_3A_3Alinalg_3A_3Asigned_5Flog_5Fdet_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1linalg_1_1signed__log__det.html">snicholls::linalg::signed_log_det&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A determinant as a sign and a logarithm, so it neither overflows nor underflows: <span class="tt">det = <a class="el" href="structsnicholls_1_1linalg_1_1signed__log__det.html#af5d43a8c3ac4c6988f3a40840f0d5c3d" title="+1, -1, or 0 for a singular factor (then log_abs is minus infinity).">sign</a> * exp(log_abs)</span>.  <a href="structsnicholls_1_1linalg_1_1signed__log__det.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Alinalg_3A_3Alayout_5Fleft" id="r_snicholls_3A_3Alinalg_3A_3Alayout_5Fleft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1linalg_1_1layout__left.html">snicholls::linalg::layout_left</a></td></tr>
@@ -203,6 +205,12 @@ Functions</h2></td></tr>
 <tr class="memitem:ga2ff595850cb4f4ccfc45904d64fbdae6" id="r_ga2ff595850cb4f4ccfc45904d64fbdae6"><td class="memTemplParams" colspan="2">template&lt;typename T, typename L&gt; </td></tr>
 <tr class="memitem:ga2ff595850cb4f4ccfc45904d64fbdae6 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="group__core.html#gad57508b817350326f8dc379ffb98e74a">matrix_view</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga2ff595850cb4f4ccfc45904d64fbdae6">snicholls::linalg::as_column</a> (const <a class="el" href="group__core.html#gaaf8a3aeb5ea9394805581b83f3c9254f">vector_view</a>&lt; T, L &gt; &amp;v) noexcept</td></tr>
 <tr class="memdesc:ga2ff595850cb4f4ccfc45904d64fbdae6"><td class="mdescLeft">&#160;</td><td class="mdescRight">A vector as a one-column matrix, so a right-hand side can be a vector or a matrix.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ga37ee354616cf4a8ee6c49613650e55a7" id="r_ga37ee354616cf4a8ee6c49613650e55a7"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga37ee354616cf4a8ee6c49613650e55a7 template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga37ee354616cf4a8ee6c49613650e55a7">snicholls::linalg::nothrow_scalar_v</a> = detail::nothrow_scalar&lt;T&gt;</td></tr>
+<tr class="memdesc:ga37ee354616cf4a8ee6c49613650e55a7"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1linalg_1_1nothrow__scalar.html" title="Whether T&#39;s arithmetic, comparisons and copies cannot throw: the condition of every conditional noexc...">nothrow_scalar</a>&lt;T&gt;::value</span>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The vocabulary of <span class="tt">snicholls::linalg</span>: matrix and vector views, the error and status codes, triangles, pivots, tolerances. </p>

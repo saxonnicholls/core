@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.34.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.35.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -1093,6 +1093,7 @@ Randomness that reproduces</h2>
 <div class="line">    stats::wyrand g(2026);</div>
 <div class="line">    <span class="keyword">const</span> std::uint64_t die = stats::uniform_index(g, 6) + 1;   <span class="comment">// 1 .. 6, unbiased</span></div>
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> u = stats::uniform_real(g);                     <span class="comment">// [0, 1), 53 bits</span></div>
+<div class="line">    <span class="keyword">const</span> std::array&lt;double, 3&gt; xyz = stats::uniform_vector&lt;3&gt;(g);  <span class="comment">// three of them, element 0 first</span></div>
 <div class="line"> </div>
 <div class="line">    std::array&lt;int, 5&gt; deck{1, 2, 3, 4, 5};</div>
 <div class="line">    stats::shuffle(std::span&lt;int&gt;(deck), g);</div>
@@ -2664,7 +2665,7 @@ Stochastic control and pricing</h1>
 Orderings, subsets and assignments</h1>
 <p>Orderings come from <span class="tt">index_permutations</span> / <span class="tt">for_each_permutation</span>, never a hand-rolled table.</p>
 <div class="fragment"><div class="line">    <span class="comment">// The table, built at compile time: the first row is the identity, the last is reversed.</span></div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> orders = <a class="code hl_function" href="group__core.html#ga89450a7810fdc0b3e0ae3bbc008ecebe">snicholls::index_permutations&lt;3&gt;</a>();</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> orders = <a class="code hl_function" href="group__core.html#ga883c82442eb521ef392a088eb1691d35">snicholls::index_permutations&lt;3&gt;</a>();</div>
 <div class="line">    <span class="keyword">static_assert</span>(orders.size() == 6 &amp;&amp; orders[5] == std::array&lt;std::size_t, 3&gt;{2, 1, 0});</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// The same for values, and for 2 chosen from 3.</span></div>

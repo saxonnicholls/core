@@ -892,6 +892,7 @@ var annotated_dup =
         [ "gaussian_sketch", "structsnicholls_1_1linalg_1_1gaussian__sketch.html", "structsnicholls_1_1linalg_1_1gaussian__sketch" ],
         [ "rademacher_sketch", "structsnicholls_1_1linalg_1_1rademacher__sketch.html", "structsnicholls_1_1linalg_1_1rademacher__sketch" ],
         [ "reference_backend", "structsnicholls_1_1linalg_1_1reference__backend.html", "structsnicholls_1_1linalg_1_1reference__backend" ],
+        [ "nothrow_scalar", "structsnicholls_1_1linalg_1_1nothrow__scalar.html", null ],
         [ "signed_log_det", "structsnicholls_1_1linalg_1_1signed__log__det.html", "structsnicholls_1_1linalg_1_1signed__log__det" ],
         [ "layout_left", "structsnicholls_1_1linalg_1_1layout__left.html", "structsnicholls_1_1linalg_1_1layout__left" ],
         [ "layout_right", "structsnicholls_1_1linalg_1_1layout__right.html", "structsnicholls_1_1linalg_1_1layout__right" ],

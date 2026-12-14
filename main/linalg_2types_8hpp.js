@@ -38,5 +38,6 @@ var linalg_2types_8hpp =
     [ "snicholls::linalg::to_status", "group__core.html#ga6b0f6b1926f86138e053d45c09e56c67", null ],
     [ "snicholls::linalg::transposed", "group__core.html#ga0c676778e4c374a87500bb2a96830ed0", null ],
     [ "snicholls::linalg::transposed", "group__core.html#ga917cfc576e4add12d2dd75725f40b4a2", null ],
-    [ "snicholls::linalg::transposed", "group__core.html#gafe573895f5b2e659d86d66f940860828", null ]
+    [ "snicholls::linalg::transposed", "group__core.html#gafe573895f5b2e659d86d66f940860828", null ],
+    [ "snicholls::linalg::nothrow_scalar_v", "group__core.html#ga37ee354616cf4a8ee6c49613650e55a7", null ]
 ];

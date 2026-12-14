@@ -28,5 +28,6 @@ var searchData=
   ['money_5fratio_2ehpp_25',['money_ratio.hpp',['../money__ratio_8hpp.html',1,'']]],
   ['mul_5fdiv_2ehpp_26',['mul_div.hpp',['../mul__div_8hpp.html',1,'']]],
   ['multi_5ftoken_5fprediction_2ehpp_27',['multi_token_prediction.hpp',['../multi__token__prediction_8hpp.html',1,'']]],
-  ['muon_2ehpp_28',['muon.hpp',['../muon_8hpp.html',1,'']]]
+  ['multivariate_5fnormal_2ehpp_28',['multivariate_normal.hpp',['../multivariate__normal_8hpp.html',1,'']]],
+  ['muon_2ehpp_29',['muon.hpp',['../muon_8hpp.html',1,'']]]
 ];

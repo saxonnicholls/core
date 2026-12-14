@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.34.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.35.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -116,9 +116,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ga2e0a3a47ecf33576dafd424d8a3b7346" id="r_ga2e0a3a47ecf33576dafd424d8a3b7346"><td class="memTemplParams" colspan="2">template&lt;std::size_t N, std::size_t K, typename F&gt; </td></tr>
 <tr class="memitem:ga2e0a3a47ecf33576dafd424d8a3b7346 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga2e0a3a47ecf33576dafd424d8a3b7346">snicholls::for_each_combination</a> (F &amp;&amp;f) noexcept(noexcept(f(std::declval&lt; const std::array&lt; std::size_t, K &gt; &amp; &gt;())))</td></tr>
 <tr class="memdesc:ga2e0a3a47ecf33576dafd424d8a3b7346"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call <span class="tt">f(row)</span> for every combination of <span class="tt">K</span> of the positions <span class="tt">0 .. N-1</span>, in lexicographic order.  <br /></td></tr>
-<tr class="memitem:ga83a20428a44f0b6529d6981e9adc7987" id="r_ga83a20428a44f0b6529d6981e9adc7987"><td class="memTemplParams" colspan="2">template&lt;std::size_t N, std::size_t K&gt; </td></tr>
-<tr class="memitem:ga83a20428a44f0b6529d6981e9adc7987 template"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; std::array&lt; std::size_t, K &gt;, <a class="el" href="group__core.html#gabf1dc0477fd7afd609381bdf41d7fa11">combination_count_v</a>&lt; N, K &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga83a20428a44f0b6529d6981e9adc7987">snicholls::index_combinations</a> () noexcept</td></tr>
-<tr class="memdesc:ga83a20428a44f0b6529d6981e9adc7987"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every combination of <span class="tt">K</span> of the positions <span class="tt">0 .. N-1</span>, as a table.  <br /></td></tr>
+<tr class="memitem:gae19dccd17b4953a04ef7a5859ebf95f3" id="r_gae19dccd17b4953a04ef7a5859ebf95f3"><td class="memTemplParams" colspan="2">template&lt;std::size_t N, std::size_t K&gt; </td></tr>
+<tr class="memitem:gae19dccd17b4953a04ef7a5859ebf95f3 template"><td class="memItemLeft" align="right" valign="top">consteval std::array&lt; std::array&lt; std::size_t, K &gt;, <a class="el" href="group__core.html#gabf1dc0477fd7afd609381bdf41d7fa11">combination_count_v</a>&lt; N, K &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#gae19dccd17b4953a04ef7a5859ebf95f3">snicholls::index_combinations</a> () noexcept</td></tr>
+<tr class="memdesc:gae19dccd17b4953a04ef7a5859ebf95f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every combination of <span class="tt">K</span> of the positions <span class="tt">0 .. N-1</span>, as a table.  <br /></td></tr>
 <tr class="memitem:gab97fda04f997a6be3cdbe8f49a242a24" id="r_gab97fda04f997a6be3cdbe8f49a242a24"><td class="memTemplParams" colspan="2">template&lt;std::size_t K, typename T, std::size_t N&gt; </td></tr>
 <tr class="memitem:gab97fda04f997a6be3cdbe8f49a242a24 template"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; std::array&lt; T, K &gt;, <a class="el" href="group__core.html#gabf1dc0477fd7afd609381bdf41d7fa11">combination_count_v</a>&lt; N, K &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#gab97fda04f997a6be3cdbe8f49a242a24">snicholls::subsets</a> (const std::array&lt; T, N &gt; &amp;values)</td></tr>
 <tr class="memdesc:gab97fda04f997a6be3cdbe8f49a242a24"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">Subsets[list, {k}]</span>: every <span class="tt">K</span>-element selection of the values, in order of position.  <br /></td></tr>

@@ -203,9 +203,11 @@ var searchData=
   ['multinomial_5fresample_200',['multinomial_resample',['../group__core.html#ga15e27c04c12808bebe47e5e44e1d8f5b',1,'snicholls::stats']]],
   ['multiply_201',['multiply',['../group__core.html#gafe181bede31edd480de6deba924ed4d2',1,'snicholls::finance::multiply(const money &amp;m, const ratio &amp;r) noexcept'],['../group__core.html#ga2e0bb69059013fe5cacf0f5728d8aa5b',1,'snicholls::finance::multiply(const money &amp;m, const ratio &amp;r, const asset &amp;out, rounding mode) noexcept'],['../group__core.html#gaeee2cc37134a67c322d58ce2f53b0b71',1,'snicholls::finance::multiply(const ratio &amp;a, const ratio &amp;b) noexcept'],['../namespacesnicholls.html#a242158dc929e2dce8287eea3cb0d636b',1,'snicholls::multiply(const money &amp;a, const uint256 &amp;k) noexcept'],['../namespacesnicholls.html#a83c6ffe8dca2b3bb57890b4ea35d2b63',1,'snicholls::multiply(const money_of&lt; T &gt; &amp;a, const uint256 &amp;k) noexcept']]],
   ['multiply_5fhigh_202',['multiply_high',['../group__core.html#ga861d3f47884282116baa15655dfe3a7d',1,'snicholls::bits']]],
-  ['muon_5forthogonalise_203',['muon_orthogonalise',['../muon_8hpp.html#a4f65fef5ca8ece4fe45d48dfa42c27ec',1,'snicholls::ml']]],
-  ['muon_5fstep_204',['muon_step',['../muon_8hpp.html#a39c35ad6306b93e921aadfa32b537670',1,'snicholls::ml']]],
-  ['muon_5fwork_5fsize_205',['muon_work_size',['../muon_8hpp.html#ac7af0f9c1fba601f265546030c1797fb',1,'snicholls::ml']]],
-  ['mutable_5fkey_5fblocks_206',['mutable_key_blocks',['../classsnicholls_1_1ml_1_1quantized__kv__cache__view.html#a49130144e2ab456fb797fda908f7d8d5',1,'snicholls::ml::quantized_kv_cache_view']]],
-  ['mux_207',['mux',['../group__core.html#ga12ebab05fd61581f2c6cdc5b0a358e67',1,'snicholls::bits']]]
+  ['multivariate_5fnormal_203',['multivariate_normal',['../group__core.html#ga5d8fcfa2d51180f0d9bcb5557a43d4a5',1,'snicholls::stats']]],
+  ['multivariate_5fnormal_5ffactored_204',['multivariate_normal_factored',['../group__core.html#gafd4aa290094b9e09e9a34db3e612efd8',1,'snicholls::stats']]],
+  ['muon_5forthogonalise_205',['muon_orthogonalise',['../muon_8hpp.html#a4f65fef5ca8ece4fe45d48dfa42c27ec',1,'snicholls::ml']]],
+  ['muon_5fstep_206',['muon_step',['../muon_8hpp.html#a39c35ad6306b93e921aadfa32b537670',1,'snicholls::ml']]],
+  ['muon_5fwork_5fsize_207',['muon_work_size',['../muon_8hpp.html#ac7af0f9c1fba601f265546030c1797fb',1,'snicholls::ml']]],
+  ['mutable_5fkey_5fblocks_208',['mutable_key_blocks',['../classsnicholls_1_1ml_1_1quantized__kv__cache__view.html#a49130144e2ab456fb797fda908f7d8d5',1,'snicholls::ml::quantized_kv_cache_view']]],
+  ['mux_209',['mux',['../group__core.html#ga12ebab05fd61581f2c6cdc5b0a358e67',1,'snicholls::bits']]]
 ];

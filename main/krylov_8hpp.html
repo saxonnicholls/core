@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.34.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.35.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -189,11 +189,11 @@ requires preconditioner&lt;M, typename Op::value_type&gt;</td></tr>
 </ul>
 <p><span class="tt">x</span> is the warm start on entry and the solution on exit. Use CG when <span class="tt">A</span> is SPD (it is the cheaper of the two, one product and two dot products an iteration); MINRES when <span class="tt">A</span> is symmetric but indefinite. Neither is for a non-symmetric <span class="tt">A</span> (that is GMRES or BiCGStab, not here), nor for a small dense system (factorise it: <span class="tt"><a class="el" href="fixed_8hpp.html" title="snicholls::linalg::fixed_matrix&lt;T, R, C&gt;: a matrix whose size is part of its type,...">linalg/fixed.hpp</a></span>, <span class="tt"><a class="el" href="backend_8hpp.html" title="The linear-algebra interface: the linalg::backend concepts and the free functions that check extents ...">linalg/backend.hpp</a></span>).</p>
 <div class="fragment"><div class="line"><span class="comment">// The n x n second-difference matrix tridiag(-1, 2, -1), assembled as CSC from triplets</span></div>
-<div class="line"><span class="keyword">struct </span><a class="code hl_enumvalue" href="group__core.html#gga6637c07c34c92b444b0751e0ac2a418da2c7fa5b4147150b7dfdb1ff83dbfab3e">poisson</a> {</div>
+<div class="line"><span class="keyword">struct </span><a class="code hl_function" href="group__core.html#ga1285c69831bee7826056e76692e6d387">poisson</a> {</div>
 <div class="line">    std::vector&lt;std::int32_t&gt; ti, tj, col_ptr, row_idx, work;</div>
 <div class="line">    std::vector&lt;double&gt; tv, values;</div>
 <div class="line">    sp::csc_view&lt;double&gt; a;</div>
-<div class="line">    <span class="keyword">explicit</span> <a class="code hl_enumvalue" href="group__core.html#gga6637c07c34c92b444b0751e0ac2a418da2c7fa5b4147150b7dfdb1ff83dbfab3e">poisson</a>(std::size_t n) : col_ptr(n + 1), row_idx(3 * n), work(n), values(3 * n)</div>
+<div class="line">    <span class="keyword">explicit</span> <a class="code hl_function" href="group__core.html#ga1285c69831bee7826056e76692e6d387">poisson</a>(std::size_t n) : col_ptr(n + 1), row_idx(3 * n), work(n), values(3 * n)</div>
 <div class="line">    {</div>
 <div class="line">        <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; n; ++i)</div>
 <div class="line">            <span class="keywordflow">for</span> (std::size_t j = i &gt; 0 ? i - 1 : 0; j &lt;= i + 1 &amp;&amp; j &lt; n; ++j) {</div>
@@ -209,7 +209,7 @@ requires preconditioner&lt;M, typename Op::value_type&gt;</td></tr>
 <div class="line"><span class="keywordtype">bool</span> krylov_example()</div>
 <div class="line">{</div>
 <div class="line">    <span class="keyword">constexpr</span> std::size_t n = 100;</div>
-<div class="line">    <a class="code hl_enumvalue" href="group__core.html#gga6637c07c34c92b444b0751e0ac2a418da2c7fa5b4147150b7dfdb1ff83dbfab3e">poisson</a> p(n);</div>
+<div class="line">    <a class="code hl_function" href="group__core.html#ga1285c69831bee7826056e76692e6d387">poisson</a> p(n);</div>
 <div class="line">    std::vector&lt;double&gt; b(n, 1.0), x(n, 0.0), work(la::conjugate_gradient_workspace(n));</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// 1. CG through the CSC matrix: at most n iterations in exact arithmetic</span></div>

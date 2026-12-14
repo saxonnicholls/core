@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.34.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.35.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -119,9 +119,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ga70501572418f27bcd2e0ca2b88b516c2" id="r_ga70501572418f27bcd2e0ca2b88b516c2"><td class="memTemplParams" colspan="2">template&lt;std::size_t N, std::size_t R = N, typename F&gt; </td></tr>
 <tr class="memitem:ga70501572418f27bcd2e0ca2b88b516c2 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga70501572418f27bcd2e0ca2b88b516c2">snicholls::for_each_permutation</a> (F &amp;&amp;f) noexcept(noexcept(f(std::declval&lt; const std::array&lt; std::size_t, R &gt; &amp; &gt;())))</td></tr>
 <tr class="memdesc:ga70501572418f27bcd2e0ca2b88b516c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call <span class="tt">f</span> with every ordering of <span class="tt">R</span> positions chosen from <span class="tt">N</span>, storing no table.  <br /></td></tr>
-<tr class="memitem:ga89450a7810fdc0b3e0ae3bbc008ecebe" id="r_ga89450a7810fdc0b3e0ae3bbc008ecebe"><td class="memTemplParams" colspan="2">template&lt;std::size_t N, std::size_t R = N&gt; </td></tr>
-<tr class="memitem:ga89450a7810fdc0b3e0ae3bbc008ecebe template"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; std::array&lt; std::size_t, R &gt;, <a class="el" href="group__core.html#ga30d70b18ea848f03c245f2232b347b96">permutation_count_v</a>&lt; N, R &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga89450a7810fdc0b3e0ae3bbc008ecebe">snicholls::index_permutations</a> () noexcept</td></tr>
-<tr class="memdesc:ga89450a7810fdc0b3e0ae3bbc008ecebe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every ordering of <span class="tt">R</span> positions chosen from <span class="tt">N</span>, as a table.  <br /></td></tr>
+<tr class="memitem:ga883c82442eb521ef392a088eb1691d35" id="r_ga883c82442eb521ef392a088eb1691d35"><td class="memTemplParams" colspan="2">template&lt;std::size_t N, std::size_t R = N&gt; </td></tr>
+<tr class="memitem:ga883c82442eb521ef392a088eb1691d35 template"><td class="memItemLeft" align="right" valign="top">consteval std::array&lt; std::array&lt; std::size_t, R &gt;, <a class="el" href="group__core.html#ga30d70b18ea848f03c245f2232b347b96">permutation_count_v</a>&lt; N, R &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga883c82442eb521ef392a088eb1691d35">snicholls::index_permutations</a> () noexcept</td></tr>
+<tr class="memdesc:ga883c82442eb521ef392a088eb1691d35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every ordering of <span class="tt">R</span> positions chosen from <span class="tt">N</span>, as a table.  <br /></td></tr>
 <tr class="memitem:ga0fa9c01a8d0ac2a167cf4740bb328560" id="r_ga0fa9c01a8d0ac2a167cf4740bb328560"><td class="memTemplParams" colspan="2">template&lt;std::size_t R, typename T, std::size_t N&gt; </td></tr>
 <tr class="memitem:ga0fa9c01a8d0ac2a167cf4740bb328560 template"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; std::array&lt; T, R &gt;, <a class="el" href="group__core.html#ga30d70b18ea848f03c245f2232b347b96">permutation_count_v</a>&lt; N, R &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga0fa9c01a8d0ac2a167cf4740bb328560">snicholls::permutations</a> (const std::array&lt; T, N &gt; &amp;values) noexcept(std::is_nothrow_copy_constructible_v&lt; T &gt;)</td></tr>
 <tr class="memdesc:ga0fa9c01a8d0ac2a167cf4740bb328560"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every ordering of <span class="tt">R</span> of the values, by position; <span class="tt">T</span> need only be copyable, not default-constructible.  <br /></td></tr>
@@ -139,7 +139,7 @@ Variables</h2></td></tr>
 <div class="textblock"><p>Compile-time permutations of positions and values: <span class="tt">index_permutations</span>, <span class="tt">permutations</span>, <span class="tt">for_each_permutation</span>. </p>
 <p><b>Overview.</b> Every ordering of <span class="tt">N</span> positions, or of <span class="tt">R</span> positions chosen from <span class="tt">N</span>, as a table computed at compile time, in lexicographic order of position. For permutations of types, use <span class="tt"><a class="el" href="group__core.html#gaf6794dc97b0c1c651bf0d1bf678d5d59" title="Every distinct ordering of R elements of List: permutations_t&lt;&lt;a, b&gt;&gt; is &lt;&lt;a, b&gt;, &lt;b,...">snicholls::meta::permutations_t</a></span>.</p>
 <div class="fragment"><div class="line">    <span class="comment">// The table, built at compile time: the first row is the identity, the last is reversed.</span></div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> orders = <a class="code hl_function" href="group__core.html#ga89450a7810fdc0b3e0ae3bbc008ecebe">snicholls::index_permutations&lt;3&gt;</a>();</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> orders = <a class="code hl_function" href="group__core.html#ga883c82442eb521ef392a088eb1691d35">snicholls::index_permutations&lt;3&gt;</a>();</div>
 <div class="line">    <span class="keyword">static_assert</span>(orders.size() == 6 &amp;&amp; orders[5] == std::array&lt;std::size_t, 3&gt;{2, 1, 0});</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// The same for values, and for 2 chosen from 3.</span></div>

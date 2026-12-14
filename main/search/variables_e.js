@@ -51,13 +51,14 @@ var searchData=
   ['normals_48',['normals',['../structsnicholls_1_1containers_1_1ann__storage.html#a4069e5a9c694c7eb6a893f5ea5112992',1,'snicholls::containers::ann_storage']]],
   ['normed_49',['normed',['../structsnicholls_1_1ml_1_1mixer__activations.html#ab55d01c9eb20cee54d42f48ba2ac5b22',1,'snicholls::ml::mixer_activations']]],
   ['north_50',['north',['../structsnicholls_1_1geometry_1_1geo__box.html#a28672a616bed8363b47ca91c432f2c6f',1,'snicholls::geometry::geo_box']]],
-  ['npos_51',['npos',['../classsnicholls_1_1containers_1_1hierarchical__bitset.html#aba19f23baa1035feed12d10772098abc',1,'snicholls::containers::hierarchical_bitset::npos'],['../classsnicholls_1_1containers_1_1index__pool.html#afed4e39f837d20816f92e11ca5a65e89',1,'snicholls::containers::index_pool::npos'],['../structsnicholls_1_1wf_1_1step.html#a07209bdf6f9978ea77ac6627167680f7',1,'snicholls::wf::step::npos'],['../type__list_8hpp.html#a6304abdc12dad14e0882c211a5cc9e55',1,'snicholls::meta::npos']]],
-  ['nth_52',['nth',['../structsnicholls_1_1dst__rule.html#ab2a0686dce1313ba4fae5da0c0f3f224',1,'snicholls::dst_rule::nth'],['../group__core.html#gaf929b5120cc0d19a3a18797df0bf8cb0',1,'snicholls::fn::stream::nth'],['../namespacesnicholls_1_1fn_1_1rust_1_1iter.html#af3c458f2cb1e5030c1053eaaa4a284b0',1,'snicholls::fn::rust::iter::nth']]],
-  ['nub_53',['nub',['../group__core.html#ga3e7a74a39e88715fa579e1af77091200',1,'snicholls::fn']]],
-  ['nub_5fby_54',['nub_by',['../group__core.html#ga62e734b6142b2b7ed7f54b81ef93e980',1,'snicholls::fn']]],
-  ['nub_5fon_55',['nub_on',['../group__core.html#ga0a650ba5d9c35aaa41910135e01955d0',1,'snicholls::fn']]],
-  ['null_56',['null',['../group__core.html#ga78e09735eb4ac42ae5f2d7288d92c40b',1,'snicholls::fn']]],
-  ['null_5ftermination_5fv_57',['null_termination_v',['../namespacesnicholls.html#a22f8be710b52037111230928a56b705d',1,'snicholls']]],
-  ['nullable_58',['nullable',['../structsnicholls_1_1sql__column.html#a55cccc146f0b4a0b4f69c9ec5483dfb4',1,'snicholls::sql_column']]],
-  ['numerator_59',['numerator',['../structsnicholls_1_1residual.html#a7f85d3f1db8fcdec291ac72ce061c0fd',1,'snicholls::residual']]]
+  ['nothrow_5fscalar_5fv_51',['nothrow_scalar_v',['../group__core.html#ga37ee354616cf4a8ee6c49613650e55a7',1,'snicholls::linalg']]],
+  ['npos_52',['npos',['../classsnicholls_1_1containers_1_1hierarchical__bitset.html#aba19f23baa1035feed12d10772098abc',1,'snicholls::containers::hierarchical_bitset::npos'],['../classsnicholls_1_1containers_1_1index__pool.html#afed4e39f837d20816f92e11ca5a65e89',1,'snicholls::containers::index_pool::npos'],['../structsnicholls_1_1wf_1_1step.html#a07209bdf6f9978ea77ac6627167680f7',1,'snicholls::wf::step::npos'],['../type__list_8hpp.html#a6304abdc12dad14e0882c211a5cc9e55',1,'snicholls::meta::npos']]],
+  ['nth_53',['nth',['../structsnicholls_1_1dst__rule.html#ab2a0686dce1313ba4fae5da0c0f3f224',1,'snicholls::dst_rule::nth'],['../group__core.html#gaf929b5120cc0d19a3a18797df0bf8cb0',1,'snicholls::fn::stream::nth'],['../namespacesnicholls_1_1fn_1_1rust_1_1iter.html#af3c458f2cb1e5030c1053eaaa4a284b0',1,'snicholls::fn::rust::iter::nth']]],
+  ['nub_54',['nub',['../group__core.html#ga3e7a74a39e88715fa579e1af77091200',1,'snicholls::fn']]],
+  ['nub_5fby_55',['nub_by',['../group__core.html#ga62e734b6142b2b7ed7f54b81ef93e980',1,'snicholls::fn']]],
+  ['nub_5fon_56',['nub_on',['../group__core.html#ga0a650ba5d9c35aaa41910135e01955d0',1,'snicholls::fn']]],
+  ['null_57',['null',['../group__core.html#ga78e09735eb4ac42ae5f2d7288d92c40b',1,'snicholls::fn']]],
+  ['null_5ftermination_5fv_58',['null_termination_v',['../namespacesnicholls.html#a22f8be710b52037111230928a56b705d',1,'snicholls']]],
+  ['nullable_59',['nullable',['../structsnicholls_1_1sql__column.html#a55cccc146f0b4a0b4f69c9ec5483dfb4',1,'snicholls::sql_column']]],
+  ['numerator_60',['numerator',['../structsnicholls_1_1residual.html#a7f85d3f1db8fcdec291ac72ce061c0fd',1,'snicholls::residual']]]
 ];

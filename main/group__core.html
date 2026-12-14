@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.34.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.35.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -946,10 +946,14 @@ Files</h2></td></tr>
 <tr class="memdesc:covariance_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Covariance matrices from a history of returns: the sample estimate and Ledoit and Wolf's shrinkage. <br /></td></tr>
 <tr class="memitem:low_5Fdiscrepancy_2Ehpp" id="r_low_5Fdiscrepancy_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="low__discrepancy_8hpp.html">low_discrepancy.hpp</a></td></tr>
 <tr class="memdesc:low__discrepancy_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sobol and Halton sequences: points that fill the unit cube evenly, for faster-converging Monte Carlo. <br /></td></tr>
+<tr class="memitem:multivariate_5Fnormal_2Ehpp" id="r_multivariate_5Fnormal_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="multivariate__normal_8hpp.html">multivariate_normal.hpp</a></td></tr>
+<tr class="memdesc:multivariate__normal_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga5d8fcfa2d51180f0d9bcb5557a43d4a5" title="A draw from N(μ, Σ): Cholesky&#39;s factor of Σ, then multivariate_normal_factored.">snicholls::stats::multivariate_normal</a></span>: a draw from N(μ, Σ) of a fixed dimension, <span class="tt">μ + L z</span> with <span class="tt">L</span> Cholesky's factor of Σ. <br /></td></tr>
 <tr class="memitem:normal_2Ehpp" id="r_normal_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="normal_8hpp.html">normal.hpp</a></td></tr>
 <tr class="memdesc:normal_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1normal__sampler.html" title="A source of standard normal draws: s(g) takes what it needs from the generator g.">snicholls::stats::normal_sampler</a></span>: standard normal draws from a full-range generator, with interchangeable methods (the inverse CDF, Box-Muller). <br /></td></tr>
 <tr class="memitem:pivot_2Ehpp" id="r_pivot_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pivot_8hpp.html">pivot.hpp</a></td></tr>
 <tr class="memdesc:pivot_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">stats::pivot</span>: a pivot table whose rows, columns and measures are types, filled in one pass. <br /></td></tr>
+<tr class="memitem:poisson_2Ehpp" id="r_poisson_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="poisson_8hpp.html">poisson.hpp</a></td></tr>
+<tr class="memdesc:poisson_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga1285c69831bee7826056e76692e6d387" title="A Poisson(λ) count: inversion below λ = 10, Hörmann&#39;s PTRS from 10.">snicholls::stats::poisson</a></span>: a Poisson(λ) count from a full-range generator, for any λ ≥ 0, the same on every platform. <br /></td></tr>
 <tr class="memitem:random_2Ehpp" id="r_random_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="random_8hpp.html">random.hpp</a></td></tr>
 <tr class="memdesc:random_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">wyrand</span>, a fast 64-bit generator, and unbiased draws from any full-range generator. <br /></td></tr>
 <tr class="memitem:ransac_2Ehpp" id="r_ransac_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ransac_8hpp.html">ransac.hpp</a></td></tr>
@@ -2347,6 +2351,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rademacher test matrices: each entry +1 or -1 with probability one half, one bit of <span class="tt"><a class="el" href="classsnicholls_1_1stats_1_1wyrand.html" title="wyhash&#39;s generator: 64 random bits per call from one add and one wide multiply.">stats::wyrand</a></span> each.  <a href="structsnicholls_1_1linalg_1_1rademacher__sketch.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Alinalg_3A_3Areference_5Fbackend" id="r_snicholls_3A_3Alinalg_3A_3Areference_5Fbackend"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1linalg_1_1reference__backend.html">snicholls::linalg::reference_backend</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The standard-library-only backend: naive, correct, <span class="tt">constexpr</span>, deterministic. Models <span class="tt"><a class="el" href="conceptsnicholls_1_1linalg_1_1backend.html" title="A complete backend for T: every operation of the interface.">linalg::backend</a></span>.  <a href="structsnicholls_1_1linalg_1_1reference__backend.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Alinalg_3A_3Anothrow_5Fscalar_3C_20T_20_3E" id="r_snicholls_3A_3Alinalg_3A_3Anothrow_5Fscalar_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1linalg_1_1nothrow__scalar.html">snicholls::linalg::nothrow_scalar&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <span class="tt">T</span>'s arithmetic, comparisons and copies cannot throw: the condition of every conditional <span class="tt">noexcept</span> in <span class="tt">snicholls::linalg</span>.  <a href="structsnicholls_1_1linalg_1_1nothrow__scalar.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Alinalg_3A_3Asigned_5Flog_5Fdet_3C_20T_20_3E" id="r_snicholls_3A_3Alinalg_3A_3Asigned_5Flog_5Fdet_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1linalg_1_1signed__log__det.html">snicholls::linalg::signed_log_det&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A determinant as a sign and a logarithm, so it neither overflows nor underflows: <span class="tt">det = <a class="el" href="structsnicholls_1_1linalg_1_1signed__log__det.html#af5d43a8c3ac4c6988f3a40840f0d5c3d" title="+1, -1, or 0 for a singular factor (then log_abs is minus infinity).">sign</a> * exp(log_abs)</span>.  <a href="structsnicholls_1_1linalg_1_1signed__log__det.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Amath_3A_3Avalue_5Fand_5Fjacobian_3C_20T_2C_20M_2C_20N_20_3E" id="r_snicholls_3A_3Amath_3A_3Avalue_5Fand_5Fjacobian_3C_20T_2C_20M_2C_20N_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1math_1_1value__and__jacobian.html">snicholls::math::value_and_jacobian&lt; T, M, N &gt;</a></td></tr>
@@ -3299,7 +3305,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:gaa1583aa0ec8823339a420408e653e40a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Portable <span class="tt">?</span> as a statement, discarding the value: returns the error of <span class="tt">expr</span> if there is one.  <br /></td></tr>
 <tr class="memitem:ga4402bc98a6b5059cc7188522bf2c869a" id="r_ga4402bc98a6b5059cc7188522bf2c869a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4402bc98a6b5059cc7188522bf2c869a">SNICHOLLS_CORE_VERSION_MAJOR</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga4402bc98a6b5059cc7188522bf2c869a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Major version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;34</td></tr>
+<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;35</td></tr>
 <tr class="memdesc:gadf931df5254614d71dc7949035714742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minor version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga1c04de6f815f1793a0d304d63ec0ea57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patch version of snicholls-core.  <br /></td></tr>
@@ -5433,9 +5439,9 @@ requires std::is_arithmetic_v&lt;T&gt; &amp;&amp; (!std::same_as&lt;T, bool&gt;)
 <tr class="memitem:ga70501572418f27bcd2e0ca2b88b516c2" id="r_ga70501572418f27bcd2e0ca2b88b516c2"><td class="memTemplParams" colspan="2">template&lt;std::size_t N, std::size_t R = N, typename F&gt; </td></tr>
 <tr class="memitem:ga70501572418f27bcd2e0ca2b88b516c2 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga70501572418f27bcd2e0ca2b88b516c2">snicholls::for_each_permutation</a> (F &amp;&amp;f) noexcept(noexcept(f(std::declval&lt; const std::array&lt; std::size_t, R &gt; &amp; &gt;())))</td></tr>
 <tr class="memdesc:ga70501572418f27bcd2e0ca2b88b516c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call <span class="tt">f</span> with every ordering of <span class="tt">R</span> positions chosen from <span class="tt">N</span>, storing no table.  <br /></td></tr>
-<tr class="memitem:ga89450a7810fdc0b3e0ae3bbc008ecebe" id="r_ga89450a7810fdc0b3e0ae3bbc008ecebe"><td class="memTemplParams" colspan="2">template&lt;std::size_t N, std::size_t R = N&gt; </td></tr>
-<tr class="memitem:ga89450a7810fdc0b3e0ae3bbc008ecebe template"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; std::array&lt; std::size_t, R &gt;, <a class="el" href="#ga30d70b18ea848f03c245f2232b347b96">permutation_count_v</a>&lt; N, R &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga89450a7810fdc0b3e0ae3bbc008ecebe">snicholls::index_permutations</a> () noexcept</td></tr>
-<tr class="memdesc:ga89450a7810fdc0b3e0ae3bbc008ecebe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every ordering of <span class="tt">R</span> positions chosen from <span class="tt">N</span>, as a table.  <br /></td></tr>
+<tr class="memitem:ga883c82442eb521ef392a088eb1691d35" id="r_ga883c82442eb521ef392a088eb1691d35"><td class="memTemplParams" colspan="2">template&lt;std::size_t N, std::size_t R = N&gt; </td></tr>
+<tr class="memitem:ga883c82442eb521ef392a088eb1691d35 template"><td class="memItemLeft" align="right" valign="top">consteval std::array&lt; std::array&lt; std::size_t, R &gt;, <a class="el" href="#ga30d70b18ea848f03c245f2232b347b96">permutation_count_v</a>&lt; N, R &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga883c82442eb521ef392a088eb1691d35">snicholls::index_permutations</a> () noexcept</td></tr>
+<tr class="memdesc:ga883c82442eb521ef392a088eb1691d35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every ordering of <span class="tt">R</span> positions chosen from <span class="tt">N</span>, as a table.  <br /></td></tr>
 <tr class="memitem:ga0fa9c01a8d0ac2a167cf4740bb328560" id="r_ga0fa9c01a8d0ac2a167cf4740bb328560"><td class="memTemplParams" colspan="2">template&lt;std::size_t R, typename T, std::size_t N&gt; </td></tr>
 <tr class="memitem:ga0fa9c01a8d0ac2a167cf4740bb328560 template"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; std::array&lt; T, R &gt;, <a class="el" href="#ga30d70b18ea848f03c245f2232b347b96">permutation_count_v</a>&lt; N, R &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0fa9c01a8d0ac2a167cf4740bb328560">snicholls::permutations</a> (const std::array&lt; T, N &gt; &amp;values) noexcept(std::is_nothrow_copy_constructible_v&lt; T &gt;)</td></tr>
 <tr class="memdesc:ga0fa9c01a8d0ac2a167cf4740bb328560"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every ordering of <span class="tt">R</span> of the values, by position; <span class="tt">T</span> need only be copyable, not default-constructible.  <br /></td></tr>
@@ -5447,9 +5453,9 @@ requires std::is_arithmetic_v&lt;T&gt; &amp;&amp; (!std::same_as&lt;T, bool&gt;)
 <tr class="memitem:ga2e0a3a47ecf33576dafd424d8a3b7346" id="r_ga2e0a3a47ecf33576dafd424d8a3b7346"><td class="memTemplParams" colspan="2">template&lt;std::size_t N, std::size_t K, typename F&gt; </td></tr>
 <tr class="memitem:ga2e0a3a47ecf33576dafd424d8a3b7346 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2e0a3a47ecf33576dafd424d8a3b7346">snicholls::for_each_combination</a> (F &amp;&amp;f) noexcept(noexcept(f(std::declval&lt; const std::array&lt; std::size_t, K &gt; &amp; &gt;())))</td></tr>
 <tr class="memdesc:ga2e0a3a47ecf33576dafd424d8a3b7346"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call <span class="tt">f(row)</span> for every combination of <span class="tt">K</span> of the positions <span class="tt">0 .. N-1</span>, in lexicographic order.  <br /></td></tr>
-<tr class="memitem:ga83a20428a44f0b6529d6981e9adc7987" id="r_ga83a20428a44f0b6529d6981e9adc7987"><td class="memTemplParams" colspan="2">template&lt;std::size_t N, std::size_t K&gt; </td></tr>
-<tr class="memitem:ga83a20428a44f0b6529d6981e9adc7987 template"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; std::array&lt; std::size_t, K &gt;, <a class="el" href="#gabf1dc0477fd7afd609381bdf41d7fa11">combination_count_v</a>&lt; N, K &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga83a20428a44f0b6529d6981e9adc7987">snicholls::index_combinations</a> () noexcept</td></tr>
-<tr class="memdesc:ga83a20428a44f0b6529d6981e9adc7987"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every combination of <span class="tt">K</span> of the positions <span class="tt">0 .. N-1</span>, as a table.  <br /></td></tr>
+<tr class="memitem:gae19dccd17b4953a04ef7a5859ebf95f3" id="r_gae19dccd17b4953a04ef7a5859ebf95f3"><td class="memTemplParams" colspan="2">template&lt;std::size_t N, std::size_t K&gt; </td></tr>
+<tr class="memitem:gae19dccd17b4953a04ef7a5859ebf95f3 template"><td class="memItemLeft" align="right" valign="top">consteval std::array&lt; std::array&lt; std::size_t, K &gt;, <a class="el" href="#gabf1dc0477fd7afd609381bdf41d7fa11">combination_count_v</a>&lt; N, K &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae19dccd17b4953a04ef7a5859ebf95f3">snicholls::index_combinations</a> () noexcept</td></tr>
+<tr class="memdesc:gae19dccd17b4953a04ef7a5859ebf95f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every combination of <span class="tt">K</span> of the positions <span class="tt">0 .. N-1</span>, as a table.  <br /></td></tr>
 <tr class="memitem:gab97fda04f997a6be3cdbe8f49a242a24" id="r_gab97fda04f997a6be3cdbe8f49a242a24"><td class="memTemplParams" colspan="2">template&lt;std::size_t K, typename T, std::size_t N&gt; </td></tr>
 <tr class="memitem:gab97fda04f997a6be3cdbe8f49a242a24 template"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; std::array&lt; T, K &gt;, <a class="el" href="#gabf1dc0477fd7afd609381bdf41d7fa11">combination_count_v</a>&lt; N, K &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab97fda04f997a6be3cdbe8f49a242a24">snicholls::subsets</a> (const std::array&lt; T, N &gt; &amp;values)</td></tr>
 <tr class="memdesc:gab97fda04f997a6be3cdbe8f49a242a24"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">Subsets[list, {k}]</span>: every <span class="tt">K</span>-element selection of the values, in order of position.  <br /></td></tr>
@@ -7812,9 +7818,20 @@ requires plain_struct&lt;S&gt; &amp;&amp; tuple_like&lt;Tup&gt;</td></tr>
 <tr class="memdesc:ga2d0ddbcfa95cd97a02100d7818c45148"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ledoit and Wolf's shrunk covariance: <span class="tt">(1 - s) S + s mu I</span>, with <span class="tt">s</span> estimated from the data.  <br /></td></tr>
 <tr class="memitem:gaa7a250b519634660eec04304e82f1d9c" id="r_gaa7a250b519634660eec04304e82f1d9c"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa7a250b519634660eec04304e82f1d9c">snicholls::stats::radical_inverse</a> (std::uint64_t base, std::uint64_t i) noexcept</td></tr>
 <tr class="memdesc:gaa7a250b519634660eec04304e82f1d9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The radical inverse of <span class="tt">i</span> in <span class="tt">base</span>: its digits mirrored about the point, <span class="tt">0.d0 d1 d2...</span>.  <br /></td></tr>
+<tr class="memitem:gafd4aa290094b9e09e9a34db3e612efd8" id="r_gafd4aa290094b9e09e9a34db3e612efd8"><td class="memTemplParams" colspan="2">template&lt;typename S, full_range_generator G, typename T, std::size_t N&gt; <br />
+requires normal_sampler&lt;std::remove_reference_t&lt;S&gt;, G&gt;</td></tr>
+<tr class="memitem:gafd4aa290094b9e09e9a34db3e612efd8 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gafd4aa290094b9e09e9a34db3e612efd8">snicholls::stats::multivariate_normal_factored</a> (S &amp;&amp;sampler, G &amp;g, const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &amp;<a class="el" href="structsnicholls_1_1stats_1_1mean.html">mean</a>, const <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, N, N &gt; &amp;l) noexcept(noexcept(sampler(g)) &amp;&amp;<a class="el" href="#ga37ee354616cf4a8ee6c49613650e55a7">linalg::nothrow_scalar_v</a>&lt; T &gt;)</td></tr>
+<tr class="memdesc:gafd4aa290094b9e09e9a34db3e612efd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">A draw from N(μ, L Lᵀ): <span class="tt">μ + L z</span>, the normals <span class="tt">z[0]</span> to <span class="tt">z[N - 1]</span> drawn in order.  <br /></td></tr>
+<tr class="memitem:ga5d8fcfa2d51180f0d9bcb5557a43d4a5" id="r_ga5d8fcfa2d51180f0d9bcb5557a43d4a5"><td class="memTemplParams" colspan="2">template&lt;typename S, full_range_generator G, typename T, std::size_t N&gt; <br />
+requires normal_sampler&lt;std::remove_reference_t&lt;S&gt;, G&gt;</td></tr>
+<tr class="memitem:ga5d8fcfa2d51180f0d9bcb5557a43d4a5 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt;, <a class="el" href="#ga5022bc05054efff84b4729afa44d90a0">linalg::error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5d8fcfa2d51180f0d9bcb5557a43d4a5">snicholls::stats::multivariate_normal</a> (S &amp;&amp;sampler, G &amp;g, const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &amp;<a class="el" href="structsnicholls_1_1stats_1_1mean.html">mean</a>, const <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, N, N &gt; &amp;cov) noexcept(noexcept(sampler(g)) &amp;&amp;<a class="el" href="#ga37ee354616cf4a8ee6c49613650e55a7">linalg::nothrow_scalar_v</a>&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga5d8fcfa2d51180f0d9bcb5557a43d4a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">A draw from N(μ, Σ): Cholesky's factor of Σ, then <span class="tt"><a class="el" href="#gafd4aa290094b9e09e9a34db3e612efd8" title="A draw from N(μ, L Lᵀ): μ + L z, the normals z[0] to z[N - 1] drawn in order.">multivariate_normal_factored</a></span>.  <br /></td></tr>
 <tr class="memitem:gafe10d0dc62abe084db35c73dcea36b44" id="r_gafe10d0dc62abe084db35c73dcea36b44"><td class="memTemplParams" colspan="2">template&lt;typename Row, typename Rows, typename Columns, typename... Measures, std::ranges::input_range R&gt; </td></tr>
 <tr class="memitem:gafe10d0dc62abe084db35c73dcea36b44 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classsnicholls_1_1stats_1_1pivot.html">pivot</a>&lt; Row, Rows, Columns, Measures... &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gafe10d0dc62abe084db35c73dcea36b44">snicholls::stats::make_pivot</a> (const R &amp;rows)</td></tr>
 <tr class="memdesc:gafe10d0dc62abe084db35c73dcea36b44"><td class="mdescLeft">&#160;</td><td class="mdescRight">A pivot of <span class="tt">rows</span> in one pass: <span class="tt"><a class="el" href="#gafe10d0dc62abe084db35c73dcea36b44" title="A pivot of rows in one pass: make_pivot&lt;trade, rows, columns, measures...&gt;(trades).">make_pivot</a>&lt;trade, rows, columns, measures...&gt;(trades)</span>.  <br /></td></tr>
+<tr class="memitem:ga1285c69831bee7826056e76692e6d387" id="r_ga1285c69831bee7826056e76692e6d387"><td class="memTemplParams" colspan="2">template&lt;full_range_generator G&gt; </td></tr>
+<tr class="memitem:ga1285c69831bee7826056e76692e6d387 template"><td class="memItemLeft" align="right" valign="top">constexpr std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1285c69831bee7826056e76692e6d387">snicholls::stats::poisson</a> (G &amp;g, double lambda) noexcept(noexcept(g()))</td></tr>
+<tr class="memdesc:ga1285c69831bee7826056e76692e6d387"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Poisson(λ) count: inversion below λ = 10, Hörmann's PTRS from 10.  <br /></td></tr>
 <tr class="memitem:gaca0a11c5b3d6279bc5d29641b8e073b8" id="r_gaca0a11c5b3d6279bc5d29641b8e073b8"><td class="memTemplParams" colspan="2">template&lt;full_range_generator G&gt; <br />
 requires (G::max() == std::numeric_limits&lt;std::uint64_t&gt;::max())</td></tr>
 <tr class="memitem:gaca0a11c5b3d6279bc5d29641b8e073b8 template"><td class="memItemLeft" align="right" valign="top">constexpr std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaca0a11c5b3d6279bc5d29641b8e073b8">snicholls::stats::random_u64</a> (G &amp;g) noexcept(noexcept(g()))</td></tr>
@@ -7828,6 +7845,9 @@ requires (G::max() == std::numeric_limits&lt;std::uint64_t&gt;::max())</td></tr>
 <tr class="memitem:ga4985e2a83e6d6f215e3e7034182b2f02" id="r_ga4985e2a83e6d6f215e3e7034182b2f02"><td class="memTemplParams" colspan="2">template&lt;full_range_generator G&gt; </td></tr>
 <tr class="memitem:ga4985e2a83e6d6f215e3e7034182b2f02 template"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4985e2a83e6d6f215e3e7034182b2f02">snicholls::stats::uniform_real</a> (G &amp;g) noexcept(noexcept(g()))</td></tr>
 <tr class="memdesc:ga4985e2a83e6d6f215e3e7034182b2f02"><td class="mdescLeft">&#160;</td><td class="mdescRight">A uniform double in <span class="tt">[0, 1)</span> with 53 random bits.  <br /></td></tr>
+<tr class="memitem:ga1f2a1cdb3e5eb4b71a40608f4165be35" id="r_ga1f2a1cdb3e5eb4b71a40608f4165be35"><td class="memTemplParams" colspan="2">template&lt;std::size_t M, full_range_generator G&gt; </td></tr>
+<tr class="memitem:ga1f2a1cdb3e5eb4b71a40608f4165be35 template"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; double, M &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1f2a1cdb3e5eb4b71a40608f4165be35">snicholls::stats::uniform_vector</a> (G &amp;g) noexcept(noexcept(g()))</td></tr>
+<tr class="memdesc:ga1f2a1cdb3e5eb4b71a40608f4165be35"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">M</span> uniform doubles in <span class="tt">[0, 1)</span>, drawn in index order: NumPy's <span class="tt">rand(M)</span>.  <br /></td></tr>
 <tr class="memitem:gaebe3960a0286178c3f247a80dab15130" id="r_gaebe3960a0286178c3f247a80dab15130"><td class="memTemplParams" colspan="2">template&lt;typename T, full_range_generator G&gt; </td></tr>
 <tr class="memitem:gaebe3960a0286178c3f247a80dab15130 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaebe3960a0286178c3f247a80dab15130">snicholls::stats::shuffle</a> (std::span&lt; T &gt; values, G &amp;g) noexcept(noexcept(g()) &amp;&amp;std::is_nothrow_swappable_v&lt; T &gt;)</td></tr>
 <tr class="memdesc:gaebe3960a0286178c3f247a80dab15130"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shuffle in place, uniformly (Fisher-Yates with <span class="tt"><a class="el" href="#ga994076086c4d4ef3f1d8877fe5bd0929" title="An unbiased index in [0, n) (Lemire&#39;s nearly divisionless method): one draw almost always.">uniform_index</a></span>): the same order everywhere for the same state.  <br /></td></tr>
@@ -8834,6 +8854,9 @@ Variables</h2></td></tr>
 <tr class="memdesc:gab01843b9efa9359d31facca7c480ce7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The names of a plain struct's members, in order: specialise beside the struct to have it written as a JSON object. Left empty, the struct is written as an array.  <br /></td></tr>
 <tr class="memitem:gaec3c1e6de4213cbdbf5312e26266dbb9" id="r_gaec3c1e6de4213cbdbf5312e26266dbb9"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1reference__backend.html">reference_backend</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaec3c1e6de4213cbdbf5312e26266dbb9">snicholls::linalg::reference</a> {}</td></tr>
 <tr class="memdesc:gaec3c1e6de4213cbdbf5312e26266dbb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The reference backend, as a value to pass: <span class="tt">linalg::lu_factor(linalg::reference, a, pivots)</span>.  <br /></td></tr>
+<tr class="memitem:ga37ee354616cf4a8ee6c49613650e55a7" id="r_ga37ee354616cf4a8ee6c49613650e55a7"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga37ee354616cf4a8ee6c49613650e55a7 template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga37ee354616cf4a8ee6c49613650e55a7">snicholls::linalg::nothrow_scalar_v</a> = detail::nothrow_scalar&lt;T&gt;</td></tr>
+<tr class="memdesc:ga37ee354616cf4a8ee6c49613650e55a7"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1linalg_1_1nothrow__scalar.html" title="Whether T&#39;s arithmetic, comparisons and copies cannot throw: the condition of every conditional noexc...">nothrow_scalar</a>&lt;T&gt;::value</span>.  <br /></td></tr>
 <tr class="memitem:gac2eb77805639dc636d8f4ae8743362b3" id="r_gac2eb77805639dc636d8f4ae8743362b3"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:gac2eb77805639dc636d8f4ae8743362b3 template"><td class="memItemLeft" align="right" valign="top">constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gac2eb77805639dc636d8f4ae8743362b3">snicholls::math::default_root_iterations</a></td></tr>
 <tr class="memdesc:gac2eb77805639dc636d8f4ae8743362b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The evaluation budget the root finders default to: enough for bisection to reach adjacent numbers from any finite bracket.  <br /></td></tr>
@@ -9163,7 +9186,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;34</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;35</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -13367,7 +13390,7 @@ template&lt;template&lt; typename... &gt; class F, typename L1, typename L2&gt; 
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00165">165</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00181">181</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
 
 </div>
 </div>
@@ -17443,7 +17466,7 @@ template&lt;template&lt; typename... &gt; class F, typename L1, typename L2&gt; 
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00158">158</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00174">174</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
 
 </div>
 </div>
@@ -19131,7 +19154,7 @@ template&lt;typename T, typename L&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The <span class="tt">n x 1</span> matrix over the same elements. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00277">277</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00293">293</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
 
 </div>
 </div>
@@ -19220,7 +19243,7 @@ template&lt;typename T, std::size_t E&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The view. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00265">265</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00281">281</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
 
 </div>
 </div>
@@ -31729,7 +31752,7 @@ template&lt;std::size_t N, typename F&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="subsets_8hpp_source.html#l00173">173</a> of file <a class="el" href="subsets_8hpp_source.html">subsets.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="subsets_8hpp_source.html#l00176">176</a> of file <a class="el" href="subsets_8hpp_source.html">subsets.hpp</a>.</p>
 
 </div>
 </div>
@@ -31969,7 +31992,7 @@ template&lt;std::size_t N, std::size_t K, typename F&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="subsets_8hpp_source.html#l00216">216</a> of file <a class="el" href="subsets_8hpp_source.html">subsets.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="subsets_8hpp_source.html#l00219">219</a> of file <a class="el" href="subsets_8hpp_source.html">subsets.hpp</a>.</p>
 
 </div>
 </div>
@@ -36300,8 +36323,8 @@ template&lt;linalg::scalar T&gt; </div>
 
 </div>
 </div>
-<a id="ga83a20428a44f0b6529d6981e9adc7987" name="ga83a20428a44f0b6529d6981e9adc7987"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga83a20428a44f0b6529d6981e9adc7987">&#9670;&#160;</a></span>index_combinations()</h2>
+<a id="gae19dccd17b4953a04ef7a5859ebf95f3" name="gae19dccd17b4953a04ef7a5859ebf95f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae19dccd17b4953a04ef7a5859ebf95f3">&#9670;&#160;</a></span>index_combinations()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36320,7 +36343,7 @@ template&lt;std::size_t N, std::size_t K&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel consteval">consteval</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -36333,14 +36356,15 @@ template&lt;std::size_t N, std::size_t K&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#gabf1dc0477fd7afd609381bdf41d7fa11" title="C(N, K) as a constant; a compile error if it does not fit.">combination_count_v</a>&lt;N, K&gt;</span> rows, lexicographic. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#gabf1dc0477fd7afd609381bdf41d7fa11" title="C(N, K) as a constant; a compile error if it does not fit.">combination_count_v</a>&lt;N, K&gt;</span> rows, lexicographic.</dd></dl>
+<p><span class="tt">consteval</span>: the table is built by the compiler wherever it is called, never by the running program. To walk combinations at run time without a table, use <span class="tt"><a class="el" href="#ga2e0a3a47ecf33576dafd424d8a3b7346" title="Call f(row) for every combination of K of the positions 0 .. N-1, in lexicographic order.">for_each_combination</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="subsets_8hpp_source.html#l00132">132</a> of file <a class="el" href="subsets_8hpp_source.html">subsets.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="subsets_8hpp_source.html#l00135">135</a> of file <a class="el" href="subsets_8hpp_source.html">subsets.hpp</a>.</p>
 
 </div>
 </div>
-<a id="ga89450a7810fdc0b3e0ae3bbc008ecebe" name="ga89450a7810fdc0b3e0ae3bbc008ecebe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga89450a7810fdc0b3e0ae3bbc008ecebe">&#9670;&#160;</a></span>index_permutations()</h2>
+<a id="ga883c82442eb521ef392a088eb1691d35" name="ga883c82442eb521ef392a088eb1691d35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga883c82442eb521ef392a088eb1691d35">&#9670;&#160;</a></span>index_permutations()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -36359,7 +36383,7 @@ template&lt;std::size_t N, std::size_t R = N&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel consteval">consteval</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -36372,9 +36396,10 @@ template&lt;std::size_t N, std::size_t R = N&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#ga30d70b18ea848f03c245f2232b347b96" title="permutation_count&lt;N, R&gt;::value.">permutation_count_v</a>&lt;N, R&gt;</span> rows, in lexicographic order. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#ga30d70b18ea848f03c245f2232b347b96" title="permutation_count&lt;N, R&gt;::value.">permutation_count_v</a>&lt;N, R&gt;</span> rows, in lexicographic order.</dd></dl>
+<p><span class="tt">consteval</span>: the table is built by the compiler wherever it is called, never by the running program. To walk orderings at run time without a table, use <span class="tt"><a class="el" href="#ga70501572418f27bcd2e0ca2b88b516c2" title="Call f with every ordering of R positions chosen from N, storing no table.">for_each_permutation</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="permutations_8hpp_source.html#l00148">148</a> of file <a class="el" href="permutations_8hpp_source.html">permutations.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="permutations_8hpp_source.html#l00151">151</a> of file <a class="el" href="permutations_8hpp_source.html">permutations.hpp</a>.</p>
 
 </div>
 </div>
@@ -42397,7 +42422,7 @@ template&lt;scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The limit. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00220">220</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00236">236</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
 
 </div>
 </div>
@@ -47403,6 +47428,136 @@ template&lt;word T&gt; </div>
 
 </div>
 </div>
+<a id="ga5d8fcfa2d51180f0d9bcb5557a43d4a5" name="ga5d8fcfa2d51180f0d9bcb5557a43d4a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5d8fcfa2d51180f0d9bcb5557a43d4a5">&#9670;&#160;</a></span>multivariate_normal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename S, full_range_generator G, typename T, std::size_t N&gt; <br />
+requires normal_sampler&lt;std::remove_reference_t&lt;S&gt;, G&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt;, <a class="el" href="#ga5022bc05054efff84b4729afa44d90a0">linalg::error</a> &gt; snicholls::stats::multivariate_normal </td>
+          <td>(</td>
+          <td class="paramtype">S &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>sampler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">G &amp;</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mean</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, N, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>cov</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A draw from N(μ, Σ): Cholesky's factor of Σ, then <span class="tt"><a class="el" href="#gafd4aa290094b9e09e9a34db3e612efd8" title="A draw from N(μ, L Lᵀ): μ + L z, the normals z[0] to z[N - 1] drawn in order.">multivariate_normal_factored</a></span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">S</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1normal__sampler.html" title="A source of standard normal draws: s(g) takes what it needs from the generator g.">normal_sampler</a></span>. </td></tr>
+    <tr><td class="paramname">G</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1full__range__generator.html" title="A generator of 32 or 64 full bits: [0, 2^32) or [0, 2^64).">full_range_generator</a></span>. </td></tr>
+    <tr><td class="paramname">T</td><td>The number type. </td></tr>
+    <tr><td class="paramname">N</td><td>The dimension. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sampler</td><td>The normal method. </td></tr>
+    <tr><td class="paramname">g</td><td>The generator: <span class="tt">N</span> normal draws, none if Σ fails. </td></tr>
+    <tr><td class="paramname">mean</td><td>μ. </td></tr>
+    <tr><td class="paramname">cov</td><td>Σ, symmetric positive definite. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The draw, or <span class="tt"><a class="el" href="#gga5022bc05054efff84b4729afa44d90a0a06b1e69e5f998b50580bad7ca8723964" title="Cholesky met a diagonal at or below the tolerance: the matrix is not (numerically) positive definite.">linalg::error::not_positive_definite</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="multivariate__normal_8hpp_source.html#l00103">103</a> of file <a class="el" href="multivariate__normal_8hpp_source.html">multivariate_normal.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gafd4aa290094b9e09e9a34db3e612efd8" name="gafd4aa290094b9e09e9a34db3e612efd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafd4aa290094b9e09e9a34db3e612efd8">&#9670;&#160;</a></span>multivariate_normal_factored()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename S, full_range_generator G, typename T, std::size_t N&gt; <br />
+requires normal_sampler&lt;std::remove_reference_t&lt;S&gt;, G&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; snicholls::stats::multivariate_normal_factored </td>
+          <td>(</td>
+          <td class="paramtype">S &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>sampler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">G &amp;</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mean</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, N, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>l</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A draw from N(μ, L Lᵀ): <span class="tt">μ + L z</span>, the normals <span class="tt">z[0]</span> to <span class="tt">z[N - 1]</span> drawn in order. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">S</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1normal__sampler.html" title="A source of standard normal draws: s(g) takes what it needs from the generator g.">normal_sampler</a></span>. </td></tr>
+    <tr><td class="paramname">G</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1full__range__generator.html" title="A generator of 32 or 64 full bits: [0, 2^32) or [0, 2^64).">full_range_generator</a></span>. </td></tr>
+    <tr><td class="paramname">T</td><td>The number type. </td></tr>
+    <tr><td class="paramname">N</td><td>The dimension. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sampler</td><td>The normal method (by reference: Box-Muller keeps its spare). </td></tr>
+    <tr><td class="paramname">g</td><td>The generator. </td></tr>
+    <tr><td class="paramname">mean</td><td>μ. </td></tr>
+    <tr><td class="paramname">l</td><td>A lower-triangular <span class="tt">L</span> with <span class="tt">L Lᵀ = Σ</span>; only the lower triangle is read. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The draw. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="multivariate__normal_8hpp_source.html#l00076">76</a> of file <a class="el" href="multivariate__normal_8hpp_source.html">multivariate_normal.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga12ebab05fd61581f2c6cdc5b0a358e67" name="ga12ebab05fd61581f2c6cdc5b0a358e67"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga12ebab05fd61581f2c6cdc5b0a358e67">&#9670;&#160;</a></span>mux()</h2>
 
@@ -52159,7 +52314,7 @@ template&lt;typename T, std::size_t N&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="permutations_8hpp_source.html#l00199">199</a> of file <a class="el" href="permutations_8hpp_source.html">permutations.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="permutations_8hpp_source.html#l00202">202</a> of file <a class="el" href="permutations_8hpp_source.html">permutations.hpp</a>.</p>
 
 </div>
 </div>
@@ -52211,7 +52366,7 @@ template&lt;std::size_t R, typename T, std::size_t N&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="permutations_8hpp_source.html#l00185">185</a> of file <a class="el" href="permutations_8hpp_source.html">permutations.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="permutations_8hpp_source.html#l00188">188</a> of file <a class="el" href="permutations_8hpp_source.html">permutations.hpp</a>.</p>
 
 </div>
 </div>
@@ -52457,7 +52612,7 @@ template&lt;scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The tolerance. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00200">200</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00216">216</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
 
 </div>
 </div>
@@ -52658,6 +52813,55 @@ template&lt;auto Kinds, std::size_t M, typename F, linalg::scalar T, std::size_t
 <dl class="section return"><dt>Returns</dt><dd>The transformed moments. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="unscented_8hpp_source.html#l00179">179</a> of file <a class="el" href="unscented_8hpp_source.html">unscented.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga1285c69831bee7826056e76692e6d387" name="ga1285c69831bee7826056e76692e6d387"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1285c69831bee7826056e76692e6d387">&#9670;&#160;</a></span>poisson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;full_range_generator G&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t snicholls::stats::poisson </td>
+          <td>(</td>
+          <td class="paramtype">G &amp;</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>lambda</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A Poisson(λ) count: inversion below λ = 10, Hörmann's PTRS from 10. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">G</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1full__range__generator.html" title="A generator of 32 or 64 full bits: [0, 2^32) or [0, 2^64).">full_range_generator</a></span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>The generator: for λ &lt; 10 one <span class="tt"><a class="el" href="#ga4985e2a83e6d6f215e3e7034182b2f02" title="A uniform double in [0, 1) with 53 random bits.">uniform_real</a></span>; for λ ≥ 10, per attempt, <span class="tt">U = <a class="el" href="#ga4985e2a83e6d6f215e3e7034182b2f02" title="A uniform double in [0, 1) with 53 random bits.">uniform_real</a> - 1/2</span> then <span class="tt">V</span> in <span class="tt">(0, 1]</span> from one more 64-bit draw. </td></tr>
+    <tr><td class="paramname">lambda</td><td>The mean, <span class="tt">0 &lt;= lambda &lt; 2^52</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The count. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="poisson_8hpp_source.html#l00093">93</a> of file <a class="el" href="poisson_8hpp_source.html">poisson.hpp</a>.</p>
 
 </div>
 </div>
@@ -59788,7 +59992,7 @@ requires std::ranges::sized_range&lt;R&gt;</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A copy of the element drawn. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="random_8hpp_source.html#l00244">244</a> of file <a class="el" href="random_8hpp_source.html">random.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="random_8hpp_source.html#l00259">259</a> of file <a class="el" href="random_8hpp_source.html">random.hpp</a>.</p>
 
 </div>
 </div>
@@ -59891,7 +60095,7 @@ requires (K &lt;= N)</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">K</span> elements from <span class="tt">K</span> different positions. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="random_8hpp_source.html#l00264">264</a> of file <a class="el" href="random_8hpp_source.html">random.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="random_8hpp_source.html#l00279">279</a> of file <a class="el" href="random_8hpp_source.html">random.hpp</a>.</p>
 
 </div>
 </div>
@@ -61756,7 +61960,7 @@ template&lt;typename T, full_range_generator G&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="random_8hpp_source.html#l00210">210</a> of file <a class="el" href="random_8hpp_source.html">random.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="random_8hpp_source.html#l00225">225</a> of file <a class="el" href="random_8hpp_source.html">random.hpp</a>.</p>
 
 </div>
 </div>
@@ -61807,7 +62011,7 @@ template&lt;typename T, std::size_t N, full_range_generator G&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The values in a uniformly random order. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="random_8hpp_source.html#l00228">228</a> of file <a class="el" href="random_8hpp_source.html">random.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="random_8hpp_source.html#l00243">243</a> of file <a class="el" href="random_8hpp_source.html">random.hpp</a>.</p>
 
 </div>
 </div>
@@ -64457,7 +64661,7 @@ template&lt;std::size_t K, typename T, std::size_t N&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="subsets_8hpp_source.html#l00160">160</a> of file <a class="el" href="subsets_8hpp_source.html">subsets.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="subsets_8hpp_source.html#l00163">163</a> of file <a class="el" href="subsets_8hpp_source.html">subsets.hpp</a>.</p>
 
 </div>
 </div>
@@ -67748,7 +67952,7 @@ template&lt;utc_duration D&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The status with the same number. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00154">154</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00170">170</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
 
 </div>
 </div>
@@ -68892,7 +69096,7 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Its transpose; no element is copied. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00253">253</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00269">269</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
 
 </div>
 </div>
@@ -68936,7 +69140,7 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Its transpose; no element is copied. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00242">242</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00258">258</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
 
 </div>
 </div>
@@ -68980,7 +69184,7 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Its transpose; no element is copied. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00231">231</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00247">247</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
 
 </div>
 </div>
@@ -69448,7 +69652,7 @@ template&lt;std::size_t K, typename T, std::size_t N&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#ga029ab6b7ee9a3069898f8867d97480f6" title="N^K as a constant; a compile error if it does not fit.">tuple_count_v</a>&lt;N, K&gt;</span> rows. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="subsets_8hpp_source.html#l00244">244</a> of file <a class="el" href="subsets_8hpp_source.html">subsets.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="subsets_8hpp_source.html#l00247">247</a> of file <a class="el" href="subsets_8hpp_source.html">subsets.hpp</a>.</p>
 
 </div>
 </div>
@@ -69836,6 +70040,51 @@ template&lt;full_range_generator G&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The draw. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="random_8hpp_source.html#l00198">198</a> of file <a class="el" href="random_8hpp_source.html">random.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga1f2a1cdb3e5eb4b71a40608f4165be35" name="ga1f2a1cdb3e5eb4b71a40608f4165be35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1f2a1cdb3e5eb4b71a40608f4165be35">&#9670;&#160;</a></span>uniform_vector()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::size_t M, full_range_generator G&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt; double, M &gt; snicholls::stats::uniform_vector </td>
+          <td>(</td>
+          <td class="paramtype">G &amp;</td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">M</span> uniform doubles in <span class="tt">[0, 1)</span>, drawn in index order: NumPy's <span class="tt">rand(M)</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">M</td><td>The count. </td></tr>
+    <tr><td class="paramname">G</td><td>The generator's type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>The generator: <span class="tt">M</span> calls of <span class="tt"><a class="el" href="#ga4985e2a83e6d6f215e3e7034182b2f02" title="A uniform double in [0, 1) with 53 random bits.">uniform_real</a></span>, element 0 first. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The draws. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="random_8hpp_source.html#l00210">210</a> of file <a class="el" href="random_8hpp_source.html">random.hpp</a>.</p>
 
 </div>
 </div>
@@ -79244,6 +79493,40 @@ template&lt;class M&gt; </div>
 
 </div>
 </div>
+<a id="ga37ee354616cf4a8ee6c49613650e55a7" name="ga37ee354616cf4a8ee6c49613650e55a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga37ee354616cf4a8ee6c49613650e55a7">&#9670;&#160;</a></span>nothrow_scalar_v</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool snicholls::linalg::nothrow_scalar_v = detail::nothrow_scalar&lt;T&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="structsnicholls_1_1linalg_1_1nothrow__scalar.html" title="Whether T&#39;s arithmetic, comparisons and copies cannot throw: the condition of every conditional noexc...">nothrow_scalar</a>&lt;T&gt;::value</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The number type. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="linalg_2types_8hpp_source.html#l00164">164</a> of file <a class="el" href="linalg_2types_8hpp_source.html">types.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gaf929b5120cc0d19a3a18797df0bf8cb0" name="gaf929b5120cc0d19a3a18797df0bf8cb0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaf929b5120cc0d19a3a18797df0bf8cb0">&#9670;&#160;</a></span>nth</h2>
 
@@ -81881,7 +82164,7 @@ template&lt;std::size_t N, std::size_t K&gt; </div>
 </div><!-- fragment -->
 <p><span class="tt">N^K</span> as a constant; a compile error if it does not fit. </p>
 
-<p class="definition">Definition at line <a class="el" href="subsets_8hpp_source.html#l00203">203</a> of file <a class="el" href="subsets_8hpp_source.html">subsets.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="subsets_8hpp_source.html#l00206">206</a> of file <a class="el" href="subsets_8hpp_source.html">subsets.hpp</a>.</p>
 
 </div>
 </div>
