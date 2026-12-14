@@ -77,10 +77,10 @@ namespace snicholls::finance {
     [[nodiscard]] constexpr auto bachelier(const F& f, const K& k, const V& vol, const Tm& t, const D& df) noexcept
     {
         namespace op = math::op;
-        const auto sd = vol * op::sqrt(t);
-        const auto d = (f - k) / sd;
-        const auto w = detail::kind_sign<Kind>(f);
-        return df * (w * (f - k) * op::normal_cdf(w * d) + sd * op::normal_pdf(d));
+        const auto sd = op::eval(vol * op::sqrt(t));
+        const auto d = op::eval((f - k) / sd);
+        const auto w = op::eval(detail::kind_sign<Kind>(f));
+        return op::eval(df * (w * (f - k) * op::normal_cdf(w * d) + sd * op::normal_pdf(d)));
     }
 
     /// \brief The Bachelier greeks in closed form.

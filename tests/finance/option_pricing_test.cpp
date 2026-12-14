@@ -16,6 +16,7 @@
 #include <snicholls/core/math/constexpr_math.hpp>
 
 #include "../math/support/erf_only_dual.hpp"
+#include "../math/support/lazy_dual.hpp"
 #include "../math/support/expr_standin.hpp"
 #include "../support/greeks_three_ways.hpp"
 
@@ -236,6 +237,19 @@ TEST(OptionPricingDual, BlackScholesTakesADualWithErfAndExpOnly)
     EXPECT_NEAR(price.val, (snicholls::finance::black_scholes<snicholls::finance::option_kind::call>(s, k, t, r, q, vol)), 1e-12);
     const double d1 = (std::log(s / k) + (r - q + vol * vol / 2) * t) / (vol * std::sqrt(t));
     EXPECT_NEAR(price.d, std::exp(-q * t) * snicholls::math::normal_cdf(d1), 1e-12);
+}
+
+TEST(OptionPricingDual, BlackScholesOfALazyDualIsEvaluatedBeforeItIsReturned)
+{
+    // autodiff's shape with lazy expressions: every intermediate and the result go through op::eval, so the price is a
+    // dual, not an expression holding references to black_scholes's locals.
+    const double s = 100, k = 95, t = 0.75, r = 0.03, q = 0.01, vol = 0.25;
+    const lazy::dual S{s, 1}, K{k, 0}, T{t, 0}, R{r, 0}, Q{q, 0}, V{vol, 0};
+    const auto price = snicholls::finance::black_scholes<snicholls::finance::option_kind::put>(S, K, T, R, Q, V);
+    static_assert(std::is_same_v<decltype(price), const lazy::dual>);
+    EXPECT_NEAR(price.val, (snicholls::finance::black_scholes<snicholls::finance::option_kind::put>(s, k, t, r, q, vol)), 1e-12);
+    const double d1 = (std::log(s / k) + (r - q + vol * vol / 2) * t) / (vol * std::sqrt(t));
+    EXPECT_NEAR(price.d, std::exp(-q * t) * (snicholls::math::normal_cdf(d1) - 1), 1e-12);   // put delta
 }
 
 } // namespace

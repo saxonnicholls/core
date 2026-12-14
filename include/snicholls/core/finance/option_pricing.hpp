@@ -131,11 +131,11 @@ namespace snicholls::finance {
     [[nodiscard]] constexpr auto black_scholes(const S& s, const K& k, const Tm& t, const R& r, const Q& q, const V& vol) noexcept
     {
         namespace op = math::op;
-        const auto sd = vol * op::sqrt(t);
-        const auto d1 = (op::log(s / k) + (r - q + vol * vol / op::lit<2.0>(vol)) * t) / sd;
-        const auto d2 = d1 - sd;
-        const auto w = op::lit<Kind == option_kind::call ? 1.0 : -1.0>(s);
-        return w * (s * op::exp(-q * t) * op::normal_cdf(w * d1) - k * op::exp(-r * t) * op::normal_cdf(w * d2));
+        const auto sd = op::eval(vol * op::sqrt(t));
+        const auto d1 = op::eval((op::log(s / k) + (r - q + vol * vol / op::lit<2.0>(vol)) * t) / sd);
+        const auto d2 = op::eval(d1 - sd);
+        const auto w = op::eval(op::lit<Kind == option_kind::call ? 1.0 : -1.0>(s));
+        return op::eval(w * (s * op::exp(-q * t) * op::normal_cdf(w * d1) - k * op::exp(-r * t) * op::normal_cdf(w * d2)));
     }
 
     /// \brief The Black-Scholes-Merton price of a European option.

@@ -14,6 +14,7 @@
 #include <snicholls/core/finance/black76.hpp>
 
 #include "../math/support/expr_standin.hpp"
+#include "../math/support/lazy_dual.hpp"
 #include "../support/fixture_file.hpp"
 #include "../support/greeks_three_ways.hpp"
 
@@ -21,6 +22,7 @@
 
 #include <cmath>
 #include <string>
+#include <type_traits>
 
 namespace {
 
@@ -138,6 +140,24 @@ TEST(FinanceBlack76Symbolic, EveryClosedFormEvaluatesAsDoubleDoes)
     near(standin::eval(finance::black76_digital<option_kind::put>(f, k, v, t, d), e), finance::black76_digital<option_kind::put>(102.0, 97.0, 0.3, 1.5, 0.95));
     near(standin::eval(finance::caplet<option_kind::call>(f, k, v, t, s, d), e), finance::caplet<option_kind::call>(102.0, 97.0, 0.3, 1.5, 0.02, 0.95));
     near(standin::eval(finance::swaption_black<option_kind::call>(a, f, k, v, t), e), finance::swaption_black<option_kind::call>(4.1, 102.0, 97.0, 0.3, 1.5));
+}
+
+TEST(Black76Lazy, ALazyDualPriceIsADual)
+{
+    // An autodiff-shaped lazy dual: the price, the digital, a caplet and a swaption are evaluated duals, and the
+    // derivative in the forward is the delta, df N(d1).
+    const double f = 0.03, k = 0.025, vol = 0.2, t = 1.5, df = 0.96;
+    const lazy::dual F{f, 1}, K{k, 0}, V{vol, 0}, T{t, 0}, D{df, 0};
+    const auto price = finance::black76<finance::option_kind::call>(F, K, V, T, D);
+    static_assert(std::is_same_v<decltype(price), const lazy::dual>);
+    static_assert(std::is_same_v<decltype(finance::black76_digital<finance::option_kind::put>(F, K, V, T, D)), lazy::dual>);
+    static_assert(std::is_same_v<decltype(finance::caplet<finance::option_kind::call>(F, K, V, T, D, D)), lazy::dual>);
+    static_assert(std::is_same_v<decltype(finance::swaption_black<finance::option_kind::put>(D, F, K, V, T)), lazy::dual>);
+    EXPECT_NEAR(price.val, (finance::black76<finance::option_kind::call>(f, k, vol, t, df)), 1e-15);
+    const double d1 = (std::log(f / k) + 0.5 * vol * vol * t) / (vol * std::sqrt(t));
+    EXPECT_NEAR(price.d, df * m::normal_cdf(d1), 1e-13);
+    EXPECT_NEAR((finance::black76_digital<finance::option_kind::put>(F, K, V, T, D).val),
+                (finance::black76_digital<finance::option_kind::put>(f, k, vol, t, df)), 1e-15);
 }
 
 } // namespace

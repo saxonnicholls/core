@@ -8,13 +8,16 @@
 //  for double, float and long double (at compile time and at run time), the dispatch order (traits, then ADL, then
 //  the kernel), select / max / min / positive_part, the comparisons and connectives, lit and the named constants, and
 //  the symbolic stand-in through scalar_traits, and erfc / normal_cdf / normal_pdf derived for a class type that has
-//  only erf and exp (an autodiff-shaped dual).
+//  only erf and exp (an autodiff-shaped dual), and op::eval on every kind of number, a lazy autodiff-shaped dual among
+//  them.
 //
 
 #include <snicholls/core/math/scalar.hpp>
+#include <snicholls/core/math/dual.hpp>
 
 #include "support/erf_only_dual.hpp"
 #include "support/expr_standin.hpp"
+#include "support/lazy_dual.hpp"
 
 #include <gtest/gtest.h>
 
@@ -201,5 +204,62 @@ namespace {
 
 static_assert(op::normal_cdf(probe::with_cdf{1}).v == 401.0);   // the type's own normal_cdf
 static_assert(op::erfc(probe::with_cdf{1}).v == 0.0);           // derived: 1 - erf
+
+} // namespace
+
+// ---- op::eval ------------------------------------------------------------------------------------------------------
+namespace probe {
+    // A symbolic value with a one-argument eval that gives a number, as an expression library's does: never taken.
+    struct sym_with_eval {};
+    constexpr double eval(sym_with_eval) { return 7.0; }
+    // A type whose traits say how to evaluate it: the traits win over its ADL eval.
+    struct traits_eval {
+        double v;
+    };
+    constexpr double eval(traits_eval) { return -1.0; }
+} // namespace probe
+
+template <>
+struct snicholls::math::scalar_traits<probe::sym_with_eval> {
+    static constexpr bool symbolic = true;
+};
+template <>
+struct snicholls::math::scalar_traits<probe::traits_eval> {
+    static constexpr probe::traits_eval eval(probe::traits_eval x) { return {x.v * 2}; }
+};
+
+namespace {
+
+static_assert(op::eval(2.5) == 2.5 && std::is_same_v<decltype(op::eval(2.5f)), float>);   // a number is itself
+static_assert(std::is_same_v<decltype(op::eval(m::dual<double, 1>{})), m::dual<double, 1>>);
+static_assert(std::is_same_v<decltype(op::eval(probe::sym_with_eval{})), probe::sym_with_eval>);   // not 7.0
+static_assert(op::eval(probe::traits_eval{3}).v == 6.0);
+static_assert(std::is_same_v<decltype(op::eval(standin::sym<'x'>{})), standin::sym<'x'>>);
+
+TEST(MathScalarEval, ALazyExpressionBecomesItsDual)
+{
+    const lazy::dual a{1.5, 1}, b{0.5, 0};
+    const auto expr = a * b + lazy::exp(a);
+    static_assert(!std::is_same_v<decltype(expr), const lazy::dual>);
+    const auto v = op::eval(expr);
+    static_assert(std::is_same_v<decltype(v), const lazy::dual>);
+    EXPECT_DOUBLE_EQ(v.val, 0.75 + std::exp(1.5));
+    EXPECT_DOUBLE_EQ(v.d, 0.5 + std::exp(1.5));
+    EXPECT_EQ(op::eval(a).val, 1.5);   // a dual is itself
+}
+
+TEST(MathScalarEval, DerivedFunctionsOfALazyDualAreDuals)
+{
+    // erfc(-x/sqrt2) inside normal_cdf is built on a temporary: evaluated, so nothing dangles.
+    static_assert(std::is_same_v<decltype(op::normal_cdf(lazy::dual{})), lazy::dual>);
+    static_assert(std::is_same_v<decltype(op::normal_pdf(lazy::dual{})), lazy::dual>);
+    static_assert(std::is_same_v<decltype(op::erfc(lazy::dual{})), lazy::dual>);
+    for (const double x : {-2.0, 0.3, 1.7}) {
+        const lazy::dual v{x, 1.0};
+        EXPECT_NEAR(op::normal_cdf(v).val, m::normal_cdf(x), 1e-15) << x;
+        EXPECT_NEAR(op::normal_cdf(v).d, m::normal_pdf(x), 1e-15) << x;
+        EXPECT_NEAR(op::normal_pdf(v).d, -x * m::normal_pdf(x), 1e-15) << x;
+    }
+}
 
 } // namespace

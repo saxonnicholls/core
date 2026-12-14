@@ -6,7 +6,8 @@
 //
 //  Demo for <snicholls/core/math/scalar.hpp>: one formula written on op:: and lit, run in double, float and long
 //  double (each the kernels' own result), with a branch written as select, and the concepts that say which numbers a
-//  formula takes, and normal_cdf / normal_pdf / erfc derived for a type of the caller's that has only erf and exp.
+//  formula takes, normal_cdf / normal_pdf / erfc derived for a type of the caller's that has only erf and exp, and
+//  op::eval materialising a lazy expression before a formula returns it.
 //  Exits non-zero if any figure is not the one documented.
 //
 
@@ -53,6 +54,29 @@ namespace mine {
 } // namespace mine
 //! [derived]
 
+//! [eval]
+// A formula that keeps a named intermediate or returns auto wraps it in op::eval: a lazy expression (autodiff's)
+// becomes its number before the locals it refers to go away; a double or a dual is returned as it is.
+template <typename X>
+constexpr auto growth(const X& rate, const X& years)
+{
+    namespace op = math::op;
+    const auto log_growth = op::eval(rate * years);
+    return op::eval(op::exp(log_growth));
+}
+static_assert(growth(0.0, 5.0) == 1.0);
+
+// A lazy sum of the caller's, holding its operands by reference, with the eval autodiff's expressions have.
+namespace mine {
+    struct lazy_sum {
+        const num& a;
+        const num& b;
+    };
+    constexpr lazy_sum operator+(const num& a, const num& b) { return {a, b}; }
+    constexpr num eval(const lazy_sum& s) { return {s.a.v + s.b.v}; }
+} // namespace mine
+//! [eval]
+
 } // namespace
 
 int main()
@@ -85,6 +109,10 @@ int main()
     std::printf("  a type with erf and exp only: normal_cdf(1) %.15f, normal_pdf(1) %.15f\n", cdf, pdf);
     ok &= math::abs(cdf - math::normal_cdf(1.0)) < 1e-15 && math::abs(pdf - math::normal_pdf(1.0)) < 1e-15 &&
           math::abs(op::erfc(mine::num{1.0}).v - math::erfc(1.0)) < 1e-15;
+    const mine::num one{1.0}, two{2.0};
+    const mine::num three = op::eval(one + two);   // the lazy sum, evaluated while one and two are alive
+    std::printf("  eval: growth(5%%, 10y) %.15f; a lazy 1 + 2 evaluates to %g; eval(2.5) = %g\n", growth(0.05, 10.0), three.v, op::eval(2.5));
+    ok &= math::abs(growth(0.05, 10.0) - math::exp(0.5)) < 1e-15 && three.v == 3.0 && op::eval(2.5) == 2.5;
     std::printf(ok ? "scalar demo: ok\n" : "scalar demo: FAILED\n");
     return ok ? 0 : 1;
 }

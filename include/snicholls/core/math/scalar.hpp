@@ -27,6 +27,11 @@
 /// - **Branches** are `op::select(cond, a, b)`, never `?:`, `if` or `std::max` on a number. Both branches are
 ///   evaluated, so both must be finite: guard a logarithm by selecting its argument, not its result. `op::max`,
 ///   `op::min` and `op::positive_part` (`max(x, 0)`, a payoff) are built on it.
+/// - **Intermediates and results** go through `op::eval`: `const auto d1 = op::eval(...)`, `return op::eval(...)`.
+///   A lazy expression type (autodiff's `dual` builds one per operation, holding a named dual by reference) is
+///   materialised before the locals it refers to go out of scope; for every other number `eval` is the value itself,
+///   so a `double` formula is unchanged. A formula that returns an unevaluated expression built on its own locals
+///   returns dangling references.
 /// - **Constants** are `op::lit<V>(like)`: the `double` V in the family of `like` (`T(V)`, a constant dual, a
 ///   symbolic constant), and the named ones, `op::pi(like)`, `sqrt2`, `inv_sqrt2`, `sqrt_2pi`, `inv_sqrt_pi`,
 ///   which read `math_limits<T>` for an arithmetic type.
@@ -40,6 +45,8 @@
 ///
 /// \snippet math/scalar_demo.cpp formula
 ///
+/// \snippet math/scalar_demo.cpp eval
+///
 /// **Relationships.** `math/constexpr_math.hpp` (the kernels), `math/autodiff.hpp` (`dual`, the first class type
 /// with hidden friends), `linalg/types.hpp` (`linalg::scalar` is `math::scalar` with `numeric_limits`),
 /// the formulae in `finance/` (`black76.hpp`, `bachelier.hpp`,
@@ -48,11 +55,13 @@
 /// **Implementations.** A type joins in one of three ways: as an arithmetic type or a `math_number` (nothing to
 /// do), with free functions of the same names in its own namespace (found by ADL), or by specialising
 /// `scalar_traits<T>` with any subset of the functions, `less` ... `negate`, `select`, `lit<V>()`, the constants and
-/// `symbolic`. A constrained partial specialisation (`template <class T> requires my::expr<T> struct
+/// `symbolic` and `eval`. A constrained partial specialisation (`template <class T> requires my::expr<T> struct
 /// scalar_traits<T>`) covers a whole family of expression types. A class type that has `erf` and `exp` but not
 /// `erfc`, `normal_cdf` or `normal_pdf` (autodiff's `dual` and its expressions) gets them from what it has:
 /// `erfc(x) = 1 - erf(x)`, `normal_cdf(x) = erfc(-x/√2) / 2`, `normal_pdf(x) = e^(-x²/2) / √(2π)`, so the
-/// formulae in `finance/` compile for it unchanged. A function of the type's own always wins over these.
+/// formulae in `finance/` compile for it unchanged. A function of the type's own always wins over these. `op::eval`
+/// is `scalar_traits<T>::eval(x)`, else `eval(x)` by ADL on a class type that is not a `symbolic_value` (autodiff's;
+/// an expression library's one-argument `eval` gives a `double`, so symbolic values skip it), else `x`.
 ///
 /// **Guarantees.** Every object is `constexpr` and stateless; a call adds no work to the function it reaches
 /// (one inline call, removed at -O1). For `double`, `float` and `long double` every result is the `math::` kernel's
@@ -74,9 +83,10 @@
 /// **Known issues.** `cbrt`, `asinh`, `acosh`, `atanh` and `hypot` have no `math::` kernel: at run time they are
 /// `<cmath>`'s, during constant evaluation they are built from `exp`, `log` and `sqrt` and good to a few units in
 /// the last place. The derived `erfc` of a class type without one is `1 - erf`, which loses the far tail (below about
-/// 1e-16 it is 0): give the type an `erfc` where the tail matters. `op::select` is not short-circuiting, by design: a symbolic branch has no short circuit either.
+/// 1e-16 it is 0): give the type an `erfc` where the tail matters. A class type with an unrelated one-argument `eval` in its namespace would have it called by `op::eval`: declare `scalar_traits<T>::eval` to override. `op::select` is not short-circuiting, by design: a symbolic branch has no short circuit either.
 ///
-/// **Status.** New in 0.29.0, experimental; the derived `erfc`, `normal_cdf` and `normal_pdf` new in 0.37.0.
+/// **Status.** New in 0.29.0, experimental; the derived `erfc`, `normal_cdf` and `normal_pdf`, and `eval`,
+/// new in 0.37.0.
 
 #ifndef snicholls_core_math_scalar_hpp
 #define snicholls_core_math_scalar_hpp
@@ -86,6 +96,7 @@
 #include <cmath>
 #include <concepts>
 #include <type_traits>
+#include <utility>
 
 namespace snicholls::math {
 
@@ -95,7 +106,7 @@ namespace snicholls::math {
     /// symbolic`, any of the `op::` functions as static members (`static auto log(const T&)`), `less`,
     /// `less_equal`, `greater`, `greater_equal`, `equal`, `both`, `either`, `negate`, `select(c, a, b)`,
     /// `template <double V> static auto lit()`, and the constants `pi()`, `sqrt2()`, `inv_sqrt2()`, `sqrt_2pi()`,
-    /// `inv_sqrt_pi()`. A member present wins over every other step.
+    /// `inv_sqrt_pi()`, and `eval(x)`. A member present wins over every other step.
     /// \ingroup core
     /// \tparam T The number type, without cv or reference.
     template <typename T>
@@ -123,7 +134,7 @@ namespace snicholls::math {
         void tan() = delete; void asin() = delete; void acos() = delete; void atan() = delete; void atan2() = delete;
         void sinh() = delete; void cosh() = delete; void tanh() = delete; void asinh() = delete; void acosh() = delete;
         void atanh() = delete; void hypot() = delete; void erf() = delete; void erfc() = delete;
-        void normal_cdf() = delete; void normal_pdf() = delete;
+        void normal_cdf() = delete; void normal_pdf() = delete; void eval() = delete;
 
         // The functions without a math:: kernel: <cmath> at run time, a formula during constant evaluation.
         template <typename T>
@@ -184,6 +195,21 @@ namespace snicholls::math {
         template <>
         struct rank<0> {};
 
+        // eval: the traits' member, else ADL on a class type that is not symbolic (autodiff's eval, which turns a
+        // lazy expression into a dual; an expression library's one-argument eval gives a number, so it is skipped),
+        // else the value itself.
+        struct eval_fn {
+            template <typename X>
+            static constexpr auto call(rank<2>, X&& v) -> decltype(traits_t<X>::eval(std::forward<X>(v))) { return traits_t<X>::eval(std::forward<X>(v)); }
+            template <typename X>
+                requires class_value<X> && (!symbolic_value<X>)
+            static constexpr auto call(rank<1>, X&& v) -> decltype(eval(std::forward<X>(v))) { return eval(std::forward<X>(v)); }
+            template <typename X>
+            static constexpr std::remove_cvref_t<X> call(rank<0>, X&& v) { return std::forward<X>(v); }
+            template <typename X>
+            constexpr auto operator()(X&& x) const -> decltype(call(rank<2>{}, std::forward<X>(x))) { return call(rank<2>{}, std::forward<X>(x)); }
+        };
+
 // One unary function object: the traits' member, else ADL on a class type, else the kernel.
 #define SNICHOLLS_MATH_OP_UNARY(name, kernel)                                                                         \
     struct name##_fn {                                                                                                \
@@ -201,7 +227,8 @@ namespace snicholls::math {
 
 // A special function a class type may lack (autodiff has erf, but not erfc or the normal's): the three steps of
 // SNICHOLLS_MATH_OP_UNARY, then, for a class type none of them takes, a formula in the functions it has, with plain
-// double constants (an expression type need not be constructible from a double).
+// double constants (an expression type need not be constructible from a double), evaluated before it is returned:
+// a lazy expression would hold references to the temporaries inside the formula.
 #define SNICHOLLS_MATH_OP_DERIVED(name, kernel, formula)                                                              \
     struct name##_fn {                                                                                                \
         template <typename X>                                                                                         \
@@ -214,7 +241,7 @@ namespace snicholls::math {
         static constexpr auto call(rank<1>, const X& v) -> decltype(kernel) { return kernel; }                        \
         template <typename X>                                                                                         \
             requires class_value<X>                                                                                   \
-        static constexpr auto call(rank<0>, const X& v) -> decltype(formula) { return formula; }                      \
+        static constexpr auto call(rank<0>, const X& v) -> decltype(eval_fn{}(formula)) { return eval_fn{}(formula); } \
         template <typename X>                                                                                         \
         constexpr auto operator()(const X& x) const -> decltype(call(rank<3>{}, x)) { return call(rank<3>{}, x); }    \
     };
@@ -401,6 +428,14 @@ namespace snicholls::math {
         inline constexpr detail::op_impl::both_fn both{};                     ///< \brief Both conditions hold.
         inline constexpr detail::op_impl::either_fn either{};                 ///< \brief Either condition holds.
         inline constexpr detail::op_impl::negate_fn negate{};                 ///< \brief The condition does not hold.
+
+        /// \brief The value of `x`, materialised: a lazy expression (autodiff's) becomes its number, anything else is itself.
+        ///
+        /// A formula that keeps a named intermediate (`const auto d1 = op::eval(...)`) or returns `auto` wraps it in
+        /// `eval`, so no expression outlives the locals and temporaries it refers to. Dispatch:
+        /// `scalar_traits<T>::eval(x)`, else `eval(x)` by ADL on a class type that is not a `symbolic_value`, else a
+        /// copy of `x`, so a `double` or a `math::dual` costs nothing.
+        inline constexpr detail::op_impl::eval_fn eval{};
 
         /// \brief `cond ? a : b` for every kind of number: both are evaluated; a symbolic condition gives a piecewise value.
         inline constexpr detail::op_impl::select_fn select{};
