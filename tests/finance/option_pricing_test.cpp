@@ -15,6 +15,7 @@
 #include <snicholls/core/math/dual.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
 
+#include "../math/support/erf_only_dual.hpp"
 #include "../math/support/expr_standin.hpp"
 #include "../support/greeks_three_ways.hpp"
 
@@ -224,6 +225,17 @@ TEST(OptionPricingSymbolic, TheFlatFormEvaluatesAsDoubleDoes)
     const standin::sym<'v'> v;
     EXPECT_NEAR(standin::eval(finance::black_scholes<option_kind::call>(s, k, t, r, q, v), e), finance::black_scholes<option_kind::call>(42.0, 40.0, 0.5, 0.1, 0.01, 0.2), 1e-13);
     EXPECT_NEAR(standin::eval(finance::black_scholes<option_kind::put>(s, k, t, r, q, v), e), finance::black_scholes<option_kind::put>(42.0, 40.0, 0.5, 0.1, 0.01, 0.2), 1e-13);
+}
+
+TEST(OptionPricingDual, BlackScholesTakesADualWithErfAndExpOnly)
+{
+    // autodiff's shape: erf and exp, no normal_cdf; delta = e^{-qT} N(d1)
+    const double s = 100, k = 95, t = 0.75, r = 0.03, q = 0.01, vol = 0.25;
+    const erf_only::dual S{s, 1}, K{k, 0}, T{t, 0}, R{r, 0}, Q{q, 0}, V{vol, 0};
+    const auto price = snicholls::finance::black_scholes<snicholls::finance::option_kind::call>(S, K, T, R, Q, V);
+    EXPECT_NEAR(price.val, (snicholls::finance::black_scholes<snicholls::finance::option_kind::call>(s, k, t, r, q, vol)), 1e-12);
+    const double d1 = (std::log(s / k) + (r - q + vol * vol / 2) * t) / (vol * std::sqrt(t));
+    EXPECT_NEAR(price.d, std::exp(-q * t) * snicholls::math::normal_cdf(d1), 1e-12);
 }
 
 } // namespace

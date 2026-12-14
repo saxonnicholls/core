@@ -6,7 +6,8 @@
 //
 //  Demo for <snicholls/core/math/scalar.hpp>: one formula written on op:: and lit, run in double, float and long
 //  double (each the kernels' own result), with a branch written as select, and the concepts that say which numbers a
-//  formula takes. Exits non-zero if any figure is not the one documented.
+//  formula takes, and normal_cdf / normal_pdf / erfc derived for a type of the caller's that has only erf and exp.
+//  Exits non-zero if any figure is not the one documented.
 //
 
 #include <snicholls/core/math/scalar.hpp>
@@ -34,6 +35,23 @@ static_assert(math::scalar<double> && math::scalar<float> && !math::scalar<int>)
 static_assert(soft_call(100.0, 100.0) == math::log1p(1.0));   // the kernels' result, to the bit
 static_assert(soft_call(200.0, 100.0) == 100.0);
 //! [formula]
+
+//! [derived]
+// A number type of the caller's with erf and exp but no normal_cdf (autodiff's dual has that shape): op:: builds
+// erfc, normal_cdf and normal_pdf from what it has, so the finance/ formulae compile for it unchanged.
+namespace mine {
+    struct num {
+        double v;
+    };
+    constexpr num operator*(num a, num b) { return {a.v * b.v}; }
+    constexpr num operator*(num a, double b) { return {a.v * b}; }
+    constexpr num operator*(double a, num b) { return {a * b.v}; }
+    constexpr num operator-(num a) { return {-a.v}; }
+    constexpr num operator-(double a, num b) { return {a - b.v}; }
+    inline num erf(num a) { return {math::erf(a.v)}; }
+    inline num exp(num a) { return {math::exp(a.v)}; }
+} // namespace mine
+//! [derived]
 
 } // namespace
 
@@ -63,6 +81,10 @@ int main()
     ok &= op::sin(0.0) == 0.0 && op::cos(0.0) == 1.0 && op::tan(0.0) == 0.0 && op::asin(0.0) == 0.0 && op::acos(1.0) == 0.0 && op::atan(0.0) == 0.0;
     ok &= op::sinh(0.0) == 0.0 && op::cosh(0.0) == 1.0 && op::tanh(0.0) == 0.0 && op::expm1(0.0) == 0.0 && op::log(1.0) == 0.0 && op::sqrt(4.0) == 2.0;
     ok &= op::abs(-1.5) == 1.5;
+    const double cdf = op::normal_cdf(mine::num{1.0}).v, pdf = op::normal_pdf(mine::num{1.0}).v;
+    std::printf("  a type with erf and exp only: normal_cdf(1) %.15f, normal_pdf(1) %.15f\n", cdf, pdf);
+    ok &= math::abs(cdf - math::normal_cdf(1.0)) < 1e-15 && math::abs(pdf - math::normal_pdf(1.0)) < 1e-15 &&
+          math::abs(op::erfc(mine::num{1.0}).v - math::erfc(1.0)) < 1e-15;
     std::printf(ok ? "scalar demo: ok\n" : "scalar demo: FAILED\n");
     return ok ? 0 : 1;
 }
