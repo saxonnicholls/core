@@ -244,6 +244,7 @@ Using it</h1>
 <div class="line">}</div>
 </div><!-- fragment --><div class="fragment"><div class="line">{ &quot;dependencies&quot;: [ &quot;snicholls-core&quot; ] }</div>
 </div><!-- fragment --><p>and <span class="tt">find_package(snicholls_core CONFIG REQUIRED)</span> as above. The port lives here, in <a href="vcpkg/ports/snicholls-core"><span class="tt">vcpkg/ports/snicholls-core</span></a>. Every build checks it: the CTest <span class="tt">check.vcpkg</span> installs it from the working tree with a pinned vcpkg and builds <a href="vcpkg/consumer"><span class="tt">vcpkg/consumer</span></a> on it. Turn the check off with <span class="tt">-DSNICHOLLS_CORE_VCPKG_CHECK=OFF</span>. Its first run on a machine fetches vcpkg (about a minute and a half).</p>
+<p>On MSVC, <span class="tt"><a class="el" href="namespacesnicholls_1_1core.html" title="The library&#39;s own metadata. Everything else in snicholls-core lives in snicholls itself.">snicholls::core</a></span> adds <span class="tt">/utf-8</span> (the headers are UTF-8) and <span class="tt">/Zc:preprocessor</span> (the preprocessor-driven headers need the conforming preprocessor) to whatever links it. Without CMake, add both yourself.</p>
 <p>In code:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="version_8hpp.html">snicholls/core/version.hpp</a>&gt;</span></div>
 <div class="line"> </div>
