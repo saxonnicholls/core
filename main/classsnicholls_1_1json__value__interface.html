@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.35.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.36.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -107,6 +107,11 @@ Inheritance diagram for snicholls::json_value_interface:</div>
   </map>
 </div></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a0a0b99129a8a8e5250b7e057f0b99c02" id="r_a0a0b99129a8a8e5250b7e057f0b99c02"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a0b99129a8a8e5250b7e057f0b99c02">capability</a> = <a class="el" href="group__core.html#ga83e57a909fedcac7fff8eae003d891f3">json_capability</a></td></tr>
+<tr class="memdesc:a0a0b99129a8a8e5250b7e057f0b99c02"><td class="mdescLeft">&#160;</td><td class="mdescRight">What models of this interface differ in: their capabilities, declared where each is bound.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a62c2a6cfb73b8c3581d7d2632f62a4a3" id="r_a62c2a6cfb73b8c3581d7d2632f62a4a3"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="group__core.html#ga90515b33980767b49dc095e8afc6b0a1">json_kind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62c2a6cfb73b8c3581d7d2632f62a4a3">kind</a> () const =0</td></tr>
@@ -126,17 +131,24 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a54ea1bf306c95607c8c410537e0ffe01" id="r_a54ea1bf306c95607c8c410537e0ffe01"><td class="memItemLeft" align="right" valign="top">virtual std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54ea1bf306c95607c8c410537e0ffe01">as_unsigned</a> () const =0</td></tr>
 <tr class="memdesc:a54ea1bf306c95607c8c410537e0ffe01"><td class="mdescLeft">&#160;</td><td class="mdescRight">The value as an unsigned integer.  <br /></td></tr>
 <tr class="memitem:a9f949c96bf83f7770afb18bd916e9a45" id="r_a9f949c96bf83f7770afb18bd916e9a45"><td class="memItemLeft" align="right" valign="top">virtual double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f949c96bf83f7770afb18bd916e9a45">as_floating</a> () const =0</td></tr>
-<tr class="memdesc:a9f949c96bf83f7770afb18bd916e9a45"><td class="mdescLeft">&#160;</td><td class="mdescRight">The value as a double.  <br /></td></tr>
+<tr class="memdesc:a9f949c96bf83f7770afb18bd916e9a45"><td class="mdescLeft">&#160;</td><td class="mdescRight">The value as a double: any number.  <br /></td></tr>
 <tr class="memitem:a82dd7c65eef573f659e3b42d5e871c56" id="r_a82dd7c65eef573f659e3b42d5e871c56"><td class="memItemLeft" align="right" valign="top">virtual std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82dd7c65eef573f659e3b42d5e871c56">as_string</a> () const =0</td></tr>
 <tr class="memdesc:a82dd7c65eef573f659e3b42d5e871c56"><td class="mdescLeft">&#160;</td><td class="mdescRight">The value as text.  <br /></td></tr>
 <tr class="memitem:ab022d5137ae199e48d727c8843074a78" id="r_ab022d5137ae199e48d727c8843074a78"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab022d5137ae199e48d727c8843074a78">set</a> (std::string_view key, const json_value_interface &amp;v)=0</td></tr>
-<tr class="memdesc:ab022d5137ae199e48d727c8843074a78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds or replaces a member: <span class="tt">value[key] = v</span>.  <br /></td></tr>
+<tr class="memdesc:ab022d5137ae199e48d727c8843074a78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds or replaces a member: <span class="tt">value[key] = v</span>. A null value becomes an object first.  <br /></td></tr>
 <tr class="memitem:a661a9cb5d974e5173a120341b5383fbd" id="r_a661a9cb5d974e5173a120341b5383fbd"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a661a9cb5d974e5173a120341b5383fbd">append</a> (const json_value_interface &amp;v)=0</td></tr>
-<tr class="memdesc:a661a9cb5d974e5173a120341b5383fbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends an element.  <br /></td></tr>
+<tr class="memdesc:a661a9cb5d974e5173a120341b5383fbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends an element. A null value becomes an array first.  <br /></td></tr>
 <tr class="memitem:a51a044cb3a2581940499af5f3738491e" id="r_a51a044cb3a2581940499af5f3738491e"><td class="memItemLeft" align="right" valign="top">virtual std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a51a044cb3a2581940499af5f3738491e">dump</a> () const =0</td></tr>
 <tr class="memdesc:a51a044cb3a2581940499af5f3738491e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The value as text, with no white space.  <br /></td></tr>
 <tr class="memitem:adbac0a68c46f7637eb1d8d1d0bc53f42" id="r_adbac0a68c46f7637eb1d8d1d0bc53f42"><td class="memItemLeft" align="right" valign="top">virtual std::unique_ptr&lt; json_value_interface &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adbac0a68c46f7637eb1d8d1d0bc53f42">clone</a> () const =0</td></tr>
 <tr class="memdesc:adbac0a68c46f7637eb1d8d1d0bc53f42"><td class="mdescLeft">&#160;</td><td class="mdescRight">A copy of the value, of the same model.  <br /></td></tr>
+<tr class="memitem:a3710374b24ae0a45782f568ebf10c986" id="r_a3710374b24ae0a45782f568ebf10c986"><td class="memItemLeft" align="right" valign="top">virtual std::unique_ptr&lt; json_value_interface &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3710374b24ae0a45782f568ebf10c986">parse_same</a> (std::string_view text) const =0</td></tr>
+<tr class="memdesc:a3710374b24ae0a45782f568ebf10c986"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads text with this value's model: how a model chosen at run time makes any value.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:ae6170d537ac63ea18541f7f43ad84421" id="r_ae6170d537ac63ea18541f7f43ad84421"><td class="memItemLeft" align="right" valign="top">static constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae6170d537ac63ea18541f7f43ad84421">twin_name</a> () noexcept</td></tr>
+<tr class="memdesc:ae6170d537ac63ea18541f7f43ad84421"><td class="mdescLeft">&#160;</td><td class="mdescRight">The twin's name: implementations are bound and made by it.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -149,8 +161,27 @@ Protected Member Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A JSON value behind virtual functions. See the file description. </p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00065">65</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00079">79</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
+<a id="a0a0b99129a8a8e5250b7e057f0b99c02" name="a0a0b99129a8a8e5250b7e057f0b99c02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a0b99129a8a8e5250b7e057f0b99c02">&#9670;&#160;</a></span>capability</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="group__core.html#ga83e57a909fedcac7fff8eae003d891f3">snicholls::json_value_interface::capability</a> = <a class="el" href="group__core.html#ga83e57a909fedcac7fff8eae003d891f3">json_capability</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>What models of this interface differ in: their capabilities, declared where each is bound. </p>
+
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00087">87</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a661a9cb5d974e5173a120341b5383fbd" name="a661a9cb5d974e5173a120341b5383fbd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a661a9cb5d974e5173a120341b5383fbd">&#9670;&#160;</a></span>append()</h2>
 
@@ -174,10 +205,16 @@ Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Appends an element. </p>
+<p>Appends an element. A null value becomes an array first. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">v</td><td>The element, of any model. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when the value is neither null nor an array; <a class="el" href="classsnicholls_1_1json__conversion__error.html" title="Thrown for a value that cannot cross between models or types: deeper than the model reads,...">json_conversion_error</a> when <span class="tt">v</span> cannot be held by this model. </td></tr>
   </table>
   </dd>
 </dl>
@@ -211,6 +248,12 @@ Protected Member Functions</h2></td></tr>
 
 <p>The value as a <span class="tt">bool</span>. </p>
 <dl class="section return"><dt>Returns</dt><dd>The boolean. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when it is not a boolean. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implemented in <a class="el" href="classsnicholls_1_1json__value__adapter.html#a394b51f35a5c1b4f279a531c24ad0a21">snicholls::json_value_adapter&lt; J &gt;</a>.</p>
 
@@ -239,8 +282,14 @@ Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The value as a double. </p>
+<p>The value as a double: any number. </p>
 <dl class="section return"><dt>Returns</dt><dd>The number. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when it is not a number. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implemented in <a class="el" href="classsnicholls_1_1json__value__adapter.html#aa3f98cfcbc7c19de57f8ed5a515720ec">snicholls::json_value_adapter&lt; J &gt;</a>.</p>
 
@@ -271,6 +320,12 @@ Protected Member Functions</h2></td></tr>
 
 <p>The value as a signed integer. </p>
 <dl class="section return"><dt>Returns</dt><dd>The integer. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when it is not an integer, or does not fit. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implemented in <a class="el" href="classsnicholls_1_1json__value__adapter.html#aeb2237a7a2d4c821fd289cdca886e788">snicholls::json_value_adapter&lt; J &gt;</a>.</p>
 
@@ -301,6 +356,12 @@ Protected Member Functions</h2></td></tr>
 
 <p>The value as text. </p>
 <dl class="section return"><dt>Returns</dt><dd>The string. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when it is not a string. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implemented in <a class="el" href="classsnicholls_1_1json__value__adapter.html#a1318908a76a92f9389990494e73e5979">snicholls::json_value_adapter&lt; J &gt;</a>.</p>
 
@@ -331,6 +392,12 @@ Protected Member Functions</h2></td></tr>
 
 <p>The value as an unsigned integer. </p>
 <dl class="section return"><dt>Returns</dt><dd>The integer. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when it is not an integer, or is negative. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implemented in <a class="el" href="classsnicholls_1_1json__value__adapter.html#ae99e43a315370179db529c1b0f2ae8bb">snicholls::json_value_adapter&lt; J &gt;</a>.</p>
 
@@ -427,6 +494,12 @@ Protected Member Functions</h2></td></tr>
 
 <p>The value as text, with no white space. </p>
 <dl class="section return"><dt>Returns</dt><dd>The JSON. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__conversion__error.html" title="Thrown for a value that cannot cross between models or types: deeper than the model reads,...">json_conversion_error</a></td><td>when the value cannot be written as JSON (bytes that are not UTF-8). </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implemented in <a class="el" href="classsnicholls_1_1json__value__adapter.html#a2e5ffec5a5be10876ab015b57f06d7b8">snicholls::json_value_adapter&lt; J &gt;</a>.</p>
 
@@ -465,7 +538,7 @@ Protected Member Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>A handle that owns the copy. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">An</td><td>exception derived from <span class="tt">std::exception</span> when there is no such element. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when the value is not an array or is shorter. </td></tr>
   </table>
   </dd>
 </dl>
@@ -537,7 +610,7 @@ Protected Member Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>A handle that owns the copy. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">An</td><td>exception derived from <span class="tt">std::exception</span> when there is no such member. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when the value is not an object or has no such member. </td></tr>
   </table>
   </dd>
 </dl>
@@ -574,6 +647,48 @@ Protected Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a3710374b24ae0a45782f568ebf10c986" name="a3710374b24ae0a45782f568ebf10c986"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3710374b24ae0a45782f568ebf10c986">&#9670;&#160;</a></span>parse_same()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::unique_ptr&lt; json_value_interface &gt; snicholls::json_value_interface::parse_same </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reads text with this value's model: how a model chosen at run time makes any value. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A new value of the same model. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__parse__error.html" title="Thrown for text that is not JSON: by basic_json_value::parse, and by every model behind the virtual i...">json_parse_error</a></td><td>when the text is not JSON. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implemented in <a class="el" href="classsnicholls_1_1json__value__adapter.html#a7432ce5cb4cc8ee3d9fd73ec09fb79d6">snicholls::json_value_adapter&lt; J &gt;</a>.</p>
+
+</div>
+</div>
 <a id="ab022d5137ae199e48d727c8843074a78" name="ab022d5137ae199e48d727c8843074a78"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab022d5137ae199e48d727c8843074a78">&#9670;&#160;</a></span>set()</h2>
 
@@ -601,11 +716,17 @@ Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Adds or replaces a member: <span class="tt">value[key] = v</span>. </p>
+<p>Adds or replaces a member: <span class="tt">value[key] = v</span>. A null value becomes an object first. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">key</td><td>The name. </td></tr>
     <tr><td class="paramname">v</td><td>The member's value, of any model. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when the value is neither null nor an object; <a class="el" href="classsnicholls_1_1json__conversion__error.html" title="Thrown for a value that cannot cross between models or types: deeper than the model reads,...">json_conversion_error</a> when <span class="tt">v</span> cannot be held by this model. </td></tr>
   </table>
   </dd>
 </dl>
@@ -641,6 +762,36 @@ Protected Member Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>The count. </dd></dl>
 
 <p>Implemented in <a class="el" href="classsnicholls_1_1json__value__adapter.html#a9f1affce48f7afd5b54ba9e2f5f995d8">snicholls::json_value_adapter&lt; J &gt;</a>.</p>
+
+</div>
+</div>
+<a id="ae6170d537ac63ea18541f7f43ad84421" name="ae6170d537ac63ea18541f7f43ad84421"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6170d537ac63ea18541f7f43ad84421">&#9670;&#160;</a></span>twin_name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::string_view snicholls::json_value_interface::twin_name </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The twin's name: implementations are bound and made by it. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">"<a class="el" href="conceptsnicholls_1_1json__value.html" title="A JSON value: the part of nlohmann::json&#39;s interface that code uses. See the file description.">json_value</a>"</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00085">85</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>

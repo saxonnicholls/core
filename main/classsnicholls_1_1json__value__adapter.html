@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.35.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.36.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -107,6 +107,14 @@ Inheritance diagram for snicholls::json_value_adapter&lt; J &gt;:</div>
   </map>
 </div></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a53d31ef0df917aa2470b6591c9b9df6f" id="r_a53d31ef0df917aa2470b6591c9b9df6f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53d31ef0df917aa2470b6591c9b9df6f">model_type</a> = J</td></tr>
+<tr class="memdesc:a53d31ef0df917aa2470b6591c9b9df6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The model.  <br /></td></tr>
+<tr class="inherit_header pub_types_classsnicholls_1_1json__value__interface"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_types_classsnicholls_1_1json__value__interface')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Types inherited from <a class="el" href="classsnicholls_1_1json__value__interface.html">snicholls::json_value_interface</a></td></tr>
+<tr class="memitem:a0a0b99129a8a8e5250b7e057f0b99c02 inherit pub_types_classsnicholls_1_1json__value__interface" id="r_a0a0b99129a8a8e5250b7e057f0b99c02"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1json__value__interface.html#a0a0b99129a8a8e5250b7e057f0b99c02">capability</a> = <a class="el" href="group__core.html#ga83e57a909fedcac7fff8eae003d891f3">json_capability</a></td></tr>
+<tr class="memdesc:a0a0b99129a8a8e5250b7e057f0b99c02 inherit pub_types_classsnicholls_1_1json__value__interface"><td class="mdescLeft">&#160;</td><td class="mdescRight">What models of this interface differ in: their capabilities, declared where each is bound.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a97f34e06923fd9d64185246344c01b7a" id="r_a97f34e06923fd9d64185246344c01b7a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a97f34e06923fd9d64185246344c01b7a">json_value_adapter</a> (J <a class="el" href="#aed60484b91ee2d78f115ff6b2e68456b">value</a>=J{})</td></tr>
@@ -132,20 +140,25 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ae99e43a315370179db529c1b0f2ae8bb" id="r_ae99e43a315370179db529c1b0f2ae8bb"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae99e43a315370179db529c1b0f2ae8bb">as_unsigned</a> () const override</td></tr>
 <tr class="memdesc:ae99e43a315370179db529c1b0f2ae8bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The value as an unsigned integer.  <br /></td></tr>
 <tr class="memitem:aa3f98cfcbc7c19de57f8ed5a515720ec" id="r_aa3f98cfcbc7c19de57f8ed5a515720ec"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa3f98cfcbc7c19de57f8ed5a515720ec">as_floating</a> () const override</td></tr>
-<tr class="memdesc:aa3f98cfcbc7c19de57f8ed5a515720ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">The value as a double.  <br /></td></tr>
+<tr class="memdesc:aa3f98cfcbc7c19de57f8ed5a515720ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">The value as a double: any number.  <br /></td></tr>
 <tr class="memitem:a1318908a76a92f9389990494e73e5979" id="r_a1318908a76a92f9389990494e73e5979"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1318908a76a92f9389990494e73e5979">as_string</a> () const override</td></tr>
 <tr class="memdesc:a1318908a76a92f9389990494e73e5979"><td class="mdescLeft">&#160;</td><td class="mdescRight">The value as text.  <br /></td></tr>
 <tr class="memitem:ab3ab8cab112d64d60a0907cc72ffc384" id="r_ab3ab8cab112d64d60a0907cc72ffc384"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3ab8cab112d64d60a0907cc72ffc384">set</a> (std::string_view key, const json_value_interface &amp;v) override</td></tr>
-<tr class="memdesc:ab3ab8cab112d64d60a0907cc72ffc384"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds or replaces a member: <span class="tt"><a class="el" href="#aed60484b91ee2d78f115ff6b2e68456b" title="The model&#39;s value.">value</a>[key] = v</span>.  <br /></td></tr>
+<tr class="memdesc:ab3ab8cab112d64d60a0907cc72ffc384"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds or replaces a member: <span class="tt"><a class="el" href="#aed60484b91ee2d78f115ff6b2e68456b" title="The model&#39;s value.">value</a>[key] = v</span>. A null value becomes an object first.  <br /></td></tr>
 <tr class="memitem:ac7484b1a06c2d17150a7ea15523e4dc6" id="r_ac7484b1a06c2d17150a7ea15523e4dc6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7484b1a06c2d17150a7ea15523e4dc6">append</a> (const json_value_interface &amp;v) override</td></tr>
-<tr class="memdesc:ac7484b1a06c2d17150a7ea15523e4dc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends an element.  <br /></td></tr>
+<tr class="memdesc:ac7484b1a06c2d17150a7ea15523e4dc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends an element. A null value becomes an array first.  <br /></td></tr>
 <tr class="memitem:a2e5ffec5a5be10876ab015b57f06d7b8" id="r_a2e5ffec5a5be10876ab015b57f06d7b8"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e5ffec5a5be10876ab015b57f06d7b8">dump</a> () const override</td></tr>
 <tr class="memdesc:a2e5ffec5a5be10876ab015b57f06d7b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The value as text, with no white space.  <br /></td></tr>
 <tr class="memitem:a2d3e8db3b5a384da5e851f222924e168" id="r_a2d3e8db3b5a384da5e851f222924e168"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; json_value_interface &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d3e8db3b5a384da5e851f222924e168">clone</a> () const override</td></tr>
 <tr class="memdesc:a2d3e8db3b5a384da5e851f222924e168"><td class="mdescLeft">&#160;</td><td class="mdescRight">A copy of the value, of the same model.  <br /></td></tr>
+<tr class="memitem:a7432ce5cb4cc8ee3d9fd73ec09fb79d6" id="r_a7432ce5cb4cc8ee3d9fd73ec09fb79d6"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; json_value_interface &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7432ce5cb4cc8ee3d9fd73ec09fb79d6">parse_same</a> (std::string_view text) const override</td></tr>
+<tr class="memdesc:a7432ce5cb4cc8ee3d9fd73ec09fb79d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads text with this value's model: how a model chosen at run time makes any value.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
+<tr class="inherit_header pub_static_methods_classsnicholls_1_1json__value__interface"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_static_methods_classsnicholls_1_1json__value__interface')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Static Public Member Functions inherited from <a class="el" href="classsnicholls_1_1json__value__interface.html">snicholls::json_value_interface</a></td></tr>
+<tr class="memitem:ae6170d537ac63ea18541f7f43ad84421 inherit pub_static_methods_classsnicholls_1_1json__value__interface" id="r_ae6170d537ac63ea18541f7f43ad84421"><td class="memItemLeft" align="right" valign="top">static constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1json__value__interface.html#ae6170d537ac63ea18541f7f43ad84421">twin_name</a> () noexcept</td></tr>
+<tr class="memdesc:ae6170d537ac63ea18541f7f43ad84421 inherit pub_static_methods_classsnicholls_1_1json__value__interface"><td class="mdescLeft">&#160;</td><td class="mdescRight">The twin's name: implementations are bound and made by it.  <br /></td></tr>
 <tr class="inherit_header pro_methods_classsnicholls_1_1json__value__interface"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classsnicholls_1_1json__value__interface')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classsnicholls_1_1json__value__interface.html">snicholls::json_value_interface</a></td></tr>
 <tr class="memitem:ab60adea3745b39d832ef8930e4f891cd inherit pro_methods_classsnicholls_1_1json__value__interface" id="r_ab60adea3745b39d832ef8930e4f891cd"><td class="memItemLeft" align="right" valign="top">
 &#160;</td><td class="memItemRight" valign="bottom"><b>json_value_interface</b> (const json_value_interface &amp;)=default</td></tr>
@@ -158,13 +171,35 @@ Additional Inherited Members</h2></td></tr>
 class snicholls::json_value_adapter&lt; J &gt;</div><p>Concept to interface: any model of <span class="tt"><a class="el" href="conceptsnicholls_1_1json__value.html" title="A JSON value: the part of nlohmann::json&#39;s interface that code uses. See the file description.">json_value</a></span>, held by value, behind <span class="tt"><a class="el" href="classsnicholls_1_1json__value__interface.html" title="A JSON value behind virtual functions. See the file description.">json_value_interface</a></span>. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">J</td><td>The model. </td></tr>
+    <tr><td class="paramname">J</td><td>The model.</td></tr>
   </table>
   </dd>
 </dl>
+<p>Checks before it calls the model, and throws only core's errors (see the file description). </p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00131">131</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
-</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00198">198</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
+<a id="a53d31ef0df917aa2470b6591c9b9df6f" name="a53d31ef0df917aa2470b6591c9b9df6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53d31ef0df917aa2470b6591c9b9df6f">&#9670;&#160;</a></span>model_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;json_value J&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classsnicholls_1_1json__value__adapter.html">snicholls::json_value_adapter</a>&lt; J &gt;::model_type = J</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The model. </p>
+
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00201">201</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a97f34e06923fd9d64185246344c01b7a" name="a97f34e06923fd9d64185246344c01b7a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a97f34e06923fd9d64185246344c01b7a">&#9670;&#160;</a></span>json_value_adapter()</h2>
 
@@ -198,7 +233,7 @@ template&lt;json_value J&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00135">135</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00205">205</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -228,17 +263,23 @@ template&lt;json_value J&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Appends an element. </p>
+<p>Appends an element. A null value becomes an array first. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">v</td><td>The element, of any model. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when the value is neither null nor an array; <a class="el" href="classsnicholls_1_1json__conversion__error.html" title="Thrown for a value that cannot cross between models or types: deeper than the model reads,...">json_conversion_error</a> when <span class="tt">v</span> cannot be held by this model. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implements <a class="el" href="classsnicholls_1_1json__value__interface.html#a661a9cb5d974e5173a120341b5383fbd">snicholls::json_value_interface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00160">160</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00296">296</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -269,10 +310,16 @@ template&lt;json_value J&gt; </div>
 
 <p>The value as a <span class="tt">bool</span>. </p>
 <dl class="section return"><dt>Returns</dt><dd>The boolean. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when it is not a boolean. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implements <a class="el" href="classsnicholls_1_1json__value__interface.html#a0cd268f607d949d28f4e9c8651c4d2bb">snicholls::json_value_interface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00154">154</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00243">243</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -301,12 +348,18 @@ template&lt;json_value J&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>The value as a double. </p>
+<p>The value as a double: any number. </p>
 <dl class="section return"><dt>Returns</dt><dd>The number. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when it is not a number. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implements <a class="el" href="classsnicholls_1_1json__value__interface.html#a9f949c96bf83f7770afb18bd916e9a45">snicholls::json_value_interface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00157">157</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00274">274</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -337,10 +390,16 @@ template&lt;json_value J&gt; </div>
 
 <p>The value as a signed integer. </p>
 <dl class="section return"><dt>Returns</dt><dd>The integer. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when it is not an integer, or does not fit. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implements <a class="el" href="classsnicholls_1_1json__value__interface.html#a6b45031f552a44f8d5834297fdf07f7d">snicholls::json_value_interface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00155">155</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00248">248</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -371,10 +430,16 @@ template&lt;json_value J&gt; </div>
 
 <p>The value as text. </p>
 <dl class="section return"><dt>Returns</dt><dd>The string. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when it is not a string. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implements <a class="el" href="classsnicholls_1_1json__value__interface.html#a82dd7c65eef573f659e3b42d5e871c56">snicholls::json_value_interface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00158">158</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00281">281</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -405,10 +470,16 @@ template&lt;json_value J&gt; </div>
 
 <p>The value as an unsigned integer. </p>
 <dl class="section return"><dt>Returns</dt><dd>The integer. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when it is not an integer, or is negative. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implements <a class="el" href="classsnicholls_1_1json__value__interface.html#a54ea1bf306c95607c8c410537e0ffe01">snicholls::json_value_interface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00156">156</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00262">262</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -442,7 +513,7 @@ template&lt;json_value J&gt; </div>
 
 <p>Implements <a class="el" href="classsnicholls_1_1json__value__interface.html#adbac0a68c46f7637eb1d8d1d0bc53f42">snicholls::json_value_interface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00162">162</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00311">311</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -482,7 +553,7 @@ template&lt;json_value J&gt; </div>
 
 <p>Implements <a class="el" href="classsnicholls_1_1json__value__interface.html#af30f59740230407bd0d0f9333f95a156">snicholls::json_value_interface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00145">145</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00221">221</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -513,10 +584,16 @@ template&lt;json_value J&gt; </div>
 
 <p>The value as text, with no white space. </p>
 <dl class="section return"><dt>Returns</dt><dd>The JSON. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__conversion__error.html" title="Thrown for a value that cannot cross between models or types: deeper than the model reads,...">json_conversion_error</a></td><td>when the value cannot be written as JSON (bytes that are not UTF-8). </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implements <a class="el" href="classsnicholls_1_1json__value__interface.html#a51a044cb3a2581940499af5f3738491e">snicholls::json_value_interface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00161">161</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00306">306</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -555,14 +632,14 @@ template&lt;json_value J&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A handle that owns the copy. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">An</td><td>exception derived from <span class="tt">std::exception</span> when there is no such element. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when the value is not an array or is shorter. </td></tr>
   </table>
   </dd>
 </dl>
 
 <p>Implements <a class="el" href="classsnicholls_1_1json__value__interface.html#a7b14e81eeaed67a76f4adf2a37dac889">snicholls::json_value_interface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00150">150</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00234">234</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -596,7 +673,7 @@ template&lt;json_value J&gt; </div>
 
 <p>Implements <a class="el" href="classsnicholls_1_1json__value__interface.html#a62c2a6cfb73b8c3581d7d2632f62a4a3">snicholls::json_value_interface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00143">143</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00213">213</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -635,14 +712,60 @@ template&lt;json_value J&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A handle that owns the copy. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">An</td><td>exception derived from <span class="tt">std::exception</span> when there is no such member. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when the value is not an object or has no such member. </td></tr>
   </table>
   </dd>
 </dl>
 
 <p>Implements <a class="el" href="classsnicholls_1_1json__value__interface.html#ac19d45194a709034f76b785aa28427e2">snicholls::json_value_interface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00146">146</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00225">225</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a7432ce5cb4cc8ee3d9fd73ec09fb79d6" name="a7432ce5cb4cc8ee3d9fd73ec09fb79d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7432ce5cb4cc8ee3d9fd73ec09fb79d6">&#9670;&#160;</a></span>parse_same()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;json_value J&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; json_value_interface &gt; <a class="el" href="classsnicholls_1_1json__value__adapter.html">snicholls::json_value_adapter</a>&lt; J &gt;::parse_same </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reads text with this value's model: how a model chosen at run time makes any value. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A new value of the same model. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__parse__error.html" title="Thrown for text that is not JSON: by basic_json_value::parse, and by every model behind the virtual i...">json_parse_error</a></td><td>when the text is not JSON. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implements <a class="el" href="classsnicholls_1_1json__value__interface.html#a3710374b24ae0a45782f568ebf10c986">snicholls::json_value_interface</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00315">315</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -675,7 +798,7 @@ template&lt;json_value J&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Adds or replaces a member: <span class="tt"><a class="el" href="#aed60484b91ee2d78f115ff6b2e68456b" title="The model&#39;s value.">value</a>[key] = v</span>. </p>
+<p>Adds or replaces a member: <span class="tt"><a class="el" href="#aed60484b91ee2d78f115ff6b2e68456b" title="The model&#39;s value.">value</a>[key] = v</span>. A null value becomes an object first. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">key</td><td>The name. </td></tr>
@@ -683,10 +806,16 @@ template&lt;json_value J&gt; </div>
   </table>
   </dd>
 </dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classsnicholls_1_1json__access__error.html" title="Thrown for a member or an element that is not there, and for a value read as the wrong kind or out of...">json_access_error</a></td><td>when the value is neither null nor an object; <a class="el" href="classsnicholls_1_1json__conversion__error.html" title="Thrown for a value that cannot cross between models or types: deeper than the model reads,...">json_conversion_error</a> when <span class="tt">v</span> cannot be held by this model. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Implements <a class="el" href="classsnicholls_1_1json__value__interface.html#ab022d5137ae199e48d727c8843074a78">snicholls::json_value_interface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00159">159</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00286">286</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -720,7 +849,7 @@ template&lt;json_value J&gt; </div>
 
 <p>Implements <a class="el" href="classsnicholls_1_1json__value__interface.html#ad896f69fc16200b1c6b0a81672690566">snicholls::json_value_interface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00144">144</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00217">217</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -752,7 +881,7 @@ template&lt;json_value J&gt; </div>
 <p>The model's value. </p>
 <dl class="section return"><dt>Returns</dt><dd>A reference to it, good while the adapter is. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00139">139</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00209">209</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -784,7 +913,7 @@ template&lt;json_value J&gt; </div>
 <p>The model's value.    </p>
 <dl class="section return"><dt>Returns</dt><dd>A reference to it, good while the adapter is.    </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00141">141</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="interfaces_2json_8hpp_source.html#l00211">211</a> of file <a class="el" href="interfaces_2json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>

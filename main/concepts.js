@@ -207,6 +207,7 @@ var concepts =
       [ "tuple_like", "conceptsnicholls_1_1tuple__like.html", null ],
       [ "plain_struct", "conceptsnicholls_1_1plain__struct.html", null ],
       [ "utc_duration", "conceptsnicholls_1_1utc__duration.html", null ],
-      [ "utc_clock", "conceptsnicholls_1_1utc__clock.html", null ]
+      [ "utc_clock", "conceptsnicholls_1_1utc__clock.html", null ],
+      [ "has_twin_name", "conceptsnicholls_1_1has__twin__name.html", null ]
     ] ]
 ];

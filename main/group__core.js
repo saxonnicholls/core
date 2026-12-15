@@ -192,6 +192,7 @@ var group__core =
     [ "https_client_reference.hpp", "https__client__reference_8hpp.html", null ],
     [ "json.hpp", "interfaces_2json_8hpp.html", null ],
     [ "json_conformance.hpp", "json__conformance_8hpp.html", null ],
+    [ "json_twin.hpp", "json__twin_8hpp.html", null ],
     [ "key_store.hpp", "interfaces_2key__store_8hpp.html", null ],
     [ "key_store_conformance.hpp", "key__store__conformance_8hpp.html", null ],
     [ "key_store_reference.hpp", "key__store__reference_8hpp.html", null ],
@@ -467,6 +468,9 @@ var group__core =
     [ "mixture.hpp", "mixture_8hpp.html", null ],
     [ "transition.hpp", "transition_8hpp.html", null ],
     [ "unscented.hpp", "unscented_8hpp.html", null ],
+    [ "twin_bindings.hpp", "twin__bindings_8hpp.html", null ],
+    [ "twin_key.hpp", "twin__key_8hpp.html", null ],
+    [ "twin_selection.hpp", "twin__selection_8hpp.html", null ],
     [ "uint256.hpp", "uint256_8hpp.html", null ],
     [ "uuid.hpp", "uuid_8hpp.html", null ],
     [ "version.hpp", "version_8hpp.html", null ],
@@ -637,6 +641,7 @@ var group__core =
     [ "snicholls::tracking::reversible_measurement_model", "conceptsnicholls_1_1tracking_1_1reversible__measurement__model.html", null ],
     [ "snicholls::tracking::transition_model", "conceptsnicholls_1_1tracking_1_1transition__model.html", null ],
     [ "snicholls::tracking::linear_transition", "conceptsnicholls_1_1tracking_1_1linear__transition.html", null ],
+    [ "snicholls::has_twin_name", "conceptsnicholls_1_1has__twin__name.html", null ],
     [ "snicholls::wf::quantity", "conceptsnicholls_1_1wf_1_1quantity.html", null ],
     [ "snicholls::colour_reset_t", "structsnicholls_1_1colour__reset__t.html", null ],
     [ "snicholls::acout", "classsnicholls_1_1acout.html", [
@@ -956,6 +961,17 @@ var group__core =
       [ "operator==", "structsnicholls_1_1json__error.html#a2c3256969029f65520dff199ad0f0930", null ],
       [ "code", "structsnicholls_1_1json__error.html#a67399e82ef4c85f976a6d2f2dfb14d58", null ],
       [ "offset", "structsnicholls_1_1json__error.html#a7581de4e8e90128675fb1999fa011f80", null ]
+    ] ],
+    [ "snicholls::json_parse_error", "classsnicholls_1_1json__parse__error.html", [
+      [ "json_parse_error", "classsnicholls_1_1json__parse__error.html#a8bb69f029fefe2abd4d14705f36a86e7", null ],
+      [ "error", "classsnicholls_1_1json__parse__error.html#aba3967c4403ceb03a643ffeab2b50bbb", null ]
+    ] ],
+    [ "snicholls::json_access_error", "classsnicholls_1_1json__access__error.html", [
+      [ "json_access_error", "classsnicholls_1_1json__access__error.html#ad22df963a2b311c2ec7fd45157401530", null ]
+    ] ],
+    [ "snicholls::json_conversion_error", "classsnicholls_1_1json__conversion__error.html", [
+      [ "json_conversion_error", "classsnicholls_1_1json__conversion__error.html#a2215bce942778520525d50b6c2f17746", null ],
+      [ "json_conversion_error", "classsnicholls_1_1json__conversion__error.html#aa55a0cd4d941fb9f7651ae3ab85d1370", null ]
     ] ],
     [ "snicholls::key_spec", "structsnicholls_1_1key__spec.html", [
       [ "operator==", "structsnicholls_1_1key__spec.html#a43b78b99fd26526873f4ffc83a5d1fcd", null ],
@@ -3010,6 +3026,7 @@ var group__core =
       [ "unused", "classsnicholls_1_1replay__https__client.html#a309323091950a73c6a085c08fb49eaf4", null ]
     ] ],
     [ "snicholls::json_value_interface", "classsnicholls_1_1json__value__interface.html", [
+      [ "capability", "classsnicholls_1_1json__value__interface.html#a0a0b99129a8a8e5250b7e057f0b99c02", null ],
       [ "json_value_interface", "classsnicholls_1_1json__value__interface.html#ab60adea3745b39d832ef8930e4f891cd", null ],
       [ "append", "classsnicholls_1_1json__value__interface.html#a661a9cb5d974e5173a120341b5383fbd", null ],
       [ "as_boolean", "classsnicholls_1_1json__value__interface.html#a0cd268f607d949d28f4e9c8651c4d2bb", null ],
@@ -3024,10 +3041,12 @@ var group__core =
       [ "kind", "classsnicholls_1_1json__value__interface.html#a62c2a6cfb73b8c3581d7d2632f62a4a3", null ],
       [ "member", "classsnicholls_1_1json__value__interface.html#ac19d45194a709034f76b785aa28427e2", null ],
       [ "operator=", "classsnicholls_1_1json__value__interface.html#a3a831dedf4a4886e6714394d057efe6b", null ],
+      [ "parse_same", "classsnicholls_1_1json__value__interface.html#a3710374b24ae0a45782f568ebf10c986", null ],
       [ "set", "classsnicholls_1_1json__value__interface.html#ab022d5137ae199e48d727c8843074a78", null ],
       [ "size", "classsnicholls_1_1json__value__interface.html#ad896f69fc16200b1c6b0a81672690566", null ]
     ] ],
     [ "snicholls::json_value_adapter&lt; J &gt;", "classsnicholls_1_1json__value__adapter.html", [
+      [ "model_type", "classsnicholls_1_1json__value__adapter.html#a53d31ef0df917aa2470b6591c9b9df6f", null ],
       [ "json_value_adapter", "classsnicholls_1_1json__value__adapter.html#a97f34e06923fd9d64185246344c01b7a", null ],
       [ "append", "classsnicholls_1_1json__value__adapter.html#ac7484b1a06c2d17150a7ea15523e4dc6", null ],
       [ "as_boolean", "classsnicholls_1_1json__value__adapter.html#a394b51f35a5c1b4f279a531c24ad0a21", null ],
@@ -3041,6 +3060,7 @@ var group__core =
       [ "element", "classsnicholls_1_1json__value__adapter.html#a5f0d7b7486713f052594c22211894ac9", null ],
       [ "kind", "classsnicholls_1_1json__value__adapter.html#a04e913a41a89338e3460061ac57f59e2", null ],
       [ "member", "classsnicholls_1_1json__value__adapter.html#abaacd689b1be58283b779bd4bab291f6", null ],
+      [ "parse_same", "classsnicholls_1_1json__value__adapter.html#a7432ce5cb4cc8ee3d9fd73ec09fb79d6", null ],
       [ "set", "classsnicholls_1_1json__value__adapter.html#ab3ab8cab112d64d60a0907cc72ffc384", null ],
       [ "size", "classsnicholls_1_1json__value__adapter.html#a9f1affce48f7afd5b54ba9e2f5f995d8", null ],
       [ "value", "classsnicholls_1_1json__value__adapter.html#aed60484b91ee2d78f115ff6b2e68456b", null ],
@@ -3080,10 +3100,32 @@ var group__core =
       [ "operator=", "classsnicholls_1_1any__json__value.html#a15c755c6f0c2b9e31ce93be5cbf3e910", null ],
       [ "operator=", "classsnicholls_1_1any__json__value.html#a054b1e754ecb28323b6044d03b9723e7", null ],
       [ "operator[]", "classsnicholls_1_1any__json__value.html#ad7e1a01e8e130b13b4b37326319d4c45", null ],
+      [ "parse_like", "classsnicholls_1_1any__json__value.html#a00fc3f0741d2b2f2f59f6a9c7fa98175", null ],
       [ "push_back", "classsnicholls_1_1any__json__value.html#a3f1edf3d33b0945105f0881c1227adc4", null ],
       [ "size", "classsnicholls_1_1any__json__value.html#ad8a8e2a8733bb760fbc5ea99b7887e64", null ],
       [ "operator==", "classsnicholls_1_1any__json__value.html#a2c3befe4f30859cd3c5804ab3d3536ec", null ]
     ] ],
+    [ "snicholls::json_kit_options", "structsnicholls_1_1json__kit__options.html", [
+      [ "core_errors", "structsnicholls_1_1json__kit__options.html#a1f71bde7009798408c4223274069c0f8", null ]
+    ] ],
+    [ "snicholls::json_model_maker&lt; J &gt;", "structsnicholls_1_1json__model__maker.html", [
+      [ "array", "structsnicholls_1_1json__model__maker.html#a1d358520a3e38f13d73512d697ba7b1c", null ],
+      [ "object", "structsnicholls_1_1json__model__maker.html#abd2f4c3b41a962e03e90694290c12bb0", null ],
+      [ "parse", "structsnicholls_1_1json__model__maker.html#a6cf88ce2672abbf8f1572b849cdd50d7", null ],
+      [ "try_parse", "structsnicholls_1_1json__model__maker.html#a320abca2bf01e9e44227b653d9c15686", null ],
+      [ "value", "structsnicholls_1_1json__model__maker.html#a3236d6eafd8bdfca8042f14256e04417", null ]
+    ] ],
+    [ "snicholls::json_interface_maker", "structsnicholls_1_1json__interface__maker.html", [
+      [ "array", "structsnicholls_1_1json__interface__maker.html#ad895d6a5cca7e93c02257780e50e964f", null ],
+      [ "object", "structsnicholls_1_1json__interface__maker.html#a20cbf935aa9d71d1dedac9ea7ef11511", null ],
+      [ "parse", "structsnicholls_1_1json__interface__maker.html#ab6210fa5a26edf021c51253fbe93bed7", null ],
+      [ "try_parse", "structsnicholls_1_1json__interface__maker.html#a8854f9182b62bdf9e152bb2db4f78fcd", null ],
+      [ "value", "structsnicholls_1_1json__interface__maker.html#a21f6443715c9240a3ee042c6127f0dfb", null ],
+      [ "prototype", "structsnicholls_1_1json__interface__maker.html#ae4853a0e4f1aa83dc40357dccc05ce8a", null ]
+    ] ],
+    [ "snicholls::json_model_selection&lt; J &gt;", "structsnicholls_1_1json__model__selection.html", null ],
+    [ "snicholls::json_model_selection&lt; basic_json_value &gt;", "structsnicholls_1_1json__model__selection_3_01basic__json__value_01_4.html", null ],
+    [ "snicholls::twin_selection_traits&lt; json_value_adapter&lt; J &gt; &gt;", "structsnicholls_1_1twin__selection__traits_3_01json__value__adapter_3_01J_01_4_01_4.html", null ],
     [ "snicholls::key_store_interface", "classsnicholls_1_1key__store__interface.html", [
       [ "~key_store_interface", "classsnicholls_1_1key__store__interface.html#ac56eb9fe88641e8d576b5161c148a820", null ],
       [ "key_store_interface", "classsnicholls_1_1key__store__interface.html#a2549b7d3fcffb51d7725901dafcef672", null ],
@@ -4213,13 +4255,6 @@ var group__core =
       [ "converged", "structsnicholls_1_1fixed__point__result.html#a643c960a165a60cdc6a218383a41f20b", null ],
       [ "iterations", "structsnicholls_1_1fixed__point__result.html#a564a25a283deead804c4d9e90849828a", null ],
       [ "value", "structsnicholls_1_1fixed__point__result.html#a8e44d8852a7079093082ef059e2e1aa6", null ]
-    ] ],
-    [ "snicholls::json_parse_error", "classsnicholls_1_1json__parse__error.html", [
-      [ "json_parse_error", "classsnicholls_1_1json__parse__error.html#a8bb69f029fefe2abd4d14705f36a86e7", null ],
-      [ "error", "classsnicholls_1_1json__parse__error.html#aba3967c4403ceb03a643ffeab2b50bbb", null ]
-    ] ],
-    [ "snicholls::json_access_error", "classsnicholls_1_1json__access__error.html", [
-      [ "json_access_error", "classsnicholls_1_1json__access__error.html#ad22df963a2b311c2ec7fd45157401530", null ]
     ] ],
     [ "snicholls::basic_json_value", "classsnicholls_1_1basic__json__value.html", [
       [ "array_type", "classsnicholls_1_1basic__json__value.html#aef8450c69acfdc1b1c7bed505fd37446", null ],
@@ -7474,6 +7509,67 @@ var group__core =
       [ "cross_covariance", "structsnicholls_1_1tracking_1_1transformed.html#a537df6f1519d02a212f7e21acf038aea", null ],
       [ "mean", "structsnicholls_1_1tracking_1_1transformed.html#a8c82de7ee82ffa81837df95601446414", null ]
     ] ],
+    [ "snicholls::twin_handle", "classsnicholls_1_1twin__handle.html", [
+      [ "twin_handle", "classsnicholls_1_1twin__handle.html#a0b2e43ba2e99749fe5192c249dc0f979", null ],
+      [ "twin_handle", "classsnicholls_1_1twin__handle.html#a32bfbb58fcd4ff47851b78f6ee7b2076", null ],
+      [ "as", "classsnicholls_1_1twin__handle.html#aabbfacf7c3d8c59b3e0d138061eaf3e2", null ],
+      [ "key", "classsnicholls_1_1twin__handle.html#ac6fca70c18c517d9609a9f777c4b232c", null ],
+      [ "operator bool", "classsnicholls_1_1twin__handle.html#a7e16b6c668dfac321d21641556c4745e", null ],
+      [ "release_as", "classsnicholls_1_1twin__handle.html#a3e246af845044f5b23209c6d44f6223f", null ]
+    ] ],
+    [ "snicholls::twin_bindings&lt; Interface, Default, Others &gt;", "classsnicholls_1_1twin__bindings.html", [
+      [ "implementation_at_t", "classsnicholls_1_1twin__bindings.html#acd748067eba061b703c2a4ed67317994", null ],
+      [ "implementation_t", "classsnicholls_1_1twin__bindings.html#a71c3ec9dd553a7d16b48946a8fd07da3", null ],
+      [ "interface_type", "classsnicholls_1_1twin__bindings.html#a8a0058a98d25c62289f8d2fe4263c1cf", null ]
+    ] ],
+    [ "snicholls::twin_table&lt; Bindings &gt;", "classsnicholls_1_1twin__table.html", [
+      [ "bindings_t", "classsnicholls_1_1twin__table.html#a2641142f4695e23e22539ec39df943d1", null ],
+      [ "interface_t", "classsnicholls_1_1twin__table.html#af6bf80c3d36d68d31ec3545bab69d7f2", null ]
+    ] ],
+    [ "snicholls::twin_error", "structsnicholls_1_1twin__error.html", [
+      [ "operator==", "structsnicholls_1_1twin__error.html#a89d9c10919822dc0faa9e87ab740b9b6", null ],
+      [ "code", "structsnicholls_1_1twin__error.html#a15643ff96cea684a6deac26b5a3c03cf", null ]
+    ] ],
+    [ "snicholls::capability_set&lt; Cap &gt;", "structsnicholls_1_1capability__set.html", [
+      [ "capability_set", "structsnicholls_1_1capability__set.html#a522e8f1d15db76927d98d9e5d2ce76e9", null ],
+      [ "capability_set", "structsnicholls_1_1capability__set.html#a422381a09fb1ddfcee5152cfdcc054da", null ],
+      [ "contains", "structsnicholls_1_1capability__set.html#ade2d7d5a870378d5159e2cbf872d7048", null ],
+      [ "contains_all", "structsnicholls_1_1capability__set.html#af4d850421a2346fa90dde633926bc01b", null ],
+      [ "empty", "structsnicholls_1_1capability__set.html#a2afc9627a5be7911c84c798461c151a0", null ],
+      [ "missing", "structsnicholls_1_1capability__set.html#ab9c286ed1d423afc4c228133b74bc815", null ],
+      [ "operator==", "structsnicholls_1_1capability__set.html#af8d1f6abfb5fd72792ec3d85b6d38424", null ],
+      [ "bits", "structsnicholls_1_1capability__set.html#ad3ba150ceeae10ea85d579d84f20c965", null ]
+    ] ],
+    [ "snicholls::twin_capability&lt; I &gt;", "structsnicholls_1_1twin__capability.html", [
+      [ "type", "structsnicholls_1_1twin__capability.html#af31bfae5a3a0ea889e6d8ff37746bc1e", null ]
+    ] ],
+    [ "snicholls::twin_capability&lt; I &gt;", "structsnicholls_1_1twin__capability_3_01I_01_4.html", [
+      [ "type", "structsnicholls_1_1twin__capability_3_01I_01_4.html#a55ab9b5dc5c966e2e1761c3389edd1d4", null ]
+    ] ],
+    [ "snicholls::twin_facts", "structsnicholls_1_1twin__facts.html", [
+      [ "operator==", "structsnicholls_1_1twin__facts.html#a93001131bf0e98bb5efcf80d8bd25dfd", null ],
+      [ "features", "structsnicholls_1_1twin__facts.html#a4eea476797a7cf941586493329061a4e", null ],
+      [ "size", "structsnicholls_1_1twin__facts.html#a615fa80df31581f13a798455fbcd7062", null ]
+    ] ],
+    [ "snicholls::twin_request&lt; Cap &gt;", "structsnicholls_1_1twin__request.html", [
+      [ "facts", "structsnicholls_1_1twin__request.html#a285f0e4839fb3f1ded3f54e59e6ec8dc", null ],
+      [ "needs", "structsnicholls_1_1twin__request.html#a58195dbbf355a2247e694a24912c97d6", null ]
+    ] ],
+    [ "snicholls::twin_selection&lt; Cap &gt;", "structsnicholls_1_1twin__selection.html", [
+      [ "preference", "structsnicholls_1_1twin__selection.html#a69d2dc6b11e2bbf44b317c7ee29811b8", null ],
+      [ "available", "structsnicholls_1_1twin__selection.html#ae01eb8b9ad7f8b566e69fd16dfd56896", null ],
+      [ "needs_features", "structsnicholls_1_1twin__selection.html#a807fb0a3ac707097ac3d22ad17fd38e1", null ],
+      [ "provides", "structsnicholls_1_1twin__selection.html#afc094cb4bdbe0bf2a25eca8a1ff41325", null ],
+      [ "rank", "structsnicholls_1_1twin__selection.html#a8adcb39c3aeaf1071667eedac79d5c6a", null ],
+      [ "score", "structsnicholls_1_1twin__selection.html#ab96806650041d0914b332d92429cdd38", null ]
+    ] ],
+    [ "snicholls::twin_selection_traits&lt; Impl &gt;", "structsnicholls_1_1twin__selection__traits.html", null ],
+    [ "snicholls::twin_candidate&lt; Cap &gt;", "structsnicholls_1_1twin__candidate.html", [
+      [ "missing", "structsnicholls_1_1twin__candidate.html#a4bc8aea0d020f1d66f06b7a23608e522", null ],
+      [ "name", "structsnicholls_1_1twin__candidate.html#a37af1a6e4c1feac9e684af3ff527ef6d", null ],
+      [ "preference", "structsnicholls_1_1twin__candidate.html#a4b45a6b00afc17cf0c584a3742e2cd09", null ],
+      [ "verdict", "structsnicholls_1_1twin__candidate.html#a7e3934ea0efdfd8b08a7d7180316d9c3", null ]
+    ] ],
     [ "snicholls::uint256", "classsnicholls_1_1uint256.html", [
       [ "limb_type", "classsnicholls_1_1uint256.html#a658ad69c655084f901c68bfb742ce72e", null ],
       [ "fraction_digits", "classsnicholls_1_1uint256.html#ab558c65e3c331508f145ed8f12aebcd2", [
@@ -7692,6 +7788,7 @@ var group__core =
     [ "SNICHOLLS_TRY_ASSIGN", "group__core.html#ga3e52450eb4a98b8c99819e0b78252705", null ],
     [ "SNICHOLLS_TRY_VOID", "group__core.html#gaa1583aa0ec8823339a420408e653e40a", null ],
     [ "snicholls::geometry::angle_kinds", "group__core.html#ga1a7656f7b53acaddf9fe339fcee13190", null ],
+    [ "snicholls::basic_twin_key", "group__core.html#ga165a12318ba018eed2522c77259b854e", null ],
     [ "snicholls::linalg::batch_view", "group__core.html#ga245e75ffd7eac58719f9763be745db71", null ],
     [ "snicholls::blake2b", "group__core.html#gaeb8029f78daff7890b767aae66db965b", null ],
     [ "snicholls::blake2b_256", "group__core.html#ga85d1a40b4e2bdbeac684dd15b65c61ce", null ],
@@ -7711,6 +7808,7 @@ var group__core =
     [ "snicholls::signal::compute_t", "group__core.html#gae7051ad943f04105814ee13ec52ba708", null ],
     [ "snicholls::tracking::constant_acceleration", "group__core.html#gaa2b75dd697e4a97d6cfa4bb523ef5dce", null ],
     [ "snicholls::tracking::constant_velocity", "group__core.html#gaa95da3c5f535f93495427bad77597605", null ],
+    [ "snicholls::core_json_bindings", "group__core.html#gaad53587c3919d8d31063e869ec9efd0b", null ],
     [ "snicholls::crc32", "group__core.html#gaffb8bfe488a552200f145c43535f88a9", null ],
     [ "snicholls::crc32c", "group__core.html#ga65ce056d515cf219c80e35ef65567e2c", null ],
     [ "snicholls::crc64_xz", "group__core.html#gab2ec03ca7328687d71fa6e75dc82bfc4", null ],
@@ -7823,6 +7921,9 @@ var group__core =
     [ "snicholls::transport_slot", "group__core.html#gaccba10b4450e784ee287593a842ebb26", null ],
     [ "snicholls::meta::tree_chain", "group__core.html#gae094fe75c10f94ec9b476fa70e1aede9", null ],
     [ "snicholls::meta::tree_of", "group__core.html#ga7be996eca061f3aa04dd010552346ac9", null ],
+    [ "snicholls::twin_capability_t", "group__core.html#gaf2205f7f9735ecec0cff083ed3c56bdb", null ],
+    [ "snicholls::twin_key", "group__core.html#ga141260cfb603c3f579e8664e1ea6b6af", null ],
+    [ "snicholls::twin_selected_t", "group__core.html#ga47a99458651cfaa1499cdf6892b3dfef", null ],
     [ "snicholls::containers::type_vectors", "group__core.html#ga5343d5d9989cd129b14afc3000110ee1", null ],
     [ "snicholls::metric::value_t", "group__core.html#gadaf16345f51e9692e6c814d688488472", null ],
     [ "snicholls::linalg::vector_view", "group__core.html#gaaf8a3aeb5ea9394805581b83f3c9254f", null ],
@@ -8213,6 +8314,12 @@ var group__core =
     [ "snicholls::finance::joint_rule", "group__core.html#gae875fcf7d9a29ad4819684a99c7f5557", [
       [ "snicholls::finance::joint_rule::join_holidays", "group__core.html#ggae875fcf7d9a29ad4819684a99c7f5557a85b66b5145e6c9e301f98b06b6fce54a", null ],
       [ "snicholls::finance::joint_rule::join_business_days", "group__core.html#ggae875fcf7d9a29ad4819684a99c7f5557a539899dff99a07df4906f26762c33ef2", null ]
+    ] ],
+    [ "snicholls::json_capability", "group__core.html#ga83e57a909fedcac7fff8eae003d891f3", [
+      [ "snicholls::json_capability::keeps_member_order", "group__core.html#gga83e57a909fedcac7fff8eae003d891f3a20c251680565583228200621b9086a4a", null ],
+      [ "snicholls::json_capability::sorts_members", "group__core.html#gga83e57a909fedcac7fff8eae003d891f3a2c816093191f5f7921dfffea9a1ed2a5", null ],
+      [ "snicholls::json_capability::deep_nesting", "group__core.html#gga83e57a909fedcac7fff8eae003d891f3ae34fa70739ef207c9185ec9e935eb993", null ],
+      [ "snicholls::json_capability::compile_time_parse", "group__core.html#gga83e57a909fedcac7fff8eae003d891f3a75fec1b0d2a7d87da0d85ac7493d2005", null ]
     ] ],
     [ "snicholls::json_errc", "group__core.html#ga0c391d9ae32ba1864726e822734a10f6", [
       [ "snicholls::json_errc::unexpected_end", "group__core.html#gga0c391d9ae32ba1864726e822734a10f6aac5ce2b4552243059b0276db843e7a43", null ],
@@ -8755,6 +8862,22 @@ var group__core =
       [ "snicholls::linalg::triangle::lower", "group__core.html#gga04587c556fd6ca8c8d13ca465bf59921a81e073b428b50247daba38531dcf412a", null ],
       [ "snicholls::linalg::triangle::upper", "group__core.html#gga04587c556fd6ca8c8d13ca465bf59921a0122b4c2c01ee1c698ecc309d2b8eb5a", null ]
     ] ],
+    [ "snicholls::twin_errc", "group__core.html#gaa22f7f4eb83da461f419f85578fa2c64", [
+      [ "snicholls::twin_errc::bad_key_text", "group__core.html#ggaa22f7f4eb83da461f419f85578fa2c64a8de6f0bab7080fc623ecca6f96d8c084", null ],
+      [ "snicholls::twin_errc::unknown_interface", "group__core.html#ggaa22f7f4eb83da461f419f85578fa2c64a618cd0395c7508239af76cd60886f8d0", null ],
+      [ "snicholls::twin_errc::unknown_implementation", "group__core.html#ggaa22f7f4eb83da461f419f85578fa2c64a05aef37734c2c65e8d94c1f1c2dc1c1f", null ],
+      [ "snicholls::twin_errc::wrong_interface", "group__core.html#ggaa22f7f4eb83da461f419f85578fa2c64aa3e0bd42bfe2d2a45d2b08f8e5b5e112", null ],
+      [ "snicholls::twin_errc::empty_handle", "group__core.html#ggaa22f7f4eb83da461f419f85578fa2c64acae799ced035e88928d4dbcd6d2d30c3", null ],
+      [ "snicholls::twin_errc::no_candidate", "group__core.html#ggaa22f7f4eb83da461f419f85578fa2c64a2bf32c254b8638d2d26541cb7b0768b3", null ]
+    ] ],
+    [ "snicholls::twin_no_capability", "group__core.html#gacfc64b84b9e0ee6f2fd723b9e44b1ee2", null ],
+    [ "snicholls::twin_verdict", "group__core.html#ga712110fa5c1892c1a13745a18c70a835", [
+      [ "snicholls::twin_verdict::chosen", "group__core.html#gga712110fa5c1892c1a13745a18c70a835aca071943e5acd1c8bcfbe0d2ee36fec2", null ],
+      [ "snicholls::twin_verdict::unavailable", "group__core.html#gga712110fa5c1892c1a13745a18c70a835a7060e0481896e00b3f7d20f1e8e2749a", null ],
+      [ "snicholls::twin_verdict::missing_features", "group__core.html#gga712110fa5c1892c1a13745a18c70a835a65744debef98c8014998ca34bcb2f6ca", null ],
+      [ "snicholls::twin_verdict::missing_capabilities", "group__core.html#gga712110fa5c1892c1a13745a18c70a835abf7f95dd043c4f172c5719a464e0ced7", null ],
+      [ "snicholls::twin_verdict::outranked", "group__core.html#gga712110fa5c1892c1a13745a18c70a835aa3cf2fe9186b01175d18cddbbbc26587", null ]
+    ] ],
     [ "snicholls::wf::undo_status", "group__core.html#gaf51241cd372b4262af97b4612b210127", [
       [ "snicholls::wf::undo_status::none", "group__core.html#ggaf51241cd372b4262af97b4612b210127a334c4a4c42fdb79d7ebc3e73b517e6f8", null ],
       [ "snicholls::wf::undo_status::undone", "group__core.html#ggaf51241cd372b4262af97b4612b210127a0bf8a4def642741ab7d78a3302d2e1a6", null ],
@@ -8936,7 +9059,13 @@ var group__core =
     [ "snicholls::bits::ceil_log2", "group__core.html#ga2884dd8c583f4fd9c5a441f3309f1c5f", null ],
     [ "snicholls::bits::ceil_power_of_two", "group__core.html#gad88319141364b5105a2aaaa7dd2337f3", null ],
     [ "snicholls::geometry::centre", "group__core.html#ga9e90acd7c1668ec2737af4a3c95cc898", null ],
-    [ "snicholls::check_json_value", "group__core.html#gae224d1452a6fa0262afd7828ec6fd701", null ],
+    [ "snicholls::check_every_binding", "group__core.html#ga21f95e828af291b79f8602297be5a3ad", null ],
+    [ "snicholls::check_json_claims", "group__core.html#ga95311427dd2d8c290736486f7a0c766f", null ],
+    [ "snicholls::check_json_claims_with", "group__core.html#ga4ca177ea3302046c5dd926fe04fca189", null ],
+    [ "snicholls::check_json_interface", "group__core.html#gaf8533d163398f92ac171b014b4d6fe54", null ],
+    [ "snicholls::check_json_twins", "group__core.html#ga8bf9990730f0c7e5a98a2bf4ff734559", null ],
+    [ "snicholls::check_json_value", "group__core.html#ga1ca998b498affd3007c727a07a05aeef", null ],
+    [ "snicholls::check_json_value_with", "group__core.html#ga5023d2509cfd473a2659929b390e7576", null ],
     [ "snicholls::check_kv_cas", "group__core.html#ga1ce91d5c5c5a4429f832b0b632544347", null ],
     [ "snicholls::check_loop_clock", "group__core.html#ga51c3c93a9ba16e604349b8e810f63e8f", null ],
     [ "snicholls::check_loop_clock_moves", "group__core.html#ga42dd39746359d21934ce35f5c3925930", null ],
@@ -9281,6 +9410,7 @@ var group__core =
     [ "snicholls::game::is_superadditive", "group__core.html#gad809bf0d6e3d5271e612b04fa8de9b48", null ],
     [ "snicholls::game::is_supermodular", "group__core.html#gadeff15bcd1adf58af186880029274567", null ],
     [ "snicholls::is_terminal", "group__core.html#ga3907fc1197ce235fd9ec188288453e6b", null ],
+    [ "snicholls::is_twin_name", "group__core.html#gac78779683414cd3ed2337b3a448bb368", null ],
     [ "snicholls::strings::is_upper", "group__core.html#ga049e401e16b8758c0a7b8e55e186a539", null ],
     [ "snicholls::sparse::is_valid", "group__core.html#ga4dd7b635947e2dcdd7ef62d8500f5262", null ],
     [ "snicholls::strings::is_valid_utf8", "group__core.html#gafaa2ad706f8bea9ce55781adeaaefd90", null ],
@@ -9541,6 +9671,7 @@ var group__core =
     [ "snicholls::parse_number", "group__core.html#ga252e477d9583fba6cd1160437643e6b4", null ],
     [ "snicholls::parse_peer_address", "group__core.html#gaec7023037ddeb9ffc0460ce73fc8850d", null ],
     [ "snicholls::parse_phone_number", "group__core.html#ga415a8f2b3872e1cc152d061e432be3db", null ],
+    [ "snicholls::parse_twin_key", "group__core.html#ga2ee9f7d8e689c69ed90b4a990eeaa5c6", null ],
     [ "snicholls::parse_unix", "group__core.html#ga778dc191ace7552e3507ede432fcffd5", null ],
     [ "snicholls::parse_utc", "group__core.html#gaeff645ac56469d875d61894ef61f6c6c", null ],
     [ "snicholls::parse_uuid", "group__core.html#ga0134c30fee080aebbf47a0cc967d59f7", null ],
@@ -9893,6 +10024,7 @@ var group__core =
     [ "snicholls::to_string", "group__core.html#gaf4c267cf24e307377d94e4d3541930fb", null ],
     [ "snicholls::to_string_view", "group__core.html#ga6a230c9cfc193a7942e8bffbb076531d", null ],
     [ "snicholls::to_sys_days", "group__core.html#ga67acbb45ecb9a9eb4a73601e2bb447da", null ],
+    [ "snicholls::to_text", "group__core.html#gaa963158cb5f15befa42eca088b9fd32e", null ],
     [ "snicholls::to_text", "group__core.html#ga5f499c0e40384a8149183332eb4ca539", null ],
     [ "snicholls::to_text", "group__core.html#gac4ab44d3515addfa332f715095d79cb6", null ],
     [ "snicholls::to_tuple", "group__core.html#gab6e85e5ecfec81aca2e8a6fd6285e870", null ],
@@ -9923,6 +10055,10 @@ var group__core =
     [ "snicholls::result_terminates::try_invoke", "group__core.html#gaa6cb0cb8075bb647a79e832c0865b583", null ],
     [ "snicholls::try_parse", "group__core.html#gadfa33eb7f345d5da723398de81885c38", null ],
     [ "snicholls::tuples", "group__core.html#ga58876fa4aed8c556d5ece13cd9725bde", null ],
+    [ "snicholls::twin_error_text", "group__core.html#ga4e3ec5e5dabe3f57e52f93f77e87cd84", null ],
+    [ "snicholls::twin_explain", "group__core.html#ga3adf14446c76a7e464d43d8658ebf352", null ],
+    [ "snicholls::twin_select", "group__core.html#ga522b9e233cd64714cc4e96aca0626150", null ],
+    [ "snicholls::twin_selection_of", "group__core.html#gaf530e38f6b55572720e44ce291310e27", null ],
     [ "snicholls::optim::two_loop", "group__core.html#ga1395d98496aa0d66d2808855bc67b5e0", null ],
     [ "snicholls::bits::type_class_size", "group__core.html#gad454e3d6a6f2f36e64a82b6469337833", null ],
     [ "snicholls::type_name", "group__core.html#ga415e6ad88baf1bb6438b965dfff7b18a", null ],
@@ -10314,6 +10450,8 @@ var group__core =
     [ "snicholls::fn::traverse", "group__core.html#ga7ce06f3cb3226211556da212a85ba81c", null ],
     [ "snicholls::strings::truncate", "group__core.html#ga1e97591f4329ff2d004c9e2255b3521c", null ],
     [ "snicholls::tuple_count_v", "group__core.html#ga029ab6b7ee9a3069898f8867d97480f6", null ],
+    [ "snicholls::twin_name_max", "group__core.html#gad931e28e368d3bf4e6eb35cd0961827b", null ],
+    [ "snicholls::twin_name_v", "group__core.html#ga008460b4f329e8d1663c5be6a9855c58", null ],
     [ "snicholls::fn::uncurry", "group__core.html#gae3696941ac5993700c66b4d14247976b", null ],
     [ "snicholls::strings::unescape", "group__core.html#ga4d8bad7d970d6d7ff0f57af7697e21a4", null ],
     [ "snicholls::strings::unescape_html", "group__core.html#gac3065cfb4cc8bbe5d2b3f740df9a3d75", null ],

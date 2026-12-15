@@ -80,7 +80,7 @@ var searchData=
   ['attention_5fsoftcap_5fv_77',['attention_softcap_v',['../transformer__config_8hpp.html#ad1aa73dd03ffcdabf3595501ed14db8a',1,'snicholls::ml']]],
   ['audience_78',['audience',['../structsnicholls_1_1token__claims.html#af4beed3d1a314ccb56152be7dfe0152f',1,'snicholls::token_claims']]],
   ['authorization_79',['authorization',['../structsnicholls_1_1https__request.html#ad57c44c15fc99ef38c1f1116f1786ba2',1,'snicholls::https_request']]],
-  ['available_80',['available',['../structsnicholls_1_1venue__balance.html#a1fe2bcec726217682f3ae76bf8af3357',1,'snicholls::venue_balance']]],
+  ['available_80',['available',['../structsnicholls_1_1venue__balance.html#a1fe2bcec726217682f3ae76bf8af3357',1,'snicholls::venue_balance::available'],['../structsnicholls_1_1twin__selection.html#ae01eb8b9ad7f8b566e69fd16dfd56896',1,'snicholls::twin_selection::available']]],
   ['available_5fat_81',['available_at',['../structsnicholls_1_1fact__dates.html#aa157c28a25eb1ba74f7590d6a637deb9',1,'snicholls::fact_dates']]],
   ['axes_82',['axes',['../structsnicholls_1_1ml_1_1axial__rope__table.html#a76feb23adb5ac498a148a7fc5076e7c7',1,'snicholls::ml::axial_rope_table']]]
 ];

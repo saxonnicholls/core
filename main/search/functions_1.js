@@ -41,7 +41,7 @@ var searchData=
   ['binomial_38',['binomial',['../group__core.html#ga6f206f754bbb7b07ba0ee9f44fbc4e6d',1,'snicholls::finance::binomial()'],['../group__core.html#gad3729ecf6b293cde9a3030801a481ab4',1,'snicholls::game::binomial()']]],
   ['bins_39',['bins',['../structsnicholls_1_1signal_1_1rfft__layout.html#a25e96037a1e08ab09c8fcde68f6fc268',1,'snicholls::signal::rfft_layout::bins()'],['../classsnicholls_1_1signal_1_1rfft__plan.html#a9257fd7da474e028b01169aa79c5c435',1,'snicholls::signal::rfft_plan::bins()'],['../structsnicholls_1_1signal_1_1mel__filterbank__options.html#aac45b6dd46b807451f733e898e9d9839',1,'snicholls::signal::mel_filterbank_options::bins()']]],
   ['bisect_40',['bisect',['../group__core.html#gab52b85efb4bb625f64d71dbb7979813a',1,'snicholls::math']]],
-  ['bit_41',['bit',['../classsnicholls_1_1uint256.html#a3a53edf264466cd7502b09f2253a9b3a',1,'snicholls::uint256']]],
+  ['bit_41',['bit',['../structsnicholls_1_1capability__set.html#a529f40e5cc497e4c3272fbb97bd6c9ad',1,'snicholls::capability_set::bit()'],['../classsnicholls_1_1uint256.html#a3a53edf264466cd7502b09f2253a9b3a',1,'snicholls::uint256::bit()']]],
   ['bit_5fmask_42',['bit_mask',['../group__core.html#ga917a8c5969f9aec92a56d9082ee8e6ba',1,'snicholls::bits']]],
   ['bit_5freversal_43',['bit_reversal',['../classsnicholls_1_1signal_1_1static__fft__plan.html#a8410cc3ceed5d1c70addffcf770928f0',1,'snicholls::signal::static_fft_plan']]],
   ['bit_5freversal_5fpermutation_44',['bit_reversal_permutation',['../namespacesnicholls_1_1signal.html#aa107af040b8154e4822d9456b457fcf3',1,'snicholls::signal']]],

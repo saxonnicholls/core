@@ -27,6 +27,7 @@ var classsnicholls_1_1any__json__value =
     [ "operator=", "classsnicholls_1_1any__json__value.html#a15c755c6f0c2b9e31ce93be5cbf3e910", null ],
     [ "operator=", "classsnicholls_1_1any__json__value.html#a054b1e754ecb28323b6044d03b9723e7", null ],
     [ "operator[]", "classsnicholls_1_1any__json__value.html#ad7e1a01e8e130b13b4b37326319d4c45", null ],
+    [ "parse_like", "classsnicholls_1_1any__json__value.html#a00fc3f0741d2b2f2f59f6a9c7fa98175", null ],
     [ "push_back", "classsnicholls_1_1any__json__value.html#a3f1edf3d33b0945105f0881c1227adc4", null ],
     [ "size", "classsnicholls_1_1any__json__value.html#ad8a8e2a8733bb760fbc5ea99b7887e64", null ],
     [ "operator==", "classsnicholls_1_1any__json__value.html#a2c3befe4f30859cd3c5804ab3d3536ec", null ]

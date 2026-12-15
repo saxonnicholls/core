@@ -1,5 +1,11 @@
 var concepts_2json_8hpp =
 [
+    [ "snicholls::json_capability", "group__core.html#ga83e57a909fedcac7fff8eae003d891f3", [
+      [ "snicholls::json_capability::keeps_member_order", "group__core.html#gga83e57a909fedcac7fff8eae003d891f3a20c251680565583228200621b9086a4a", null ],
+      [ "snicholls::json_capability::sorts_members", "group__core.html#gga83e57a909fedcac7fff8eae003d891f3a2c816093191f5f7921dfffea9a1ed2a5", null ],
+      [ "snicholls::json_capability::deep_nesting", "group__core.html#gga83e57a909fedcac7fff8eae003d891f3ae34fa70739ef207c9185ec9e935eb993", null ],
+      [ "snicholls::json_capability::compile_time_parse", "group__core.html#gga83e57a909fedcac7fff8eae003d891f3a75fec1b0d2a7d87da0d85ac7493d2005", null ]
+    ] ],
     [ "snicholls::json_errc", "group__core.html#ga0c391d9ae32ba1864726e822734a10f6", [
       [ "snicholls::json_errc::unexpected_end", "group__core.html#gga0c391d9ae32ba1864726e822734a10f6aac5ce2b4552243059b0276db843e7a43", null ],
       [ "snicholls::json_errc::unexpected_character", "group__core.html#gga0c391d9ae32ba1864726e822734a10f6adf367fb990f1a76035e3c1884443d8ee", null ],

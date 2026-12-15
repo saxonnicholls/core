@@ -350,6 +350,7 @@ var hierarchy =
     [ "snicholls::capability_conformance_report", "structsnicholls_1_1capability__conformance__report.html", null ],
     [ "snicholls::capability_error", "structsnicholls_1_1capability__error.html", null ],
     [ "snicholls::capability_message", "classsnicholls_1_1capability__message.html", null ],
+    [ "snicholls::capability_set&lt; Cap &gt;", "structsnicholls_1_1capability__set.html", null ],
     [ "snicholls::finance::instruments::kinds::cash", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1cash.html", null ],
     [ "snicholls::finance::cash_flow", "structsnicholls_1_1finance_1_1cash__flow.html", null ],
     [ "snicholls::finance::cash_ladder", "structsnicholls_1_1finance_1_1cash__ladder.html", null ],
@@ -592,6 +593,7 @@ var hierarchy =
         ] ]
       ] ],
       [ "std::runtime_error", null, [
+        [ "snicholls::json_conversion_error", "classsnicholls_1_1json__conversion__error.html", null ],
         [ "snicholls::json_parse_error", "classsnicholls_1_1json__parse__error.html", null ],
         [ "snicholls::utc_error", "structsnicholls_1_1utc__error.html", null ]
       ] ]
@@ -912,6 +914,11 @@ var hierarchy =
     [ "snicholls::json_codec_options", "structsnicholls_1_1json__codec__options.html", null ],
     [ "snicholls::json_double_text", "structsnicholls_1_1json__double__text.html", null ],
     [ "snicholls::json_error", "structsnicholls_1_1json__error.html", null ],
+    [ "snicholls::json_interface_maker", "structsnicholls_1_1json__interface__maker.html", null ],
+    [ "snicholls::json_kit_options", "structsnicholls_1_1json__kit__options.html", null ],
+    [ "snicholls::json_model_maker&lt; J &gt;", "structsnicholls_1_1json__model__maker.html", null ],
+    [ "snicholls::json_model_selection&lt; J &gt;", "structsnicholls_1_1json__model__selection.html", null ],
+    [ "snicholls::json_model_selection&lt; basic_json_value &gt;", "structsnicholls_1_1json__model__selection_3_01basic__json__value_01_4.html", null ],
     [ "snicholls::ml::json_schema_error", "structsnicholls_1_1ml_1_1json__schema__error.html", null ],
     [ "snicholls::ml::json_schema_options", "structsnicholls_1_1ml_1_1json__schema__options.html", null ],
     [ "snicholls::strings::json_string", "structsnicholls_1_1strings_1_1json__string.html", null ],
@@ -1746,6 +1753,18 @@ var hierarchy =
     [ "snicholls::country::TV", "structsnicholls_1_1country_1_1TV.html", null ],
     [ "snicholls::country::TW", "structsnicholls_1_1country_1_1TW.html", null ],
     [ "snicholls::currency::TWD", "structsnicholls_1_1currency_1_1TWD.html", null ],
+    [ "snicholls::twin_bindings&lt; Interface, Default, Others &gt;", "classsnicholls_1_1twin__bindings.html", null ],
+    [ "snicholls::twin_candidate&lt; Cap &gt;", "structsnicholls_1_1twin__candidate.html", null ],
+    [ "snicholls::twin_capability&lt; I &gt;", "structsnicholls_1_1twin__capability.html", null ],
+    [ "snicholls::twin_capability&lt; I &gt;", "structsnicholls_1_1twin__capability_3_01I_01_4.html", null ],
+    [ "snicholls::twin_error", "structsnicholls_1_1twin__error.html", null ],
+    [ "snicholls::twin_facts", "structsnicholls_1_1twin__facts.html", null ],
+    [ "snicholls::twin_handle", "classsnicholls_1_1twin__handle.html", null ],
+    [ "snicholls::twin_request&lt; Cap &gt;", "structsnicholls_1_1twin__request.html", null ],
+    [ "snicholls::twin_selection&lt; Cap &gt;", "structsnicholls_1_1twin__selection.html", null ],
+    [ "snicholls::twin_selection_traits&lt; Impl &gt;", "structsnicholls_1_1twin__selection__traits.html", null ],
+    [ "snicholls::twin_selection_traits&lt; json_value_adapter&lt; J &gt; &gt;", "structsnicholls_1_1twin__selection__traits_3_01json__value__adapter_3_01J_01_4_01_4.html", null ],
+    [ "snicholls::twin_table&lt; Bindings &gt;", "classsnicholls_1_1twin__table.html", null ],
     [ "snicholls::two_rule_zone", "classsnicholls_1_1two__rule__zone.html", null ],
     [ "snicholls::meta::type_list&lt; Ts &gt;", "structsnicholls_1_1meta_1_1type__list.html", null ],
     [ "snicholls::containers::detail::type_slot&lt; T, Array &gt;", null, [

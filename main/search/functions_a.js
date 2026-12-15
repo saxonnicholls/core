@@ -9,7 +9,7 @@ var searchData=
   ['keccak_5fxof_6',['keccak_xof',['../classsnicholls_1_1keccak__xof.html#a8610f98eef616f9af7bb6571f61c944d',1,'snicholls::keccak_xof']]],
   ['kernel_7',['kernel',['../classsnicholls_1_1signal_1_1polyphase__resampler.html#a5c131cfe7c311efee3b488203a133ca7',1,'snicholls::signal::polyphase_resampler']]],
   ['kernel_5fsize_8',['kernel_size',['../structsnicholls_1_1ml_1_1conv__shape.html#a002c393ab9bfcd497ffda47ffe0db877',1,'snicholls::ml::conv_shape']]],
-  ['key_9',['key',['../structsnicholls_1_1containers_1_1member__avl__traits.html#a1dfc05bbf07791bd3ebdd7eb7adbcb96',1,'snicholls::containers::member_avl_traits::key()'],['../classsnicholls_1_1json__writer.html#a0349af6effc4a88f49563ee29e5f25a8',1,'snicholls::json_writer::key()']]],
+  ['key_9',['key',['../structsnicholls_1_1containers_1_1member__avl__traits.html#a1dfc05bbf07791bd3ebdd7eb7adbcb96',1,'snicholls::containers::member_avl_traits::key()'],['../classsnicholls_1_1json__writer.html#a0349af6effc4a88f49563ee29e5f25a8',1,'snicholls::json_writer::key()'],['../classsnicholls_1_1twin__handle.html#ac6fca70c18c517d9609a9f777c4b232c',1,'snicholls::twin_handle::key()']]],
   ['key_5fblocks_10',['key_blocks',['../classsnicholls_1_1ml_1_1quantized__kv__cache__view.html#ac29f5e0764802bce94b01405e86f8295',1,'snicholls::ml::quantized_kv_cache_view']]],
   ['key_5fderivation_11',['key_derivation',['../classsnicholls_1_1blake3.html#a5176fcf72b7751a1594654fcfc0d72af',1,'snicholls::blake3']]],
   ['key_5fstore_5fadapter_12',['key_store_adapter',['../classsnicholls_1_1key__store__adapter.html#adafe06cd4111d171c6dcb1be9f3ed17b',1,'snicholls::key_store_adapter::key_store_adapter()'],['../group__core.html#gae20bbba04a444f43baed676a13711ca0',1,'snicholls::key_store_adapter()']]],

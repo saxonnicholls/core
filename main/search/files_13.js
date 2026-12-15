@@ -25,10 +25,13 @@ var searchData=
   ['transition_2ehpp_22',['transition.hpp',['../transition_8hpp.html',1,'']]],
   ['tree_5findex_2ehpp_23',['tree_index.hpp',['../tree__index_8hpp.html',1,'']]],
   ['trim_2ehpp_24',['trim.hpp',['../trim_8hpp.html',1,'']]],
-  ['type_5flist_2ehpp_25',['type_list.hpp',['../type__list_8hpp.html',1,'']]],
-  ['type_5fname_2ehpp_26',['type_name.hpp',['../type__name_8hpp.html',1,'']]],
-  ['type_5ftree_2ehpp_27',['type_tree.hpp',['../type__tree_8hpp.html',1,'']]],
-  ['type_5fvectors_2ehpp_28',['type_vectors.hpp',['../type__vectors_8hpp.html',1,'']]],
-  ['typeclasses_2ehpp_29',['typeclasses.hpp',['../typeclasses_8hpp.html',1,'']]],
-  ['types_2ehpp_30',['types.hpp',['../functional_2types_8hpp.html',1,'(Global Namespace)'],['../linalg_2types_8hpp.html',1,'(Global Namespace)']]]
+  ['twin_5fbindings_2ehpp_25',['twin_bindings.hpp',['../twin__bindings_8hpp.html',1,'']]],
+  ['twin_5fkey_2ehpp_26',['twin_key.hpp',['../twin__key_8hpp.html',1,'']]],
+  ['twin_5fselection_2ehpp_27',['twin_selection.hpp',['../twin__selection_8hpp.html',1,'']]],
+  ['type_5flist_2ehpp_28',['type_list.hpp',['../type__list_8hpp.html',1,'']]],
+  ['type_5fname_2ehpp_29',['type_name.hpp',['../type__name_8hpp.html',1,'']]],
+  ['type_5ftree_2ehpp_30',['type_tree.hpp',['../type__tree_8hpp.html',1,'']]],
+  ['type_5fvectors_2ehpp_31',['type_vectors.hpp',['../type__vectors_8hpp.html',1,'']]],
+  ['typeclasses_2ehpp_32',['typeclasses.hpp',['../typeclasses_8hpp.html',1,'']]],
+  ['types_2ehpp_33',['types.hpp',['../functional_2types_8hpp.html',1,'(Global Namespace)'],['../linalg_2types_8hpp.html',1,'(Global Namespace)']]]
 ];
