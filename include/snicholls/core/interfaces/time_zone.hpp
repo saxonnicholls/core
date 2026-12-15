@@ -10,7 +10,7 @@
 /// \ingroup core
 ///
 /// **Overview.** When the zone is chosen at run time (by an exchange, from a user's settings, from the IANA database),
-/// code holds a `time_zone_interface&` (crtp's interface of the same name). Its pure virtual functions are the
+/// code holds a `time_zone_interface&` (the interface of the same name above core). Its pure virtual functions are the
 /// operations of the concept `time_zone` (`concepts/time_zone.hpp`, where the contract and the conversions are
 /// documented), so the interface models the concept and `from_local`, `to_local` and `offset_at` take it as they are.
 /// `time_zone_adapter<Z>` puts any model behind the interface, owning it (`Z`) or referring to it (`Z&`);

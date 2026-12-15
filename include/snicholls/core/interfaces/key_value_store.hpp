@@ -5,7 +5,7 @@
 //  Copyright 2010-2026 Saxon Herschel Nicholls
 //
 //  The virtual twin of concepts/key_value_store.hpp: the same operations as pure virtual functions, for a store
-//  chosen at run time, and the adapters both ways. The surface is crtp's key_value_store_interface; the do_*
+//  chosen at run time, and the adapters both ways. The surface is the key_value_store_interface above core's; the do_*
 //  non-virtual-interface split is not needed, because the conveniences are free functions written once for both
 //  forms.
 //
@@ -35,7 +35,7 @@
 /// (`interfaces/kv_health.hpp`), `kv_backup_interface` (`interfaces/kv_backup.hpp`); a backend implements as many
 /// as it offers, and a caller holding one asks for another with `dynamic_cast`. Group: \ref core.
 ///
-/// **Implementations / variants.** `key_value_store_adapter<S>` over any model; above core, crtp's backends
+/// **Implementations / variants.** `key_value_store_adapter<S>` over any model; above core, the backends
 /// derive from the interface directly.
 ///
 /// **Guarantees.** Those of the concept, which every implementation keeps. The adapters add one: **no exception

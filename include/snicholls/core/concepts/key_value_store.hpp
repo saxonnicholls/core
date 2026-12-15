@@ -4,9 +4,9 @@
 //
 //  Copyright 2010-2026 Saxon Herschel Nicholls
 //
-//  The contract of crtp's key_value_store_interface (get / read, put, insert, contains, erase, erase of a range,
+//  The contract of a key_value_store_interface above core (get / read, put, insert, contains, erase, erase of a range,
 //  scans, prefix scans, atomic batches), with errors returned through snicholls::result instead of thrown, ranges
-//  that view their bounds instead of owning them, and the snapshot, sequence and digest of crtp's KV_PLAN D20.
+//  that view their bounds instead of owning them, and the snapshot, sequence and digest of its design (D20).
 //
 
 /// \file
@@ -32,7 +32,7 @@
 /// (sequence, digest) and a later run verifies it reads the same bytes on any backend.
 ///
 /// Use it for keyed persistence with ordered scans. Not for relational queries (an SQL layer), nor for typed
-/// objects (a codec layered on top, as crtp's `object_store`).
+/// objects (a codec layered on top, as an `object_store` above core).
 ///
 /// **Relationships.** The virtual twin is `key_value_store_interface` (`interfaces/key_value_store.hpp`), with
 /// adapters both ways; the reference implementation and test fake is `reference_key_value_store`
@@ -42,7 +42,7 @@
 /// are `snicholls::function_ref` (`function_ref.hpp`); the digest is SHA-256 (`hash/sha2.hpp`). Group: \ref core.
 ///
 /// **Implementations / variants.** In core, `reference_key_value_store` (a `std::map` with a byte-wise
-/// comparator). Above core: crtp's in-memory, JSON, SQL, RocksDB and base-encode-decode backends; the database
+/// comparator). Above core: in-memory, JSON, SQL, RocksDB and base-encode-decode backends; the database
 /// backends of the products. Each documents its own complexity and thread safety.
 ///
 /// **Guarantees.** Every implementation promises, and the conformance kit checks:
@@ -80,8 +80,9 @@
 /// `<optional>`, `<span>`, `<string>`, `<string_view>`, `<type_traits>`, `<utility>`, `<vector>`, and core's
 /// `function_ref.hpp`, `result.hpp`, `reflect/string_access.hpp`, `hash/sha2.hpp` (for the digest).
 ///
-/// **Known issues.** `kv_digest_v1` is named `crtp.kv.digest.v1` on the wire, the name agreed with its first
-/// consumers before it moved into core; the name's meaning never changes, and a new definition gets a new name.
+/// **Known issues.** `kv_digest_v1` is named `snicholls.kv.digest.v1` on the wire (since 0.37.1; before that its
+/// tag had another name, so digests taken by 0.37.0 and earlier differ); the name's meaning never changes, and a new
+/// definition gets a new name.
 /// Thread safety is a property of each implementation: the reference is not synchronised.
 ///
 /// **Status.** New in 0.22.0; `kv_encoded_key` in 0.27.0. Stable since 0.29.0: two real implementations (an SQL store on SQLite and on PostgreSQL) pass the kit.
@@ -129,7 +130,7 @@ namespace snicholls {
         not_retained       ///< the version or sequence asked for is older than the backend retains (`kv_history`)
     };
 
-    /// \brief A key that encodes itself (crtp's `encoded_key`, 0.27.0): not a byte sequence, but `k.key_bytes()` is a
+    /// \brief A key that encodes itself (an `encoded_key`, 0.27.0): not a byte sequence, but `k.key_bytes()` is a
     /// `noexcept` view of its encoding (a composite key of several fields), valid while `k` lives unchanged.
     /// \ingroup core
     /// \tparam K the type.
@@ -659,9 +660,9 @@ namespace snicholls {
 
     /// \brief The domain tag that starts every `kv_digest_v1` stream, its terminating NUL included (18 bytes).
     /// \ingroup core
-    inline constexpr std::string_view kv_digest_v1_tag{"crtp.kv.digest.v1\0", 18};
+    inline constexpr std::string_view kv_digest_v1_tag{"snicholls.kv.digest.v1\0", 23};
 
-    /// \brief The digest of a range, `crtp.kv.digest.v1`: SHA-256 over its pairs in key order. A stable wire contract.
+    /// \brief The digest of a range, `snicholls.kv.digest.v1`: SHA-256 over its pairs in key order. A stable wire contract.
     /// \ingroup core
     ///
     /// The stream is `kv_digest_v1_tag`, then for each pair in ascending key order

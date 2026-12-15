@@ -4,7 +4,7 @@
 //
 //  Copyright 2010-2026 Saxon Herschel Nicholls
 //
-//  The contract of crtp's http_client_interface (interfaces/http_interface.hpp: send(request) -> response, net_error
+//  The contract of an http_client_interface above core (interfaces/http_interface.hpp: send(request) -> response, net_error
 //  when there is no response), over core's http_request and http_response, with "no response" a capability_error
 //  instead of an exception. The transports (cpp-httplib, ts-moveables' client) stay above core.
 //
@@ -31,7 +31,7 @@
 /// `interfaces/http_client.hpp`, the reference `interfaces/http_client_reference.hpp`, the kit
 /// `interfaces/http_client_conformance.hpp`. Group: \ref core.
 ///
-/// **Implementations.** `loopback_http_client<H>` (over any handler, in memory). Above core: crtp's cpp-httplib client
+/// **Implementations.** `loopback_http_client<H>` (over any handler, in memory). Above core: a cpp-httplib client
 /// and ts-moveables' client.
 ///
 /// **Guarantees.** `validate_request` is `noexcept` and allocation-free. Thread safety is the implementation's.
@@ -45,8 +45,8 @@
 /// **Dependencies.** `<concepts>`, `<string>`, `<string_view>`, `<utility>`, `<vector>`, `capability_error.hpp`,
 /// `concepts/http_handler.hpp`.
 ///
-/// **Known issues.** Streaming bodies and WebSocket clients are not in the contract (crtp's
-/// `websocket_client_interface` stays crtp's).
+/// **Known issues.** Streaming bodies and WebSocket clients are not in the contract (a
+/// `websocket_client_interface` stays above core).
 ///
 /// **Status.** New in 0.27.0. Experimental until two real implementations pass the kit.
 

@@ -10,7 +10,7 @@
 /// \ingroup core
 ///
 /// **Overview.** When the engine is chosen at run time (configuration names SQLite or PostgreSQL), code holds a
-/// `sql_connection_interface&` (crtp's `sql_connection`); its `dialect()` is a `const sql_dialect_interface&`. Its
+/// `sql_connection_interface&` (as above core's `sql_connection`); its `dialect()` is a `const sql_dialect_interface&`. Its
 /// pure virtual functions are the operations of the concept `sql_connection` (`concepts/sql_connection.hpp`, where the
 /// contract is documented), so the interface models the concept and `sql_execute`, `sql_query` and `sql_transaction`
 /// take it. `sql_connection_adapter<C>` puts any model behind the interface, owning it (`C`) or referring to it
@@ -22,7 +22,7 @@
 /// **Relationships.** `concepts/sql_connection.hpp`, `interfaces/sql_dialect.hpp`,
 /// `interfaces/sql_connection_reference.hpp`, `interfaces/sql_connection_conformance.hpp`. Group: \ref core.
 ///
-/// **Implementations / variants.** `sql_connection_adapter<C>` over any model; crtp's engines may derive from the
+/// **Implementations / variants.** `sql_connection_adapter<C>` over any model; engines above core may derive from the
 /// interface directly.
 ///
 /// **Guarantees.** The adapters add one virtual call per operation. An adapter refers to its own model's dialect, so

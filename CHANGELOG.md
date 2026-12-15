@@ -3,6 +3,17 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.37.1 - 2026-12-15
+
+### Changed
+
+- **`kv_digest_v1`'s wire tag is `snicholls.kv.digest.v1`.** Digests taken by 0.37.0 and earlier differ from those
+  taken now; the golden vector of `interfaces/key_value_store_conformance.hpp` changes with it. No released library
+  stores one.
+- The documentation names the libraries above core generically.
+- `tests/finance/option_pricing_test.cpp` compares the run-time tree with `binomial<Steps>` at compile time over 64
+  steps, within MSVC's default constexpr step limit (the run-time tests still cover 301 steps).
+
 ## 0.37.0 - 2026-12-15
 
 The weighted Jaccard distance; the finance/ formulae for autodiff's lazy duals; a binomial tree sized at run time;
@@ -662,7 +673,7 @@ fix, and a README that says what is here.
 ## 0.27.0 - 2026-11-26
 
 The release core is pinned at for the next few weeks: one version across the family. Trade and settlement dates on
-every fact; the capability contracts from servers, crtp, ts-moveables and base-encode-decode (26 capabilities, each a
+every fact; the capability contracts from the libraries above core, ts-moveables and base-encode-decode (26 capabilities, each a
 concept and its virtual twin); securities facts and the securities provider; exact ratios, returns and the cash ladder;
 `random_source`, `uuid_generator`, `time_zone`, SQL, `task_pool` and `loop_clock`; `functional/`, Haskell's and OCaml's
 toolkit at compile time; the uint256 fast path; the k-d tree's bounded, tie-ordered queries.
@@ -696,7 +707,7 @@ toolkit at compile time; the uint256 fast path; the k-d tree's bounded, tie-orde
   ascending point index, and cut a tie at the k-th place by index, so a query is one well-defined list (it matches a
   reference sorting by distance then index, bit for bit, as ore-body's kriging requires on regular grids).
 - **The hash benchmarks compare with OpenSSL only through `-DSNICHOLLS_CORE_OPENSSL_ROOT`**, the family's pinned
-  `openssl-4.1.0` build (owned by crtp), never the system's; without it the comparison is skipped.
+  `openssl-4.1.0` build (built by a library above core), never the system's; without it the comparison is skipped.
   `SNICHOLLS_CORE_BENCH_OPENSSL` is gone.
 - **Trade and settlement dates are kept apart on every fact** (breaking): `payment_fact` and `onramp_fact` carry one
   `fact_dates dates` (`capability_ids.hpp`) in place of `occurred_at`: `trade_at` (when the economic event happened),
@@ -766,7 +777,7 @@ toolkit at compile time; the uint256 fast path; the k-d tree's bounded, tie-orde
 - **`containers::kd_tree::k_nearest_within(q, radius, out)`**: the k nearest points strictly within a radius, nearest
   first (SciPy's `cKDTree.query(k, distance_upper_bound=radius)`), the neighbourhood search kriging uses; tested against
   a linear scan in 1 to 5 dimensions and every metric. ore-body's own k-d tree is replaced by core's.
-- **Contracts lifted from crtp, ts-moveables and base-encode-decode** (each a concept, its pure virtual twin with
+- **Contracts lifted from the libraries above core, ts-moveables and base-encode-decode** (each a concept, its pure virtual twin with
   adapters both ways, a standard-library reference and a conformance kit, tested in every form):
   - **SQL**: `sql_value.hpp` (six parameter kinds as views, `sql_row` with exact typed getters, `sql_type`, the
     database-neutral `sql_errc` / `sql_error` with SQLSTATE and `may_retry`, and the exact mappings of `utc`, `uuid`,
@@ -792,11 +803,11 @@ toolkit at compile time; the uint256 fast path; the k-d tree's bounded, tie-orde
     handler; `validate_request`, `http_get`.
   - **`kv_cas`**: compare-and-swap as a key-value capability of its own (from servers' interim store), implemented
     by `reference_key_value_store`, with `check_kv_cas`; and `kv_encoded_key`, a key that encodes itself
-    (`key_bytes()`, crtp's `encoded_key` for composite keys), accepted by every `kv_*` convenience.
-- **From crtp's calendar** (best-version merge): `business_day_convention::half_month_modified_following` and
+    (`key_bytes()`, an `encoded_key` for composite keys), accepted by every `kv_*` convenience.
+- **From a calendar above core** (best-version merge): `business_day_convention::half_month_modified_following` and
   `nearest`; `end_of_month`, `is_end_of_month`, `advance_business_days`, `advance_months` (with the end-of-month
   rule), `count_business_days`, `holidays_between`, `joint_calendar`, `adjusted_calendar`.
-- **From crtp's HTTP interface** (best-version merge): `http_request::path_params`, `path_param`, `request_target`,
+- **From an HTTP interface above core** (best-version merge): `http_request::path_params`, `path_param`, `request_target`,
   `is_success`, `match_route`, and `route_table::add_pattern` (`:name` segments).
 - **`random_source`: the contract for cryptographically secure random bytes**, which fails closed.
   `concepts/random_source.hpp` (`is_random_source_like_v`, the concept `random_source_like`, `random_failed`),
@@ -1188,7 +1199,7 @@ Money, currencies and chains as compile-time types; capability concepts beside t
     (`put`, `insert`, `erase`), all or nothing, a batch `insert` of a present key failing the batch with
     `kv_errc::conflict`; the owning `kv_write_batch`; the conveniences `kv_get`, `kv_read`, `kv_contains`,
     `kv_put`, `kv_insert`, `kv_erase`, `kv_scan`, `kv_scan_prefix`, `kv_count`, over any one-byte sequence; and
-    `kv_digest_v1`, the stable `crtp.kv.digest.v1` digest of a range (SHA-256 over length-prefixed pairs).
+    `kv_digest_v1`, the stable `kv.digest.v1` digest of a range (SHA-256 over length-prefixed pairs).
   - `interfaces/key_value_store.hpp`: `kv_reader_interface`, `key_value_store_interface`, `kv_reader_adapter` and
     `key_value_store_adapter` (owning or referring), which let no exception of the adapted store through.
   - `interfaces/key_value_store_reference.hpp`: `reference_key_value_store` and `reference_kv_snapshot`, a

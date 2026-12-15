@@ -9,7 +9,7 @@
 /// \brief `snicholls::sqlite_dialect` and `snicholls::postgres_dialect`: the standard-library reference `sql_dialect`s.
 /// \ingroup core
 ///
-/// **Overview.** The text SQLite and PostgreSQL need, from crtp's dialects (SQL_PLAN.md D3) without their engine
+/// **Overview.** The text SQLite and PostgreSQL need, from the dialects above core (their design D3) without their engine
 /// extras:
 ///
 /// | | SQLite | PostgreSQL |
@@ -45,7 +45,7 @@
 /// **Dependencies.** `<cstddef>`, `<optional>`, `<string>`, `<string_view>`, `interfaces/sql_dialect.hpp`.
 ///
 /// **Known issues.** PostgreSQL has a native `UUID` type and `NUMERIC`; these dialects use `BYTEA` and `TEXT` so that
-/// the stored bytes and order are the same on both engines (crtp's open item on a native UUID stays open).
+/// the stored bytes and order are the same on both engines (a native UUID stays an open item).
 ///
 /// **Status.** New in 0.27.0.
 

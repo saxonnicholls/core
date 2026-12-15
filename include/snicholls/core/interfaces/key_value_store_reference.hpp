@@ -4,8 +4,8 @@
 //
 //  Copyright 2010-2026 Saxon Herschel Nicholls
 //
-//  The reference key-value store: crtp's in_memory_key_value_store reduced to the standard library (a std::map
-//  with a byte-wise comparator), with the copy-on-write snapshots of crtp's KV_PLAN D20, in-memory checkpoints,
+//  The reference key-value store: an in_memory_key_value_store reduced to the standard library (a std::map
+//  with a byte-wise comparator), with the copy-on-write snapshots of its design (D20), in-memory checkpoints,
 //  and the fault injection a test fake needs.
 //
 

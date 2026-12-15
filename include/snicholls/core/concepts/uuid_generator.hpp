@@ -4,7 +4,7 @@
 //
 //  Copyright 2010-2026 Saxon Herschel Nicholls
 //
-//  The contract of crtp's UUID generators (interfaces/uuid/uuid_generator.hpp, make_uuid / _v7 / _v4, behind
+//  The contract of the UUID generators above core (interfaces/uuid/uuid_generator.hpp, make_uuid / _v7 / _v4, behind
 //  uuid_interface.hpp), with the randomness and the clock as the caller's sources: core composes the identifiers
 //  (uuid.hpp), the operating system's randomness stays above core.
 //
@@ -35,7 +35,7 @@
 /// `interfaces/uuid_generator_conformance.hpp`; the clock is anything with `now().unix_millis()`. Group: \ref core.
 ///
 /// **Implementations.** `basic_uuid_generator<Random, Clock>` (standard library only, deterministic for a seeded
-/// source). Above core: the operating system's generator in crtp (`make_uuid`) and ts-moveables.
+/// source). Above core: the operating system's generator in ts-moveables and the libraries above core.
 ///
 /// **Guarantees.** A concept: no code. Thread safety is the implementation's (one generator per thread, or a lock).
 ///

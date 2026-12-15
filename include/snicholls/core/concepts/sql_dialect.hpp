@@ -4,10 +4,10 @@
 //
 //  Copyright 2010-2026 Saxon Herschel Nicholls
 //
-//  The contract of crtp's sql_dialect (interfaces/sql/sql_dialect.hpp; SQL_PLAN.md D2, D3): what text an engine needs.
+//  The contract of an sql_dialect above core (interfaces/sql/sql_dialect.hpp; SQL_PLAN.md D2, D3): what text an engine needs.
 //  Core reduces it to the parts that differ between engines (type names, placeholders, the transaction statement, the
 //  clustered-table suffix) and writes the statements once over them, in the SQL both SQLite and PostgreSQL accept.
-//  crtp's engine extras (PostgreSQL domains, per-column CHECKs and COLLATE, BRIN indexes) stay crtp's.
+//  Engine extras (PostgreSQL domains, per-column CHECKs and COLLATE, BRIN indexes) stay above core.
 //
 
 /// \file
@@ -40,7 +40,7 @@
 /// `interfaces/sql_dialect_conformance.hpp`; the engines' contract `concepts/sql_connection.hpp`. Group: \ref core.
 ///
 /// **Implementations.** `sqlite_dialect` and `postgres_dialect`, standard library only and `constexpr` where the
-/// language allows. Above core: crtp's dialects add their engines' extras.
+/// language allows. Above core: the dialects add their engines' extras.
 ///
 /// **Guarantees.** Dialects are stateless and immutable, so one instance serves every connection and thread. The
 /// generators allocate the text they return and nothing else.

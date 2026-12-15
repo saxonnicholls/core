@@ -19,7 +19,7 @@
 /// \snippet concepts/holiday_calendar_demo.cpp holiday_calendar
 ///
 /// **Relationships.** `finance/business_day.hpp` (the adjustment rules, `finance::weekend_calendar`, the reference
-/// calendar, and `finance::weekends_and_holidays`, a calendar from a predicate; since 0.27.0 also crtp's calendar
+/// calendar, and `finance::weekends_and_holidays`, a calendar from a predicate; since 0.27.0 also the calendar of a library above core
 /// operations over any model: `end_of_month`, `advance_business_days`, `advance_months`, `count_business_days`,
 /// `holidays_between`, `joint_calendar`, `adjusted_calendar`), `interfaces/holiday_calendar.hpp`,
 /// `interfaces/holiday_calendar_conformance.hpp`, `time/business_days.hpp` (Monday to Friday arithmetic).

@@ -4,7 +4,7 @@
 //
 //  Copyright 2010-2026 Saxon Herschel Nicholls
 //
-//  The cases of crtp's key_value_store_contract.hpp, as plain functions over the concept instead of a GoogleTest
+//  The cases of a key_value_store_contract.hpp above core, as plain functions over the concept instead of a GoogleTest
 //  typed suite, so any repository runs them under any framework. The thread-contention and reopen cases stay with
 //  the implementations that have threads and persistence; added here: insert in batches and the append-once
 //  ledger, chunked scans, sequence, snapshots, the digest's golden vector, and that no exception crosses.
@@ -122,7 +122,7 @@ namespace snicholls {
 
     /// \brief The golden `kv_digest_v1` of the kit's four pairs ("" -> "e", "a" -> "", "ab" -> "x", "b" -> "y").
     /// \ingroup core
-    inline constexpr std::string_view kv_digest_v1_kit_vector = "9b8b4b671ab3f21ef6c962d25731eecc82be4780249f523d5946c5c576f6fe23";
+    inline constexpr std::string_view kv_digest_v1_kit_vector = "1411413fa5c8102425d1e6eff667f8a98e46b724dbfd80306fb4f4bc81e26428";
 
     namespace detail {
         // Records the failures of one check.

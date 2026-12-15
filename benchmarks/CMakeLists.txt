@@ -11,7 +11,7 @@
 # handing over to Google Benchmark, so it links benchmark::benchmark rather
 # than benchmark_main.
 set(SNICHOLLS_CORE_OPENSSL_ROOT "" CACHE PATH
-    "The family's pinned OpenSSL build (openssl-4.1.0, owned by crtp) to compare the hash benchmarks with; never the system's")
+    "The family's pinned OpenSSL build (openssl-4.1.0, built by a library above core) to compare the hash benchmarks with; never the system's")
 
 function(snicholls_core_add_benchmark name source)
     add_executable(snicholls_core_${name} ${source})
@@ -74,7 +74,7 @@ snicholls_core_add_benchmark(sha3_benchmark hash/sha3_benchmark.cpp)
 snicholls_core_add_benchmark(wyhash_benchmark hash/wyhash_benchmark.cpp)
 snicholls_core_add_benchmark(check_digits_benchmark ids/check_digits_benchmark.cpp)
 # The hash benchmarks compare with OpenSSL only when pointed at the family's pinned build (openssl-4.1.0, built by
-# crtp from a pinned source): an informational row, never a dependency of core, and never the system's OpenSSL
+# a library above core, from a pinned source): an informational row, never a dependency of core, and never the system's OpenSSL
 if(SNICHOLLS_CORE_OPENSSL_ROOT)
     set(OPENSSL_ROOT_DIR "${SNICHOLLS_CORE_OPENSSL_ROOT}")
     set(OPENSSL_USE_STATIC_LIBS ON)

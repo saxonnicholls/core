@@ -4,9 +4,9 @@
 //
 //  Copyright 2010-2026 Saxon Herschel Nicholls
 //
-//  The contract of crtp's sql_connection (interfaces/sql/sql_connection.hpp; SQL_PLAN.md D2, D5, D6, D7): prepared
-//  statements, typed parameters, visited rows, transactions and batches, with every failure a result (crtp throws
-//  sql_error). crtp's pool, retries, statistics, health, bulk COPY, drivers and configuration stay crtp's.
+//  The contract of an sql_connection above core (interfaces/sql/sql_connection.hpp; SQL_PLAN.md D2, D5, D6, D7): prepared
+//  statements, typed parameters, visited rows, transactions and batches, with every failure a result (the library above
+//  throws sql_error). Its pool, retries, statistics, health, bulk COPY, drivers and configuration stay above core.
 //
 
 /// \file
@@ -52,14 +52,14 @@
 /// `interfaces/sql_connection_conformance.hpp`. Group: \ref core.
 ///
 /// **Implementations.** `memory_sql_connection`: an in-memory table store that runs exactly the statements core's
-/// generators write (a test double, not an SQL engine). Above core, in crtp: SQLite and PostgreSQL (libpq).
+/// generators write (a test double, not an SQL engine). Above core: SQLite and PostgreSQL (libpq).
 ///
 /// **Guarantees.** A connection is used by one thread at a time (as `sqlite3*` and `PGconn`); a pool above core
 /// shares them. A visitor must not use the connection it is called from.
 ///
 /// **Errors.** `sql_error`, as the contract says; nothing is thrown but `std::bad_alloc`.
 ///
-/// **Performance.** Not benchmarked here: crtp benchmarks its engines against hand-written sqlite3 and libpq.
+/// **Performance.** Not benchmarked here: the library above core benchmarks its engines against hand-written sqlite3 and libpq.
 ///
 /// **Tests and demos.** `tests/concepts/sql_connection_test.cpp`, `demos/concepts/sql_connection_demo.cpp`.
 ///

@@ -45,7 +45,7 @@
 /// **Known issues.** The request and response own their strings: an HTTP message is a payload, not an identifier,
 /// and routers above core build on owned requests. Streaming bodies and WebSocket upgrades are not in the contract.
 ///
-/// **Helpers** (from crtp's `http_interface.hpp`, 0.27.0): `path_param` (a pattern's captures, in
+/// **Helpers** (from an `http_interface.hpp` above core, 0.27.0): `path_param` (a pattern's captures, in
 /// `http_request::path_params`), `request_target`, `is_success`, `match_route`; headers by name are `find_header`
 /// (`http_header.hpp`). A client of this contract is `concepts/http_client.hpp`.
 ///

@@ -21,7 +21,7 @@
 /// **Relationships.** `concepts/sql_dialect.hpp`, `interfaces/sql_dialect_reference.hpp`,
 /// `interfaces/sql_dialect_conformance.hpp`, `interfaces/sql_connection.hpp`. Group: \ref core.
 ///
-/// **Implementations / variants.** `sql_dialect_adapter<D>` over any model; crtp's dialects may derive from the
+/// **Implementations / variants.** `sql_dialect_adapter<D>` over any model; dialects above core may derive from the
 /// interface directly.
 ///
 /// **Guarantees.** The adapters add one virtual call; dialects are immutable, so a shared one is safe from any thread.

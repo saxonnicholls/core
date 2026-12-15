@@ -10,7 +10,7 @@
 /// \ingroup core
 ///
 /// **Overview.** Drives any `sql_connection`, in either form, through the contract of `concepts/sql_connection.hpp`
-/// and reports which check failed (`interfaces/capability_conformance.hpp`); crtp's `sql_connection_contract` in core's
+/// and reports which check failed (`interfaces/capability_conformance.hpp`); an `sql_connection_contract` in core's
 /// form. Every statement is generated through the connection's own `dialect()`, so the same kit runs on SQLite,
 /// PostgreSQL and the in-memory reference. The probe is a default-constructible type with
 /// - `auto& connection()`: the implementation (a connection, a `sql_connection_interface&`, a `sql_connection_ref`),

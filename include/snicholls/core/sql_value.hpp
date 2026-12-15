@@ -4,10 +4,10 @@
 //
 //  Copyright 2010-2026 Saxon Herschel Nicholls
 //
-//  The values and errors of crtp's SQL interfaces (interfaces/sql/sql_value.hpp, sql_error.hpp; SQL_PLAN.md D4, D7):
+//  The values and errors of the SQL interfaces above core (interfaces/sql/sql_value.hpp, sql_error.hpp; SQL_PLAN.md D4, D7):
 //  six parameter kinds as views, rows visited with typed getters, database-neutral error codes. Getters return a
 //  result instead of throwing; the mappings of core's own types (utc, uuid, decimal, money) are here, the mappings of
-//  the libraries' types (crtp's column_traits) stay with those types.
+//  the libraries' types (their column traits) stay with those types.
 //
 
 /// \file
@@ -55,7 +55,7 @@
 /// `decimal.hpp`, `money/money.hpp`, `result.hpp`, `strings/utf8.hpp`, `time/utc.hpp`, `uuid.hpp`.
 ///
 /// **Known issues.** A `uuid`'s blob view points into the `uuid`: keep it alive for the call. C++ types of the
-/// libraries above core (crtp's objects, enumerations, durations) map through their own column traits, not here
+/// libraries above core (their objects, enumerations, durations) map through their own column traits, not here
 /// (type support, LIBRARIES section 5).
 ///
 /// **Status.** New in 0.27.0. Experimental, with the SQL contract.

@@ -181,7 +181,7 @@ static_assert(noexcept(kv_range::prefixed(b_a).contains(b_a)) && noexcept(kv_les
 static_assert(kv_write::put(b_a, b_b).op == kv_op::put && kv_write::insert(b_a, b_b).op == kv_op::insert);
 static_assert(kv_write::erase(b_a).op == kv_op::erase && kv_write::erase(b_a).value.empty());
 static_assert(std::is_trivially_copyable_v<kv_range> && std::is_trivially_copyable_v<kv_write>);
-static_assert(kv_digest_v1_tag.size() == 18 && kv_digest_v1_tag.back() == '\0');
+static_assert(kv_digest_v1_tag.size() == 23 && kv_digest_v1_tag.back() == '\0');
 
 std::string text(kv_bytes b) { return {reinterpret_cast<const char*>(b.data()), b.size()}; }
 
@@ -294,13 +294,13 @@ std::string digest_of(std::initializer_list<std::pair<std::string_view, std::str
 // Golden vectors computed independently (Python's hashlib over the stream the definition gives).
 TEST(KvDigestV1, MatchesTheGoldenVectors)
 {
-    EXPECT_EQ(digest_of({}), "49cc8b474da690ee60d4ed608adda992b1849d0ad932af2522fab22b51926bf7");
-    EXPECT_EQ(digest_of({{"k", "v"}}), "46bcb6a12f89e26a7a1ae7e7c4521e92f215b4f4e758b9a71ee442364c9a1084");
-    EXPECT_EQ(digest_of({{"", ""}}), "4f16f1ce0b78fd2f921d150633940b441c3ad3c35730ff200ecc51ff71a3fa57");
+    EXPECT_EQ(digest_of({}), "db4eadaa11556b1854d9698a935f62bb3e926335d2105c361f799b98320e0b84");
+    EXPECT_EQ(digest_of({{"k", "v"}}), "94cc50c4fd3be6659950365a453dd87c652a053ae746270528c436e77f144695");
+    EXPECT_EQ(digest_of({{"", ""}}), "cacf654ab1a429196683294b6cd5b8dce6cd0564adce3f677c44dfdc76f521bd");
     EXPECT_EQ(digest_of({{"aaa", "3"}, {"a", "1"}, {"aa", "2"}}),
-              "bc612522a5a114924c29a3027669712af0a0d85625495db6e2da3f649d3934dd");
+              "093186bf1ac5d3693fbce5ed57e0e64d05c3240795c588db2f58d58ae5868e97");
     EXPECT_EQ(digest_of({{std::string_view("\xff", 1), std::string_view("\0", 1)}, {std::string_view("\0\xff", 2), "\x80"}}),
-              "970600518e628d242ec3feda0e0af94a5d52bb98c783c04c577ac619821fd038");
+              "c210eac3d1713b8d327e3749b2ba51f35eb604676cdce0cdfa5d2c339b5b26ab");
 }
 
 TEST(KvDigestV1, CoversOnlyItsRangeAndSeesEveryByte)
@@ -313,7 +313,7 @@ TEST(KvDigestV1, CoversOnlyItsRangeAndSeesEveryByte)
 
 namespace {
 
-// A composite key that encodes itself (crtp's composite_key): accepted wherever a key is.
+// A composite key that encodes itself (a composite_key above core): accepted wherever a key is.
 struct composite_key {
     std::string encoded;
     [[nodiscard]] std::string_view key_bytes() const noexcept { return encoded; }

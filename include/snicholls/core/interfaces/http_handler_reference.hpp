@@ -14,7 +14,7 @@
 /// for an unknown path, 405 with an `Allow` header for a known path and another method, `HEAD` as `GET` without the
 /// body, and 500 with the fixed body `internal error` when a handler throws, so nothing of the exception (its message
 /// may carry user data or a secret) reaches the response. It is what a product's tests call routes through.
-/// `add_pattern` (0.27.0, from crtp's `http_server_interface::route`) registers a pattern whose `:name` segments
+/// `add_pattern` (0.27.0, from an `http_server_interface::route` above core) registers a pattern whose `:name` segments
 /// capture into the request's `path_params` (`match_route`); exact paths win, then patterns in registration order.
 ///
 /// \snippet interfaces/http_handler_reference_demo.cpp reference

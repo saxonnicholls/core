@@ -4,10 +4,10 @@
 //
 //  Copyright 2010-2026 Saxon Herschel Nicholls
 //
-//  The contract of crtp's time_zone_interface (interfaces/utc/time_zone_interface.hpp): the rules at an instant, a
+//  The contract of a time_zone_interface above core (interfaces/utc/time_zone_interface.hpp): the rules at an instant, a
 //  wall-clock time classified, local to UTC with gaps and folds explicit, RFC 3339 text with an offset. Errors are a
-//  result, not crtp's time_zone_error. The zone database (IANA tzdata, its loading, find by name) stays in ts-moveables
-//  and crtp.
+//  result, not an exception. The zone database (IANA tzdata, its loading, find by name) stays in ts-moveables
+//  and the libraries above core.
 //
 
 /// \file
@@ -42,7 +42,7 @@
 /// `interfaces/time_zone_conformance.hpp`. Group: \ref core.
 ///
 /// **Implementations.** `fixed_offset_zone` and `two_rule_zone` (a toy daylight-saving zone for tests). Above core:
-/// the IANA database adapters of ts-moveables and crtp (`utc_tz`).
+/// the IANA database adapters of ts-moveables and the libraries above core.
 ///
 /// **Guarantees.** Every function here is `constexpr` when the zone's `info` is; none allocates. `from_local` is
 /// exact: one or two calls to `info`.

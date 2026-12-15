@@ -101,7 +101,7 @@ constexpr finance::binomial_run<double> runtime_tree(const option& o, exercise_s
     return finance::binomial(o, std::span<double>(work), style);
 }
 static_assert(m::near(runtime_tree<5>(five_months).value, 4.488458534725914, 1e-12));   // Hull's five steps
-static_assert(m::near(runtime_tree<200>(atm_put).value, finance::binomial<200>(atm_put).value, 1e-12));
+static_assert(m::near(runtime_tree<64>(atm_put).value, finance::binomial<64>(atm_put).value, 1e-12));   // 64: MSVC's default step limit
 static_assert(m::near(runtime_tree<100>(index_call, exercise_style::european).value,
                       finance::binomial<100>(index_call, exercise_style::european).value, 1e-11));
 static_assert(m::near(runtime_tree<64>(atm_put).delta, finance::binomial<64>(atm_put).delta, 1e-13));

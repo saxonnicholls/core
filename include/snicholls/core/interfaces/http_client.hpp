@@ -10,7 +10,7 @@
 /// \ingroup core
 ///
 /// **Overview.** When the client is chosen at run time (a real transport in production, a loopback in tests), code
-/// holds an `http_client_interface&` (crtp's `http_client_interface`). Its pure virtual function is the operation of
+/// holds an `http_client_interface&` (the same name as above core's). Its pure virtual function is the operation of
 /// the concept `http_client` (`concepts/http_client.hpp`, where the contract is documented), so the interface models
 /// the concept. `http_client_adapter<C>` puts any model behind the interface, owning it (`C`) or referring to it
 /// (`C&`); `http_client_ref` is a copyable, non-owning handle on the interface that models the concept.
