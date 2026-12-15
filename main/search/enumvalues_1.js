@@ -44,9 +44,10 @@ var searchData=
   ['bright_5fyellow_41',['bright_yellow',['../group__core.html#ggadc161e1bb4e3c95fb1f92903c8e89da9a75dd76d162b9554ec8b63736bc22d93e',1,'snicholls']]],
   ['broadcast_42',['broadcast',['../group__core.html#ggabd064cb0ad57d4373601f3c05445c9b1ab605ea609b9dfcf295cfd5a7803dcd37',1,'snicholls']]],
   ['buffer_5ftoo_5fsmall_43',['buffer_too_small',['../namespacesnicholls.html#a951e3bc71422bd60fd2d31c0350dafe2a115eca9246eb7d59f3139bc1d0a668d7',1,'snicholls']]],
-  ['busy_44',['busy',['../group__core.html#gga2c93cce5296eccc14d00ccd8b4b7b522a8bc1b2f84252c3df4edd53e4aad097a7',1,'snicholls']]],
-  ['buy_45',['buy',['../group__core.html#ggaf012a44bad56cf52754d2093ba36943ba0461ebd2b773878eac9f78a891912d65',1,'snicholls']]],
-  ['by_5fcontract_46',['by_contract',['../namespacesnicholls.html#aa9beb166bd6c96613d69b8bf1e13cfc6acbfdb68cb4aeba953fd9dbec328d8c8f',1,'snicholls']]],
-  ['byte_47',['byte',['../group__core.html#ggabecc5bf55e610adea310edf529547519a40ea57d3ee3c07bf1c102b466e1c3091',1,'snicholls::ml']]],
-  ['bytes_48',['bytes',['../group__core.html#gga77f8481e10b420d8a8d6a9ce07770c29a4b3a6218bb3e3a7303e8a171a60fcf92',1,'bytessnicholls::ml'],['../namespacesnicholls.html#a1233e9897a17b596f4838b5d21e92d74a4b3a6218bb3e3a7303e8a171a60fcf92',1,'snicholls::bytes']]]
+  ['business_5f252_44',['business_252',['../group__core.html#ggabb1dc582b18a71ba92c40a240d0f9274a0a17675d9a20a5ce74729395e7087c05',1,'snicholls::finance']]],
+  ['busy_45',['busy',['../group__core.html#gga2c93cce5296eccc14d00ccd8b4b7b522a8bc1b2f84252c3df4edd53e4aad097a7',1,'snicholls']]],
+  ['buy_46',['buy',['../group__core.html#ggaf012a44bad56cf52754d2093ba36943ba0461ebd2b773878eac9f78a891912d65',1,'snicholls']]],
+  ['by_5fcontract_47',['by_contract',['../namespacesnicholls.html#aa9beb166bd6c96613d69b8bf1e13cfc6acbfdb68cb4aeba953fd9dbec328d8c8f',1,'snicholls']]],
+  ['byte_48',['byte',['../group__core.html#ggabecc5bf55e610adea310edf529547519a40ea57d3ee3c07bf1c102b466e1c3091',1,'snicholls::ml']]],
+  ['bytes_49',['bytes',['../group__core.html#gga77f8481e10b420d8a8d6a9ce07770c29a4b3a6218bb3e3a7303e8a171a60fcf92',1,'bytessnicholls::ml'],['../namespacesnicholls.html#a1233e9897a17b596f4838b5d21e92d74a4b3a6218bb3e3a7303e8a171a60fcf92',1,'snicholls::bytes']]]
 ];

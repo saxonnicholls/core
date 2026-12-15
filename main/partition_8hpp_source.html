@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.36.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -134,7 +134,7 @@ $(function(){initNavTree('partition_8hpp_source.html','',''); });
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>                [[maybe_unused]] <span class="keyword">const</span> <span class="keyword">auto</span> one = [&amp;]&lt;std::size_t K, std::size_t... Js&gt;(std::integral_constant&lt;std::size_t, K&gt;, std::index_sequence&lt;Js...&gt;) {</div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>                    <span class="keywordflow">return</span> std::array&lt;T, N&gt;{element(<a class="code hl_enumvalue" href="group__core.html#gga4bebf24768ac39ca4044a03970107887a10ae9fc7d453b0dd525d0edf2ede7961">list</a>, K * D + Js)...};</div>
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>                };</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>                <span class="keywordflow">return</span> std::array&lt;std::array&lt;T, N&gt;, Count&gt;{one(std::integral_constant&lt;std::size_t, Ks&gt;{}, std::make_index_sequence&lt;N&gt;{})...};</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>                <span class="keywordflow">return</span> std::array&lt;std::array&lt;T, N&gt;, Count&gt;{<a class="code hl_enumvalue" href="group__core.html#ggabb1dc582b18a71ba92c40a240d0f9274af97c5d29941bfb1b2fdab0874906ab82">one</a>(std::integral_constant&lt;std::size_t, Ks&gt;{}, std::make_index_sequence&lt;N&gt;{})...};</div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            }(std::make_index_sequence&lt;Count&gt;{});</div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        }</div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
@@ -251,6 +251,7 @@ $(function(){initNavTree('partition_8hpp_source.html','',''); });
 <div class="ttc" id="agroup__core_html_ga9706d5808dd051957ad876a9df6422b0"><div class="ttname"><a href="group__core.html#ga9706d5808dd051957ad876a9df6422b0">snicholls::bell_v</a></div><div class="ttdeci">constexpr std::uint64_t bell_v</div><div class="ttdoc">The Bell number: how many ways N elements can be grouped into blocks.</div><div class="ttdef"><b>Definition</b> <a href="#l00176">partition.hpp:176</a></div></div>
 <div class="ttc" id="agroup__core_html_gafe3b2b558cc1f17aa87c61e15ce53349"><div class="ttname"><a href="group__core.html#gafe3b2b558cc1f17aa87c61e15ce53349">snicholls::partition_padded</a></div><div class="ttdeci">constexpr std::array&lt; std::array&lt; T, N &gt;, partition_overhang_count(M, D)&gt; partition_padded(const std::array&lt; T, M &gt; &amp;list, const T &amp;pad)</div><div class="ttdoc">Partition[list, n, d, {1, 1}, pad]: a sublist at every offset within the list, padded past its end.</div><div class="ttdef"><b>Definition</b> <a href="#l00126">partition.hpp:126</a></div></div>
 <div class="ttc" id="agroup__core_html_gga4bebf24768ac39ca4044a03970107887a10ae9fc7d453b0dd525d0edf2ede7961"><div class="ttname"><a href="group__core.html#gga4bebf24768ac39ca4044a03970107887a10ae9fc7d453b0dd525d0edf2ede7961">snicholls::remote_files_op::list</a></div><div class="ttdeci">@ list</div><div class="ttdoc">list: always supported</div><div class="ttdef"><b>Definition</b> <a href="concepts_2remote__files_8hpp_source.html#l00094">remote_files.hpp:94</a></div></div>
+<div class="ttc" id="agroup__core_html_ggabb1dc582b18a71ba92c40a240d0f9274af97c5d29941bfb1b2fdab0874906ab82"><div class="ttname"><a href="group__core.html#ggabb1dc582b18a71ba92c40a240d0f9274af97c5d29941bfb1b2fdab0874906ab82">snicholls::finance::day_count_basis::one</a></div><div class="ttdeci">@ one</div><div class="ttdoc">one_day_count</div><div class="ttdef"><b>Definition</b> <a href="finance_2day__count_8hpp_source.html#l00971">day_count.hpp:971</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

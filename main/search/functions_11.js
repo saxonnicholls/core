@@ -187,6 +187,7 @@ var searchData=
   ['run_5fwallet_5fverifier_5fconformance_184',['run_wallet_verifier_conformance',['../group__core.html#gaee8ebdb100465f5047f3fa1e370d10e8',1,'snicholls']]],
   ['runnalls_5fcost_185',['runnalls_cost',['../group__core.html#ga4ab3a5ba7befbb1ccdb193d4d8eab014',1,'snicholls::tracking']]],
   ['running_5fextremes_186',['running_extremes',['../group__core.html#ga364d64a2b514dae51a82481a7ee994e0',1,'snicholls::bits']]],
-  ['rwkv_5fencode_187',['rwkv_encode',['../rwkv__tokenizer_8hpp.html#afaeb1d64ba5b3c3ecdf851b7caa4046e',1,'snicholls::ml']]],
-  ['rwkv_5funescape_188',['rwkv_unescape',['../rwkv__tokenizer_8hpp.html#a80267ddf7738262889b46d642717537a',1,'snicholls::ml']]]
+  ['ruzicka_5fsimilarity_187',['ruzicka_similarity',['../group__core.html#ga7d9345ad8e7c35dd72ba8c8a1d824713',1,'snicholls::metric']]],
+  ['rwkv_5fencode_188',['rwkv_encode',['../rwkv__tokenizer_8hpp.html#afaeb1d64ba5b3c3ecdf851b7caa4046e',1,'snicholls::ml']]],
+  ['rwkv_5funescape_189',['rwkv_unescape',['../rwkv__tokenizer_8hpp.html#a80267ddf7738262889b46d642717537a',1,'snicholls::ml']]]
 ];

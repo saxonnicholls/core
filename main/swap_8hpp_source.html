@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.36.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -238,11 +238,11 @@ $(function(){initNavTree('swap_8hpp_source.html','',''); });
 <div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span></div>
 <div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> V, leg_sequence Leg, <span class="keyword">typename</span> N, <span class="keyword">typename</span> P, <span class="keyword">typename</span> D, <span class="keyword">typename</span> X&gt;</div>
 <div class="foldopen" id="foldopen00235" data-start="{" data-end="}">
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno"><a class="line" href="group__core.html#gae1265004b6c2dfb69f47bd3edfd17819">  235</a></span>    [[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__core.html#gae1265004b6c2dfb69f47bd3edfd17819">xccy_par_basis</a>(<span class="keyword">const</span> V&amp; target, <span class="keyword">const</span> Leg&amp; leg, <span class="keyword">const</span> N&amp; notional, P&amp;&amp; projection, D&amp;&amp; discount, <span class="keyword">const</span> X&amp; fx_spot,</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno"><a class="line" href="group__core.html#gae1265004b6c2dfb69f47bd3edfd17819">  235</a></span>    [[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__core.html#gae1265004b6c2dfb69f47bd3edfd17819">xccy_par_basis</a>(<span class="keyword">const</span> V&amp; <a class="code hl_struct" href="structsnicholls_1_1finance_1_1target.html">target</a>, <span class="keyword">const</span> Leg&amp; leg, <span class="keyword">const</span> N&amp; notional, P&amp;&amp; projection, D&amp;&amp; discount, <span class="keyword">const</span> X&amp; fx_spot,</div>
 <div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>                                                <span class="keywordtype">bool</span> exchange = <span class="keyword">true</span>)</div>
 <div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    {</div>
 <div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        <span class="keyword">const</span> <span class="keyword">auto</span> at_zero = <a class="code hl_function" href="group__core.html#gae346e4b209398b12332a85b6168a617d">xccy_leg_pv</a>(leg, <a class="code hl_typedef" href="group__core.html#ga3d392d9fc505940ead1c6ad0863af25a">leg_value_t&lt;Leg&gt;</a>(0), notional, projection, discount, fx_spot, exchange);</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>        <span class="keywordflow">return</span> (target - at_zero) / (fx_spot * notional * <a class="code hl_function" href="group__core.html#ga323c1cfe42754d71fca518b78feada60">annuity</a>(leg, discount));</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>        <span class="keywordflow">return</span> (<a class="code hl_struct" href="structsnicholls_1_1finance_1_1target.html">target</a> - at_zero) / (fx_spot * notional * <a class="code hl_function" href="group__core.html#ga323c1cfe42754d71fca518b78feada60">annuity</a>(leg, discount));</div>
 <div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    }</div>
 </div>
 <div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span> </div>
@@ -272,6 +272,7 @@ $(function(){initNavTree('swap_8hpp_source.html','',''); });
 <div class="ttc" id="astructsnicholls_1_1finance_1_1accrual__period_html_a939811006af2a5e8f7fcd160b99ea86f"><div class="ttname"><a href="structsnicholls_1_1finance_1_1accrual__period.html#a939811006af2a5e8f7fcd160b99ea86f">snicholls::finance::accrual_period::accrual</a></div><div class="ttdeci">T accrual</div><div class="ttdef"><b>Definition</b> <a href="#l00076">swap.hpp:76</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1finance_1_1accrual__period_html_aa153caa74706da1929c6959162ecb9eb"><div class="ttname"><a href="structsnicholls_1_1finance_1_1accrual__period.html#aa153caa74706da1929c6959162ecb9eb">snicholls::finance::accrual_period::end</a></div><div class="ttdeci">T end</div><div class="ttdoc">The accrual end.</div><div class="ttdef"><b>Definition</b> <a href="#l00074">swap.hpp:74</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1finance_1_1accrual__period_html_ab33f8e0c5fcd4498def5b879dac82276"><div class="ttname"><a href="structsnicholls_1_1finance_1_1accrual__period.html#ab33f8e0c5fcd4498def5b879dac82276">snicholls::finance::accrual_period::pay</a></div><div class="ttdeci">T pay</div><div class="ttdoc">The payment.</div><div class="ttdef"><b>Definition</b> <a href="#l00075">swap.hpp:75</a></div></div>
+<div class="ttc" id="astructsnicholls_1_1finance_1_1target_html"><div class="ttname"><a href="structsnicholls_1_1finance_1_1target.html">snicholls::finance::target</a></div><div class="ttdoc">TARGET, the euro settlement system (QuantLib TARGET): New Year and Christmas; from 2000 also Good Fri...</div><div class="ttdef"><b>Definition</b> <a href="holiday__calendars_8hpp_source.html#l00779">holiday_calendars.hpp:779</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -19,6 +19,7 @@ var scalar_8hpp =
     [ "snicholls::math::op::equal", "namespacesnicholls_1_1math_1_1op.html#a4a3a87738d916659efaab5edb055c5e2", null ],
     [ "snicholls::math::op::erf", "namespacesnicholls_1_1math_1_1op.html#aae3c5c53021bdc80b314041c1a28611c", null ],
     [ "snicholls::math::op::erfc", "namespacesnicholls_1_1math_1_1op.html#a82ac2cceaafc934d1380c2f382fce35c", null ],
+    [ "snicholls::math::op::eval", "namespacesnicholls_1_1math_1_1op.html#af75a7d57f737ae6d1e9b4bd6f20b605e", null ],
     [ "snicholls::math::op::exp", "namespacesnicholls_1_1math_1_1op.html#a4d1367efe19728bae477051a2a41d87f", null ],
     [ "snicholls::math::op::expm1", "namespacesnicholls_1_1math_1_1op.html#a41c5f4acd78d5d0345e9e395185bb4eb", null ],
     [ "snicholls::math::op::greater", "namespacesnicholls_1_1math_1_1op.html#a3205c0b475006119c960df614665f4e2", null ],

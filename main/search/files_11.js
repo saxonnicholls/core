@@ -32,6 +32,7 @@ var searchData=
   ['row_2ehpp_29',['row.hpp',['../row_8hpp.html',1,'']]],
   ['rust_2ehpp_30',['rust.hpp',['../rust_8hpp.html',1,'']]],
   ['rust_5fiter_2ehpp_31',['rust_iter.hpp',['../rust__iter_8hpp.html',1,'']]],
-  ['rwkv_2ehpp_32',['rwkv.hpp',['../rwkv_8hpp.html',1,'']]],
-  ['rwkv_5ftokenizer_2ehpp_33',['rwkv_tokenizer.hpp',['../rwkv__tokenizer_8hpp.html',1,'']]]
+  ['ruzicka_2ehpp_32',['ruzicka.hpp',['../ruzicka_8hpp.html',1,'']]],
+  ['rwkv_2ehpp_33',['rwkv.hpp',['../rwkv_8hpp.html',1,'']]],
+  ['rwkv_5ftokenizer_2ehpp_34',['rwkv_tokenizer.hpp',['../rwkv__tokenizer_8hpp.html',1,'']]]
 ];

@@ -22,7 +22,7 @@ var searchData=
   ['shift_5fforward_19',['shift_forward',['../group__core.html#gga5526a424aa73452d7bed916ba340b709a6145e81ecb0389fadbdb44b54e949bf5',1,'snicholls']]],
   ['sigmoid_20',['sigmoid',['../transformer__config_8hpp.html#a6ecd02f0374ce72ec8169a1bb8fce7cbaaccc4a6aef7653498bcf65507244b7f5',1,'snicholls::ml']]],
   ['signature_5finvalid_21',['signature_invalid',['../group__core.html#gga997cdf403bc1fdb65d339be4800d8baca415f4b5347d46f8e7c431f762bfee6b2',1,'snicholls']]],
-  ['simple_22',['simple',['../group__core.html#gga9279f2599646d475224d88e0bc22be16a8dbdda48fb8748d6746f1965824e966a',1,'snicholls::finance']]],
+  ['simple_22',['simple',['../group__core.html#gga9279f2599646d475224d88e0bc22be16a8dbdda48fb8748d6746f1965824e966a',1,'simplesnicholls::finance'],['../group__core.html#ggabb1dc582b18a71ba92c40a240d0f9274a8dbdda48fb8748d6746f1965824e966a',1,'simplesnicholls::finance']]],
   ['singular_23',['singular',['../group__core.html#gga5022bc05054efff84b4729afa44d90a0a6558000adbdbb1f87a94fe236eeae5e8',1,'singularsnicholls::linalg'],['../group__core.html#ggaf6d5e4acbd97a55c224ced751a3bb151a6558000adbdbb1f87a94fe236eeae5e8',1,'singularsnicholls::linalg']]],
   ['slaney_24',['slaney',['../group__core.html#gga3491e0da79b7df84b82c9feba710e8d4a1f4622f0f0384c96a29998a23ca86284',1,'snicholls::signal::slaney'],['../group__core.html#gga62378c4bef12bb7bcae65c0cd9e6f102a1f4622f0f0384c96a29998a23ca86284',1,'snicholls::signal::slaney']]],
   ['smooth_5fl1_25',['smooth_l1',['../jepa_8hpp.html#a78ee67ecc4257e9c2726f70f10971870ab2f5e937ee27b943f474a71bef4bd68d',1,'snicholls::ml']]],

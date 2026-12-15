@@ -181,7 +181,7 @@ var searchData=
   ['floor_5fpower_5fof_5ftwo_178',['floor_power_of_two',['../group__core.html#ga4523c947059e9a12fa0d58306ecb8200',1,'snicholls::bits']]],
   ['flow_179',['flow',['../patterns.html#autotoc_md61',1,'Dated money: one cash flow'],['../structsnicholls_1_1finance_1_1valuation.html#a56ec79f7e6cba213814f40498bf08c4f',1,'snicholls::finance::valuation::flow']]],
   ['flow_5fsequence_180',['flow_sequence',['../conceptsnicholls_1_1finance_1_1flow__sequence.html',1,'snicholls::finance']]],
-  ['flow_5ftimes_181',['flow_times',['../group__core.html#gacb2e34d1374a4e22cce5c566dac150d4',1,'snicholls::finance']]],
+  ['flow_5ftimes_181',['flow_times',['../group__core.html#gafc8016c1a0770c94de9a5b9d1168db83',1,'snicholls::finance']]],
   ['flow_5fvalue_5ft_182',['flow_value_t',['../group__core.html#gadc08b9cd8947842b086af89c244490e1',1,'snicholls::finance']]],
   ['flush_183',['flush',['../classsnicholls_1_1acout.html#a1215a764d165b9c33a9793c9109918b9',1,'snicholls::acout::flush()'],['../classsnicholls_1_1debouncer.html#abd9c255c2963063eece49cf52df87e77',1,'snicholls::debouncer::flush()'],['../classsnicholls_1_1throttler.html#a788a87da92ca276a138c0ad211de4170',1,'snicholls::throttler::flush()'],['../classsnicholls_1_1memory__transport.html#a1cc3c69018998b27edfc3922a70df225',1,'snicholls::memory_transport::flush()'],['../structsnicholls_1_1pipeline_1_1batch__stage.html#a616c1303284ca18b5c2e1b82b18256fb',1,'snicholls::pipeline::batch_stage::flush()']]],
   ['fm_184',['FM',['../structsnicholls_1_1country_1_1FM.html',1,'snicholls::country']]],

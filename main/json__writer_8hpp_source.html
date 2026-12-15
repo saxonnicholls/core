@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.36.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -211,9 +211,9 @@ $(function(){initNavTree('json__writer_8hpp_source.html','',''); });
 <div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
 <div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>            std::uint64_t delta = M_plus.f - M_minus.f, dist = M_plus.f - w.f;</div>
 <div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>            <span class="keyword">const</span> <span class="keywordtype">int</span> shift = -M_plus.e;</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>            <span class="keyword">const</span> std::uint64_t one = std::uint64_t{1} &lt;&lt; shift;</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>            <span class="keyword">const</span> std::uint64_t <a class="code hl_enumvalue" href="group__core.html#ggabb1dc582b18a71ba92c40a240d0f9274af97c5d29941bfb1b2fdab0874906ab82">one</a> = std::uint64_t{1} &lt;&lt; shift;</div>
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>            <span class="keyword">auto</span> p1 = <span class="keyword">static_cast&lt;</span>std::uint32_t<span class="keyword">&gt;</span>(M_plus.f &gt;&gt; shift);</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>            std::uint64_t p2 = M_plus.f &amp; (one - 1);</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>            std::uint64_t p2 = M_plus.f &amp; (<a class="code hl_enumvalue" href="group__core.html#ggabb1dc582b18a71ba92c40a240d0f9274af97c5d29941bfb1b2fdab0874906ab82">one</a> - 1);</div>
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>            std::uint32_t tens = 1;</div>
 <div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>            <span class="keywordtype">int</span> n = 1;</div>
 <div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            <span class="keywordflow">while</span> (n &lt; 10 &amp;&amp; p1 &gt;= tens * std::uint64_t{10}) {</div>
@@ -237,7 +237,7 @@ $(function(){initNavTree('json__writer_8hpp_source.html','',''); });
 <div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>            <span class="keywordflow">for</span> (;;) {</div>
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>                p2 *= 10;</div>
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>                <span class="keyword">const</span> std::uint64_t d = p2 &gt;&gt; shift;</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>                p2 &amp;= one - 1;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>                p2 &amp;= <a class="code hl_enumvalue" href="group__core.html#ggabb1dc582b18a71ba92c40a240d0f9274af97c5d29941bfb1b2fdab0874906ab82">one</a> - 1;</div>
 <div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                buf[len++] = <span class="keyword">static_cast&lt;</span><span class="keywordtype">char</span><span class="keyword">&gt;</span>(<span class="charliteral">&#39;0&#39;</span> + d);</div>
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>                ++m;</div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>                delta *= 10;</div>
@@ -558,6 +558,7 @@ $(function(){initNavTree('json__writer_8hpp_source.html','',''); });
 <div class="ttc" id="aclasssnicholls_1_1json__writer_html_afc0ef4d312a377bdf01ce67565bbc92f"><div class="ttname"><a href="classsnicholls_1_1json__writer.html#afc0ef4d312a377bdf01ce67565bbc92f">snicholls::json_writer::end_array</a></div><div class="ttdeci">constexpr json_writer &amp; end_array()</div><div class="ttdoc">Closes the array: ].</div><div class="ttdef"><b>Definition</b> <a href="#l00425">json_writer.hpp:425</a></div></div>
 <div class="ttc" id="agroup__core_html_ga02c56812b1e863fe0bb6e16ae15edee6"><div class="ttname"><a href="group__core.html#ga02c56812b1e863fe0bb6e16ae15edee6">snicholls::json_escape</a></div><div class="ttdeci">constexpr void json_escape(std::string &amp;out, std::string_view text)</div><div class="ttdoc">Appends text as the body of a JSON string (without the quotes around it).</div><div class="ttdef"><b>Definition</b> <a href="#l00286">json_writer.hpp:286</a></div></div>
 <div class="ttc" id="agroup__core_html_ga314b40f1f693297a81e9622cb2edf714"><div class="ttname"><a href="group__core.html#ga314b40f1f693297a81e9622cb2edf714">snicholls::json_double</a></div><div class="ttdeci">constexpr json_double_text json_double(double value) noexcept</div><div class="ttdoc">A double as JSON, in the bytes nlohmann::json writes: 1.0, 0.001, 1e+20, -0.0.</div><div class="ttdef"><b>Definition</b> <a href="#l00220">json_writer.hpp:220</a></div></div>
+<div class="ttc" id="agroup__core_html_ggabb1dc582b18a71ba92c40a240d0f9274af97c5d29941bfb1b2fdab0874906ab82"><div class="ttname"><a href="group__core.html#ggabb1dc582b18a71ba92c40a240d0f9274af97c5d29941bfb1b2fdab0874906ab82">snicholls::finance::day_count_basis::one</a></div><div class="ttdeci">@ one</div><div class="ttdoc">one_day_count</div><div class="ttdef"><b>Definition</b> <a href="finance_2day__count_8hpp_source.html#l00971">day_count.hpp:971</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_a1233e9897a17b596f4838b5d21e92d74a1cb251ec0d568de6a929b520c4aed8d1"><div class="ttname"><a href="namespacesnicholls.html#a1233e9897a17b596f4838b5d21e92d74a1cb251ec0d568de6a929b520c4aed8d1">snicholls::code_unit_category::text</a></div><div class="ttdeci">@ text</div><div class="ttdef"><b>Definition</b> <a href="string__traits_8hpp_source.html#l00093">string_traits.hpp:93</a></div></div>
 <div class="ttc" id="astructsnicholls_1_1json__double__text_html"><div class="ttname"><a href="structsnicholls_1_1json__double__text.html">snicholls::json_double_text</a></div><div class="ttdoc">A double as JSON writes it, in a buffer of its own: view() is the text.</div><div class="ttdef"><b>Definition</b> <a href="#l00206">json_writer.hpp:206</a></div></div>

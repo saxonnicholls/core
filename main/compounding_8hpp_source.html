@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.36.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -124,11 +124,11 @@ $(function(){initNavTree('compounding_8hpp_source.html','',''); });
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    {</div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keyword">namespace </span>op = <a class="code hl_namespace" href="namespacesnicholls_1_1math_1_1op.html">math::op</a>;</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (C == <a class="code hl_enumvalue" href="group__core.html#gga9279f2599646d475224d88e0bc22be16a8dbdda48fb8748d6746f1965824e966a">compounding::simple</a>)</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            <span class="keywordflow">return</span> op::lit&lt;1.0&gt;(r) / (op::lit&lt;1.0&gt;(r) + r * t);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            <span class="keywordflow">return</span> op::eval(op::lit&lt;1.0&gt;(r) / (op::lit&lt;1.0&gt;(r) + r * t));</div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (C == <a class="code hl_enumvalue" href="group__core.html#gga9279f2599646d475224d88e0bc22be16ae6ffdec5e14fce371eb7ae99edebbbee">compounding::periodic</a>)</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            <span class="keywordflow">return</span> op::pow(op::lit&lt;1.0&gt;(r) + r / freq, -(freq * t));</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            <span class="keywordflow">return</span> op::eval(op::pow(op::lit&lt;1.0&gt;(r) + r / freq, -(freq * t)));</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            <span class="keywordflow">return</span> op::exp(-(r * t));</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            <span class="keywordflow">return</span> op::eval(op::exp(-(r * t)));</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    }</div>
 </div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
@@ -138,11 +138,11 @@ $(function(){initNavTree('compounding_8hpp_source.html','',''); });
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    {</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keyword">namespace </span>op = <a class="code hl_namespace" href="namespacesnicholls_1_1math_1_1op.html">math::op</a>;</div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (C == <a class="code hl_enumvalue" href="group__core.html#gga9279f2599646d475224d88e0bc22be16a8dbdda48fb8748d6746f1965824e966a">compounding::simple</a>)</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            <span class="keywordflow">return</span> (op::lit&lt;1.0&gt;(df) / df - op::lit&lt;1.0&gt;(df)) / t;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            <span class="keywordflow">return</span> op::eval((op::lit&lt;1.0&gt;(df) / df - op::lit&lt;1.0&gt;(df)) / t);</div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (C == <a class="code hl_enumvalue" href="group__core.html#gga9279f2599646d475224d88e0bc22be16ae6ffdec5e14fce371eb7ae99edebbbee">compounding::periodic</a>)</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            <span class="keywordflow">return</span> freq * (op::pow(df, -(op::lit&lt;1.0&gt;(df) / (freq * t))) - op::lit&lt;1.0&gt;(df));</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            <span class="keywordflow">return</span> op::eval(freq * (op::pow(df, -(op::lit&lt;1.0&gt;(df) / (freq * t))) - op::lit&lt;1.0&gt;(df)));</div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            <span class="keywordflow">return</span> -op::log(df) / t;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            <span class="keywordflow">return</span> op::eval(-op::log(df) / t);</div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    }</div>
 </div>
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
@@ -178,7 +178,7 @@ $(function(){initNavTree('compounding_8hpp_source.html','',''); });
 <div class="foldopen" id="foldopen00134" data-start="{" data-end="}">
 <div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="group__core.html#gaaa29ce4e8965920f260c512b8b26a2e1">  134</a></span>    [[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__core.html#gaaa29ce4e8965920f260c512b8b26a2e1">forward_rate</a>(<span class="keyword">const</span> D1&amp; df1, <span class="keyword">const</span> D2&amp; df2, <span class="keyword">const</span> Tau&amp; tau) <span class="keyword">noexcept</span></div>
 <div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    {</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        <span class="keywordflow">return</span> (df1 / df2 - <a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#a56d62b2c9d92176a126872a605aaf85d">math::op::lit&lt;1.0&gt;</a>(df1)) / tau;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#af75a7d57f737ae6d1e9b4bd6f20b605e">math::op::eval</a>((df1 / df2 - <a class="code hl_variable" href="namespacesnicholls_1_1math_1_1op.html#a56d62b2c9d92176a126872a605aaf85d">math::op::lit&lt;1.0&gt;</a>(df1)) / tau);</div>
 <div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    }</div>
 </div>
 <div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
@@ -193,8 +193,9 @@ $(function(){initNavTree('compounding_8hpp_source.html','',''); });
 <div class="ttc" id="agroup__core_html_gga9279f2599646d475224d88e0bc22be16a8dbdda48fb8748d6746f1965824e966a"><div class="ttname"><a href="group__core.html#gga9279f2599646d475224d88e0bc22be16a8dbdda48fb8748d6746f1965824e966a">snicholls::finance::compounding::simple</a></div><div class="ttdeci">@ simple</div><div class="ttdoc">1 + r t.</div><div class="ttdef"><b>Definition</b> <a href="#l00054">compounding.hpp:54</a></div></div>
 <div class="ttc" id="agroup__core_html_gga9279f2599646d475224d88e0bc22be16ad2884efee751eb4746b685827c7efcd9"><div class="ttname"><a href="group__core.html#gga9279f2599646d475224d88e0bc22be16ad2884efee751eb4746b685827c7efcd9">snicholls::finance::compounding::continuous</a></div><div class="ttdeci">@ continuous</div><div class="ttdoc">e^{r t}.</div><div class="ttdef"><b>Definition</b> <a href="#l00056">compounding.hpp:56</a></div></div>
 <div class="ttc" id="agroup__core_html_gga9279f2599646d475224d88e0bc22be16ae6ffdec5e14fce371eb7ae99edebbbee"><div class="ttname"><a href="group__core.html#gga9279f2599646d475224d88e0bc22be16ae6ffdec5e14fce371eb7ae99edebbbee">snicholls::finance::compounding::periodic</a></div><div class="ttdeci">@ periodic</div><div class="ttdoc">(1 + r / f)^(f t), f times a year.</div><div class="ttdef"><b>Definition</b> <a href="#l00055">compounding.hpp:55</a></div></div>
-<div class="ttc" id="anamespacesnicholls_1_1math_1_1op_html"><div class="ttname"><a href="namespacesnicholls_1_1math_1_1op.html">snicholls::math::op</a></div><div class="ttdoc">The customisation points: what a formula calls, found by ordinary lookup, dispatched as the file over...</div><div class="ttdef"><b>Definition</b> <a href="scalar_8hpp_source.html#l00343">scalar.hpp:343</a></div></div>
-<div class="ttc" id="anamespacesnicholls_1_1math_1_1op_html_a56d62b2c9d92176a126872a605aaf85d"><div class="ttname"><a href="namespacesnicholls_1_1math_1_1op.html#a56d62b2c9d92176a126872a605aaf85d">snicholls::math::op::lit</a></div><div class="ttdeci">constexpr detail::op_impl::lit_fn&lt; V &gt; lit</div><div class="ttdoc">The constant V in the family of like: T(V) for a closed scalar, the traits&#39; constant for a symbolic o...</div><div class="ttdef"><b>Definition</b> <a href="scalar_8hpp_source.html#l00386">scalar.hpp:386</a></div></div>
+<div class="ttc" id="anamespacesnicholls_1_1math_1_1op_html"><div class="ttname"><a href="namespacesnicholls_1_1math_1_1op.html">snicholls::math::op</a></div><div class="ttdoc">The customisation points: what a formula calls, found by ordinary lookup, dispatched as the file over...</div><div class="ttdef"><b>Definition</b> <a href="scalar_8hpp_source.html#l00395">scalar.hpp:395</a></div></div>
+<div class="ttc" id="anamespacesnicholls_1_1math_1_1op_html_a56d62b2c9d92176a126872a605aaf85d"><div class="ttname"><a href="namespacesnicholls_1_1math_1_1op.html#a56d62b2c9d92176a126872a605aaf85d">snicholls::math::op::lit</a></div><div class="ttdeci">constexpr detail::op_impl::lit_fn&lt; V &gt; lit</div><div class="ttdoc">The constant V in the family of like: T(V) for a closed scalar, the traits&#39; constant for a symbolic o...</div><div class="ttdef"><b>Definition</b> <a href="scalar_8hpp_source.html#l00446">scalar.hpp:446</a></div></div>
+<div class="ttc" id="anamespacesnicholls_1_1math_1_1op_html_af75a7d57f737ae6d1e9b4bd6f20b605e"><div class="ttname"><a href="namespacesnicholls_1_1math_1_1op.html#af75a7d57f737ae6d1e9b4bd6f20b605e">snicholls::math::op::eval</a></div><div class="ttdeci">constexpr detail::op_impl::eval_fn eval</div><div class="ttdoc">The value of x, materialised: a lazy expression (autodiff&#39;s) becomes its number, anything else is its...</div><div class="ttdef"><b>Definition</b> <a href="scalar_8hpp_source.html#l00438">scalar.hpp:438</a></div></div>
 <div class="ttc" id="ascalar_8hpp_html"><div class="ttname"><a href="scalar_8hpp.html">scalar.hpp</a></div><div class="ttdoc">math::scalar and math::op: one formula, written once, for double, float, long double,...</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

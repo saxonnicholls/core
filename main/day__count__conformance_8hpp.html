@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.36.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -126,7 +126,7 @@ Functions</h2></td></tr>
 <div class="fragment"><div class="line">    <span class="keyword">constexpr</span> sys_days from = sys_days{2024y / February / 1d};</div>
 <div class="line">    <span class="keyword">static_assert</span>(!<a class="code hl_function" href="namespacesnicholls.html#a731488756e9202ff930b719a52bc7831">snicholls::check_day_count</a>(<a class="code hl_struct" href="structsnicholls_1_1finance_1_1thirty__360.html">snicholls::finance::thirty_360</a>{}, from, 45));   <span class="comment">// conforms</span></div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> broken = <a class="code hl_function" href="namespacesnicholls.html#a731488756e9202ff930b719a52bc7831">snicholls::check_day_count</a>(per_week{}, from, 45);                     <span class="comment">// names the failed check</span></div>
-</div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="concepts_2day__count_8hpp.html" title="snicholls::day_count_convention: anything that counts the days between two dates and turns them into ...">concepts/day_count.hpp</a></span>, <span class="tt"><a class="el" href="interfaces_2day__count_8hpp.html" title="snicholls::day_count_interface: the pure virtual twin of the day_count_convention concept,...">interfaces/day_count.hpp</a></span>, <span class="tt"><a class="el" href="finance_2day__count_8hpp.html" title="Day-count conventions as types: ACT/360, ACT/365 Fixed, 30/360, 30E/360 and ACT/ACT ISDA,...">finance/day_count.hpp</a></span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
+</div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="concepts_2day__count_8hpp.html" title="snicholls::day_count_convention: anything that counts the days between two dates and turns them into ...">concepts/day_count.hpp</a></span>, <span class="tt"><a class="el" href="interfaces_2day__count_8hpp.html" title="snicholls::day_count_interface: the pure virtual twin of the day_count_convention concept,...">interfaces/day_count.hpp</a></span>, <span class="tt"><a class="el" href="finance_2day__count_8hpp.html" title="Day-count conventions as types: the ISDA, ICMA, SIA and market conventions QuantLib names,...">finance/day_count.hpp</a></span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Implementations.</b> Not applicable.</p>
 <p><b>Guarantees.</b> constexpr. O(n^2) calls for a window of <span class="tt">n</span> days.</p>
 <p><b>Errors.</b> The returned message names the failed check.</p>

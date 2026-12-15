@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.36.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -228,7 +228,7 @@ Variables</h2></td></tr>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keywordtype">double</span> e3m2 = ml::to_double(ml::to_minifloat&lt;ml::float6_e3m2&gt;(pi)), e2m3 = ml::to_double(ml::to_minifloat&lt;ml::float6_e2m3&gt;(pi));</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// Decoding an 8-bit format is one load from a table the compiler built.</span></div>
-<div class="line">    <span class="keyword">constexpr</span> <span class="keywordtype">float</span> one = ml::decode_table&lt;ml::float8_e4m3&gt;[0x38];</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keywordtype">float</span> <a class="code hl_enumvalue" href="group__core.html#ggabb1dc582b18a71ba92c40a240d0f9274af97c5d29941bfb1b2fdab0874906ab82">one</a> = ml::decode_table&lt;ml::float8_e4m3&gt;[0x38];</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// A weight of 1 in bfloat16 updated 1,000 times by 1e-4: rounding to nearest loses every update, because</span></div>
 <div class="line">    <span class="comment">// 1e-4 is below half of bfloat16&#39;s last place at 1 (2^-8); stochastic rounding keeps them on average (each</span></div>

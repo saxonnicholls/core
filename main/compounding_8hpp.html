@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.36.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -147,7 +147,7 @@ Functions</h2></td></tr>
 <div class="line">    <span class="comment">// The convention as data, the semiannual rate that discounts like 4% continuous, and the 3y-4y forward</span></div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keywordtype">double</span> same = finance::convert_rate(0.04, 3.0, compounding::continuous, 1, compounding::periodic, 2);</div>
 <div class="line">    <span class="keyword">constexpr</span> <span class="keywordtype">double</span> forward = finance::forward_rate(cont, finance::discount_factor(0.04, 4.0, compounding::continuous), 1.0);</div>
-</div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="bond_8hpp.html" title="Bond arithmetic over the caller&#39;s cash flows: price and yield in any compounding, durations,...">finance/bond.hpp</a></span> (yields in any convention), <span class="tt"><a class="el" href="swap_8hpp.html" title="Interest-rate and cross-currency swap legs from the caller&#39;s discount curves: annuities,...">finance/swap.hpp</a></span> (forwards), <span class="tt"><a class="el" href="finance_2day__count_8hpp.html" title="Day-count conventions as types: ACT/360, ACT/365 Fixed, 30/360, 30E/360 and ACT/ACT ISDA,...">finance/day_count.hpp</a></span> (the year fractions <span class="tt">t</span>). Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
+</div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="bond_8hpp.html" title="Bond arithmetic over the caller&#39;s cash flows: price and yield in any compounding, durations,...">finance/bond.hpp</a></span> (yields in any convention), <span class="tt"><a class="el" href="swap_8hpp.html" title="Interest-rate and cross-currency swap legs from the caller&#39;s discount curves: annuities,...">finance/swap.hpp</a></span> (forwards), <span class="tt"><a class="el" href="finance_2day__count_8hpp.html" title="Day-count conventions as types: the ISDA, ICMA, SIA and market conventions QuantLib names,...">finance/day_count.hpp</a></span> (the year fractions <span class="tt">t</span>). Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Guarantees.</b> <span class="tt">constexpr</span>, O(1), no allocation. The periodic forms raise to the power <span class="tt">f t</span> with <span class="tt">op::pow</span>.</p>
 <p><b>Errors.</b> None: </p><dl class="section pre"><dt>Precondition</dt><dd><span class="tt">t &gt; 0</span> for the rate from a discount factor, <span class="tt">f &gt;= 1</span>; outside them the arithmetic gives infinities or NaN.</dd></dl>
 <p><b>Performance.</b> Not benchmarked: one <span class="tt">exp</span>, <span class="tt">log</span> or <span class="tt">pow</span>.</p>

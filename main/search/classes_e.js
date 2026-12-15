@@ -40,8 +40,9 @@ var searchData=
   ['nth_5fderivative_5fdecay_3c_20t_2c_201_20_3e_37',['nth_derivative_decay&lt; T, 1 &gt;',['../structsnicholls_1_1tracking_1_1nth__derivative__decay.html',1,'snicholls::tracking']]],
   ['nth_5fderivative_5fdecay_3c_20t_2c_202_20_3e_38',['nth_derivative_decay&lt; T, 2 &gt;',['../structsnicholls_1_1tracking_1_1nth__derivative__decay.html',1,'snicholls::tracking']]],
   ['nu_39',['NU',['../structsnicholls_1_1country_1_1NU.html',1,'snicholls::country']]],
-  ['number_5fformat_40',['number_format',['../structsnicholls_1_1number__format.html',1,'snicholls']]],
-  ['numeric_5flimits_3c_20snicholls_3a_3amath_3a_3adual_3c_20t_2c_20n_20_3e_20_3e_41',['numeric_limits&lt; snicholls::math::dual&lt; T, N &gt; &gt;',['../structstd_1_1numeric__limits_3_01snicholls_1_1math_1_1dual_3_01T_00_01N_01_4_01_4.html',1,'std']]],
-  ['nz_42',['NZ',['../structsnicholls_1_1country_1_1NZ.html',1,'snicholls::country']]],
-  ['nzd_43',['NZD',['../structsnicholls_1_1currency_1_1NZD.html',1,'snicholls::currency']]]
+  ['null_5fcalendar_40',['null_calendar',['../structsnicholls_1_1finance_1_1null__calendar.html',1,'snicholls::finance']]],
+  ['number_5fformat_41',['number_format',['../structsnicholls_1_1number__format.html',1,'snicholls']]],
+  ['numeric_5flimits_3c_20snicholls_3a_3amath_3a_3adual_3c_20t_2c_20n_20_3e_20_3e_42',['numeric_limits&lt; snicholls::math::dual&lt; T, N &gt; &gt;',['../structstd_1_1numeric__limits_3_01snicholls_1_1math_1_1dual_3_01T_00_01N_01_4_01_4.html',1,'std']]],
+  ['nz_43',['NZ',['../structsnicholls_1_1country_1_1NZ.html',1,'snicholls::country']]],
+  ['nzd_44',['NZD',['../structsnicholls_1_1currency_1_1NZD.html',1,'snicholls::currency']]]
 ];

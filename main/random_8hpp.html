@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.36.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -182,7 +182,7 @@ requires (K &lt;= N)</td></tr>
 <div class="line">    <span class="keyword">constexpr</span> std::array&lt;int, 5&gt; venues{1, 2, 3, 4, 5};</div>
 <div class="line">    stats::wyrand pick(7);</div>
 <div class="line">    <span class="keyword">const</span> std::array&lt;int, 5&gt; order = stats::shuffled(venues, pick);   <span class="comment">// a copy; venues is unchanged</span></div>
-<div class="line">    <span class="keyword">const</span> <span class="keywordtype">int</span> one = stats::sample(venues, pick);                       <span class="comment">// one venue</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code hl_enumvalue" href="group__core.html#ggabb1dc582b18a71ba92c40a240d0f9274af97c5d29941bfb1b2fdab0874906ab82">one</a> = stats::sample(venues, pick);                       <span class="comment">// one venue</span></div>
 <div class="line">    <span class="keyword">const</span> std::array&lt;int, 2&gt; two = stats::sample_size&lt;2&gt;(venues, pick); <span class="comment">// two different venues</span></div>
 </div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="bootstrap_8hpp.html" title="The bootstrap, fast: resampling by indices, by multinomial or Poisson counts, balanced,...">stats/bootstrap.hpp</a></span>, <span class="tt"><a class="el" href="low__discrepancy_8hpp.html" title="Sobol and Halton sequences: points that fill the unit cube evenly, for faster-converging Monte Carlo.">stats/low_discrepancy.hpp</a></span>, <span class="tt"><a class="el" href="shapley_8hpp.html" title="Shapley attribution of a game, exactly or by sampling, and the attribution methods it is compared wit...">game/shapley.hpp</a></span>'s samplers; <span class="tt"><a class="el" href="uniform__int_8hpp.html" title="uniform_int&lt;T, D&gt;: a drop-in std::uniform_int_distribution whose draws are named, not left to the sta...">stats/uniform_int.hpp</a></span> for <span class="tt">std::uniform_int_distribution</span>'s interface, and to reproduce libstdc++'s or libc++'s draws exactly; <span class="tt"><a class="el" href="wyhash_8hpp.html" title="wyhash final version 4.3: a fast 64-bit hash, usable at compile time and the same on every machine.">hash/wyhash.hpp</a></span> for the mixer. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Guarantees.</b> <span class="tt">constexpr</span>, <span class="tt">noexcept</span>, no allocation. <span class="tt">wyrand</span> is 8 bytes and trivially copyable; <span class="tt">stream(seed, k)</span> gives independent-looking generators for parallel work. Not cryptographic.</p>
