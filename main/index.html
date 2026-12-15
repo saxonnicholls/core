@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.36.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.36.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -231,7 +231,20 @@ Using it</h1>
 </div><!-- fragment --><p>Installed, with <span class="tt">cmake --install</span>:</p>
 <div class="fragment"><div class="line">find_package(snicholls_core 0.29 REQUIRED)</div>
 <div class="line">target_link_libraries(my_target PRIVATE snicholls::core)</div>
-</div><!-- fragment --><p>In code:</p>
+</div><!-- fragment --><p>With vcpkg, from the family registry: add it to <span class="tt">vcpkg-configuration.json</span>, then depend on <span class="tt">snicholls-core</span>.</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">  &quot;registries&quot;: [</div>
+<div class="line">    {</div>
+<div class="line">      &quot;kind&quot;: &quot;git&quot;,</div>
+<div class="line">      &quot;repository&quot;: &quot;https://github.com/saxonnicholls/vcpkg-registry&quot;,</div>
+<div class="line">      &quot;baseline&quot;: &quot;&lt;a commit of the registry&gt;&quot;,</div>
+<div class="line">      &quot;packages&quot;: [ &quot;snicholls-*&quot; ]</div>
+<div class="line">    }</div>
+<div class="line">  ]</div>
+<div class="line">}</div>
+</div><!-- fragment --><div class="fragment"><div class="line">{ &quot;dependencies&quot;: [ &quot;snicholls-core&quot; ] }</div>
+</div><!-- fragment --><p>and <span class="tt">find_package(snicholls_core CONFIG REQUIRED)</span> as above. The port lives here, in <a href="vcpkg/ports/snicholls-core"><span class="tt">vcpkg/ports/snicholls-core</span></a>. Every build checks it: the CTest <span class="tt">check.vcpkg</span> installs it from the working tree with a pinned vcpkg and builds <a href="vcpkg/consumer"><span class="tt">vcpkg/consumer</span></a> on it. Turn the check off with <span class="tt">-DSNICHOLLS_CORE_VCPKG_CHECK=OFF</span>. Its first run on a machine fetches vcpkg (about a minute and a half).</p>
+<p>In code:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="version_8hpp.html">snicholls/core/version.hpp</a>&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><a class="code hl_define" href="group__core.html#ga19ac2a1db45e45addb66f168c00dae9c">SNICHOLLS_CORE_REQUIRE_VERSION</a>(0, 29, 2);   <span class="comment">// fails to compile against an older core</span></div>
