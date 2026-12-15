@@ -14,8 +14,10 @@
 #include <snicholls/core/math/dual.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
 
+#include <array>
 #include <cstddef>
 #include <cstdio>
+#include <span>
 
 int main()
 {
@@ -62,6 +64,19 @@ int main()
         std::printf("  step %zu %.2f", t, american.boundary[t]);
     std::printf("  step 99 %.2f\n", american.boundary[99]);
     ok &= math::abs(american.delta - put_risk.delta) < 0.1 && european.boundary[99] == 0;
+
+    //! [runtime]
+    // The same tree with its steps chosen at run time: in a workspace of the caller's (no allocation), or its own;
+    // 2,000 and 2,001 steps averaged is the reference the libraries above check American approximations against.
+    std::array<double, 101> work{};
+    const auto american_run = finance::binomial(put, std::span<double>(work));                                  // 100 steps
+    const auto european_run = finance::binomial(put, std::span<double>(work), finance::exercise_style::european);
+    const double reference = finance::binomial_averaged(put, std::size_t{2000});
+    //! [runtime]
+    std::printf("  run-time steps: American %.6f, European %.6f (the fixed tree %.6f, %.6f), 2,000 and 2,001 averaged %.6f\n",
+                american_run.value, european_run.value, american.value, european.value, reference);
+    ok &= math::near(american_run.value, american.value, 1e-12) && math::near(european_run.value, european.value, 1e-12)
+          && math::near(american_run.delta, american.delta, 1e-12) && math::abs(reference - american.value) < 0.01;
 
     //! [flat]
     // The flat form: each input its own type, the kind in the type. With a dual spot and volatility, one call gives the

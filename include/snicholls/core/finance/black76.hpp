@@ -106,11 +106,11 @@ namespace snicholls::finance {
     [[nodiscard]] constexpr auto black76(const F& f, const K& k, const V& vol, const Tm& t, const D& df) noexcept
     {
         namespace op = math::op;
-        const auto sd = vol * op::sqrt(t);
-        const auto d1 = (op::log(f / k) + op::lit<0.5>(f) * sd * sd) / sd;
-        const auto d2 = d1 - sd;
-        const auto w = detail::kind_sign<Kind>(f);
-        return w * df * (f * op::normal_cdf(w * d1) - k * op::normal_cdf(w * d2));
+        const auto sd = op::eval(vol * op::sqrt(t));
+        const auto d1 = op::eval((op::log(f / k) + op::lit<0.5>(f) * sd * sd) / sd);
+        const auto d2 = op::eval(d1 - sd);
+        const auto w = op::eval(detail::kind_sign<Kind>(f));
+        return op::eval(w * df * (f * op::normal_cdf(w * d1) - k * op::normal_cdf(w * d2)));
     }
 
     /// \brief The shifted-lognormal Black-76 price: `black76` on `f + shift` and `k + shift`.
@@ -122,7 +122,7 @@ namespace snicholls::finance {
     template <option_kind Kind, typename F, typename K, typename S, typename V, typename Tm, typename D>
     [[nodiscard]] constexpr auto displaced_black76(const F& f, const K& k, const S& shift, const V& vol, const Tm& t, const D& df) noexcept
     {
-        return black76<Kind>(f + shift, k + shift, vol, t, df);
+        return math::op::eval(black76<Kind>(f + shift, k + shift, vol, t, df));
     }
 
     /// \brief A cash-or-nothing digital under Black-76: one unit paid if the forward ends beyond the strike.
@@ -135,9 +135,9 @@ namespace snicholls::finance {
     [[nodiscard]] constexpr auto black76_digital(const F& f, const K& k, const V& vol, const Tm& t, const D& df) noexcept
     {
         namespace op = math::op;
-        const auto sd = vol * op::sqrt(t);
-        const auto d2 = (op::log(f / k) - op::lit<0.5>(f) * sd * sd) / sd;
-        return df * op::normal_cdf(detail::kind_sign<Kind>(f) * d2);
+        const auto sd = op::eval(vol * op::sqrt(t));
+        const auto d2 = op::eval((op::log(f / k) - op::lit<0.5>(f) * sd * sd) / sd);
+        return op::eval(df * op::normal_cdf(detail::kind_sign<Kind>(f) * d2));
     }
 
     /// \brief A caplet (`call`) or floorlet (`put`) on a forward rate, per unit of notional.
@@ -149,7 +149,7 @@ namespace snicholls::finance {
     template <option_kind Kind, typename F, typename K, typename V, typename Tm, typename A, typename D>
     [[nodiscard]] constexpr auto caplet(const F& f, const K& k, const V& vol, const Tm& t_fix, const A& accrual, const D& df_pay) noexcept
     {
-        return accrual * black76<Kind>(f, k, vol, t_fix, df_pay);
+        return math::op::eval(accrual * black76<Kind>(f, k, vol, t_fix, df_pay));
     }
 
     /// \brief A European swaption under Black: `call` a payer, `put` a receiver, per unit of notional.
@@ -161,7 +161,7 @@ namespace snicholls::finance {
     template <option_kind Kind, typename A, typename S, typename K, typename V, typename Tm>
     [[nodiscard]] constexpr auto swaption_black(const A& annuity, const S& s, const K& k, const V& vol, const Tm& t) noexcept
     {
-        return annuity * black76<Kind>(s, k, vol, t, math::op::lit<1.0>(s));
+        return math::op::eval(annuity * black76<Kind>(s, k, vol, t, math::op::lit<1.0>(s)));
     }
 
     /// \brief The Black-76 greeks in closed form: delta and gamma to the forward, vega, vanna, volga, theta, rho.

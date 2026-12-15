@@ -19,7 +19,8 @@
 ///   bracket; with a dual price, a dual yield whose tangents come from `math::solve_tangent`;
 /// - `macaulay_duration`, `modified_duration` (`-dP/dy / P`), `convexity` (`d2P/dy2 / P`) and `dv01` (the price
 ///   fall for a one basis point rise), closed form;
-/// - `accrued_interest(coupon, last, next, settle, basis)`, `clean_price`, `dirty_price`;
+/// - `accrued_interest(coupon, last, next, settle, basis)` (a `result`: a day count may need more than the
+///   dates), `clean_price`, `dirty_price`;
 /// - `price_on_curve(flows, df, spread)` with a caller's discount curve `t -> df` and a continuously compounded
 ///   spread, and `z_spread(flows, dirty_price, df)`.
 ///
@@ -37,13 +38,16 @@
 /// at or before settlement are not part of the price (`flow_times` skips them).
 ///
 /// **Errors.** `yield` and `z_spread` return `bond_errc`: `no_flows` (nothing after settlement), `not_bracketed` (no
-/// yield or spread reprices, for example a price above the undiscounted sum), `did_not_converge`. The closed forms
-/// return what the arithmetic gives.
+/// yield or spread reprices, for example a price above the undiscounted sum), `did_not_converge`. `flow_times` and
+/// `accrued_interest` return `day_count_errc` for a basis they cannot apply (`flow_times`: ACT/ACT ICMA, ACT/365
+/// Canadian and BUS/252, which need a schedule or a calendar; `accrued_interest`: BUS/252), never a zero time or
+/// amount. The closed forms return what the arithmetic gives.
 ///
 /// **Performance.** Not benchmarked: a price is one `pow` or `exp` per flow.
 ///
 /// **Tests and demos.** `tests/finance/bond_test.cpp` (QuantLib 1.44's `BondFunctions` as fixtures: dirty and clean
-/// price, accrued, yield, Macaulay and modified duration, convexity, basis-point value, z-spread; duration and
+/// price, accrued (30/360, and ACT/ACT ICMA on `tests/fixtures/finance/bond_accrued_icma.txt`), yield, Macaulay and
+/// modified duration, convexity, basis-point value, z-spread; duration and
 /// convexity equal to the dual's `-dP/dy / P` and second derivative and to central differences),
 /// `demos/finance/bond_demo.cpp`.
 ///
@@ -54,9 +58,11 @@
 /// **Known issues.** `flow_times` converts each `money` amount with `to_double()`: pricing is floating-point
 /// arithmetic, so the exact amount ends there. Accrued interest is the coupon times the exact fraction of its
 /// period elapsed, which is QuantLib's `accruedAmount` for 30/360 and for any day count whose period fraction is
-/// the coupon's; ACT/ACT ISMA's reference periods are the caller's to supply.
+/// the coupon's; for an irregular (stub) ACT/ACT ICMA coupon, whose reference period is not `(last, next)`, give
+/// the accrued from `act_act_icma` with the schedule instead.
 ///
-/// **Status.** New in 0.29.0, experimental.
+/// **Status.** New in 0.29.0, experimental; `flow_times` and `accrued_interest` return a `result` from 0.37.0 (they
+/// gave zero for a day count that needs more than two dates).
 
 #ifndef snicholls_core_finance_bond_hpp
 #define snicholls_core_finance_bond_hpp
@@ -133,19 +139,24 @@ namespace snicholls::finance {
     ///              such as `finance::cash_flow` (so this header need not include money).
     /// \param settle The settlement day. \param basis The day count from settlement.
     /// \param out Where to write; at most `out.size()` flows are written.
-    /// \return The flows written: those strictly after `settle`, in the order given.
+    /// \return The flows written: those strictly after `settle`, in the order given; or the day count's error, with
+    /// nothing written, for a basis that needs more than two dates (`needs_reference_period` for ACT/ACT ICMA and
+    /// ACT/365 Canadian, whose times need the coupon schedule; `needs_calendar` for BUS/252) or is not an enumerator.
     template <math::scalar T, std::size_t Extent, typename Dated>
         requires requires(const Dated& d) {
             { std::span(d).front().on } -> std::convertible_to<std::chrono::sys_days>;
             std::span(d).front().amount.to_double();
         }
-    constexpr std::size_t flow_times(const Dated& flows, std::chrono::sys_days settle, day_count_basis basis, std::span<timed_flow<T>, Extent> out) noexcept
+    constexpr result<std::size_t, day_count_errc> flow_times(const Dated& flows, std::chrono::sys_days settle, day_count_basis basis,
+                                                             std::span<timed_flow<T>, Extent> out) noexcept
     {
+        if (const auto probe = accrual_fraction(basis, settle, settle); !probe)
+            return err(probe.unwrap_err_unchecked());
         std::size_t n = 0;
         for (const auto& f : std::span(flows))
             if (f.on > settle && n < out.size())
-                out[n++] = {detail::ratio_as<T>(accrual_fraction(basis, settle, f.on)), T(f.amount.to_double())};
-        return n;
+                out[n++] = {detail::ratio_as<T>(*accrual_fraction(basis, settle, f.on)), T(f.amount.to_double())};
+        return ok(n);
     }
 
     /// \brief The dirty price of the flows at a yield.
@@ -294,16 +305,25 @@ namespace snicholls::finance {
     /// \tparam T The number type.
     /// \param coupon The coupon paid at `next`. \param last The period's start. \param next Its end (the payment).
     /// \param settle The settlement day. \param basis The day count.
-    /// \return `coupon * yf(last, settle) / yf(last, next)`, the fraction exact before it is converted.
+    /// \return `coupon * yf(last, settle) / yf(last, next)`, the fraction exact before it is converted, each `yf` taken
+    /// with the coupon period `(last, next)` as its reference period (`accrual_fraction`'s five-date form), so ACT/ACT
+    /// ICMA and ACT/365 Canadian accrue as QuantLib's `accruedAmount` does for a regular coupon; zero for a period of no
+    /// length; or the day count's error (`needs_calendar` for BUS/252, `not_a_basis`, or ICMA's or Canadian's
+    /// `invalid_reference_period`).
     template <math::scalar T>
-    [[nodiscard]] constexpr T accrued_interest(const T& coupon, std::chrono::sys_days last, std::chrono::sys_days next, std::chrono::sys_days settle,
-                                               day_count_basis basis) noexcept
+    [[nodiscard]] constexpr result<T, day_count_errc> accrued_interest(const T& coupon, std::chrono::sys_days last, std::chrono::sys_days next,
+                                                                      std::chrono::sys_days settle, day_count_basis basis) noexcept
     {
-        const ratio elapsed = accrual_fraction(basis, last, settle), period = accrual_fraction(basis, last, next);
-        if (period.is_zero()) return T(0);
-        const auto inv = period.inverse();
-        const auto exact = inv ? multiply(elapsed, *inv) : std::nullopt;
-        return exact ? coupon * detail::ratio_as<T>(*exact) : coupon * detail::ratio_as<T>(elapsed) / detail::ratio_as<T>(period);
+        const auto elapsed = accrual_fraction(basis, last, settle, last, next);
+        if (!elapsed)
+            return err(elapsed.unwrap_err_unchecked());
+        const auto period = accrual_fraction(basis, last, next, last, next);
+        if (!period)
+            return err(period.unwrap_err_unchecked());
+        if (period->is_zero()) return ok(T(0));
+        const auto inv = period->inverse();
+        const auto exact = inv ? multiply(*elapsed, *inv) : std::nullopt;
+        return ok(exact ? coupon * detail::ratio_as<T>(*exact) : coupon * detail::ratio_as<T>(*elapsed) / detail::ratio_as<T>(*period));
     }
 
     /// \brief The clean price: dirty less accrued. \ingroup core

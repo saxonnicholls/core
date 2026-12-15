@@ -134,7 +134,7 @@ TEST(FinanceBusinessDay, AClosedCalendarFailsInsteadOfLooping)
     EXPECT_TRUE(adjust(from, business_day_convention::following, cal).is_ok());
 }
 
-// The operations from crtp's calendar (0.27.0), on dates computed by hand over the weekend calendar.
+// The calendar operations after QuantLib's Calendar (0.27.0), on dates computed by hand over the weekend calendar.
 constexpr std::chrono::sys_days on(int y, unsigned m, unsigned d)
 {
     return std::chrono::sys_days{std::chrono::year{y} / std::chrono::month{m} / std::chrono::day{d}};
@@ -169,6 +169,38 @@ TEST(FinanceBusinessDay, AdvanceMonthsWithAndWithoutTheEndOfMonthRule)
     EXPECT_EQ(*advance_months(on(2026, 1, 30), 1, business_day_convention::following, false, weekend_calendar{}), on(2026, 3, 2));
     EXPECT_EQ(*advance_months(on(2026, 3, 31), -1, business_day_convention::modified_following, false, weekend_calendar{}), on(2026, 2, 27));
     EXPECT_EQ(*advance_months(on(2026, 1, 15), 12, business_day_convention::unadjusted, true, weekend_calendar{}), on(2027, 1, 15));
+}
+
+// QuantLib's end-of-month test: the next business day is in another month, so a closed last day counts too
+static_assert(*advance_months(on(2026, 1, 31), 1, business_day_convention::following, true, weekend_calendar{}) == on(2026, 2, 27));
+
+TEST(FinanceBusinessDay, AdvanceMonthsTakesQuantLibsEndOfMonthTest)
+{
+    const weekend_calendar w{};
+    // Saturday 2026-01-31: the next business day, Monday 2 February, is in another month, so it is the end of January
+    // (QuantLib 1.44's Calendar::advance gives 2026-02-27; a business-day-only test gave 2026-03-02)
+    EXPECT_EQ(*advance_months(on(2026, 1, 31), 1, business_day_convention::following, true, w), on(2026, 2, 27));
+    EXPECT_EQ(*advance_months(on(2026, 1, 31), 1, business_day_convention::modified_following, true, w), on(2026, 2, 27));
+    EXPECT_EQ(*advance_months(on(2026, 1, 31), 1, business_day_convention::following, false, w), on(2026, 3, 2));
+    EXPECT_FALSE(is_end_of_month(on(2026, 1, 31), w)) << "is_end_of_month itself stays a business-day test";
+    // Sunday 2026-05-31 back three months: the end of February, a Saturday, so Friday 27th
+    EXPECT_EQ(*advance_months(on(2026, 5, 31), -3, business_day_convention::preceding, true, w), on(2026, 2, 27));
+    // Friday 2026-05-29 is the last business day of May; Saturday the 30th is closed and is an end of month too
+    EXPECT_EQ(*advance_months(on(2026, 5, 29), 1, business_day_convention::following, true, w), on(2026, 6, 30));
+    EXPECT_EQ(*advance_months(on(2026, 5, 30), 1, business_day_convention::following, true, w), on(2026, 6, 30));
+    // Thursday 2026-05-28 is not: its next business day is the 29th
+    EXPECT_EQ(*advance_months(on(2026, 5, 28), 1, business_day_convention::following, true, w), on(2026, 6, 29));
+    // unadjusted: the last calendar day goes to the last calendar day, whatever the weekday
+    EXPECT_EQ(*advance_months(on(2026, 2, 28), 1, business_day_convention::unadjusted, true, w), on(2026, 3, 31));
+    EXPECT_EQ(*advance_months(on(2026, 2, 27), 1, business_day_convention::unadjusted, true, w), on(2026, 3, 27));
+    EXPECT_EQ(*advance_months(on(2026, 1, 31), 1, business_day_convention::unadjusted, false, w), on(2026, 2, 28));
+    // no months: the date adjusted, the end-of-month rule not applied (QuantLib)
+    EXPECT_EQ(*advance_months(on(2026, 1, 31), 0, business_day_convention::following, true, w), on(2026, 2, 2));
+    EXPECT_EQ(*advance_months(on(2026, 1, 31), 0, business_day_convention::preceding, true, w), on(2026, 1, 30));
+    // a calendar with no business day: the error, not a date
+    const weekends_and_holidays closed{[](std::chrono::sys_days) { return true; }};
+    EXPECT_EQ(advance_months(on(2026, 1, 30), 1, business_day_convention::following, true, closed).unwrap_err(),
+              business_day_errc::no_business_day);
 }
 
 TEST(FinanceBusinessDay, AdjustedAndJointCalendars)

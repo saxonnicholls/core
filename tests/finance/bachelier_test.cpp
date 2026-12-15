@@ -15,6 +15,7 @@
 #include <snicholls/core/finance/black76.hpp>
 
 #include "../math/support/expr_standin.hpp"
+#include "../math/support/lazy_dual.hpp"
 #include "../support/fixture_file.hpp"
 #include "../support/greeks_three_ways.hpp"
 
@@ -22,6 +23,7 @@
 
 #include <cmath>
 #include <string>
+#include <type_traits>
 
 namespace {
 
@@ -120,6 +122,17 @@ TEST(FinanceBachelierSymbolic, TheClosedFormEvaluatesAsDoubleDoes)
         EXPECT_NEAR(standin::eval(finance::bachelier<option_kind::call>(f, k, v, t, d), e), finance::bachelier<option_kind::call>(fw, 0.018, 0.007, 3.0, 0.91), 1e-16);
         EXPECT_NEAR(standin::eval(finance::bachelier<option_kind::put>(f, k, v, t, d), e), finance::bachelier<option_kind::put>(fw, 0.018, 0.007, 3.0, 0.91), 1e-16);
     }
+}
+
+TEST(BachelierLazy, ALazyDualPriceIsADual)
+{
+    // An autodiff-shaped lazy dual: the price is an evaluated dual whose derivative in the forward is w df N(w d).
+    const double f = 0.01, k = 0.012, vol = 0.008, t = 2.0, df = 0.97;
+    const lazy::dual F{f, 1}, K{k, 0}, V{vol, 0}, T{t, 0}, D{df, 0};
+    const auto price = finance::bachelier<finance::option_kind::put>(F, K, V, T, D);
+    static_assert(std::is_same_v<decltype(price), const lazy::dual>);
+    EXPECT_NEAR(price.val, (finance::bachelier<finance::option_kind::put>(f, k, vol, t, df)), 1e-15);
+    EXPECT_NEAR(price.d, -df * m::normal_cdf(-(f - k) / (vol * std::sqrt(t))), 1e-13);
 }
 
 } // namespace

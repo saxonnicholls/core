@@ -197,7 +197,7 @@ As a git submodule, pinned to a release tag:
 
 ```cmake
 add_subdirectory(third_party/core EXCLUDE_FROM_ALL)
-snicholls_core_require(0.36.0)
+snicholls_core_require(0.37.0)
 target_link_libraries(my_target PRIVATE snicholls::core)
 
 # last line of the top-level CMakeLists.txt
@@ -281,4 +281,5 @@ standard - are in `CLAUDE.md`.
 
 ## Licence
 
-MIT. Copyright 2010-2026 Saxon Nicholls.
+MIT. Copyright 2010-2026 Saxon Nicholls. `finance/holiday_calendars.hpp` is derived from QuantLib and keeps QuantLib's modified BSD
+licence: see `THIRD_PARTY_NOTICES.md`.

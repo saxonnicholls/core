@@ -20,21 +20,22 @@
 /// - `half_month_modified_following`: modified following, and also not across the 15th (QuantLib);
 /// - `nearest`: the nearer business day, following on a tie (QuantLib).
 ///
-/// Over any calendar too, from crtp's `calendar` (QuantLib's `Calendar`, 0.27.0): `is_end_of_month` and
+/// Over any calendar too, after QuantLib's `Calendar` (0.27.0): `is_end_of_month` and
 /// `end_of_month` (the last business day of a month), `advance_business_days`, `advance_months` (calendar months,
 /// then the convention, with the end-of-month rule), `count_business_days` (QuantLib's flags), `holidays_between`,
 /// `joint_calendar` (holidays of either, or business days of either) and `adjusted_calendar` (a calendar with holidays
 /// added and removed, without changing the one it wraps).
 ///
-/// `adjust(day, convention, calendar)` applies one to any `holiday_calendar`. Core holds no holidays, which are
-/// run-time data: `weekend_calendar` (Saturday and Sunday closed) is the reference calendar, and
-/// `weekends_and_holidays{predicate}` makes a calendar from the caller's own holiday test, a set or a table
-/// loaded at start-up.
+/// `adjust(day, convention, calendar)` applies one to any `holiday_calendar`. `weekend_calendar` (Saturday and
+/// Sunday closed) is the reference calendar; the markets with QuantLib's holiday rules are types in
+/// `finance/holiday_calendars.hpp`; `weekends_and_holidays{predicate}` makes a calendar from the caller's own
+/// holiday test, a set or a table loaded at start-up.
 ///
 /// \snippet finance/business_day_demo.cpp business_day
 ///
 /// **Relationships.** `concepts/holiday_calendar.hpp`, `interfaces/holiday_calendar.hpp` (a calendar chosen at run
-/// time), `time/business_days.hpp` (counting Monday-to-Friday days), `finance/day_count.hpp`. Group: \ref core.
+/// time), `finance/holiday_calendars.hpp` (market calendars), `time/business_days.hpp` (counting Monday-to-Friday
+/// days), `finance/day_count.hpp`. Group: \ref core.
 ///
 /// **Implementations.** The seven rules; `weekend_calendar`; `weekends_and_holidays<F>`; `joint_calendar<A, B>`;
 /// `adjusted_calendar<C>`.
@@ -55,10 +56,14 @@
 /// `concepts/holiday_calendar.hpp`,
 /// `result.hpp`, `time/business_days.hpp`.
 ///
-/// **Known issues.** `holidays_between` allocates its vector. The two QuantLib rules added in 0.27.0 are checked
-/// against hand-computed dates, not against QuantLib's fixtures.
+/// **Known issues.** `holidays_between` allocates its vector. `is_end_of_month` is true only on a business day;
+/// QuantLib's `isEndOfMonth` also on a closed day whose next business day is in the next month, the test
+/// `advance_months` uses. The two QuantLib rules added in 0.27.0, `is_end_of_month`, `end_of_month`,
+/// `count_business_days` and `advance_months` are also checked against QuantLib 1.44 over every market calendar in
+/// `tests/finance/holiday_calendars_test.cpp`.
 ///
-/// **Status.** New in 0.23.0; the QuantLib rules and calendar operations in 0.27.0.
+/// **Status.** New in 0.23.0; the QuantLib rules and calendar operations in 0.27.0; `advance_months` with QuantLib's
+/// end-of-month test and `months == 0` in 0.37.0.
 
 #ifndef snicholls_core_finance_business_day_hpp
 #define snicholls_core_finance_business_day_hpp
@@ -240,9 +245,16 @@ namespace snicholls::finance {
     }
 
     /// \brief `day` plus `months` calendar months (clamped to the month's end), adjusted by `convention`; with the
-    /// end-of-month rule, a start on the last business day of its month ends on the last business day of the target's
-    /// (QuantLib's `Calendar::advance` for months and years).
+    /// end-of-month rule, a start at its month's end ends at the target month's end (QuantLib's `Calendar::advance`
+    /// for months and years).
     /// \ingroup core
+    ///
+    /// As QuantLib: `months == 0` is `adjust(day, convention, calendar)`. With the end-of-month rule and a convention
+    /// other than `unadjusted`, a start whose next business day is in another month (QuantLib's `isEndOfMonth`, true
+    /// on a closed day too: Saturday 2026-01-31 under weekends) ends on the last business day of the target month;
+    /// with `unadjusted`, a start on the last calendar day of its month ends on the target month's last calendar day.
+    ///
+    /// \snippet finance/business_day_demo.cpp advance_months
     /// \param day               The start.
     /// \param months            The months (12 per year; negative: backwards).
     /// \param convention        The adjustment.
@@ -253,9 +265,24 @@ namespace snicholls::finance {
     [[nodiscard]] constexpr result<std::chrono::sys_days, business_day_errc>
     advance_months(std::chrono::sys_days day, int months, business_day_convention convention, bool end_of_month_rule, const C& calendar)
     {
-        const std::chrono::sys_days target{add_months(std::chrono::year_month_day(day), months)};
-        if (end_of_month_rule && is_end_of_month(day, calendar))
-            return end_of_month(target, calendar);
+        if (months == 0)
+            return adjust(day, convention, calendar);
+        const std::chrono::year_month_day from(day);
+        const std::chrono::sys_days target{add_months(from, months)};
+        if (end_of_month_rule) {
+            const std::chrono::year_month_day to(target);
+            if (convention == business_day_convention::unadjusted) {
+                if (day == std::chrono::sys_days{from.year() / from.month() / std::chrono::last})
+                    return ok(std::chrono::sys_days{to.year() / to.month() / std::chrono::last});
+            } else {
+                const auto next = detail::roll(day + std::chrono::days(1), 1, calendar);
+                if (!next)
+                    return next;
+                const std::chrono::year_month_day n(*next);
+                if (n.year() != from.year() || n.month() != from.month())
+                    return end_of_month(target, calendar);
+            }
+        }
         return adjust(target, convention, calendar);
     }
 

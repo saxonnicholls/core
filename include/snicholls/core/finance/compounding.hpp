@@ -66,11 +66,11 @@ namespace snicholls::finance {
     {
         namespace op = math::op;
         if constexpr (C == compounding::simple)
-            return op::lit<1.0>(r) / (op::lit<1.0>(r) + r * t);
+            return op::eval(op::lit<1.0>(r) / (op::lit<1.0>(r) + r * t));
         else if constexpr (C == compounding::periodic)
-            return op::pow(op::lit<1.0>(r) + r / freq, -(freq * t));
+            return op::eval(op::pow(op::lit<1.0>(r) + r / freq, -(freq * t)));
         else
-            return op::exp(-(r * t));
+            return op::eval(op::exp(-(r * t)));
     }
 
     /// \brief The rate that discounts by `df` over `t` years under one convention: `discount_factor`'s inverse.
@@ -83,11 +83,11 @@ namespace snicholls::finance {
     {
         namespace op = math::op;
         if constexpr (C == compounding::simple)
-            return (op::lit<1.0>(df) / df - op::lit<1.0>(df)) / t;
+            return op::eval((op::lit<1.0>(df) / df - op::lit<1.0>(df)) / t);
         else if constexpr (C == compounding::periodic)
-            return freq * (op::pow(df, -(op::lit<1.0>(df) / (freq * t))) - op::lit<1.0>(df));
+            return op::eval(freq * (op::pow(df, -(op::lit<1.0>(df) / (freq * t))) - op::lit<1.0>(df)));
         else
-            return -op::log(df) / t;
+            return op::eval(-op::log(df) / t);
     }
 
     /// \brief The discount factor with the convention a run-time value, for closed scalars.
@@ -133,7 +133,7 @@ namespace snicholls::finance {
     template <typename D1, typename D2, typename Tau>
     [[nodiscard]] constexpr auto forward_rate(const D1& df1, const D2& df2, const Tau& tau) noexcept
     {
-        return (df1 / df2 - math::op::lit<1.0>(df1)) / tau;
+        return math::op::eval((df1 / df2 - math::op::lit<1.0>(df1)) / tau);
     }
 
 } // namespace snicholls::finance

@@ -71,7 +71,7 @@ int main()
     const auto broken = adjust(saturday, business_day_convention::following, never_open);
     check(!broken && broken.unwrap_err_unchecked() == business_day_errc::no_business_day,
           "a calendar with no business day is refused after max_business_day_search days");
-    // From crtp's calendar (0.27.0): the QuantLib rules and the calendar operations.
+    // QuantLib's further rules and its calendar operations (0.27.0).
     const sys_days saturday_15th = sys_days{year{2026} / August / 15};
     check(*adjust(saturday_15th, business_day_convention::half_month_modified_following, weekend_calendar{}) == saturday_15th - days{1},
           "half-month modified following stays in the first half");
@@ -81,6 +81,19 @@ int main()
     check(*advance_business_days(jan30, 1, weekend_calendar{}) == jan30 + days{3}, "advance_business_days over a weekend");
     check(*advance_months(jan30, 1, business_day_convention::following, true, weekend_calendar{}) == sys_days{year{2026} / February / 27},
           "advance_months with the end-of-month rule");
+    //! [advance_months]
+    // Saturday 2026-01-31: its next business day is in February, so it is the end of January (QuantLib's test), and a
+    // month on, with the end-of-month rule, is the last business day of February
+    const sys_days jan31 = sys_days{year{2026} / January / 31};
+    const auto month_on = advance_months(jan31, 1, business_day_convention::following, true, weekend_calendar{});
+    const auto plain = advance_months(jan31, 1, business_day_convention::following, false, weekend_calendar{});
+    //! [advance_months]
+    print("2026-01-31 + 1M, EOM", *month_on);
+    print("2026-01-31 + 1M", *plain);
+    check(*month_on == sys_days{year{2026} / February / 27} && *plain == sys_days{year{2026} / March / 2},
+          "advance_months from a closed month end");
+    check(*advance_months(jan31, 0, business_day_convention::preceding, true, weekend_calendar{}) == jan30,
+          "advance_months by no months is the adjusted date");
     const adjusted_calendar closed_wednesday{weekend_calendar{}, {sys_days{year{2026} / February / 4}}};
     const joint_calendar both{weekend_calendar{}, closed_wednesday};
     check(count_business_days(sys_days{year{2026} / February / 2}, sys_days{year{2026} / February / 9}, both) == 4,
