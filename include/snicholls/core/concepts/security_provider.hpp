@@ -385,8 +385,7 @@ namespace snicholls {
         if (f.repo) {
             if (f.repo->counterparty.empty() || f.repo->agreement_id.empty())
                 return bad("a repo names its counterparty and agreement");
-            const auto basis = static_cast<std::uint8_t>(f.repo->day_count);
-            if (basis < 1 || basis > static_cast<std::uint8_t>(finance::day_count_basis::act_act_isda))
+            if (!finance::is_day_count_basis(f.repo->day_count))
                 return bad("not a day-count basis");
             if (f.repo->maturity && *f.repo->maturity < f.dates.trade_at.days())
                 return bad("a repo matures after it opens");

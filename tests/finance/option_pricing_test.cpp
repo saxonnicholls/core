@@ -15,14 +15,21 @@
 #include <snicholls/core/math/dual.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
 
+#include "../math/support/erf_only_dual.hpp"
+#include "../math/support/lazy_dual.hpp"
 #include "../math/support/expr_standin.hpp"
 #include "../support/greeks_three_ways.hpp"
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstddef>
+#include <limits>
+#include <span>
 #include <type_traits>
+#include <vector>
 
 namespace {
 
@@ -85,6 +92,104 @@ static_assert(m::abs(finance::binomial<200>(atm_put).value - 6.086382749916101) 
 // The layout: a value, delta, gamma and one boundary per step; trivially copyable, nothing else
 static_assert(std::is_trivially_copyable_v<finance::binomial_price<64>> && sizeof(finance::binomial_price<64>) == (3 + 64) * sizeof(double));
 static_assert(std::is_trivially_copyable_v<option> && sizeof(finance::vanilla_option<float>) == 7 * sizeof(float));
+
+// ---- The tree with run-time steps: the same tree as binomial<Steps>, rolled back in the caller's workspace ---------
+template <std::size_t Steps>
+constexpr finance::binomial_run<double> runtime_tree(const option& o, exercise_style style = exercise_style::american)
+{
+    std::array<double, Steps + 1> work{};
+    return finance::binomial(o, std::span<double>(work), style);
+}
+static_assert(m::near(runtime_tree<5>(five_months).value, 4.488458534725914, 1e-12));   // Hull's five steps
+static_assert(m::near(runtime_tree<200>(atm_put).value, finance::binomial<200>(atm_put).value, 1e-12));
+static_assert(m::near(runtime_tree<100>(index_call, exercise_style::european).value,
+                      finance::binomial<100>(index_call, exercise_style::european).value, 1e-11));
+static_assert(m::near(runtime_tree<64>(atm_put).delta, finance::binomial<64>(atm_put).delta, 1e-13));
+static_assert(m::near(runtime_tree<64>(atm_put).gamma, finance::binomial<64>(atm_put).gamma, 1e-13));
+static_assert(runtime_tree<1>(atm_put).gamma == 0.0);
+static_assert(m::near(runtime_tree<1>(atm_put).delta, finance::binomial<1>(atm_put).delta, 1e-15));   // the payoffs are step one
+static_assert(m::near(runtime_tree<2>(atm_put).gamma, finance::binomial<2>(atm_put).gamma, 1e-15));   // and step two
+static_assert(noexcept(finance::binomial(atm_put, std::span<double>{}, exercise_style::american)));
+
+static_assert(!noexcept(finance::binomial(atm_put, std::size_t{})));   // the steps forms allocate
+static_assert(m::near(finance::binomial(atm_put, std::size_t{5}).value, finance::binomial<5>(atm_put).value, 1e-13));   // constexpr
+static_assert(m::near(finance::binomial_averaged(atm_put, std::size_t{4}),
+                      (finance::binomial<4>(atm_put).value + finance::binomial<5>(atm_put).value) / 2, 1e-13));
+
+TEST(OptionPricingBinomialRuntime, StepsChosenAtRunTimeMatchTheFixedTree)
+{
+    const auto check = [](const auto& run, const auto& fixed, const char* what) {
+        EXPECT_NEAR(run.value, fixed.value, 1e-12 * std::max(1.0, std::abs(fixed.value))) << what;
+        EXPECT_NEAR(run.delta, fixed.delta, 1e-12) << what;
+        EXPECT_NEAR(run.gamma, fixed.gamma, 1e-12) << what;
+    };
+    check(finance::binomial(atm_put, std::size_t{1}), finance::binomial<1>(atm_put), "1 step");
+    check(finance::binomial(atm_put, std::size_t{2}), finance::binomial<2>(atm_put), "2 steps");
+    check(finance::binomial(atm_put, std::size_t{7}), finance::binomial<7>(atm_put), "7 steps");
+    check(finance::binomial(atm_put, std::size_t{301}), finance::binomial<301>(atm_put), "301 steps");
+    // an American call on an underlying paying a yield (early exercise before the dividends), European too
+    const option paying{.spot = 100, .strike = 95, .expiry = 1.5, .rate = 0.03, .yield = 0.08, .vol = 0.3};
+    check(finance::binomial(paying, std::size_t{300}), finance::binomial<300>(paying), "American call with yield");
+    check(finance::binomial(paying, std::size_t{300}, exercise_style::european), finance::binomial<300>(paying, exercise_style::european),
+          "European call with yield");
+    // a std::vector is a workspace too (the span is deduced from T)
+    std::vector<double> work(65);
+    check(finance::binomial(atm_put, work), finance::binomial<64>(atm_put), "vector workspace");
+}
+
+TEST(OptionPricingBinomialRuntime, AFloatTreeOfTwentyThousandStepsKeepsItsDeepNodes)
+{
+    // vol 90%: spot x down^20000 is below a float's smallest normal number; restarting node prices from exp keeps the
+    // deep puts' payoffs (multiplied up from there, they came out at half the price)
+    const finance::vanilla_option<float> put{.kind = option_kind::put, .spot = 100.0F, .strike = 100.0F, .expiry = 1.0F, .rate = 0.0F, .vol = 0.9F};
+    const float closed = finance::black_scholes(put);   // 100 (2 N(0.45) - 1) = 34.73
+    for (const std::size_t n : {10000u, 20000u}) {
+        const float tree = finance::binomial(put, n, exercise_style::european).value;
+        EXPECT_NEAR(tree, closed, 0.05F) << n << " steps";   // a float rolled back 20,000 times: a cent of rounding
+    }
+}
+
+TEST(OptionPricingBinomialRuntime, DualsCarryTheTreesDerivative)
+{
+    using d1 = snicholls::math::dual<double, 1>;
+    // spot 101: off the lattice's kinks (at S = K the trees' one-sided derivatives can differ; see the header)
+    const finance::vanilla_option<d1> put{.kind = option_kind::put, .spot = snicholls::math::variable<0, 1>(101.0), .strike = d1(100.0), .expiry = d1(1.0),
+                                          .rate = d1(0.05), .vol = d1(0.2)};
+    const auto run = finance::binomial(put, std::size_t{200});
+    const auto fixed = finance::binomial<200>(put);
+    EXPECT_NEAR(run.value.v, fixed.value.v, 1e-12);
+    EXPECT_NEAR(run.value.d[0], fixed.value.d[0], 1e-10);   // d value / d spot through the tree
+}
+
+TEST(OptionPricingBinomialRuntime, AnAmericanPutAgreesWithQuantlibsHighPrecisionEngine)
+{
+    // S = K = 100, one year, r 5%, vol 25%: QuantLib 1.33 QdFpAmericanEngine (high precision) gives 7.9744823501742
+    const option put{.kind = option_kind::put, .spot = 100, .strike = 100, .expiry = 1, .rate = 0.05, .vol = 0.25};
+    EXPECT_NEAR(finance::binomial_averaged(put, 10000), 7.9744823501742, 1e-4);
+}
+
+TEST(OptionPricingBinomialRuntime, TooSmallAWorkspaceOrNoStepsGiveAnEmptyResult)
+{
+    EXPECT_EQ(finance::binomial(atm_put, std::size_t{0}).value, 0.0);
+    EXPECT_EQ(finance::binomial(atm_put, std::numeric_limits<std::size_t>::max()).value, 0.0);
+    EXPECT_EQ(finance::binomial_averaged(atm_put, 0), 0.0);
+#ifdef NDEBUG
+    std::array<double, 1> one{};   // in a debug build the assertion fires instead
+    EXPECT_EQ(finance::binomial(atm_put, std::span<double>(one)).value, 0.0);
+    EXPECT_EQ(finance::binomial(atm_put, std::span<double>{}).value, 0.0);
+#endif
+}
+
+TEST(OptionPricingBinomialRuntime, TheAverageOfNAndNPlusOneStepsConvergesFaster)
+{
+    // European: the averaged tree is within a fraction of the single tree's error of the closed form
+    const double single = std::abs(finance::binomial(atm_put, 500, exercise_style::european).value - atm_put_bs);
+    const double averaged = std::abs(finance::binomial_averaged(atm_put, 500, exercise_style::european) - atm_put_bs);
+    EXPECT_LT(averaged, 5e-4);   // CRR converges as 1/N; the average removes the oscillation, not that
+    EXPECT_LT(averaged, single);
+    // American: N = 2,000 averaged agrees with N = 4,000 averaged to 1e-4
+    EXPECT_NEAR(finance::binomial_averaged(atm_put, 2000), finance::binomial_averaged(atm_put, 4000), 1e-4);
+}
 
 TEST(OptionPricingBlackScholes, TheGreeksAreTheCentralDifferencesOfThePrice)
 {
@@ -224,6 +329,30 @@ TEST(OptionPricingSymbolic, TheFlatFormEvaluatesAsDoubleDoes)
     const standin::sym<'v'> v;
     EXPECT_NEAR(standin::eval(finance::black_scholes<option_kind::call>(s, k, t, r, q, v), e), finance::black_scholes<option_kind::call>(42.0, 40.0, 0.5, 0.1, 0.01, 0.2), 1e-13);
     EXPECT_NEAR(standin::eval(finance::black_scholes<option_kind::put>(s, k, t, r, q, v), e), finance::black_scholes<option_kind::put>(42.0, 40.0, 0.5, 0.1, 0.01, 0.2), 1e-13);
+}
+
+TEST(OptionPricingDual, BlackScholesTakesADualWithErfAndExpOnly)
+{
+    // autodiff's shape: erf and exp, no normal_cdf; delta = e^{-qT} N(d1)
+    const double s = 100, k = 95, t = 0.75, r = 0.03, q = 0.01, vol = 0.25;
+    const erf_only::dual S{s, 1}, K{k, 0}, T{t, 0}, R{r, 0}, Q{q, 0}, V{vol, 0};
+    const auto price = snicholls::finance::black_scholes<snicholls::finance::option_kind::call>(S, K, T, R, Q, V);
+    EXPECT_NEAR(price.val, (snicholls::finance::black_scholes<snicholls::finance::option_kind::call>(s, k, t, r, q, vol)), 1e-12);
+    const double d1 = (std::log(s / k) + (r - q + vol * vol / 2) * t) / (vol * std::sqrt(t));
+    EXPECT_NEAR(price.d, std::exp(-q * t) * snicholls::math::normal_cdf(d1), 1e-12);
+}
+
+TEST(OptionPricingDual, BlackScholesOfALazyDualIsEvaluatedBeforeItIsReturned)
+{
+    // autodiff's shape with lazy expressions: every intermediate and the result go through op::eval, so the price is a
+    // dual, not an expression holding references to black_scholes's locals.
+    const double s = 100, k = 95, t = 0.75, r = 0.03, q = 0.01, vol = 0.25;
+    const lazy::dual S{s, 1}, K{k, 0}, T{t, 0}, R{r, 0}, Q{q, 0}, V{vol, 0};
+    const auto price = snicholls::finance::black_scholes<snicholls::finance::option_kind::put>(S, K, T, R, Q, V);
+    static_assert(std::is_same_v<decltype(price), const lazy::dual>);
+    EXPECT_NEAR(price.val, (snicholls::finance::black_scholes<snicholls::finance::option_kind::put>(s, k, t, r, q, vol)), 1e-12);
+    const double d1 = (std::log(s / k) + (r - q + vol * vol / 2) * t) / (vol * std::sqrt(t));
+    EXPECT_NEAR(price.d, std::exp(-q * t) * (snicholls::math::normal_cdf(d1) - 1), 1e-12);   // put delta
 }
 
 } // namespace

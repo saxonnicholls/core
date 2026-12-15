@@ -208,7 +208,12 @@ TEST(SecurityProviderConcept, ReposCarryTheirTermsAndFundsDeal)
     EXPECT_TRUE(validate(repo).is_ok());
     EXPECT_EQ(refused(repo, [](auto& g) { g.repo.reset(); }), "a repo fact carries its terms");
     EXPECT_EQ(refused(repo, [](auto& g) { g.repo->agreement_id = {}; }), "a repo names its counterparty and agreement");
-    EXPECT_EQ(refused(repo, [](auto& g) { g.repo->day_count = static_cast<finance::day_count_basis>(9); }), "not a day-count basis");
+    EXPECT_EQ(refused(repo, [](auto& g) { g.repo->day_count = static_cast<finance::day_count_basis>(0); }), "not a day-count basis");
+    EXPECT_EQ(refused(repo, [](auto& g) { g.repo->day_count = static_cast<finance::day_count_basis>(200); }), "not a day-count basis");
+    // every enumerator is a basis, those appended after act_act_isda included
+    EXPECT_EQ(refused(repo, [](auto& g) { g.repo->day_count = finance::day_count_basis::thirty_360_us; }), "");
+    EXPECT_EQ(refused(repo, [](auto& g) { g.repo->day_count = finance::day_count_basis::act_act_icma; }), "");
+    EXPECT_EQ(refused(repo, [](auto& g) { g.repo->day_count = finance::day_count_basis::business_252; }), "");
     EXPECT_EQ(refused(repo, [](auto& g) { g.repo->maturity = on(2020, 1, 1); }), "a repo matures after it opens");
     EXPECT_EQ(refused(repo, [](auto& g) { g.repo->maturity.reset(); }), "") << "an open repo has no maturity";
 

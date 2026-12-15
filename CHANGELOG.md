@@ -3,6 +3,76 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.37.0 - 2026-12-15
+
+The weighted Jaccard distance; the finance/ formulae for autodiff's lazy duals; a binomial tree sized at run time;
+market calendars and the rest of QuantLib's day counts, checked row by row against QuantLib 1.44.
+
+### Added
+
+- **`metric/ruzicka.hpp`: `ruzicka_similarity(a, b)` and `weighted_jaccard`**, the Jaccard index and distance of
+  non-negative weight vectors (`sum min / sum max`, 1 for two zero vectors). `weighted_jaccard` is a true metric on
+  non-negative vectors and reduces to the set Jaccard distance on 0/1 vectors; any point kind, `constexpr`,
+  `noexcept` when the coordinate read is.
+- **`math::op::erfc`, `normal_cdf` and `normal_pdf` for a class type that has `erf` and `exp` but not these**
+  (autodiff's `dual`): `1 - erf(x)`, `erfc(-x/sqrt 2) / 2` and `e^(-x^2/2) / sqrt(2 pi)`. The type's own function
+  wins whenever it has one. The derived `erfc` loses the far tail (below about 1e-16 it is 0).
+- **`math::op::eval(x)`**: materialises a lazy expression (autodiff's) into its number; `scalar_traits<T>::eval`,
+  else `eval` by ADL on a class type that is not a `symbolic_value`, else `x` itself. Every named intermediate and
+  every result of `black76` (price, displaced, digital, caplet, swaption), `bachelier`, `black_scholes`, the
+  compounding functions and the variance swap formulae goes through it, as do the derived functions above, so
+  `autodiff::dual` and `dual2nd` price and differentiate through them without dangling references. Nothing changes
+  for `double`, `float`, `long double`, `math::dual` or symbolic values.
+- `THIRD_PARTY_NOTICES.md`: QuantLib's licence, which `finance/holiday_calendars.hpp` keeps, and a pointer to the
+  Unicode licence of the CLDR data.
+- **`finance/option_pricing.hpp`: a binomial tree whose steps are chosen at run time.** `binomial(o, work, style)`
+  rolls the CRR tree of `binomial<Steps>` back in place over the caller's `steps + 1` values (`constexpr`,
+  `noexcept`, no allocation); `binomial(o, steps, style)` allocates that workspace and `binomial_averaged(o, steps,
+  style)` is the mean of the N- and N+1-step trees, the usual reference value. Value, delta and gamma off the tree;
+  node prices restart from `exp` below the smallest normal number, so a `float` tree of 20,000 steps keeps its deep
+  nodes. Too small a workspace, or zero or `SIZE_MAX` steps, gives an empty result. `binomial<Steps>` and the
+  run-time tree share their setup and their delta and gamma.
+- **`finance/holiday_calendars.hpp`: 29 market calendars as empty types** modelling `holiday_calendar`, with
+  QuantLib 1.44's rules: the United States (settlement, NYSE, government bond, SOFR, Federal Reserve), the United
+  Kingdom (settlement, exchange, metals), TARGET, South Korea (settlement, KRX), Germany (settlement, Frankfurt,
+  Xetra, Eurex, Euwax), Switzerland, Canada (settlement, TSX), Australia (settlement, ASX), Brazil (settlement,
+  exchange), Japan, Hong Kong, Singapore, China (SSE, interbank with its working weekends) and a null calendar; and
+  `easter_sunday`. `constexpr` and `noexcept`; the dates QuantLib records as data are sorted compile-time tables.
+- **`finance/day_count.hpp`: every other QuantLib day counter**: ACT/360 inclusive, ACT/365 no-leap, ACT/366 (and
+  inclusive), ACT/365.25 (and inclusive), ACT/364, ACT/ACT AFB, 30/360 US, Italian and NASD, 30/365, 30E/360 ISDA
+  (with the termination date), Simple and 1/1; ACT/ACT ICMA (with a reference period, or over a schedule's coupon
+  dates) and ACT/365 Canadian, which need the coupon period and return `result<year_fraction, day_count_errc>`.
+  `day_count_basis` gains their enumerators (6 to 23, appended; nothing renumbered), and `is_day_count_basis(b)`
+  checks a value read from outside; `accrual_fraction(basis, start, end, ref_start, ref_end)` serves every basis but
+  BUS/252.
+- **`finance/business_252.hpp`: `business_252<C>`**, BUS/252 over any `holiday_calendar` (QuantLib's
+  `Business252`), in its own header so `day_count.hpp` stays free of calendars.
+- `scripts/generate_finance_fixtures.py` writes the QuantLib 1.44 fixtures of all three (day counts with reference
+  periods and termination dates, ICMA over schedules with stubs, BUS/252, ICMA accrued interest, every holiday 1990
+  to 2060, business days, adjustment, end of month, advance by months, Easter), in groups each checked by a CTest:
+  `generated.finance_fixtures_up_to_date`, `generated.day_count_fixtures_up_to_date`,
+  `generated.holiday_calendar_fixtures_up_to_date`.
+
+### Changed
+
+- **`accrual_fraction(basis, start, end)` returns `result<year_fraction, day_count_errc>`** (it returned
+  `year_fraction`): `needs_reference_period` for ACT/ACT ICMA and ACT/365 Canadian, `needs_calendar` for BUS/252,
+  `not_a_basis` for a value that is not an enumerator, where it would have returned zero. Callers of a two-date
+  basis add a `*`.
+- **`finance/bond.hpp`: `flow_times` returns `result<std::size_t, day_count_errc>` and `accrued_interest`
+  `result<T, day_count_errc>`**, for the same reason: under ACT/ACT ICMA `flow_times` gave every flow the time zero
+  and `accrued_interest` zero. `accrued_interest` now takes each fraction with the coupon period as its reference
+  period, so ACT/ACT ICMA and ACT/365 Canadian accrue as QuantLib's `accruedAmount` does on a regular coupon.
+- `concepts/security_provider.hpp`: a repo's day count may be any `day_count_basis` enumerator, not only the first
+  five.
+
+### Fixed
+
+- `finance/business_day.hpp`: `advance_months` with the end-of-month rule uses QuantLib's end-of-month test (the
+  next business day is in another month), so Saturday 2026-01-31 plus one month, following, is 2026-02-27, not
+  2026-03-02; with `unadjusted` it follows calendar month ends, and no months is the adjusted date, as in
+  QuantLib's `Calendar::advance`. `is_end_of_month` is unchanged.
+
 ## 0.36.1 - 2026-12-15
 
 core can be taken with vcpkg, and every build proves it.

@@ -4,11 +4,13 @@
 //
 //  Copyright 2010-2026 Saxon Herschel Nicholls
 //
-//  finance::black_scholes, black_scholes_greeks and binomial<64> (American: the value and the exercise boundary) against
+//  finance::black_scholes, black_scholes_greeks, binomial<64> (American: the value and the exercise boundary) and the
+//  run-time binomial(o, span) at 64 steps (the value) against
 //  the same formulas written by hand (the same <cmath> calls and normal distribution functions, the same arithmetic in
 //  the same order), over 4,096 options with
 //  spot, strike, expiry, rates and volatility drawn at random. main() runs a fairness check first and refuses to
-//  benchmark if the two sides disagree on any option by a single bit (CLAUDE.md "Zero overhead").
+//  benchmark if the two sides disagree on any option by a single bit (CLAUDE.md "Zero overhead"); the run-time tree,
+//  whose node prices are carried by multiplication, must agree with the hand-written tree to 1e-12 relative.
 //
 
 #include <snicholls/core/finance/option_pricing.hpp>
@@ -16,11 +18,13 @@
 
 #include <benchmark/benchmark.h>
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
+#include <span>
 #include <vector>
 
 namespace {
@@ -137,6 +141,13 @@ tree_answer binomial_by_library(const option& o) noexcept
 
 void binomial_64_library(benchmark::State& state) { run(state, binomial_by_library); }
 void binomial_64_hand(benchmark::State& state) { run(state, binomial_by_hand); }
+// The run-time tree in a caller's workspace at the same 64 steps (value only: it has no exercise boundary)
+double binomial_runtime_value(const option& o) noexcept
+{
+    std::array<double, steps + 1> work{};
+    return finance::binomial(o, std::span<double>(work)).value;
+}
+void binomial_64_runtime(benchmark::State& state) { run(state, binomial_runtime_value); }
 
 BENCHMARK(black_scholes_library);
 BENCHMARK(black_scholes_hand);
@@ -144,6 +155,7 @@ BENCHMARK(greeks_library);
 BENCHMARK(greeks_hand);
 BENCHMARK(binomial_64_library);
 BENCHMARK(binomial_64_hand);
+BENCHMARK(binomial_64_runtime);
 
 bool same(const finance::greeks<>& a, const finance::greeks<>& b)
 {
@@ -157,7 +169,8 @@ int main(int argc, char** argv)
 {
     for (const option& o : options())
         if (finance::black_scholes(o) != price_by_hand(o) || !same(finance::black_scholes_greeks(o), greeks_by_hand(o))
-            || !(binomial_by_library(o) == binomial_by_hand(o))) {
+            || !(binomial_by_library(o) == binomial_by_hand(o))
+            || std::abs(binomial_runtime_value(o) - binomial_by_hand(o).value) > 1e-12 * std::max(1.0, binomial_by_hand(o).value)) {
             std::fprintf(stderr, "option_pricing_benchmark: the fairness check failed: the two sides disagree\n");
             return 1;
         }

@@ -75,8 +75,8 @@ TEST(FinanceBondQuantLib, PricesDurationsYieldsAndSpreadsAgree)
             continue;
         }
         std::vector<timed_flow<double>> flows(b.flows.size());
-        ASSERT_EQ(finance::flow_times(b.flows, b.settle, finance::day_count_basis::thirty_360, std::span(flows)), flows.size());
-        const double accrued = finance::accrued_interest(b.coupon, b.last, b.next, b.settle, finance::day_count_basis::thirty_360);
+        ASSERT_EQ(*finance::flow_times(b.flows, b.settle, finance::day_count_basis::thirty_360, std::span(flows)), flows.size());
+        const double accrued = *finance::accrued_interest(b.coupon, b.last, b.next, b.settle, finance::day_count_basis::thirty_360);
         const auto rel = [&](double a, double e, double tol, const char* what) { EXPECT_NEAR(a, e, tol * std::max(1.0, std::fabs(e))) << where << " " << what; };
         if (f[0] == "expect") {
             const compounding c = f.at(2) == "periodic" ? compounding::periodic : compounding::continuous;
@@ -145,11 +145,64 @@ TEST(FinanceBondFlows, FlowTimesSkipsSettledFlowsAndStopsAtTheOutput)
     const sys_days settle = year{2026} / 3 / 1;
     const std::vector<finance::cash_flow> flows = {{year{2026} / 3 / 1, amount(2.5)}, {year{2026} / 9 / 1, amount(2.5)}, {year{2027} / 3 / 1, amount(102.5)}};
     std::array<timed_flow<double>, 3> out{};
-    EXPECT_EQ(finance::flow_times(flows, settle, finance::day_count_basis::thirty_360, std::span(out)), 2u);
+    EXPECT_EQ(*finance::flow_times(flows, settle, finance::day_count_basis::thirty_360, std::span(out)), 2u);
     EXPECT_EQ(out[0], (timed_flow<double>{0.5, 2.5}));
     EXPECT_EQ(out[1], (timed_flow<double>{1.0, 102.5}));
-    EXPECT_EQ(finance::flow_times(flows, settle, finance::day_count_basis::thirty_360, std::span(out).first(1)), 1u);
-    EXPECT_EQ(finance::accrued_interest(2.5, year{2026} / 3 / 1, year{2026} / 9 / 1, sys_days{year{2026} / 6 / 1}, finance::day_count_basis::thirty_360), 1.25);
+    EXPECT_EQ(*finance::flow_times(flows, settle, finance::day_count_basis::thirty_360, std::span(out).first(1)), 1u);
+    EXPECT_EQ(*finance::accrued_interest(2.5, year{2026} / 3 / 1, year{2026} / 9 / 1, sys_days{year{2026} / 6 / 1}, finance::day_count_basis::thirty_360), 1.25);
+}
+
+TEST(FinanceBondFlows, ABasisThatNeedsMoreThanTwoDatesIsAnErrorNotZeroTimes)
+{
+    using namespace std::chrono;
+    const sys_days settle = year{2026} / 3 / 1;
+    const std::vector<finance::cash_flow> flows = {{year{2026} / 9 / 1, amount(2.5)}, {year{2027} / 3 / 1, amount(102.5)}};
+    std::array<timed_flow<double>, 2> out{{{-1.0, -1.0}, {-1.0, -1.0}}};
+    EXPECT_EQ(finance::flow_times(flows, settle, finance::day_count_basis::act_act_icma, std::span(out)).unwrap_err(),
+              finance::day_count_errc::needs_reference_period);
+    EXPECT_EQ(finance::flow_times(flows, settle, finance::day_count_basis::act_365_canadian, std::span(out)).unwrap_err(),
+              finance::day_count_errc::needs_reference_period);
+    EXPECT_EQ(finance::flow_times(flows, settle, finance::day_count_basis::business_252, std::span(out)).unwrap_err(),
+              finance::day_count_errc::needs_calendar);
+    EXPECT_EQ(finance::flow_times(flows, settle, static_cast<finance::day_count_basis>(0), std::span(out)).unwrap_err(),
+              finance::day_count_errc::not_a_basis);
+    EXPECT_EQ(out[0], (timed_flow<double>{-1.0, -1.0})) << "nothing is written";
+    EXPECT_EQ(finance::accrued_interest(2.5, year{2026} / 3 / 1, year{2026} / 9 / 1, sys_days{year{2026} / 6 / 1}, finance::day_count_basis::business_252)
+                  .unwrap_err(),
+              finance::day_count_errc::needs_calendar);
+    EXPECT_EQ(finance::accrued_interest(2.5, year{2026} / 3 / 1, year{2026} / 3 / 1, sys_days{year{2026} / 3 / 1}, finance::day_count_basis::act_360)
+                  .unwrap(),
+              0.0) << "a period of no length accrues nothing";
+}
+
+TEST(FinanceBondAccrued, ActActIcmaAccruesAsQuantLibOnRegularCoupons)
+{
+    // QuantLib 1.44 FixedRateBond with ActualActual(ISMA, schedule): BondFunctions.accruedAmount per 100 at a settlement
+    // inside the coupon period (tests/fixtures/finance/bond_accrued_icma.txt)
+    std::size_t rows = 0;
+    for (const auto& row : snicholls::test::read_fixture("finance/bond_accrued_icma.txt")) {
+        ASSERT_EQ(row.fields.size(), 5U) << "line " << row.line;
+        const auto& f = row.fields;
+        const auto last = snicholls::test::fixture_date(f[0]), next = snicholls::test::fixture_date(f[1]);
+        const auto settle = snicholls::test::fixture_date(f[2]);
+        const double coupon = std::stod(f[3]), expected = std::stod(f[4]);
+        const auto accrued = finance::accrued_interest(coupon, last, next, settle, finance::day_count_basis::act_act_icma);
+        ASSERT_TRUE(accrued.is_ok()) << "line " << row.line;
+        EXPECT_NEAR(*accrued, expected, 1e-13 * std::max(1.0, expected)) << "line " << row.line << ": " << f[0] << ' ' << f[1] << ' ' << f[2];
+        EXPECT_GT(*accrued, 0.0) << "line " << row.line;
+        // the same through the convention: the coupon times the days' share of its period
+        const auto share = finance::act_act_icma::year_fraction(last, settle, last, next);
+        const auto whole = finance::act_act_icma::year_fraction(last, next, last, next);
+        EXPECT_NEAR(*accrued, coupon * share->to_double() / whole->to_double(), 1e-13 * std::max(1.0, expected));
+        ++rows;
+    }
+    EXPECT_EQ(rows, 100U);
+    // and ACT/365 Canadian through the same reference period: 60 days of a 181-day half year, both under 182 days, so
+    // both ACT/365, and the accrued is 60/181 of the coupon
+    using namespace std::chrono;
+    EXPECT_DOUBLE_EQ(*finance::accrued_interest(2.5, year{2026} / 1 / 1, year{2026} / 7 / 1, sys_days{year{2026} / 3 / 2},
+                                                finance::day_count_basis::act_365_canadian),
+                     2.5 * (60.0 / 181.0));
 }
 
 } // namespace

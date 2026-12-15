@@ -131,7 +131,7 @@ namespace snicholls::finance {
     [[nodiscard]] constexpr auto variance_swap_value(const N& variance_notional, const K& strike, const R& realized, const E& elapsed,
                                                      const I& implied_remaining, const D& df) noexcept
     {
-        return variance_notional * df * (elapsed * realized + (math::op::lit<1.0>(elapsed) - elapsed) * implied_remaining - strike);
+        return math::op::eval(variance_notional * df * (elapsed * realized + (math::op::lit<1.0>(elapsed) - elapsed) * implied_remaining - strike));
     }
 
     /// \brief The variance notional of a swap quoted in vega: `N_vega / (2 K_vol)`.
@@ -141,7 +141,7 @@ namespace snicholls::finance {
     template <typename V, typename K>
     [[nodiscard]] constexpr auto vega_to_variance_notional(const V& vega_notional, const K& strike_vol) noexcept
     {
-        return vega_notional / (math::op::lit<2.0>(strike_vol) * strike_vol);
+        return math::op::eval(vega_notional / (math::op::lit<2.0>(strike_vol) * strike_vol));
     }
 
     /// \brief A volatility swap's fair strike from the variance's mean and variance (Brockhaus and Long, 2000), an approximation.
@@ -151,8 +151,8 @@ namespace snicholls::finance {
     template <typename E, typename W>
     [[nodiscard]] constexpr auto volatility_swap_strike(const E& expected_variance, const W& variance_of_variance) noexcept
     {
-        const auto root = math::op::sqrt(expected_variance);
-        return root - variance_of_variance / (math::op::lit<8.0>(root) * expected_variance * root);
+        const auto root = math::op::eval(math::op::sqrt(expected_variance));
+        return math::op::eval(root - variance_of_variance / (math::op::lit<8.0>(root) * expected_variance * root));
     }
 
 } // namespace snicholls::finance

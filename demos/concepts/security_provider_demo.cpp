@@ -100,7 +100,7 @@ int main()
     repo.repo = repo_terms{"5493001KJTIIGC8Y1R12", "gmra-77", *finance::ratio::parse("4.35%"),
                            finance::day_count_basis::act_365_fixed, now.days() + std::chrono::days{30}};
     check(validate(repo).is_ok() && is_repo(repo.kind), "a reverse repo validates with its terms");
-    const auto interest = multiply(repo.repo->rate, finance::accrual_fraction(repo.repo->day_count, now.days(), *repo.repo->maturity));
+    const auto interest = multiply(repo.repo->rate, *finance::accrual_fraction(repo.repo->day_count, now.days(), *repo.repo->maturity));
     check(interest && *interest == finance::ratio{87 * 30, 2000 * 365}, "its interest per dollar lent is exact");
 
     security_fact wrong = trade;

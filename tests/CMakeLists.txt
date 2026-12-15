@@ -124,11 +124,13 @@ add_executable(snicholls_core_tests
     finance/bachelier_test.cpp
     finance/black76_test.cpp
     finance/bond_test.cpp
+    finance/business_252_test.cpp
     finance/business_day_test.cpp
     finance/cash_flow_test.cpp
     finance/cash_ladder_test.cpp
     finance/compounding_test.cpp
     finance/day_count_test.cpp
+    finance/holiday_calendars_test.cpp
     finance/instruments_test.cpp
     finance/money_ratio_test.cpp
     finance/option_kind_test.cpp
@@ -342,6 +344,7 @@ add_executable(snicholls_core_tests
     metric/concepts_test.cpp
     metric/geodesic_test.cpp
     metric/minkowski_test.cpp
+    metric/ruzicka_test.cpp
     metric/sets_test.cpp
     metric/statistical_test.cpp
     metric/string_test.cpp
@@ -617,11 +620,20 @@ set_tests_properties(generated.hash_fixtures_up_to_date PROPERTIES LABELS bounda
 add_test(NAME generated.time_fixtures_up_to_date
     COMMAND Python3::Interpreter ${PROJECT_SOURCE_DIR}/scripts/generate_time_fixtures.py --check)
 set_tests_properties(generated.time_fixtures_up_to_date PROPERTIES LABELS boundary)
-# The day-count and business-day oracle fixtures (tests/fixtures/finance/) must be what
+# The day-count and business-day oracle fixtures (tests/fixtures/finance/day_count.txt, business_day.txt) must be what
 # scripts/generate_finance_fixtures.py computes with QuantLib; skipped when QuantLib 1.44 is not installed.
 add_test(NAME generated.finance_fixtures_up_to_date
-    COMMAND Python3::Interpreter ${PROJECT_SOURCE_DIR}/scripts/generate_finance_fixtures.py --check)
+    COMMAND Python3::Interpreter ${PROJECT_SOURCE_DIR}/scripts/generate_finance_fixtures.py --check basic)
 set_tests_properties(generated.finance_fixtures_up_to_date PROPERTIES LABELS boundary)
+# The other day counts, BUS/252 and ACT/ACT ICMA accrued interest (day_count_quantlib.txt, day_count_icma_schedule.txt,
+# business_252.txt, bond_accrued_icma.txt): the same script, from QuantLib 1.44; skipped without it.
+add_test(NAME generated.day_count_fixtures_up_to_date
+    COMMAND Python3::Interpreter ${PROJECT_SOURCE_DIR}/scripts/generate_finance_fixtures.py --check day_counts)
+set_tests_properties(generated.day_count_fixtures_up_to_date PROPERTIES LABELS boundary)
+# The market calendars (holiday_calendars_*.txt): the same script, from QuantLib 1.44; skipped without it.
+add_test(NAME generated.holiday_calendar_fixtures_up_to_date
+    COMMAND Python3::Interpreter ${PROJECT_SOURCE_DIR}/scripts/generate_finance_fixtures.py --check calendars)
+set_tests_properties(generated.holiday_calendar_fixtures_up_to_date PROPERTIES LABELS boundary)
 # The pricing oracle fixtures (tests/fixtures/finance/black76.txt, bachelier.txt, bond.txt, swap.txt,
 # variance_swap.txt) must be what scripts/generate_pricing_fixtures.py computes with QuantLib; skipped without QuantLib 1.44.
 add_test(NAME generated.pricing_fixtures_up_to_date
