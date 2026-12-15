@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -150,7 +150,7 @@ template&lt;typename S&gt; </td></tr>
 <div class="line">}</div>
 </div><!-- fragment --><p>Use the concept by default (static dispatch, inlined on in-memory stores); use the interface where the choice is made at run time or a compilation firewall is wanted. For an I/O-bound backend the virtual call is free; on the in-memory reference it is measured (Performance).</p>
 <p><b>Relationships.</b> The concept, the ranges, batches, errors and conveniences: <span class="tt"><a class="el" href="concepts_2key__value__store_8hpp.html" title="The key-value store contract, static form: key_value_store&lt;S&gt;, its ranges, batches,...">concepts/key_value_store.hpp</a></span>. The reference implementation: <span class="tt"><a class="el" href="key__value__store__reference_8hpp.html" title="reference_key_value_store: the std-only in-memory store, which tests use as their fake.">interfaces/key_value_store_reference.hpp</a></span>. The kit: <span class="tt"><a class="el" href="key__value__store__conformance_8hpp.html" title="The conformance kit of the key-value contract: plain functions that drive any store and report which ...">interfaces/key_value_store_conformance.hpp</a></span>. The other capabilities' interfaces: <span class="tt">kv_health_interface</span> (<span class="tt"><a class="el" href="interfaces_2kv__health_8hpp.html" title="The health capability, virtual form: kv_health_interface and kv_health_adapter.">interfaces/kv_health.hpp</a></span>), <span class="tt">kv_backup_interface</span> (<span class="tt"><a class="el" href="interfaces_2kv__backup_8hpp.html" title="The backup capability, virtual form: kv_backup_interface and kv_backup_adapter.">interfaces/kv_backup.hpp</a></span>); a backend implements as many as it offers, and a caller holding one asks for another with <span class="tt">dynamic_cast</span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
-<p><b>Implementations / variants.</b> <span class="tt">key_value_store_adapter&lt;S&gt;</span> over any model; above core, crtp's backends derive from the interface directly.</p>
+<p><b>Implementations / variants.</b> <span class="tt">key_value_store_adapter&lt;S&gt;</span> over any model; above core, the backends derive from the interface directly.</p>
 <p><b>Guarantees.</b> Those of the concept, which every implementation keeps. The adapters add one: <b>no exception of the adapted store crosses them.</b> An exception from the model becomes <span class="tt">kv_errc::out_of_memory</span> (<span class="tt">std::bad_alloc</span>) or <span class="tt">kv_errc::backend</span> (anything else); an exception thrown by the caller's own visitor propagates unchanged. Adapters are as thread-safe as the store they adapt.</p>
 <p><b>Errors.</b> As the concept; see the adapters' translation above.</p>
 <p><b>Examples.</b> See the overview, and <span class="tt">demos/interfaces/key_value_store_demo.cpp</span>.</p>

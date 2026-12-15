@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -138,7 +138,7 @@ template&lt;typename D&gt; </td></tr>
 <div class="line">    <span class="keyword">const</span> <a class="code hl_class" href="classsnicholls_1_1sql__dialect__ref.html">sql_dialect_ref</a> handle{*d};   <span class="comment">// copyable, models the concept</span></div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacesnicholls_1_1fn_1_1rust_1_1option.html#a7e2e8d19be54224075f53b197576042b">insert</a> = <a class="code hl_function" href="group__core.html#ga6a7ad05eadd13c13b65805446b342ad2">sql_insert</a>(handle, <a class="code hl_struct" href="structsnicholls_1_1sql__table.html">sql_table</a>{<span class="stringliteral">&quot;t&quot;</span>, {{<span class="stringliteral">&quot;k&quot;</span>, <a class="code hl_enumvalue" href="group__core.html#ggaea5cd7a4e4639af7225f17d9f4d6727faef7c876f00f3acddd00fa671f52d0b1f">sql_type::uuid</a>, <span class="keyword">false</span>}}, {0}, <span class="keyword">false</span>});</div>
 </div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="concepts_2sql__dialect_8hpp.html" title="snicholls::sql_dialect: the SQL text one engine needs, and the statements written once over any diale...">concepts/sql_dialect.hpp</a></span>, <span class="tt"><a class="el" href="sql__dialect__reference_8hpp.html" title="snicholls::sqlite_dialect and snicholls::postgres_dialect: the standard-library reference sql_dialect...">interfaces/sql_dialect_reference.hpp</a></span>, <span class="tt"><a class="el" href="sql__dialect__conformance_8hpp.html" title="snicholls::run_sql_dialect_conformance: the conformance kit of the sql_dialect contract.">interfaces/sql_dialect_conformance.hpp</a></span>, <span class="tt"><a class="el" href="interfaces_2sql__connection_8hpp.html" title="snicholls::sql_connection_interface: the pure virtual twin of sql_connection, and the adapters both w...">interfaces/sql_connection.hpp</a></span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
-<p><b>Implementations / variants.</b> <span class="tt">sql_dialect_adapter&lt;D&gt;</span> over any model; crtp's dialects may derive from the interface directly.</p>
+<p><b>Implementations / variants.</b> <span class="tt">sql_dialect_adapter&lt;D&gt;</span> over any model; dialects above core may derive from the interface directly.</p>
 <p><b>Guarantees.</b> The adapters add one virtual call; dialects are immutable, so a shared one is safe from any thread.</p>
 <p><b>Errors.</b> None from the members.</p>
 <p><b>Performance.</b> One virtual call; not benchmarked.</p>

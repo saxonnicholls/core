@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -124,7 +124,7 @@ template&lt;typename C&gt; </td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><span class="tt"><a class="el" href="classsnicholls_1_1http__client__interface.html" title="The pure virtual twin of http_client.">snicholls::http_client_interface</a></span>: the pure virtual twin of <span class="tt">http_client</span>, and the adapters both ways. </p>
-<p><b>Overview.</b> When the client is chosen at run time (a real transport in production, a loopback in tests), code holds an <span class="tt">http_client_interface&amp;</span> (crtp's <span class="tt">http_client_interface</span>). Its pure virtual function is the operation of the concept <span class="tt">http_client</span> (<span class="tt"><a class="el" href="concepts_2http__client_8hpp.html" title="snicholls::http_client: anything that sends an HTTP request and returns the response.">concepts/http_client.hpp</a></span>, where the contract is documented), so the interface models the concept. <span class="tt">http_client_adapter&lt;C&gt;</span> puts any model behind the interface, owning it (<span class="tt">C</span>) or referring to it (<span class="tt">C&amp;</span>); <span class="tt">http_client_ref</span> is a copyable, non-owning handle on the interface that models the concept.</p>
+<p><b>Overview.</b> When the client is chosen at run time (a real transport in production, a loopback in tests), code holds an <span class="tt">http_client_interface&amp;</span> (the same name as above core's). Its pure virtual function is the operation of the concept <span class="tt">http_client</span> (<span class="tt"><a class="el" href="concepts_2http__client_8hpp.html" title="snicholls::http_client: anything that sends an HTTP request and returns the response.">concepts/http_client.hpp</a></span>, where the contract is documented), so the interface models the concept. <span class="tt">http_client_adapter&lt;C&gt;</span> puts any model behind the interface, owning it (<span class="tt">C</span>) or referring to it (<span class="tt">C&amp;</span>); <span class="tt">http_client_ref</span> is a copyable, non-owning handle on the interface that models the concept.</p>
 <div class="fragment"><div class="line">    std::unique_ptr&lt;http_client_interface&gt; chosen = std::make_unique&lt;http_client_adapter&lt;loopback_http_client&lt;route_table&gt;&gt;&gt;(</div>
 <div class="line">        <a class="code hl_class" href="classsnicholls_1_1loopback__http__client.html">loopback_http_client</a>{price_api()});</div>
 <div class="line">    <a class="code hl_class" href="classsnicholls_1_1http__client__ref.html">http_client_ref</a> api{*chosen};   <span class="comment">// copyable, models the concept</span></div>

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -183,7 +183,7 @@ Functions</h2></td></tr>
 <li>an offset is less than a day either way.</li>
 </ul>
 <p><b>Relationships.</b> <span class="tt"><a class="el" href="utc_8hpp.html" title="snicholls::utc&lt;Duration&gt;: a UTC instant.">time/utc.hpp</a></span>, <span class="tt"><a class="el" href="rfc3339_8hpp.html" title="RFC 3339 text for snicholls::utc: to_chars / from_chars style, exact round trips.">time/rfc3339.hpp</a></span>; the twin <span class="tt"><a class="el" href="interfaces_2time__zone_8hpp.html" title="snicholls::time_zone_interface: the pure virtual twin of time_zone, and the adapters both ways.">interfaces/time_zone.hpp</a></span>, the references <span class="tt"><a class="el" href="time__zone__reference_8hpp.html" title="snicholls::fixed_offset_zone and snicholls::two_rule_zone: the standard-library reference time_zones.">interfaces/time_zone_reference.hpp</a></span> (<span class="tt">fixed_offset_zone</span>, <span class="tt">two_rule_zone</span>), the kit <span class="tt"><a class="el" href="time__zone__conformance_8hpp.html" title="snicholls::run_time_zone_conformance: the conformance kit of the time_zone contract.">interfaces/time_zone_conformance.hpp</a></span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
-<p><b>Implementations.</b> <span class="tt">fixed_offset_zone</span> and <span class="tt">two_rule_zone</span> (a toy daylight-saving zone for tests). Above core: the IANA database adapters of ts-moveables and crtp (<span class="tt">utc_tz</span>).</p>
+<p><b>Implementations.</b> <span class="tt">fixed_offset_zone</span> and <span class="tt">two_rule_zone</span> (a toy daylight-saving zone for tests). Above core: the IANA database adapters of ts-moveables and the libraries above core.</p>
 <p><b>Guarantees.</b> Every function here is <span class="tt">constexpr</span> when the zone's <span class="tt">info</span> is; none allocates. <span class="tt">from_local</span> is exact: one or two calls to <span class="tt">info</span>.</p>
 <p><b>Errors.</b> <span class="tt">from_local</span>: <span class="tt">nonexistent_local_time</span> and <span class="tt">ambiguous_local_time</span> under the <span class="tt">reject</span> policies (the default). <span class="tt">to_text</span>: <span class="tt">std::errc::not_supported</span> in the text's <span class="tt">ec</span> for an offset with seconds (before about 1900), <span class="tt">std::errc::value_too_large</span> when the local year leaves 0000 to 9999.</p>
 <p><b>Performance.</b> Not benchmarked: the cost is the zone's <span class="tt">info</span>.</p>

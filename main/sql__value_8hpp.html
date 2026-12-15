@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -272,7 +272,7 @@ Variables</h2></td></tr>
 <p><b>Performance.</b> Not benchmarked: views and integer copies.</p>
 <p><b>Tests and demos.</b> <span class="tt">tests/sql_value_test.cpp</span>, <span class="tt">demos/sql_value_demo.cpp</span>.</p>
 <p><b>Dependencies.</b> <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;cstdint&gt;</span>, <span class="tt">&lt;limits&gt;</span>, <span class="tt">&lt;span&gt;</span>, <span class="tt">&lt;string&gt;</span>, <span class="tt">&lt;string_view&gt;</span>, <span class="tt">&lt;variant&gt;</span>, <span class="tt">&lt;vector&gt;</span>, <span class="tt"><a class="el" href="capability__error_8hpp.html" title="snicholls::capability_error: the one error of every capability contract, its code capability_errc,...">capability_error.hpp</a></span> (<span class="tt">capability_message</span>), <span class="tt"><a class="el" href="inplace__string_8hpp.html" title="snicholls::inplace_string&lt;N&gt;: a string of at most N characters stored in place, trivially copyable an...">containers/inplace_string.hpp</a></span>, <span class="tt"><a class="el" href="decimal_8hpp.html" title="snicholls::decimal: exact decimals (strikes, ticks, multipliers) with one canonical text.">decimal.hpp</a></span>, <span class="tt"><a class="el" href="money_8hpp.html" title="snicholls::money and snicholls::money_of&lt;T&gt;: an exact amount of one asset, a sign and 256 bits of min...">money/money.hpp</a></span>, <span class="tt"><a class="el" href="result_8hpp.html" title="snicholls::result&lt;V, E&gt;: Rust&#39;s Result, zero overhead, rethrowable, with SNICHOLLS_TRY as ?...">result.hpp</a></span>, <span class="tt"><a class="el" href="utf8_8hpp.html" title="UTF-8 in one place: strict validation with the byte offset of the first error, decoding (one code poi...">strings/utf8.hpp</a></span>, <span class="tt"><a class="el" href="utc_8hpp.html" title="snicholls::utc&lt;Duration&gt;: a UTC instant.">time/utc.hpp</a></span>, <span class="tt"><a class="el" href="uuid_8hpp.html" title="snicholls::uuid: an RFC 9562 UUID value.">uuid.hpp</a></span>.</p>
-<p><b>Known issues.</b> A <span class="tt">uuid</span>'s blob view points into the <span class="tt">uuid</span>: keep it alive for the call. C++ types of the libraries above core (crtp's objects, enumerations, durations) map through their own column traits, not here (type support, LIBRARIES section 5).</p>
+<p><b>Known issues.</b> A <span class="tt">uuid</span>'s blob view points into the <span class="tt">uuid</span>: keep it alive for the call. C++ types of the libraries above core (their objects, enumerations, durations) map through their own column traits, not here (type support, LIBRARIES section 5).</p>
 <p><b>Status.</b> New in 0.27.0. Experimental, with the SQL contract. </p>
 
 <p class="definition">Definition in file <a class="el" href="sql__value_8hpp_source.html">sql_value.hpp</a>.</p>

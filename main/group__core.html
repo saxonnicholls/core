@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -1125,7 +1125,7 @@ Concepts</h2></td></tr>
 <tr class="memitem:snicholls_3A_3Akey_5Fstore" id="r_snicholls_3A_3Akey_5Fstore"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1key__store.html">snicholls::key_store</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A key store: create, rotate, retire, destroy, info, list. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Akv_5Fencoded_5Fkey" id="r_snicholls_3A_3Akv_5Fencoded_5Fkey"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1kv__encoded__key.html">snicholls::kv_encoded_key</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A key that encodes itself (crtp's <span class="tt">encoded_key</span>, 0.27.0): not a byte sequence, but <span class="tt">k.key_bytes()</span> is a <span class="tt">noexcept</span> view of its encoding (a composite key of several fields), valid while <span class="tt">k</span> lives unchanged. <br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A key that encodes itself (an <span class="tt">encoded_key</span>, 0.27.0): not a byte sequence, but <span class="tt">k.key_bytes()</span> is a <span class="tt">noexcept</span> view of its encoding (a composite key of several fields), valid while <span class="tt">k</span> lives unchanged. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Akv_5Fbyte_5Fsource" id="r_snicholls_3A_3Akv_5Fbyte_5Fsource"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1kv__byte__source.html">snicholls::kv_byte_source</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Any argument the convenience functions take as a key or a value: a one-byte sequence (<span class="tt">byte_viewable</span>), or a key that encodes itself (<span class="tt">kv_encoded_key</span>). <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Akv_5Freadable" id="r_snicholls_3A_3Akv_5Freadable"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1kv__readable.html">snicholls::kv_readable</a></td></tr>
@@ -3459,7 +3459,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:ga4402bc98a6b5059cc7188522bf2c869a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Major version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;37</td></tr>
 <tr class="memdesc:gadf931df5254614d71dc7949035714742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minor version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;1</td></tr>
 <tr class="memdesc:ga1c04de6f815f1793a0d304d63ec0ea57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patch version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:ga1e7069d6d9a404d68423cd8a030af191" id="r_ga1e7069d6d9a404d68423cd8a030af191"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1e7069d6d9a404d68423cd8a030af191">SNICHOLLS_CORE_VERSION_CHECK</a>(major,  minor,  patch)</td></tr>
 <tr class="memdesc:ga1e7069d6d9a404d68423cd8a030af191"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode a version as one integer the preprocessor can compare.  <br /></td></tr>
@@ -5781,7 +5781,7 @@ requires std::is_invocable_v&lt;F&amp;, <a class="el" href="#gae2a5fa4c2dcf0018e
 <tr class="memdesc:gab20aa1cb1ef25b1fd2154f5e5e7c06a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of keys in <span class="tt">range</span>: a scan, O(n) on every backend.  <br /></td></tr>
 <tr class="memitem:ga3f0761c6b0254ac4fba998fedeb296c4" id="r_ga3f0761c6b0254ac4fba998fedeb296c4"><td class="memTemplParams" colspan="2">template&lt;kv_readable S&gt; </td></tr>
 <tr class="memitem:ga3f0761c6b0254ac4fba998fedeb296c4 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; <a class="el" href="structsnicholls_1_1digest.html">digest</a>&lt; 32 &gt;, <a class="el" href="#gaa134874d2fb1b2194bc67b2752edecf9">kv_errc</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga3f0761c6b0254ac4fba998fedeb296c4">snicholls::kv_digest_v1</a> (const S &amp;store, const <a class="el" href="classsnicholls_1_1kv__range.html">kv_range</a> &amp;range=<a class="el" href="classsnicholls_1_1kv__range.html#ac17b2b653b4fb4d5f188962b9cbfadee">kv_range::all</a>())</td></tr>
-<tr class="memdesc:ga3f0761c6b0254ac4fba998fedeb296c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The digest of a range, <span class="tt">crtp.kv.digest.v1</span>: SHA-256 over its pairs in key order. A stable wire contract.  <br /></td></tr>
+<tr class="memdesc:ga3f0761c6b0254ac4fba998fedeb296c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The digest of a range, <span class="tt">snicholls.kv.digest.v1</span>: SHA-256 over its pairs in key order. A stable wire contract.  <br /></td></tr>
 <tr class="memitem:ga02a7a87f669cbf55310504d2029cb55e" id="r_ga02a7a87f669cbf55310504d2029cb55e"><td class="memTemplParams" colspan="2">template&lt;kv_cas S, kv_byte_source K&gt; </td></tr>
 <tr class="memitem:ga02a7a87f669cbf55310504d2029cb55e template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; bool, <a class="el" href="#gaa134874d2fb1b2194bc67b2752edecf9">kv_errc</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga02a7a87f669cbf55310504d2029cb55e">snicholls::kv_compare_and_swap</a> (S &amp;store, const K &amp;key, std::optional&lt; <a class="el" href="#gae2a5fa4c2dcf0018e7e823c72cefd04a">kv_bytes</a> &gt; expected, std::optional&lt; <a class="el" href="#gae2a5fa4c2dcf0018e7e823c72cefd04a">kv_bytes</a> &gt; desired)</td></tr>
 <tr class="memdesc:ga02a7a87f669cbf55310504d2029cb55e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">compare_and_swap</span> over any one-byte sequences (<span class="tt">std::string_view</span>, literals, byte vectors).  <br /></td></tr>
@@ -8659,8 +8659,8 @@ Variables</h2></td></tr>
 <tr class="memitem:gad5e801cc6c0f47601319996905e69ba0" id="r_gad5e801cc6c0f47601319996905e69ba0"><td class="memTemplParams" colspan="2">template&lt;typename J&gt; </td></tr>
 <tr class="memitem:gad5e801cc6c0f47601319996905e69ba0 template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad5e801cc6c0f47601319996905e69ba0">snicholls::is_json_value_v</a> = json_value&lt;J&gt;</td></tr>
 <tr class="memdesc:gad5e801cc6c0f47601319996905e69ba0"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1json__value.html" title="A JSON value: the part of nlohmann::json&#39;s interface that code uses. See the file description.">json_value</a>&lt;J&gt;</span> as a trait.  <br /></td></tr>
-<tr class="memitem:gab727a396c95beb73e180507d60079d7f" id="r_gab727a396c95beb73e180507d60079d7f"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab727a396c95beb73e180507d60079d7f">snicholls::kv_digest_v1_tag</a> {&quot;crtp.kv.digest.v1\0&quot;, 18}</td></tr>
-<tr class="memdesc:gab727a396c95beb73e180507d60079d7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The domain tag that starts every <span class="tt"><a class="el" href="#ga3f0761c6b0254ac4fba998fedeb296c4" title="The digest of a range, crtp.kv.digest.v1: SHA-256 over its pairs in key order. A stable wire contract...">kv_digest_v1</a></span> stream, its terminating NUL included (18 bytes).  <br /></td></tr>
+<tr class="memitem:gab727a396c95beb73e180507d60079d7f" id="r_gab727a396c95beb73e180507d60079d7f"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab727a396c95beb73e180507d60079d7f">snicholls::kv_digest_v1_tag</a> {&quot;snicholls.kv.digest.v1\0&quot;, 23}</td></tr>
+<tr class="memdesc:gab727a396c95beb73e180507d60079d7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The domain tag that starts every <span class="tt"><a class="el" href="#ga3f0761c6b0254ac4fba998fedeb296c4" title="The digest of a range, snicholls.kv.digest.v1: SHA-256 over its pairs in key order....">kv_digest_v1</a></span> stream, its terminating NUL included (18 bytes).  <br /></td></tr>
 <tr class="memitem:gac133de10671420fb8e442612adfc4cd7" id="r_gac133de10671420fb8e442612adfc4cd7"><td class="memTemplParams" colspan="2">template&lt;typename C&gt; </td></tr>
 <tr class="memitem:gac133de10671420fb8e442612adfc4cd7 template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gac133de10671420fb8e442612adfc4cd7">snicholls::is_loop_clock_like_v</a> = detail::is_loop_clock_like&lt;std::remove_cv_t&lt;C&gt;&gt;::value</td></tr>
 <tr class="memdesc:gac133de10671420fb8e442612adfc4cd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <span class="tt">C</span> has a loop clock's members: <span class="tt">now() const noexcept</span>, <span class="tt">block_for(time_point) const noexcept</span> returning <span class="tt">long long</span>, <span class="tt">set_waker(std::function&lt;void()&gt;)</span>. The C++17 spelling of <span class="tt">loop_clock_like</span>.  <br /></td></tr>
@@ -9131,8 +9131,8 @@ Variables</h2></td></tr>
 <tr class="memdesc:gaaf84d2ff8ec8177c2ef35aed257c18ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">The marker the kits plant in a provider's response; it must never reach a <span class="tt"><a class="el" href="structsnicholls_1_1capability__error.html" title="A capability&#39;s error: the code a caller branches on, the provider&#39;s own code, a fixed diagnostic.">capability_error</a></span>.  <br /></td></tr>
 <tr class="memitem:ga3ec970e2bfed39861b4cd2f66c491fd3" id="r_ga3ec970e2bfed39861b4cd2f66c491fd3"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga3ec970e2bfed39861b4cd2f66c491fd3">snicholls::capability_provider_response</a></td></tr>
 <tr class="memdesc:ga3ec970e2bfed39861b4cd2f66c491fd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The provider response the kits make an implementation fail with: the provider's code first, then a body that carries the marker beside user data and a secret.  <br /></td></tr>
-<tr class="memitem:ga5eeed23b103858067fd9fe0d9ef1d5b2" id="r_ga5eeed23b103858067fd9fe0d9ef1d5b2"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5eeed23b103858067fd9fe0d9ef1d5b2">snicholls::kv_digest_v1_kit_vector</a> = &quot;9b8b4b671ab3f21ef6c962d25731eecc82be4780249f523d5946c5c576f6fe23&quot;</td></tr>
-<tr class="memdesc:ga5eeed23b103858067fd9fe0d9ef1d5b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The golden <span class="tt"><a class="el" href="#ga3f0761c6b0254ac4fba998fedeb296c4" title="The digest of a range, crtp.kv.digest.v1: SHA-256 over its pairs in key order. A stable wire contract...">kv_digest_v1</a></span> of the kit's four pairs ("" -&gt; "e", "a" -&gt; "", "ab" -&gt; "x", "b" -&gt; "y").  <br /></td></tr>
+<tr class="memitem:ga5eeed23b103858067fd9fe0d9ef1d5b2" id="r_ga5eeed23b103858067fd9fe0d9ef1d5b2"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5eeed23b103858067fd9fe0d9ef1d5b2">snicholls::kv_digest_v1_kit_vector</a> = &quot;1411413fa5c8102425d1e6eff667f8a98e46b724dbfd80306fb4f4bc81e26428&quot;</td></tr>
+<tr class="memdesc:ga5eeed23b103858067fd9fe0d9ef1d5b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The golden <span class="tt"><a class="el" href="#ga3f0761c6b0254ac4fba998fedeb296c4" title="The digest of a range, snicholls.kv.digest.v1: SHA-256 over its pairs in key order....">kv_digest_v1</a></span> of the kit's four pairs ("" -&gt; "e", "a" -&gt; "", "ab" -&gt; "x", "b" -&gt; "y").  <br /></td></tr>
 <tr class="memitem:ga5d110e0a12e52e91c8460b02679e4eb9" id="r_ga5d110e0a12e52e91c8460b02679e4eb9"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5d110e0a12e52e91c8460b02679e4eb9">snicholls::wallet_conformance_message</a></td></tr>
 <tr class="memdesc:ga5d110e0a12e52e91c8460b02679e4eb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The sign-in message the kit has a wallet sign.  <br /></td></tr>
 <tr class="memitem:gab01843b9efa9359d31facca7c480ce7e" id="r_gab01843b9efa9359d31facca7c480ce7e"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
@@ -9495,7 +9495,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_PATCH&#160;&#160;&#160;0</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_PATCH&#160;&#160;&#160;1</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -10955,7 +10955,7 @@ template&lt;std::size_t N, typename... Ts&gt; </div>
 
 <p>A key or a value: read-only bytes, viewed, never owned. </p>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00115">115</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00116">116</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -10991,7 +10991,7 @@ template&lt;std::size_t N, typename... Ts&gt; </div>
 
 <p>The visitor of <span class="tt">read()</span>: <span class="tt">fn(value)</span>, the stored bytes valid only during the call. </p>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00413">413</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00414">414</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -11009,7 +11009,7 @@ template&lt;std::size_t N, typename... Ts&gt; </div>
 
 <p>The visitor of <span class="tt">scan()</span>: <span class="tt">fn(key, value) -&gt; continue?</span>, both valid only during the call. </p>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00417">417</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00418">418</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -15184,7 +15184,7 @@ template&lt;template&lt; typename... &gt; class F, typename L1, typename L2&gt; 
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00119">119</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00120">120</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -15218,7 +15218,7 @@ template&lt;template&lt; typename... &gt; class F, typename L1, typename L2&gt; 
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00310">310</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00311">311</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -41743,7 +41743,7 @@ template&lt;kv_encoded_key K&gt; </div>
 <p>The bytes of a key that encodes itself, zero-copy. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">K</td><td>a <span class="tt"><a class="el" href="conceptsnicholls_1_1kv__encoded__key.html" title="A key that encodes itself (crtp&#39;s encoded_key, 0.27.0): not a byte sequence, but k....">kv_encoded_key</a></span>. </td></tr>
+    <tr><td class="paramname">K</td><td>a <span class="tt"><a class="el" href="conceptsnicholls_1_1kv__encoded__key.html" title="A key that encodes itself (an encoded_key, 0.27.0): not a byte sequence, but k.key_bytes() is a noexc...">kv_encoded_key</a></span>. </td></tr>
   </table>
   </dd>
 </dl>
@@ -41755,7 +41755,7 @@ template&lt;kv_encoded_key K&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>a view of its encoding. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00166">166</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00167">167</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -41800,7 +41800,7 @@ requires byte_viewable&lt;S&gt;</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>a view of its bytes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00155">155</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00156">156</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -42027,7 +42027,7 @@ template&lt;kv_readable S, kv_byte_source K&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>whether it is present, or the storage error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00558">558</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00559">559</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -42068,7 +42068,7 @@ template&lt;kv_readable S&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the count, or the storage error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00655">655</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00656">656</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -42093,7 +42093,7 @@ template&lt;kv_readable S&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>The digest of a range, <span class="tt">crtp.kv.digest.v1</span>: SHA-256 over its pairs in key order. A stable wire contract. </p>
+<p>The digest of a range, <span class="tt">snicholls.kv.digest.v1</span>: SHA-256 over its pairs in key order. A stable wire contract. </p>
 <p>The stream is <span class="tt"><a class="el" href="#gab727a396c95beb73e180507d60079d7f" title="The domain tag that starts every kv_digest_v1 stream, its terminating NUL included (18 bytes).">kv_digest_v1_tag</a></span>, then for each pair in ascending key order <span class="tt">u64_le(size(key)) || key || u64_le(size(value)) || value</span>, then <span class="tt">u64_le(pair count)</span>, so an empty range has a defined digest. The range itself is not hashed: record it beside the digest. Take it from a snapshot to pair it with that snapshot's <span class="tt">sequence()</span>. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">S</td><td>a <span class="tt"><a class="el" href="conceptsnicholls_1_1kv__readable.html" title="The read operations: read, contains, scan, sequence, on a const store, returning result.">kv_readable</a></span> store. </td></tr>
@@ -42109,7 +42109,7 @@ template&lt;kv_readable S&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the 32 bytes, or the storage error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00676">676</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00677">677</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -42150,7 +42150,7 @@ template&lt;kv_readable S&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>whether they are the same bytes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00187">187</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00188">188</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -42192,7 +42192,7 @@ template&lt;kv_writable S, kv_byte_source K&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>whether it existed, or the storage error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00601">601</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00602">602</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -42240,7 +42240,7 @@ template&lt;kv_readable S, kv_byte_source K&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00541">541</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00542">542</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -42296,7 +42296,7 @@ requires std::same_as&lt;Out, std::string&gt; || std::same_as&lt;Out, std::vecto
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00523">523</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00524">524</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -42455,7 +42455,7 @@ template&lt;kv_writable S, kv_byte_source K, kv_byte_source V&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if inserted, <span class="tt">false</span> if the key existed, or the storage error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00588">588</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00589">589</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -42496,7 +42496,7 @@ template&lt;kv_writable S, kv_byte_source K, kv_byte_source V&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>whether <span class="tt">a</span> sorts before <span class="tt">b</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00177">177</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00178">178</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -42545,7 +42545,7 @@ template&lt;kv_writable S, kv_byte_source K, kv_byte_source V&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>nothing, or the storage error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00573">573</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00574">574</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -42601,7 +42601,7 @@ requires std::is_invocable_v&lt;F&amp;, <a class="el" href="#gae2a5fa4c2dcf0018e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00506">506</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00507">507</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -42656,7 +42656,7 @@ requires std::is_invocable_v&lt;F&amp;, <a class="el" href="#gae2a5fa4c2dcf0018e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00617">617</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00618">618</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -42712,7 +42712,7 @@ requires std::is_invocable_v&lt;F&amp;, <a class="el" href="#gae2a5fa4c2dcf0018e
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00643">643</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00644">644</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -42753,7 +42753,7 @@ requires std::is_invocable_v&lt;F&amp;, <a class="el" href="#gae2a5fa4c2dcf0018e
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>whether the first bytes of <span class="tt">key</span> are <span class="tt">prefix</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00197">197</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00198">198</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -79888,7 +79888,7 @@ template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">ba
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::string_view snicholls::kv_digest_v1_kit_vector = &quot;9b8b4b671ab3f21ef6c962d25731eecc82be4780249f523d5946c5c576f6fe23&quot;</td>
+          <td class="memname">std::string_view snicholls::kv_digest_v1_kit_vector = &quot;1411413fa5c8102425d1e6eff667f8a98e46b724dbfd80306fb4f4bc81e26428&quot;</td>
         </tr>
       </table>
   </td>
@@ -79898,7 +79898,7 @@ template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">ba
 </table>
 </div><div class="memdoc">
 
-<p>The golden <span class="tt"><a class="el" href="#ga3f0761c6b0254ac4fba998fedeb296c4" title="The digest of a range, crtp.kv.digest.v1: SHA-256 over its pairs in key order. A stable wire contract...">kv_digest_v1</a></span> of the kit's four pairs ("" -&gt; "e", "a" -&gt; "", "ab" -&gt; "x", "b" -&gt; "y"). </p>
+<p>The golden <span class="tt"><a class="el" href="#ga3f0761c6b0254ac4fba998fedeb296c4" title="The digest of a range, snicholls.kv.digest.v1: SHA-256 over its pairs in key order....">kv_digest_v1</a></span> of the kit's four pairs ("" -&gt; "e", "a" -&gt; "", "ab" -&gt; "x", "b" -&gt; "y"). </p>
 
 <p class="definition">Definition at line <a class="el" href="key__value__store__conformance_8hpp_source.html#l00125">125</a> of file <a class="el" href="key__value__store__conformance_8hpp_source.html">key_value_store_conformance.hpp</a>.</p>
 
@@ -79914,7 +79914,7 @@ template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">ba
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::string_view snicholls::kv_digest_v1_tag {&quot;crtp.kv.digest.v1\0&quot;, 18}</td>
+          <td class="memname">std::string_view snicholls::kv_digest_v1_tag {&quot;snicholls.kv.digest.v1\0&quot;, 23}</td>
         </tr>
       </table>
   </td>
@@ -79924,9 +79924,9 @@ template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">ba
 </table>
 </div><div class="memdoc">
 
-<p>The domain tag that starts every <span class="tt"><a class="el" href="#ga3f0761c6b0254ac4fba998fedeb296c4" title="The digest of a range, crtp.kv.digest.v1: SHA-256 over its pairs in key order. A stable wire contract...">kv_digest_v1</a></span> stream, its terminating NUL included (18 bytes). </p>
+<p>The domain tag that starts every <span class="tt"><a class="el" href="#ga3f0761c6b0254ac4fba998fedeb296c4" title="The digest of a range, snicholls.kv.digest.v1: SHA-256 over its pairs in key order....">kv_digest_v1</a></span> stream, its terminating NUL included (18 bytes). </p>
 
-<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00662">662</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="concepts_2key__value__store_8hpp_source.html#l00663">663</a> of file <a class="el" href="concepts_2key__value__store_8hpp_source.html">key_value_store.hpp</a>.</p>
 
 </div>
 </div>

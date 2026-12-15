@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -125,7 +125,7 @@ requires detail::sql_connection_probe&lt;Probe&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><span class="tt"><a class="el" href="group__core.html#gaf27738efae822eef73b15500187ccc35" title="Runs every check of the sql_connection contract, each on a fresh Probe.">snicholls::run_sql_connection_conformance</a></span>: the conformance kit of the <span class="tt">sql_connection</span> contract. </p>
-<p><b>Overview.</b> Drives any <span class="tt">sql_connection</span>, in either form, through the contract of <span class="tt"><a class="el" href="concepts_2sql__connection_8hpp.html" title="snicholls::sql_connection: one connection to an SQL engine; statements, queries, transactions,...">concepts/sql_connection.hpp</a></span> and reports which check failed (<span class="tt"><a class="el" href="capability__conformance_8hpp.html" title="What the capability conformance kits report, and the redaction check they share.">interfaces/capability_conformance.hpp</a></span>); crtp's <span class="tt">sql_connection_contract</span> in core's form. Every statement is generated through the connection's own <span class="tt">dialect()</span>, so the same kit runs on SQLite, PostgreSQL and the in-memory reference. The probe is a default-constructible type with</p><ul>
+<p><b>Overview.</b> Drives any <span class="tt">sql_connection</span>, in either form, through the contract of <span class="tt"><a class="el" href="concepts_2sql__connection_8hpp.html" title="snicholls::sql_connection: one connection to an SQL engine; statements, queries, transactions,...">concepts/sql_connection.hpp</a></span> and reports which check failed (<span class="tt"><a class="el" href="capability__conformance_8hpp.html" title="What the capability conformance kits report, and the redaction check they share.">interfaces/capability_conformance.hpp</a></span>); an <span class="tt">sql_connection_contract</span> in core's form. Every statement is generated through the connection's own <span class="tt">dialect()</span>, so the same kit runs on SQLite, PostgreSQL and the in-memory reference. The probe is a default-constructible type with</p><ul>
 <li><span class="tt">auto&amp; connection()</span>: the implementation (a connection, a <span class="tt">sql_connection_interface&amp;</span>, a <span class="tt">sql_connection_ref</span>), on an empty database or schema of its own;</li>
 <li><span class="tt">void connection_breaks()</span>: the connection is lost (a closed socket, a terminated backend).</li>
 </ul>

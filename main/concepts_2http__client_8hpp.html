@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -131,13 +131,13 @@ Functions</h2></td></tr>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> missing = <a class="code hl_function" href="group__core.html#ga982e0c5227afc5f9beee01c4dc8ca63b">http_get</a>(api, <span class="stringliteral">&quot;/nowhere&quot;</span>);   <span class="comment">// a 404 is a response</span></div>
 </div><!-- fragment --><p><b>The contract</b> (<span class="tt"><a class="el" href="http__client__conformance_8hpp.html" title="snicholls::run_http_client_conformance: the conformance kit of the http_client contract.">interfaces/http_client_conformance.hpp</a></span> checks it): a request reaches the server and its response comes back as it is; an error status is a response, never an error; no response is an error that carries nothing of what the transport received (<span class="tt"><a class="el" href="capability__error_8hpp.html" title="snicholls::capability_error: the one error of every capability contract, its code capability_errc,...">capability_error.hpp</a></span>'s redaction rule); a malformed request is refused before anything is sent; <span class="tt">HEAD</span> comes back without a body.</p>
 <p><b>Relationships.</b> <span class="tt"><a class="el" href="concepts_2http__handler_8hpp.html" title="snicholls::http_handler: anything that answers an HTTP request with a response, with no transport in ...">concepts/http_handler.hpp</a></span> (the values), <span class="tt"><a class="el" href="capability__error_8hpp.html" title="snicholls::capability_error: the one error of every capability contract, its code capability_errc,...">capability_error.hpp</a></span>; the twin <span class="tt"><a class="el" href="interfaces_2http__client_8hpp.html" title="snicholls::http_client_interface: the pure virtual twin of http_client, and the adapters both ways.">interfaces/http_client.hpp</a></span>, the reference <span class="tt"><a class="el" href="http__client__reference_8hpp.html" title="snicholls::loopback_http_client: the standard-library reference http_client, which sends to a handler...">interfaces/http_client_reference.hpp</a></span>, the kit <span class="tt"><a class="el" href="http__client__conformance_8hpp.html" title="snicholls::run_http_client_conformance: the conformance kit of the http_client contract.">interfaces/http_client_conformance.hpp</a></span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
-<p><b>Implementations.</b> <span class="tt">loopback_http_client&lt;H&gt;</span> (over any handler, in memory). Above core: crtp's cpp-httplib client and ts-moveables' client.</p>
+<p><b>Implementations.</b> <span class="tt">loopback_http_client&lt;H&gt;</span> (over any handler, in memory). Above core: a cpp-httplib client and ts-moveables' client.</p>
 <p><b>Guarantees.</b> <span class="tt">validate_request</span> is <span class="tt">noexcept</span> and allocation-free. Thread safety is the implementation's.</p>
 <p><b>Errors.</b> <span class="tt">capability_error</span>, as the contract says.</p>
 <p><b>Performance.</b> Not benchmarked: a client is I/O bound.</p>
 <p><b>Tests and demos.</b> <span class="tt">tests/concepts/http_client_test.cpp</span>, <span class="tt">demos/concepts/http_client_demo.cpp</span>.</p>
 <p><b>Dependencies.</b> <span class="tt">&lt;concepts&gt;</span>, <span class="tt">&lt;string&gt;</span>, <span class="tt">&lt;string_view&gt;</span>, <span class="tt">&lt;utility&gt;</span>, <span class="tt">&lt;vector&gt;</span>, <span class="tt"><a class="el" href="capability__error_8hpp.html" title="snicholls::capability_error: the one error of every capability contract, its code capability_errc,...">capability_error.hpp</a></span>, <span class="tt"><a class="el" href="concepts_2http__handler_8hpp.html" title="snicholls::http_handler: anything that answers an HTTP request with a response, with no transport in ...">concepts/http_handler.hpp</a></span>.</p>
-<p><b>Known issues.</b> Streaming bodies and WebSocket clients are not in the contract (crtp's <span class="tt">websocket_client_interface</span> stays crtp's).</p>
+<p><b>Known issues.</b> Streaming bodies and WebSocket clients are not in the contract (a <span class="tt">websocket_client_interface</span> stays above core).</p>
 <p><b>Status.</b> New in 0.27.0. Experimental until two real implementations pass the kit. </p>
 
 <p class="definition">Definition in file <a class="el" href="concepts_2http__client_8hpp_source.html">http_client.hpp</a>.</p>

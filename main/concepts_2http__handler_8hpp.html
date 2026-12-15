@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -173,7 +173,7 @@ Functions</h2></td></tr>
 <p><b>Tests and demos.</b> <span class="tt">tests/concepts/http_handler_test.cpp</span>, <span class="tt">demos/concepts/http_handler_demo.cpp</span>.</p>
 <p><b>Dependencies.</b> <span class="tt">&lt;algorithm&gt;</span>, <span class="tt">&lt;concepts&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;cstdint&gt;</span>, <span class="tt">&lt;optional&gt;</span>, <span class="tt">&lt;string&gt;</span>, <span class="tt">&lt;string_view&gt;</span>, <span class="tt">&lt;utility&gt;</span>, <span class="tt">&lt;vector&gt;</span>, <span class="tt"><a class="el" href="http__header_8hpp.html" title="snicholls::http_header, a header field (HTTP, a webhook&#39;s), and find_header, the case-insensitive loo...">http_header.hpp</a></span>.</p>
 <p><b>Known issues.</b> The request and response own their strings: an HTTP message is a payload, not an identifier, and routers above core build on owned requests. Streaming bodies and WebSocket upgrades are not in the contract.</p>
-<p><b>Helpers</b> (from crtp's <span class="tt">http_interface.hpp</span>, 0.27.0): <span class="tt">path_param</span> (a pattern's captures, in <span class="tt">http_request::path_params</span>), <span class="tt">request_target</span>, <span class="tt">is_success</span>, <span class="tt">match_route</span>; headers by name are <span class="tt">find_header</span> (<span class="tt"><a class="el" href="http__header_8hpp.html" title="snicholls::http_header, a header field (HTTP, a webhook&#39;s), and find_header, the case-insensitive loo...">http_header.hpp</a></span>). A client of this contract is <span class="tt"><a class="el" href="concepts_2http__client_8hpp.html" title="snicholls::http_client: anything that sends an HTTP request and returns the response.">concepts/http_client.hpp</a></span>.</p>
+<p><b>Helpers</b> (from an <span class="tt">http_interface.hpp</span> above core, 0.27.0): <span class="tt">path_param</span> (a pattern's captures, in <span class="tt">http_request::path_params</span>), <span class="tt">request_target</span>, <span class="tt">is_success</span>, <span class="tt">match_route</span>; headers by name are <span class="tt">find_header</span> (<span class="tt"><a class="el" href="http__header_8hpp.html" title="snicholls::http_header, a header field (HTTP, a webhook&#39;s), and find_header, the case-insensitive loo...">http_header.hpp</a></span>). A client of this contract is <span class="tt"><a class="el" href="concepts_2http__client_8hpp.html" title="snicholls::http_client: anything that sends an HTTP request and returns the response.">concepts/http_client.hpp</a></span>.</p>
 <p><b>Status.</b> New in 0.23.0; the helpers and <span class="tt">path_params</span> in 0.27.0. Experimental until two real implementations pass the kit. </p>
 
 <p class="definition">Definition in file <a class="el" href="concepts_2http__handler_8hpp_source.html">http_handler.hpp</a>.</p>

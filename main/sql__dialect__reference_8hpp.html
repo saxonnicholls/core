@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -117,7 +117,7 @@ Namespaces</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><span class="tt"><a class="el" href="structsnicholls_1_1sqlite__dialect.html" title="SQLite&#39;s dialect.">snicholls::sqlite_dialect</a></span> and <span class="tt"><a class="el" href="structsnicholls_1_1postgres__dialect.html" title="PostgreSQL&#39;s dialect.">snicholls::postgres_dialect</a></span>: the standard-library reference <span class="tt">sql_dialect</span>s. </p>
-<p><b>Overview.</b> The text SQLite and PostgreSQL need, from crtp's dialects (SQL_PLAN.md D3) without their engine extras:</p>
+<p><b>Overview.</b> The text SQLite and PostgreSQL need, from the dialects above core (their design D3) without their engine extras:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone"></th><th class="markdownTableHeadNone">SQLite  </th><th class="markdownTableHeadNone">PostgreSQL  </th></tr>
@@ -150,7 +150,7 @@ Namespaces</h2></td></tr>
 <p><b>Performance.</b> Not benchmarked.</p>
 <p><b>Tests and demos.</b> <span class="tt">tests/interfaces/sql_dialect_reference_test.cpp</span>, <span class="tt">demos/interfaces/sql_dialect_reference_demo.cpp</span>.</p>
 <p><b>Dependencies.</b> <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;optional&gt;</span>, <span class="tt">&lt;string&gt;</span>, <span class="tt">&lt;string_view&gt;</span>, <span class="tt"><a class="el" href="interfaces_2sql__dialect_8hpp.html" title="snicholls::sql_dialect_interface: the pure virtual twin of sql_dialect, and the adapters both ways.">interfaces/sql_dialect.hpp</a></span>.</p>
-<p><b>Known issues.</b> PostgreSQL has a native <span class="tt">UUID</span> type and <span class="tt">NUMERIC</span>; these dialects use <span class="tt">BYTEA</span> and <span class="tt">TEXT</span> so that the stored bytes and order are the same on both engines (crtp's open item on a native UUID stays open).</p>
+<p><b>Known issues.</b> PostgreSQL has a native <span class="tt">UUID</span> type and <span class="tt">NUMERIC</span>; these dialects use <span class="tt">BYTEA</span> and <span class="tt">TEXT</span> so that the stored bytes and order are the same on both engines (a native UUID stays an open item).</p>
 <p><b>Status.</b> New in 0.27.0. </p>
 
 <p class="definition">Definition in file <a class="el" href="sql__dialect__reference_8hpp_source.html">sql_dialect_reference.hpp</a>.</p>
