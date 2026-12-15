@@ -3,6 +3,23 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.36.1 - 2026-12-15
+
+core can be taken with vcpkg, and every build proves it.
+
+### Added
+
+- **The vcpkg port**, `vcpkg/ports/snicholls-core`. It is header-only and gives `find_package(snicholls_core)` and
+  `snicholls::core`. In this repository it builds the working tree; copied into the family registry
+  (`saxonnicholls/vcpkg-registry`), it builds the release tag.
+- **`check.vcpkg`**, a CTest from tooling v0.4.1. It installs the port from the working tree with a pinned vcpkg
+  (2026.10.16, fetched once per machine) and builds `vcpkg/consumer`, which includes `core.hpp` from the installed
+  package. It runs when `SNICHOLLS_CORE_VCPKG_CHECK` is on, the default at the top level.
+
+### Changed
+
+- `third_party/tooling` v0.3.2 -> v0.4.1.
+
 ## 0.36.0 - 2026-12-14
 
 Named twins: an implementation of any interface is made by name, `<interface, implementation>`, at compile time or

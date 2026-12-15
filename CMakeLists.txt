@@ -25,7 +25,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(snicholls_core
-    VERSION 0.36.0
+    VERSION 0.36.1
     DESCRIPTION "snicholls-core - vocabulary types and compile-time reflection shared by the snicholls libraries"
     LANGUAGES CXX)
 
@@ -97,6 +97,7 @@ option(SNICHOLLS_CORE_BUILD_TESTS "Build the snicholls-core unit tests and demos
 option(SNICHOLLS_CORE_BUILD_BENCHMARKS "Build the snicholls-core benchmarks (Google Benchmark)" OFF)
 option(SNICHOLLS_CORE_BUILD_DOCS "Build the Doxygen documentation; warnings are errors" OFF)
 option(SNICHOLLS_CORE_WERROR "Treat warnings as errors in everything this project compiles (CI turns this on)" OFF)
+option(SNICHOLLS_CORE_VCPKG_CHECK "check.vcpkg: vcpkg installs core from this tree and a consumer builds on it (fetches vcpkg once per machine)" ${SNICHOLLS_CORE_TOP_LEVEL})
 option(SNICHOLLS_CORE_NETWORK_TESTS "Run the CTests that need the network (external.*); otherwise they are skipped" OFF)
 set(SNICHOLLS_CORE_SANITIZE "" CACHE STRING "Sanitizers for the tests and demos, e.g. address,undefined")
 
@@ -216,6 +217,9 @@ if(SNICHOLLS_CORE_BUILD_TESTS)
     # traditional one stops at 256 nested macros, and the struct binders' member lists nest 256 deep (C1009).
     target_compile_options(snicholls_core_single_include PRIVATE $<$<CXX_COMPILER_ID:MSVC>:/Zc:preprocessor>)
     snicholls_tooling_add_checks(SINGLE_INCLUDE INTERFACES PINS)
+    if(SNICHOLLS_CORE_VCPKG_CHECK)
+        snicholls_tooling_add_checks(VCPKG)   # vcpkg/ports/snicholls-core, built from this tree
+    endif()
 
     # GoogleTest, vendored as a shallow submodule pinned to a release tag
     # (CLAUDE.md "Dependencies"). For the tests only: the library has none.

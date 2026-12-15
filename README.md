@@ -211,6 +211,30 @@ find_package(snicholls_core 0.29 REQUIRED)
 target_link_libraries(my_target PRIVATE snicholls::core)
 ```
 
+With vcpkg, from the family registry: add it to `vcpkg-configuration.json`, then depend on `snicholls-core`.
+
+```json
+{
+  "registries": [
+    {
+      "kind": "git",
+      "repository": "https://github.com/saxonnicholls/vcpkg-registry",
+      "baseline": "<a commit of the registry>",
+      "packages": [ "snicholls-*" ]
+    }
+  ]
+}
+```
+
+```json
+{ "dependencies": [ "snicholls-core" ] }
+```
+
+and `find_package(snicholls_core CONFIG REQUIRED)` as above. The port lives here, in
+[`vcpkg/ports/snicholls-core`](vcpkg/ports/snicholls-core). Every build checks it: the CTest `check.vcpkg` installs it
+from the working tree with a pinned vcpkg and builds [`vcpkg/consumer`](vcpkg/consumer) on it. Turn the check off with
+`-DSNICHOLLS_CORE_VCPKG_CHECK=OFF`. Its first run on a machine fetches vcpkg (about a minute and a half).
+
 In code:
 
 ```cpp

@@ -1,0 +1,7 @@
+{
+  "name": "snicholls-core-consumer",
+  "version": "0",
+  "dependencies": [
+    "snicholls-core"
+  ]
+}

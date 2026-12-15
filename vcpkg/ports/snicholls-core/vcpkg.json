@@ -1,0 +1,17 @@
+{
+  "name": "snicholls-core",
+  "version": "0.36.1",
+  "description": "Standard-library-only C++ building blocks: concepts with interface twins, results, containers, numerics.",
+  "homepage": "https://github.com/saxonnicholls/core",
+  "license": "MIT",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ]
+}
