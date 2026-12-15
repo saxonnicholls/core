@@ -235,6 +235,9 @@ and `find_package(snicholls_core CONFIG REQUIRED)` as above. The port lives here
 from the working tree with a pinned vcpkg and builds [`vcpkg/consumer`](vcpkg/consumer) on it. Turn the check off with
 `-DSNICHOLLS_CORE_VCPKG_CHECK=OFF`. Its first run on a machine fetches vcpkg (about a minute and a half).
 
+On MSVC, `snicholls::core` adds `/utf-8` (the headers are UTF-8) and `/Zc:preprocessor` (the preprocessor-driven
+headers need the conforming preprocessor) to whatever links it. Without CMake, add both yourself.
+
 In code:
 
 ```cpp

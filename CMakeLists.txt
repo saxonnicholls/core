@@ -64,13 +64,19 @@ target_include_directories(snicholls_core INTERFACE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 
-# The preprocessor-driven headers (pp_for_each and what is built on it) are
-# written to the standard preprocessor. MSVC's traditional one expands
-# __VA_ARGS__ as a single token and breaks them, so consumers on MSVC need the
-# conforming preprocessor. This is a correctness requirement of the headers,
-# not a style preference, which is why it is the one flag the INTERFACE target
-# propagates.
-target_compile_options(snicholls_core INTERFACE $<$<CXX_COMPILER_ID:MSVC>:/Zc:preprocessor>)
+# Two flags are correctness requirements of the headers, not style, so the
+# INTERFACE target gives them to every consumer on MSVC:
+#   /Zc:preprocessor  the preprocessor-driven headers (pp_for_each and what is
+#                     built on it) are written to the standard preprocessor;
+#                     MSVC's traditional one expands __VA_ARGS__ as a single
+#                     token and breaks them.
+#   /utf-8            the headers are UTF-8 (strings/utf8.hpp, the tokenizers'
+#                     tables). Without it MSVC reads a file with no BOM in the
+#                     system code page, and a character literal of more than
+#                     one byte is error C2015. check.vcpkg found it: a consumer
+#                     of the installed package on MSVC could not compile
+#                     core.hpp. fmt gives its consumers /utf-8 the same way.
+target_compile_options(snicholls_core INTERFACE $<$<CXX_COMPILER_ID:MSVC>:/Zc:preprocessor /utf-8>)
 
 # The conformance suites (tests/support/snicholls/core/conformance/): typed GoogleTest suites that a backend from
 # another library registers in: linalg's and error_sink's (#include <snicholls/core/conformance/linalg.hpp>,

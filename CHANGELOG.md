@@ -20,6 +20,14 @@ core can be taken with vcpkg, and every build proves it.
 
 - `third_party/tooling` v0.3.2 -> v0.4.1.
 
+### Fixed
+
+- **A consumer on MSVC can compile core.** `snicholls::core` now gives MSVC consumers `/utf-8` beside
+  `/Zc:preprocessor`. Core's headers are UTF-8, and without the flag MSVC reads them in the system code page, so
+  `core.hpp` failed with error C2015 (`strings/utf8.hpp`, `ml/pretokenize.hpp`, `ml/wordpiece.hpp`) in any project
+  that did not set it. Core's own builds always set it, so only consumers saw this. `check.vcpkg` found it on its
+  first Windows run. A project that uses the single include on MSVC compiles it with `/utf-8 /Zc:preprocessor`.
+
 ## 0.36.0 - 2026-12-14
 
 Named twins: an implementation of any interface is made by name, `<interface, implementation>`, at compile time or
