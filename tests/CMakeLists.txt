@@ -195,6 +195,7 @@ add_executable(snicholls_core_tests
     geometry/camera_test.cpp
     geometry/coordinates_test.cpp
     geometry/geodetic_test.cpp
+    geometry/quaternion_test.cpp
     hash/blake2_test.cpp
     hash/blake3_test.cpp
     hash/crc_test.cpp
@@ -324,6 +325,7 @@ add_executable(snicholls_core_tests
     linalg/reference_test.cpp
     linalg/types_test.cpp
     math/autodiff_test.cpp
+    math/chain_rule_test.cpp
     math/constexpr_math_test.cpp
     math/dual_test.cpp
     math/roots_test.cpp

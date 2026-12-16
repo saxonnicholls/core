@@ -193,6 +193,7 @@
 #include <snicholls/core/geometry/camera.hpp>
 #include <snicholls/core/geometry/coordinates.hpp>
 #include <snicholls/core/geometry/geodetic.hpp>
+#include <snicholls/core/geometry/quaternion.hpp>
 #include <snicholls/core/hash/blake2.hpp>
 #include <snicholls/core/hash/blake3.hpp>
 #include <snicholls/core/hash/crc.hpp>
@@ -322,6 +323,7 @@
 #include <snicholls/core/linalg/reference.hpp>
 #include <snicholls/core/linalg/types.hpp>
 #include <snicholls/core/math/autodiff.hpp>
+#include <snicholls/core/math/chain_rule.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
 #include <snicholls/core/math/dual.hpp>
 #include <snicholls/core/math/roots.hpp>

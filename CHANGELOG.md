@@ -3,6 +3,29 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.38.0 - 2026-12-16
+
+The chain rule as function composition, for maps that carry their Jacobians; quaternions for attitude.
+
+### Added
+
+- **`math/chain_rule.hpp`: the chain rule as function composition.** A linearised map is any callable returning
+  `value_and_jacobian<T, M, N>` (what `linearise` returns). `chain(g, f, ...)` composes them right to left, the
+  Jacobian `J_g(f(x)) · J_f(x)`, so `J_g` is always evaluated at `f(x)` and a shape mismatch is a compile error;
+  `fanout(f, g, ...)` stacks maps of one input (a composite measurement); `parallel<N1>(f, g)` runs two maps on the
+  halves of a state, block-diagonal. Maps come from `by_duals(f)` (a template lambda), `linearised(model)` (core's
+  measurement models: `measure` and the analytic `jacobian`), `linearised(model, dt)` (transition models over a
+  step), `from_parts(f, df)`, `affine(a, b)` and `linear(a)`. `jvp(f, x, v)` gives `J v` of a template lambda in one
+  tangent; `linearise_inverse(f, x)` gives `J_f(x)⁻¹`, the Jacobian of `f⁻¹` at `f(x)`, or `linalg::error::singular`.
+  All `constexpr`, no allocation, `noexcept` exactly when the parts are. A chain of analytic model Jacobians runs at
+  the speed of the hand-written product, about 3x faster than `linearise` of the fused formula (benchmark).
+- **`geometry/quaternion.hpp`: `geometry::quaternion<T>`, rotations in space.** Hamilton, scalar first, active
+  (`rotate(q, v) == to_rotation_matrix(q) * v`, `a * b` is b then a). From and to axis-angle, the rotation vector
+  (exponential and logarithm maps, Taylor series near the identity), the rotation matrix (Shepperd) and aerospace
+  Z-Y-X Euler angles (`R_z(yaw) R_y(pitch) R_x(roll)`, body to world); `rotate`, `slerp` (shorter arc), `power`,
+  `angle_between`, `integrate` (body rates over a step); `as_vector` / `from_vector` for a filter state. Generic in
+  the number through `math::op`, so dual numbers give Jacobians with respect to the point or the quaternion.
+
 ## 0.37.1 - 2026-12-15
 
 ### Changed
