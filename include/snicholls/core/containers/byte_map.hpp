@@ -72,11 +72,11 @@
 /// **Tests and demos.** `tests/containers/byte_map_test.cpp`, `demos/containers/byte_map_demo.cpp`.
 ///
 /// **Dependencies.** `<array>`, `<bit>`, `<cstddef>`, `<cstdint>`, `<span>`, `<stdexcept>`, `<string_view>`,
-/// `<type_traits>`, `<utility>`, `hash/wyhash.hpp`, `result.hpp`.
+/// `<type_traits>`, `<utility>`, `bits/prefetch.hpp`, `hash/wyhash.hpp`, `result.hpp`.
 ///
 /// **Known issues.** Keys are at most 255 bytes and the arena at most 16 MB (the slot packs a 24-bit offset and an
-/// 8-bit length). `byte_map_no_value` cannot be stored. The prefetch is GCC's and Clang's `__builtin_prefetch`; on
-/// MSVC `probe` only hashes, since core includes no platform header. A `byte_map` of a large vocabulary is megabytes:
+/// 8-bit length). `byte_map_no_value` cannot be stored. The prefetch is `bits::prefetch_read`: a no-op on MSVC, where
+/// `probe` only hashes, since core includes no platform header. A `byte_map` of a large vocabulary is megabytes:
 /// give it static storage, never the stack. Clang's default constant-evaluation budget limits a `consteval` build to
 /// a few thousand short keys; `-fconstexpr-steps=` raises it.
 ///
@@ -85,6 +85,7 @@
 #ifndef snicholls_core_containers_byte_map_hpp
 #define snicholls_core_containers_byte_map_hpp
 
+#include <snicholls/core/bits/prefetch.hpp>
 #include <snicholls/core/hash/wyhash.hpp>
 #include <snicholls/core/result.hpp>
 
@@ -261,11 +262,9 @@ namespace snicholls::containers {
             [[nodiscard]] constexpr byte_map_probe probe(std::string_view key) const noexcept
             {
                 const byte_map_probe pr = byte_map_probe_of(key);
-#if defined(__GNUC__) || defined(__clang__)
                 const detail::byte_map_parts t = self().parts();
-                if (!std::is_constant_evaluated() && t.capacity != 0)
-                    __builtin_prefetch(t.slots + (pr.hash & (t.capacity - 1)));
-#endif
+                if (t.capacity != 0)
+                    bits::prefetch_read(t.slots + (pr.hash & (t.capacity - 1)));
                 return pr;
             }
 

@@ -40,9 +40,13 @@ add_executable(snicholls_core_tests
     bits/bits_test.cpp
     bits/fast_arithmetic_test.cpp
     bits/interleave_test.cpp
+    bits/lanes_test.cpp
+    bits/marks_test.cpp
     bits/paths_test.cpp
     bits/permute_test.cpp
+    bits/prefetch_test.cpp
     bits/reverse_test.cpp
+    bits/runs_test.cpp
     bits/swar_test.cpp
     bits/tree_index_test.cpp
     chain/chains_test.cpp
