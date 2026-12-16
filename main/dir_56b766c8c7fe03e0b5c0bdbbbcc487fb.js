@@ -24,6 +24,7 @@ var dir_56b766c8c7fe03e0b5c0bdbbbcc487fb =
     [ "optim", "dir_6495a61ebd82125b85a872aa4b1ee60a.html", "dir_6495a61ebd82125b85a872aa4b1ee60a" ],
     [ "pipeline", "dir_7d1477023b6aa0a1f2e86d948f224a9e.html", "dir_7d1477023b6aa0a1f2e86d948f224a9e" ],
     [ "reflect", "dir_d9d9274f392702b17e2dc597411bba8e.html", "dir_d9d9274f392702b17e2dc597411bba8e" ],
+    [ "sequence", "dir_a1fbe720230d21e5f99fbbbc25ac6571.html", "dir_a1fbe720230d21e5f99fbbbc25ac6571" ],
     [ "signal", "dir_b49b7d0d37d138278dd4db55dacd3386.html", "dir_b49b7d0d37d138278dd4db55dacd3386" ],
     [ "sparse", "dir_b1069d7bdfa6c87fffca7882ea01d152.html", "dir_b1069d7bdfa6c87fffca7882ea01d152" ],
     [ "stats", "dir_0d02d610c8817c76f68c967517b78f9e.html", "dir_0d02d610c8817c76f68c967517b78f9e" ],

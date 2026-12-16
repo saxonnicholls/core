@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.39.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.40.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -194,8 +194,8 @@ $(function(){initNavTree('key__value__store__reference_8hpp_source.html','','');
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span> </div>
 <div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keyword">private</span>:</div>
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>        <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classsnicholls_1_1reference__key__value__store.html">reference_key_value_store</a>;</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        <a class="code hl_class" href="classsnicholls_1_1reference__kv__snapshot.html">reference_kv_snapshot</a>(std::shared_ptr&lt;const detail::kv_reference_map&gt; data, std::uint64_t <a class="code hl_function" href="classsnicholls_1_1reference__kv__snapshot.html#ad85edb298d7d9ada7dc6a3a163d08bdf">sequence</a>) noexcept</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            : data_(std::move(data)), sequence_(<a class="code hl_function" href="classsnicholls_1_1reference__kv__snapshot.html#ad85edb298d7d9ada7dc6a3a163d08bdf">sequence</a>)</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        <a class="code hl_class" href="classsnicholls_1_1reference__kv__snapshot.html">reference_kv_snapshot</a>(std::shared_ptr&lt;const detail::kv_reference_map&gt; data, std::uint64_t sequence) noexcept</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            : data_(std::move(data)), sequence_(sequence)</div>
 <div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        {</div>
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        }</div>
 <div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span> </div>
@@ -472,7 +472,7 @@ $(function(){initNavTree('key__value__store__reference_8hpp_source.html','','');
 <div class="line"><a id="l00474" name="l00474"></a><span class="lineno">  474</span>    <span class="keyword">private</span>:</div>
 <div class="line"><a id="l00475" name="l00475"></a><span class="lineno">  475</span>        <span class="keyword">struct </span>saved {</div>
 <div class="line"><a id="l00476" name="l00476"></a><span class="lineno">  476</span>            std::shared_ptr&lt;detail::kv_reference_map&gt; data;</div>
-<div class="line"><a id="l00477" name="l00477"></a><span class="lineno">  477</span>            std::uint64_t <a class="code hl_function" href="classsnicholls_1_1reference__key__value__store.html#ad6497ac8b717f05dc0b453b1aef6899f">sequence</a>;</div>
+<div class="line"><a id="l00477" name="l00477"></a><span class="lineno">  477</span>            std::uint64_t sequence;</div>
 <div class="line"><a id="l00478" name="l00478"></a><span class="lineno">  478</span>        };</div>
 <div class="line"><a id="l00479" name="l00479"></a><span class="lineno">  479</span> </div>
 <div class="line"><a id="l00480" name="l00480"></a><span class="lineno">  480</span>        <span class="comment">// The map, copied first if a snapshot, a checkpoint or a copy of the store shares it.</span></div>

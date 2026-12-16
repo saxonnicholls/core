@@ -3,7 +3,8 @@ var concepts =
     [ "snicholls", "namespacesnicholls.html", [
       [ "bits", null, [
         [ "word", "conceptsnicholls_1_1bits_1_1word.html", null ],
-        [ "signed_word", "conceptsnicholls_1_1bits_1_1signed__word.html", null ]
+        [ "signed_word", "conceptsnicholls_1_1bits_1_1signed__word.html", null ],
+        [ "lane_width", "conceptsnicholls_1_1bits_1_1lane__width.html", null ]
       ] ],
       [ "containers", null, [
         [ "avl_traits", "conceptsnicholls_1_1containers_1_1avl__traits.html", null ]
@@ -84,6 +85,11 @@ var concepts =
       ] ],
       [ "pipeline", null, [
         [ "stage_spec", "conceptsnicholls_1_1pipeline_1_1stage__spec.html", null ]
+      ] ],
+      [ "sequence", null, [
+        [ "symbol", "conceptsnicholls_1_1sequence_1_1symbol.html", null ],
+        [ "symbol_range", "conceptsnicholls_1_1sequence_1_1symbol__range.html", null ],
+        [ "symbol_sequence", "conceptsnicholls_1_1sequence_1_1symbol__sequence.html", null ]
       ] ],
       [ "stats", null, [
         [ "accumulator", "conceptsnicholls_1_1stats_1_1accumulator.html", null ],

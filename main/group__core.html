@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.39.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.40.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -112,12 +112,20 @@ Files</h2></td></tr>
 <tr class="memdesc:fast__arithmetic_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Arithmetic without a division: <span class="tt">bits::power_of_two</span>, <span class="tt">mersenne</span>, <span class="tt">fixed_divisor</span>, <span class="tt">fast_range</span>, <span class="tt">multiply_high</span>, averages, alignment. <br /></td></tr>
 <tr class="memitem:interleave_2Ehpp" id="r_interleave_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interleave_8hpp.html">interleave.hpp</a></td></tr>
 <tr class="memdesc:interleave_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bits woven together: <span class="tt">bits::interleave</span>, <span class="tt">zip</span> / <span class="tt">unzip</span>, Morton codes (<span class="tt">morton&lt;D, Code&gt;</span>) and Gray codes (<span class="tt">gray&lt;T&gt;</span>). <br /></td></tr>
+<tr class="memitem:lanes_2Ehpp" id="r_lanes_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="lanes_8hpp.html">lanes.hpp</a></td></tr>
+<tr class="memdesc:lanes_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">A word as lanes of <span class="tt">L</span> bits, tested all at once: <span class="tt">bits::zero_lanes</span>, <span class="tt">lanes_equal</span>, <span class="tt">count_lanes_equal</span>, <span class="tt">rank_lanes_equal</span>, <span class="tt">lane_flags_to_mask</span>. <br /></td></tr>
+<tr class="memitem:marks_2Ehpp" id="r_marks_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="marks_8hpp.html">marks.hpp</a></td></tr>
+<tr class="memdesc:marks_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">A flag kept in the top bit of an index: <span class="tt">bits::mark_v</span>, <span class="tt">is_marked</span>, <span class="tt">with_mark</span>, <span class="tt">without_mark</span>, <span class="tt">toggle_mark</span>, <span class="tt">mark_if</span>. <br /></td></tr>
 <tr class="memitem:paths_2Ehpp" id="r_paths_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="paths_8hpp.html">paths.hpp</a></td></tr>
 <tr class="memdesc:paths_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paths of up and down steps as words, and the barriers they touch: <span class="tt">bits::path</span>, <span class="tt">running_extremes</span>, <span class="tt">first_hit</span>, <span class="tt">reflect_after_first_hit</span>, <span class="tt">ladder</span>. <br /></td></tr>
 <tr class="memitem:permute_2Ehpp" id="r_permute_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="permute_8hpp.html">permute.hpp</a></td></tr>
 <tr class="memdesc:permute_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Words as sets and as combinations: <span class="tt">bits::set_bits</span>, <span class="tt">subsets</span>, <span class="tt">gray_subsets</span>, <span class="tt">combinations</span>, <span class="tt">next_combination</span>, rank and unrank. <br /></td></tr>
+<tr class="memitem:prefetch_2Ehpp" id="r_prefetch_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="prefetch_8hpp.html">prefetch.hpp</a></td></tr>
+<tr class="memdesc:prefetch_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">A hint to fetch memory before it is used: <span class="tt">bits::prefetch_read</span> and <span class="tt">prefetch_write</span>. <br /></td></tr>
 <tr class="memitem:reverse_2Ehpp" id="r_reverse_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="reverse_8hpp.html">reverse.hpp</a></td></tr>
 <tr class="memdesc:reverse_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bits in the other order: <span class="tt">bits::reverse</span>, <span class="tt">reverse_low</span>, <span class="tt">reverse_bytes</span>, and palindromes of bits. <br /></td></tr>
+<tr class="memitem:runs_2Ehpp" id="r_runs_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="runs_8hpp.html">runs.hpp</a></td></tr>
+<tr class="memdesc:runs_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">A flag carried through runs of equal neighbours in one addition, and set bits written out as positions: <span class="tt">bits::inherit_through_runs</span>, <span class="tt">write_positions</span>. <br /></td></tr>
 <tr class="memitem:swar_2Ehpp" id="r_swar_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="swar_8hpp.html">swar.hpp</a></td></tr>
 <tr class="memdesc:swar_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bytes of a word tested all at once: <span class="tt">bits::zero_bytes</span>, <span class="tt">bytes_equal</span>, <span class="tt">bytes_less</span>, <span class="tt">bytes_between</span>, <span class="tt">byte_flags</span>. <br /></td></tr>
 <tr class="memitem:tree_5Findex_2Ehpp" id="r_tree_5Findex_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="tree__index_8hpp.html">tree_index.hpp</a></td></tr>
@@ -918,6 +926,12 @@ Files</h2></td></tr>
 <tr class="memdesc:result_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">snicholls::result</a>&lt;V, E&gt;</span>: Rust's <span class="tt">Result</span>, zero overhead, rethrowable, with <span class="tt">SNICHOLLS_TRY</span> as <span class="tt">?</span>. <br /></td></tr>
 <tr class="memitem:secret_2Ehpp" id="r_secret_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="secret_8hpp.html">secret.hpp</a></td></tr>
 <tr class="memdesc:secret_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Secrets: values that must never be printed or logged. <br /></td></tr>
+<tr class="memitem:lcp_2Ehpp" id="r_lcp_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="lcp_8hpp.html">lcp.hpp</a></td></tr>
+<tr class="memdesc:lcp_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga119589033a4bd0d80264553075d9b6f5" title="The LCP array by Kasai&#39;s algorithm: lcp[i] for the suffixes at sa[i - 1] and sa[i],...">snicholls::sequence::kasai</a></span>, <span class="tt">plcp_phi</span> and <span class="tt">lcp_of</span>: the longest common prefix of neighbouring suffixes in a suffix array, in linear time. <br /></td></tr>
+<tr class="memitem:suffix_5Farray_2Ehpp" id="r_suffix_5Farray_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="suffix__array_8hpp.html">suffix_array.hpp</a></td></tr>
+<tr class="memdesc:suffix__array_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gaec939d00d3e81a846c3936ac2102d9dd" title="The suffix array of text by SA-IS, into sa[0, n).">snicholls::sequence::sa_is</a></span>: the suffix array of a text in linear time by induced sorting, into the caller's storage, with the induce scans as per-block pieces a parallel driver schedules. <br /></td></tr>
+<tr class="memitem:symbols_2Ehpp" id="r_symbols_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="symbols_8hpp.html">symbols.hpp</a></td></tr>
+<tr class="memdesc:symbols_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="conceptsnicholls_1_1sequence_1_1symbol__sequence.html" title="What sa_is and the LCP accept: a string or a symbol_range.">snicholls::sequence::symbol_sequence</a></span> and <span class="tt">symbols</span>: any text, token ids or mapped data as a sequence of unsigned symbols, for the suffix-array algorithms. <br /></td></tr>
 <tr class="memitem:complex_2Ehpp" id="r_complex_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="complex_8hpp.html">complex.hpp</a></td></tr>
 <tr class="memdesc:complex_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1signal_1_1complex.html" title="A complex number of two Ts, real part first: the transforms&#39; element type.">snicholls::signal::complex</a>&lt;T&gt;</span>, a trivially copyable complex number for the transforms, usable in constant evaluation, and <span class="tt">twiddle&lt;T&gt;(k, n)</span>, the root of unity <span class="tt">e^(-2 pi i k / n)</span> to the last bit the type allows. <br /></td></tr>
 <tr class="memitem:convolve_2Ehpp" id="r_convolve_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="convolve_8hpp.html">convolve.hpp</a></td></tr>
@@ -1118,6 +1132,8 @@ Concepts</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An unsigned integer type whose bits can be worked on: not <span class="tt">bool</span>, not a character type. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Abits_3A_3Asigned_5Fword" id="r_snicholls_3A_3Abits_3A_3Asigned_5Fword"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1bits_1_1signed__word.html">snicholls::bits::signed_word</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A signed integer type, for the operations that are about the sign. <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Abits_3A_3Alane_5Fwidth" id="r_snicholls_3A_3Abits_3A_3Alane_5Fwidth"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1bits_1_1lane__width.html">snicholls::bits::lane_width</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether lanes of <span class="tt">L</span> bits tile a <span class="tt">T</span>. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aencryptor" id="r_snicholls_3A_3Aencryptor"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1encryptor.html">snicholls::encryptor</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An encryptor: <span class="tt">e.encrypt(key_id, plaintext, aad)</span>, <span class="tt">ce.decrypt(sealed, aad)</span> and <span class="tt">ce.algorithm()</span>. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Ahttp_5Fclient" id="r_snicholls_3A_3Ahttp_5Fclient"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1http__client.html">snicholls::http_client</a></td></tr>
@@ -1368,6 +1384,12 @@ Concepts</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Anything with <span class="tt">std::tuple_size</span>: <span class="tt">std::tuple</span>, <span class="tt">std::pair</span>, <span class="tt">std::array</span>. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aplain_5Fstruct" id="r_snicholls_3A_3Aplain_5Fstruct"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1plain__struct.html">snicholls::plain_struct</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A plain aggregate struct (<span class="tt"><a class="el" href="conceptsnicholls_1_1plain__aggregate.html" title="A plain aggregate struct this library can bind: class type, aggregate, not a union (any cv/ref).">snicholls::plain_aggregate</a></span>). <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Asequence_3A_3Asymbol" id="r_snicholls_3A_3Asequence_3A_3Asymbol"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1sequence_1_1symbol.html">snicholls::sequence::symbol</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A type that can be a symbol: an integer other than <span class="tt">bool</span>. <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Asequence_3A_3Asymbol_5Frange" id="r_snicholls_3A_3Asequence_3A_3Asymbol_5Frange"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1sequence_1_1symbol__range.html">snicholls::sequence::symbol_range</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A sized random-access range of symbols that is not a string: token ids, bytes, a mapped or packed view. <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Asequence_3A_3Asymbol_5Fsequence" id="r_snicholls_3A_3Asequence_3A_3Asymbol_5Fsequence"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1sequence_1_1symbol__sequence.html">snicholls::sequence::symbol_sequence</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What <span class="tt">sa_is</span> and the LCP accept: a string or a <span class="tt">symbol_range</span>. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Astats_3A_3Aaccumulator" id="r_snicholls_3A_3Astats_3A_3Aaccumulator"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1stats_1_1accumulator.html">snicholls::stats::accumulator</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A streaming accumulator of <span class="tt">T</span>: <span class="tt">add(t)</span>, <span class="tt">value()</span>, and <span class="tt">merge</span> with another of its kind. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Astats_3A_3Amergeable" id="r_snicholls_3A_3Astats_3A_3Amergeable"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1stats_1_1mergeable.html">snicholls::stats::mergeable</a></td></tr>
@@ -3094,6 +3116,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">std::hash</span> of a <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">snicholls::result</a>&lt;V, E&gt;</span>: enabled when both <span class="tt">std::hash&lt;V&gt;</span> and <span class="tt">std::hash&lt;E&gt;</span> are.  <a href="structstd_1_1hash_3_01snicholls_1_1result_3_01V_00_01E_01_4_01_4.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Asecret_3C_20T_20_3E" id="r_snicholls_3A_3Asecret_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1secret.html">snicholls::secret&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Secrets: values that must never be printed or logged.  <a href="classsnicholls_1_1secret.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Asequence_3A_3Ainduced_3C_20Index_20_3E" id="r_snicholls_3A_3Asequence_3A_3Ainduced_3C_20Index_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1sequence_1_1induced.html">snicholls::sequence::induced&lt; Index &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One entry of an induce cache: the suffix an entry induces and its bucket.  <a href="structsnicholls_1_1sequence_1_1induced.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Asignal_3A_3Acomplex_3C_20T_20_3E" id="r_snicholls_3A_3Asignal_3A_3Acomplex_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1signal_1_1complex.html">snicholls::signal::complex&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A complex number of two <span class="tt">T</span>s, real part first: the transforms' element type.  <a href="structsnicholls_1_1signal_1_1complex.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Asignal_3A_3Afft_5Flayout" id="r_snicholls_3A_3Asignal_3A_3Afft_5Flayout"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1signal_1_1fft__layout.html">snicholls::signal::fft_layout</a></td></tr>
@@ -3473,9 +3497,9 @@ Macros</h2></td></tr>
 <tr class="memdesc:gaa1583aa0ec8823339a420408e653e40a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Portable <span class="tt">?</span> as a statement, discarding the value: returns the error of <span class="tt">expr</span> if there is one.  <br /></td></tr>
 <tr class="memitem:ga4402bc98a6b5059cc7188522bf2c869a" id="r_ga4402bc98a6b5059cc7188522bf2c869a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4402bc98a6b5059cc7188522bf2c869a">SNICHOLLS_CORE_VERSION_MAJOR</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga4402bc98a6b5059cc7188522bf2c869a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Major version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;39</td></tr>
+<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;40</td></tr>
 <tr class="memdesc:gadf931df5254614d71dc7949035714742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minor version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga1c04de6f815f1793a0d304d63ec0ea57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patch version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:ga1e7069d6d9a404d68423cd8a030af191" id="r_ga1e7069d6d9a404d68423cd8a030af191"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1e7069d6d9a404d68423cd8a030af191">SNICHOLLS_CORE_VERSION_CHECK</a>(major,  minor,  patch)</td></tr>
 <tr class="memdesc:ga1e7069d6d9a404d68423cd8a030af191"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode a version as one integer the preprocessor can compare.  <br /></td></tr>
@@ -3817,6 +3841,12 @@ Typedefs</h2></td></tr>
 <tr class="memitem:ga71f8f69b548ec6b8ee05a18c3863c904" id="r_ga71f8f69b548ec6b8ee05a18c3863c904"><td class="memTemplParams" colspan="2">template&lt;class E&gt; </td></tr>
 <tr class="memitem:ga71f8f69b548ec6b8ee05a18c3863c904 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga71f8f69b548ec6b8ee05a18c3863c904">snicholls::traced_t</a> = typename result_detail::traced_of&lt;std::remove_cvref_t&lt;E&gt;&gt;::type</td></tr>
 <tr class="memdesc:ga71f8f69b548ec6b8ee05a18c3863c904"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1traced.html" title="An error E with the source_location where it was created, a chain of context frames,...">snicholls::traced</a>&lt;E&gt;</span> for a plain E, and E itself when it is already traced.  <br /></td></tr>
+<tr class="memitem:ga0f6eb4b9b9587240e1de7f957473538a" id="r_ga0f6eb4b9b9587240e1de7f957473538a"><td class="memTemplParams" colspan="2">template&lt;symbol_sequence T&gt; </td></tr>
+<tr class="memitem:ga0f6eb4b9b9587240e1de7f957473538a template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0f6eb4b9b9587240e1de7f957473538a">snicholls::sequence::symbols_t</a> = decltype(<a class="el" href="#gafc04c773d15ca2b1dda649c09e4cfb4a">symbols</a>(std::declval&lt;const T&amp;&gt;()))</td></tr>
+<tr class="memdesc:ga0f6eb4b9b9587240e1de7f957473538a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The view <span class="tt"><a class="el" href="#gafc04c773d15ca2b1dda649c09e4cfb4a" title="A string as a view of its characters, by the string rules (a literal&#39;s NUL is not a symbol).">symbols</a></span> returns for a <span class="tt">T</span>.  <br /></td></tr>
+<tr class="memitem:ga2fdd34b1645604b2b41975add8ed3e26" id="r_ga2fdd34b1645604b2b41975add8ed3e26"><td class="memTemplParams" colspan="2">template&lt;symbol_sequence T&gt; </td></tr>
+<tr class="memitem:ga2fdd34b1645604b2b41975add8ed3e26 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2fdd34b1645604b2b41975add8ed3e26">snicholls::sequence::symbol_t</a> = std::make_unsigned_t&lt;std::remove_cv_t&lt;std::ranges::range_value_t&lt;<a class="el" href="#ga0f6eb4b9b9587240e1de7f957473538a">symbols_t</a>&lt;T&gt;&gt;&gt;&gt;</td></tr>
+<tr class="memdesc:ga2fdd34b1645604b2b41975add8ed3e26"><td class="mdescLeft">&#160;</td><td class="mdescRight">The unsigned type a sequence's symbols are read as.  <br /></td></tr>
 <tr class="memitem:gae7051ad943f04105814ee13ec52ba708" id="r_gae7051ad943f04105814ee13ec52ba708"><td class="memTemplParams" colspan="2">template&lt;math::math_number T&gt; </td></tr>
 <tr class="memitem:gae7051ad943f04105814ee13ec52ba708 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae7051ad943f04105814ee13ec52ba708">snicholls::signal::compute_t</a> = typename <a class="el" href="structsnicholls_1_1math_1_1math__limits.html">math::math_limits</a>&lt;T&gt;::compute_type</td></tr>
 <tr class="memdesc:gae7051ad943f04105814ee13ec52ba708"><td class="mdescLeft">&#160;</td><td class="mdescRight">The type the tables are computed in for elements of type <span class="tt">T</span>: <span class="tt">math_limits&lt;T&gt;::compute_type</span> (<span class="tt">double</span> for <span class="tt">float</span>).  <br /></td></tr>
@@ -3865,6 +3895,12 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#ggaf168b1291e2861199a712672e19db6f0ac7561db7a418dd39b2201dfe110ab4a4">snicholls::colour_mode::never</a>
  }</td></tr>
 <tr class="memdesc:gaf168b1291e2861199a712672e19db6f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">When a message writes the escape codes for the colours it is given.  <a href="#gaf168b1291e2861199a712672e19db6f0">More...</a><br /></td></tr>
+<tr class="memitem:ga1fdf596daff072090f8b2b74a77e97e0" id="r_ga1fdf596daff072090f8b2b74a77e97e0"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1fdf596daff072090f8b2b74a77e97e0">snicholls::bits::locality</a> : int { <a class="el" href="#gga1fdf596daff072090f8b2b74a77e97e0a334c4a4c42fdb79d7ebc3e73b517e6f8">locality::none</a> = 0
+, <a class="el" href="#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">locality::low</a> = 1
+, <a class="el" href="#gga1fdf596daff072090f8b2b74a77e97e0a7f0217cdcdd58ba86aae84d9d3d79f81">locality::moderate</a> = 2
+, <a class="el" href="#gga1fdf596daff072090f8b2b74a77e97e0a8d966b2253a917086c8604959e152243">locality::high</a> = 3
+ }</td></tr>
+<tr class="memdesc:ga1fdf596daff072090f8b2b74a77e97e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">How long a prefetched line should stay in the caches.  <a href="#ga1fdf596daff072090f8b2b74a77e97e0">More...</a><br /></td></tr>
 <tr class="memitem:ga997cdf403bc1fdb65d339be4800d8bac" id="r_ga997cdf403bc1fdb65d339be4800d8bac"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga997cdf403bc1fdb65d339be4800d8bac">snicholls::capability_errc</a> : std::uint8_t { <br />
 &#160;&#160;<a class="el" href="#gga997cdf403bc1fdb65d339be4800d8baca7060e0481896e00b3f7d20f1e8e2749a">snicholls::capability_errc::unavailable</a> = 1
 , <a class="el" href="#gga997cdf403bc1fdb65d339be4800d8baca90272dda245ae1fb3cf197e91a8689dc">snicholls::capability_errc::timeout</a> = 2
@@ -4829,6 +4865,12 @@ Enumerations</h2></td></tr>
 <br />
  }</td></tr>
 <tr class="memdesc:ga75b1c852a5f0d917ca5f891fcee8de27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Why a text is not an E.164 number (the error of parse_phone_number).  <a href="#ga75b1c852a5f0d917ca5f891fcee8de27">More...</a><br /></td></tr>
+<tr class="memitem:ga434e987d0805c78ccdbb555c8b01f24e" id="r_ga434e987d0805c78ccdbb555c8b01f24e"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga434e987d0805c78ccdbb555c8b01f24e">snicholls::sequence::suffix_array_error</a> : std::uint8_t { <a class="el" href="#gga434e987d0805c78ccdbb555c8b01f24ead0fbeca65bb1a36c6f669ecb06801ae6">suffix_array_error::short_output</a> = 1
+, <a class="el" href="#gga434e987d0805c78ccdbb555c8b01f24ead83a8a992bb65ed00933032608e640d1">suffix_array_error::short_work</a> = 2
+, <a class="el" href="#gga434e987d0805c78ccdbb555c8b01f24eaaff948359ebe2ca6c578061ca6eb2b0b">suffix_array_error::text_too_long</a> = 3
+, <a class="el" href="#gga434e987d0805c78ccdbb555c8b01f24ea09f14bfae4f94178fc9096bee11661f5">suffix_array_error::symbol_out_of_range</a> = 4
+ }</td></tr>
+<tr class="memdesc:ga434e987d0805c78ccdbb555c8b01f24e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Why a suffix array could not be built.  <a href="#ga434e987d0805c78ccdbb555c8b01f24e">More...</a><br /></td></tr>
 <tr class="memitem:ga45fd4185752724f72d05367df5e61921" id="r_ga45fd4185752724f72d05367df5e61921"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga45fd4185752724f72d05367df5e61921">snicholls::signal::convolve_mode</a> { <a class="el" href="#gga45fd4185752724f72d05367df5e61921ae9dc924f238fa6cc29465942875fe8f0">snicholls::signal::convolve_mode::full</a>
 , <a class="el" href="#gga45fd4185752724f72d05367df5e61921a51037a4a37730f52c8732586d3aaa316">snicholls::signal::convolve_mode::same</a>
 , <a class="el" href="#gga45fd4185752724f72d05367df5e61921a9f7d0ee82b6a6ca7ddeae841f3253059">snicholls::signal::convolve_mode::valid</a>
@@ -5427,6 +5469,54 @@ requires (<a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b">width_v</a>&l
 <tr class="memitem:ga18c18ad23bb1f073df40846cc94360ee" id="r_ga18c18ad23bb1f073df40846cc94360ee"><td class="memTemplParams" colspan="2">template&lt;word T&gt; </td></tr>
 <tr class="memitem:ga18c18ad23bb1f073df40846cc94360ee template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1bits_1_1bit__index.html">bit_index</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga18c18ad23bb1f073df40846cc94360ee">snicholls::bits::gray_change</a> (T k) noexcept</td></tr>
 <tr class="memdesc:ga18c18ad23bb1f073df40846cc94360ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bit in which <span class="tt"><a class="el" href="#gaf684f5bee9fe3d56f232747556779a84" title="The Gray code of x: to_gray(x) and to_gray(x + 1) differ in exactly one bit.">to_gray</a>(k - 1)</span> and <span class="tt">to_gray(k)</span> differ: the ruler function of <span class="tt">k</span>.  <br /></td></tr>
+<tr class="memitem:gaf416d0f75d8bbb739b05b2965760da1a" id="r_gaf416d0f75d8bbb739b05b2965760da1a"><td class="memTemplParams" colspan="2">template&lt;unsigned L, word T&gt; <br />
+requires lane_width&lt;L, T&gt;</td></tr>
+<tr class="memitem:gaf416d0f75d8bbb739b05b2965760da1a template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf416d0f75d8bbb739b05b2965760da1a">snicholls::bits::broadcast_lanes</a> (T v) noexcept</td></tr>
+<tr class="memdesc:gaf416d0f75d8bbb739b05b2965760da1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The word with <span class="tt">v</span> in every lane of <span class="tt">L</span> bits.  <br /></td></tr>
+<tr class="memitem:ga8344f38ee2180f01bf367f6f31a5ae5d" id="r_ga8344f38ee2180f01bf367f6f31a5ae5d"><td class="memTemplParams" colspan="2">template&lt;unsigned L, word T&gt; <br />
+requires lane_width&lt;L, T&gt;</td></tr>
+<tr class="memitem:ga8344f38ee2180f01bf367f6f31a5ae5d template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga8344f38ee2180f01bf367f6f31a5ae5d">snicholls::bits::zero_lanes</a> (T x) noexcept</td></tr>
+<tr class="memdesc:ga8344f38ee2180f01bf367f6f31a5ae5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The lanes of <span class="tt">x</span> that are zero.  <br /></td></tr>
+<tr class="memitem:ga65a07787a5db44d3c8b157761cd5239e" id="r_ga65a07787a5db44d3c8b157761cd5239e"><td class="memTemplParams" colspan="2">template&lt;unsigned L, word T&gt; <br />
+requires lane_width&lt;L, T&gt;</td></tr>
+<tr class="memitem:ga65a07787a5db44d3c8b157761cd5239e template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga65a07787a5db44d3c8b157761cd5239e">snicholls::bits::has_zero_lane</a> (T x) noexcept</td></tr>
+<tr class="memdesc:ga65a07787a5db44d3c8b157761cd5239e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether any lane of <span class="tt">x</span> is zero.  <br /></td></tr>
+<tr class="memitem:gac59575f43df7faeea42e8d38c40cb193" id="r_gac59575f43df7faeea42e8d38c40cb193"><td class="memTemplParams" colspan="2">template&lt;unsigned L, word T&gt; <br />
+requires lane_width&lt;L, T&gt;</td></tr>
+<tr class="memitem:gac59575f43df7faeea42e8d38c40cb193 template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gac59575f43df7faeea42e8d38c40cb193">snicholls::bits::lanes_equal</a> (T x, std::type_identity_t&lt; T &gt; y) noexcept</td></tr>
+<tr class="memdesc:gac59575f43df7faeea42e8d38c40cb193"><td class="mdescLeft">&#160;</td><td class="mdescRight">The lanes of <span class="tt">x</span> equal to the lane of <span class="tt">y</span> in the same place.  <br /></td></tr>
+<tr class="memitem:gac19c8bf5e5ac84e0f70aac4ac1efcb01" id="r_gac19c8bf5e5ac84e0f70aac4ac1efcb01"><td class="memTemplParams" colspan="2">template&lt;unsigned L, word T&gt; <br />
+requires lane_width&lt;L, T&gt;</td></tr>
+<tr class="memitem:gac19c8bf5e5ac84e0f70aac4ac1efcb01 template"><td class="memItemLeft" align="right" valign="top">constexpr unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gac19c8bf5e5ac84e0f70aac4ac1efcb01">snicholls::bits::count_lanes_equal</a> (T x, std::type_identity_t&lt; T &gt; v) noexcept</td></tr>
+<tr class="memdesc:gac19c8bf5e5ac84e0f70aac4ac1efcb01"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many lanes of <span class="tt">x</span> hold <span class="tt">v</span>.  <br /></td></tr>
+<tr class="memitem:ga28dafe4598e61e64a141920abc2264ef" id="r_ga28dafe4598e61e64a141920abc2264ef"><td class="memTemplParams" colspan="2">template&lt;unsigned L, word T&gt; <br />
+requires lane_width&lt;L, T&gt;</td></tr>
+<tr class="memitem:ga28dafe4598e61e64a141920abc2264ef template"><td class="memItemLeft" align="right" valign="top">constexpr unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga28dafe4598e61e64a141920abc2264ef">snicholls::bits::rank_lanes_equal</a> (T x, std::type_identity_t&lt; T &gt; v, unsigned i) noexcept</td></tr>
+<tr class="memdesc:ga28dafe4598e61e64a141920abc2264ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many of the lanes of <span class="tt">x</span> below lane <span class="tt">i</span> hold <span class="tt">v</span>: rank of a symbol in a packed word.  <br /></td></tr>
+<tr class="memitem:ga67d72b1e0d7ae22abfe64597188a9ebb" id="r_ga67d72b1e0d7ae22abfe64597188a9ebb"><td class="memTemplParams" colspan="2">template&lt;unsigned L, word T&gt; <br />
+requires lane_width&lt;L, T&gt;</td></tr>
+<tr class="memitem:ga67d72b1e0d7ae22abfe64597188a9ebb template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga67d72b1e0d7ae22abfe64597188a9ebb">snicholls::bits::lane_flags_to_mask</a> (T flags) noexcept</td></tr>
+<tr class="memdesc:ga67d72b1e0d7ae22abfe64597188a9ebb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lane flags (the top bit of each lane, as the tests here and in <span class="tt"><a class="el" href="swar_8hpp.html" title="The bytes of a word tested all at once: bits::zero_bytes, bytes_equal, bytes_less,...">swar.hpp</a></span> return them) gathered into the low bits: lane <span class="tt">i</span> to bit <span class="tt">i</span>.  <br /></td></tr>
+<tr class="memitem:ga19087e4841505015b5ec6bfc719b7f77" id="r_ga19087e4841505015b5ec6bfc719b7f77"><td class="memTemplParams" colspan="2">template&lt;unsigned W = 0, word T&gt; <br />
+requires (W &lt;= <a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b">width_v</a>&lt;T&gt;)</td></tr>
+<tr class="memitem:ga19087e4841505015b5ec6bfc719b7f77 template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga19087e4841505015b5ec6bfc719b7f77">snicholls::bits::is_marked</a> (T x) noexcept</td></tr>
+<tr class="memdesc:ga19087e4841505015b5ec6bfc719b7f77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <span class="tt">x</span> is marked.  <br /></td></tr>
+<tr class="memitem:gaf154a731c69a96264dc3780cce4f82ac" id="r_gaf154a731c69a96264dc3780cce4f82ac"><td class="memTemplParams" colspan="2">template&lt;unsigned W = 0, word T&gt; <br />
+requires (W &lt;= <a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b">width_v</a>&lt;T&gt;)</td></tr>
+<tr class="memitem:gaf154a731c69a96264dc3780cce4f82ac template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf154a731c69a96264dc3780cce4f82ac">snicholls::bits::with_mark</a> (T x) noexcept</td></tr>
+<tr class="memdesc:gaf154a731c69a96264dc3780cce4f82ac"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">x</span> with its mark set.  <br /></td></tr>
+<tr class="memitem:gabf127d172e6c7685ba263f92cf530f89" id="r_gabf127d172e6c7685ba263f92cf530f89"><td class="memTemplParams" colspan="2">template&lt;unsigned W = 0, word T&gt; <br />
+requires (W &lt;= <a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b">width_v</a>&lt;T&gt;)</td></tr>
+<tr class="memitem:gabf127d172e6c7685ba263f92cf530f89 template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gabf127d172e6c7685ba263f92cf530f89">snicholls::bits::without_mark</a> (T x) noexcept</td></tr>
+<tr class="memdesc:gabf127d172e6c7685ba263f92cf530f89"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">x</span> with its mark cleared: the index alone.  <br /></td></tr>
+<tr class="memitem:ga1523c76cf2dbd2452dd74663c3018dbe" id="r_ga1523c76cf2dbd2452dd74663c3018dbe"><td class="memTemplParams" colspan="2">template&lt;unsigned W = 0, word T&gt; <br />
+requires (W &lt;= <a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b">width_v</a>&lt;T&gt;)</td></tr>
+<tr class="memitem:ga1523c76cf2dbd2452dd74663c3018dbe template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1523c76cf2dbd2452dd74663c3018dbe">snicholls::bits::toggle_mark</a> (T x) noexcept</td></tr>
+<tr class="memdesc:ga1523c76cf2dbd2452dd74663c3018dbe"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">x</span> with its mark flipped.  <br /></td></tr>
+<tr class="memitem:gaabe162f33234ea25f9782389b825cbcf" id="r_gaabe162f33234ea25f9782389b825cbcf"><td class="memTemplParams" colspan="2">template&lt;unsigned W = 0, word T&gt; <br />
+requires (W &lt;= <a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b">width_v</a>&lt;T&gt;)</td></tr>
+<tr class="memitem:gaabe162f33234ea25f9782389b825cbcf template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaabe162f33234ea25f9782389b825cbcf">snicholls::bits::mark_if</a> (T x, bool b) noexcept</td></tr>
+<tr class="memdesc:gaabe162f33234ea25f9782389b825cbcf"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">x</span> marked when <span class="tt">b</span> holds, unchanged when not: no branch.  <br /></td></tr>
 <tr class="memitem:ga91f2669fb8d357389cfa0e9e5823ec91" id="r_ga91f2669fb8d357389cfa0e9e5823ec91"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1bits_1_1path.html">path</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga91f2669fb8d357389cfa0e9e5823ec91">snicholls::bits::prefix</a> (<a class="el" href="structsnicholls_1_1bits_1_1path.html">path</a> p, unsigned t) noexcept</td></tr>
 <tr class="memdesc:ga91f2669fb8d357389cfa0e9e5823ec91"><td class="mdescLeft">&#160;</td><td class="mdescRight">The first <span class="tt">t</span> steps of a path.  <br /></td></tr>
 <tr class="memitem:ga54e0928407dfc363c27b7236bcb4e73b" id="r_ga54e0928407dfc363c27b7236bcb4e73b"><td class="memItemLeft" align="right" valign="top">constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga54e0928407dfc363c27b7236bcb4e73b">snicholls::bits::excess</a> (<a class="el" href="structsnicholls_1_1bits_1_1path.html">path</a> p) noexcept</td></tr>
@@ -5487,6 +5577,12 @@ requires (<a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b">width_v</a>&l
 <tr class="memitem:gabaf7d80fd68e9f6165cce443c019846d" id="r_gabaf7d80fd68e9f6165cce443c019846d"><td class="memTemplParams" colspan="2">template&lt;word T, typename F&gt; </td></tr>
 <tr class="memitem:gabaf7d80fd68e9f6165cce443c019846d template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gabaf7d80fd68e9f6165cce443c019846d">snicholls::bits::sum_over_type_class</a> (unsigned n, unsigned k, F &amp;&amp;f) noexcept(noexcept(f(T{})))</td></tr>
 <tr class="memdesc:gabaf7d80fd68e9f6165cce443c019846d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The sum of <span class="tt">f(word)</span> over every word of <span class="tt">n</span> bits with <span class="tt">k</span> set.  <br /></td></tr>
+<tr class="memitem:ga491128985c2f2ef74259479c0766f3ab" id="r_ga491128985c2f2ef74259479c0766f3ab"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="#ga1fdf596daff072090f8b2b74a77e97e0">locality</a> L = locality::high&gt; </td></tr>
+<tr class="memitem:ga491128985c2f2ef74259479c0766f3ab template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga491128985c2f2ef74259479c0766f3ab">snicholls::bits::prefetch_read</a> (const void *p) noexcept</td></tr>
+<tr class="memdesc:ga491128985c2f2ef74259479c0766f3ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks for the line holding <span class="tt">p</span> to be fetched, for reading.  <br /></td></tr>
+<tr class="memitem:ga46f7e91b16d2490a2b4f7274f35907e5" id="r_ga46f7e91b16d2490a2b4f7274f35907e5"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="#ga1fdf596daff072090f8b2b74a77e97e0">locality</a> L = locality::high&gt; </td></tr>
+<tr class="memitem:ga46f7e91b16d2490a2b4f7274f35907e5 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga46f7e91b16d2490a2b4f7274f35907e5">snicholls::bits::prefetch_write</a> (const void *p) noexcept</td></tr>
+<tr class="memdesc:ga46f7e91b16d2490a2b4f7274f35907e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks for the line holding <span class="tt">p</span> to be fetched, for writing.  <br /></td></tr>
 <tr class="memitem:ga8db34cd6a0acd11dfdf532db8e69c57b" id="r_ga8db34cd6a0acd11dfdf532db8e69c57b"><td class="memTemplParams" colspan="2">template&lt;word T&gt; </td></tr>
 <tr class="memitem:ga8db34cd6a0acd11dfdf532db8e69c57b template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga8db34cd6a0acd11dfdf532db8e69c57b">snicholls::bits::reverse</a> (T x) noexcept</td></tr>
 <tr class="memdesc:ga8db34cd6a0acd11dfdf532db8e69c57b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">x</span> with its bits in the opposite order: bit 0 becomes the top bit.  <br /></td></tr>
@@ -5511,6 +5607,12 @@ requires (<a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b">width_v</a>&l
 <tr class="memitem:ga68ac2c5e59a7ce90888c69140565b5c4" id="r_ga68ac2c5e59a7ce90888c69140565b5c4"><td class="memTemplParams" colspan="2">template&lt;word T&gt; </td></tr>
 <tr class="memitem:ga68ac2c5e59a7ce90888c69140565b5c4 template"><td class="memItemLeft" align="right" valign="top">constexpr std::optional&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga68ac2c5e59a7ce90888c69140565b5c4">snicholls::bits::next_palindrome</a> (T x, unsigned n) noexcept</td></tr>
 <tr class="memdesc:ga68ac2c5e59a7ce90888c69140565b5c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The smallest palindrome of <span class="tt">n</span> bits above the lowest <span class="tt">n</span> bits of <span class="tt">x</span>.  <br /></td></tr>
+<tr class="memitem:gab05d0475598abdbf6a5020775b7e904a" id="r_gab05d0475598abdbf6a5020775b7e904a"><td class="memTemplParams" colspan="2">template&lt;word T&gt; </td></tr>
+<tr class="memitem:gab05d0475598abdbf6a5020775b7e904a template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab05d0475598abdbf6a5020775b7e904a">snicholls::bits::inherit_through_runs</a> (T decided, T <a class="el" href="namespacesnicholls.html#ac71e7fdd7a8455244d2d3d9932922ea7">equal</a>, bool carry_in) noexcept</td></tr>
+<tr class="memdesc:gab05d0475598abdbf6a5020775b7e904a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Each bit from <span class="tt">decided</span> where <span class="tt"><a class="el" href="namespacesnicholls.html#ac71e7fdd7a8455244d2d3d9932922ea7" title="Whether [first1, last1) equals the elements from first2, element by element with ==.">equal</a></span> is clear, and from the bit below where it is set.  <br /></td></tr>
+<tr class="memitem:gab6dc973d3f1dea2062b1972ba20fffe3" id="r_gab6dc973d3f1dea2062b1972ba20fffe3"><td class="memTemplParams" colspan="2">template&lt;word T, typename I, std::output_iterator&lt; I &gt; Out&gt; </td></tr>
+<tr class="memitem:gab6dc973d3f1dea2062b1972ba20fffe3 template"><td class="memItemLeft" align="right" valign="top">constexpr Out&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab6dc973d3f1dea2062b1972ba20fffe3">snicholls::bits::write_positions</a> (T x, I base, Out out) noexcept(noexcept(*out++=base))</td></tr>
+<tr class="memdesc:gab6dc973d3f1dea2062b1972ba20fffe3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes <span class="tt">base + j</span> for every set bit <span class="tt">j</span> of <span class="tt">x</span>, lowest first.  <br /></td></tr>
 <tr class="memitem:gaa6a90aab6879bf9a0c485a124170617c" id="r_gaa6a90aab6879bf9a0c485a124170617c"><td class="memTemplParams" colspan="2">template&lt;word T&gt; </td></tr>
 <tr class="memitem:gaa6a90aab6879bf9a0c485a124170617c template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa6a90aab6879bf9a0c485a124170617c">snicholls::bits::broadcast</a> (std::uint8_t b) noexcept</td></tr>
 <tr class="memdesc:gaa6a90aab6879bf9a0c485a124170617c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The word with <span class="tt">b</span> in every byte.  <br /></td></tr>
@@ -8039,6 +8141,71 @@ requires plain_struct&lt;S&gt; &amp;&amp; tuple_like&lt;Tup&gt;</td></tr>
 <tr class="memdesc:gabb577c7b50c434ff8dc6a06dfd4484f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">True for configuration keys that conventionally hold secrets.  <br /></td></tr>
 <tr class="memitem:gad77ce23dfe8ea2198c2377454c0de766" id="r_gad77ce23dfe8ea2198c2377454c0de766"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad77ce23dfe8ea2198c2377454c0de766">snicholls::mask_url_credentials</a> (std::string_view value)</td></tr>
 <tr class="memdesc:gad77ce23dfe8ea2198c2377454c0de766"><td class="mdescLeft">&#160;</td><td class="mdescRight">"postgres://user:pw\@host/db" -&gt; "postgres://user:********\@host/db".  <br /></td></tr>
+<tr class="memitem:ga227addea23bc62d0ccca474b1ec501a6" id="r_ga227addea23bc62d0ccca474b1ec501a6"><td class="memTemplParams" colspan="2">template&lt;symbol_sequence T&gt; </td></tr>
+<tr class="memitem:ga227addea23bc62d0ccca474b1ec501a6 template"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga227addea23bc62d0ccca474b1ec501a6">snicholls::sequence::lcp_of</a> (const T &amp;text, std::size_t a, std::size_t b) noexcept</td></tr>
+<tr class="memdesc:ga227addea23bc62d0ccca474b1ec501a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The length of the longest common prefix of the suffixes starting at <span class="tt">a</span> and <span class="tt">b</span>.  <br /></td></tr>
+<tr class="memitem:ga119589033a4bd0d80264553075d9b6f5" id="r_ga119589033a4bd0d80264553075d9b6f5"><td class="memTemplParams" colspan="2">template&lt;symbol_sequence T, bits::word Index&gt; </td></tr>
+<tr class="memitem:ga119589033a4bd0d80264553075d9b6f5 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga119589033a4bd0d80264553075d9b6f5">snicholls::sequence::kasai</a> (const T &amp;text, std::type_identity_t&lt; std::span&lt; const Index &gt; &gt; sa, std::span&lt; Index &gt; lcp, std::span&lt; Index &gt; rank) noexcept</td></tr>
+<tr class="memdesc:ga119589033a4bd0d80264553075d9b6f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The LCP array by Kasai's algorithm: <span class="tt">lcp[i]</span> for the suffixes at <span class="tt">sa[i - 1]</span> and <span class="tt">sa[i]</span>, <span class="tt">lcp[0] = 0</span>.  <br /></td></tr>
+<tr class="memitem:ga25fe665f6d0297744952888f900005eb" id="r_ga25fe665f6d0297744952888f900005eb"><td class="memTemplParams" colspan="2">template&lt;symbol_sequence T, bits::word Index&gt; </td></tr>
+<tr class="memitem:ga25fe665f6d0297744952888f900005eb template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga25fe665f6d0297744952888f900005eb">snicholls::sequence::plcp_phi</a> (const T &amp;text, std::type_identity_t&lt; std::span&lt; const Index &gt; &gt; sa, std::span&lt; Index &gt; plcp) noexcept</td></tr>
+<tr class="memdesc:ga25fe665f6d0297744952888f900005eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The permuted LCP by Kärkkäinen's Phi: <span class="tt">plcp[p]</span> for the suffix starting at <span class="tt">p</span> and its predecessor in the suffix array (0 for the smallest suffix), with no other storage.  <br /></td></tr>
+<tr class="memitem:gafd1328ac7963021df9d2d621ede87afd" id="r_gafd1328ac7963021df9d2d621ede87afd"><td class="memTemplParams" colspan="2">template&lt;bits::word Index&gt; </td></tr>
+<tr class="memitem:gafd1328ac7963021df9d2d621ede87afd template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gafd1328ac7963021df9d2d621ede87afd">snicholls::sequence::lcp_from_plcp</a> (std::type_identity_t&lt; std::span&lt; const Index &gt; &gt; sa, std::type_identity_t&lt; std::span&lt; const Index &gt; &gt; plcp, std::span&lt; Index &gt; lcp) noexcept</td></tr>
+<tr class="memdesc:gafd1328ac7963021df9d2d621ede87afd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The LCP array from the permuted LCP: <span class="tt">lcp[i] = plcp[sa[i]]</span>.  <br /></td></tr>
+<tr class="memitem:ga944c0c34aeab01fdc77c816f88122e8a" id="r_ga944c0c34aeab01fdc77c816f88122e8a"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga944c0c34aeab01fdc77c816f88122e8a">snicholls::sequence::sa_is_work_size</a> (std::size_t n, std::size_t sigma) noexcept</td></tr>
+<tr class="memdesc:ga944c0c34aeab01fdc77c816f88122e8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">work</span> entries to give <span class="tt"><a class="el" href="#gaec939d00d3e81a846c3936ac2102d9dd" title="The suffix array of text by SA-IS, into sa[0, n).">sa_is</a></span> for a text of <span class="tt">n</span> symbols below <span class="tt">sigma</span>: <span class="tt">max(sigma, min(n / 2, sigma + n / 64 + 1024))</span>, a few percent of <span class="tt">sa</span> on a large text.  <br /></td></tr>
+<tr class="memitem:gae707e78b1d0088539eecf07f52f428ee" id="r_gae707e78b1d0088539eecf07f52f428ee"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae707e78b1d0088539eecf07f52f428ee">snicholls::sequence::sa_is_work_bound</a> (std::size_t n, std::size_t sigma) noexcept</td></tr>
+<tr class="memdesc:gae707e78b1d0088539eecf07f52f428ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">work</span> entries with which <span class="tt"><a class="el" href="#gaec939d00d3e81a846c3936ac2102d9dd" title="The suffix array of text by SA-IS, into sa[0, n).">sa_is</a></span> never returns <span class="tt">short_work</span>, whatever the text: <span class="tt">max(sigma, n / 2)</span>.  <br /></td></tr>
+<tr class="memitem:ga6d97750378d3486ef6efcd47e1fa6b33" id="r_ga6d97750378d3486ef6efcd47e1fa6b33"><td class="memTemplParams" colspan="2">template&lt;symbol_sequence T, bits::word Index&gt; </td></tr>
+<tr class="memitem:ga6d97750378d3486ef6efcd47e1fa6b33 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6d97750378d3486ef6efcd47e1fa6b33">snicholls::sequence::bucket_heads</a> (const T &amp;text, std::span&lt; Index &gt; heads) noexcept</td></tr>
+<tr class="memdesc:ga6d97750378d3486ef6efcd47e1fa6b33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bucket heads: <span class="tt">heads[c]</span> is where the first suffix starting with <span class="tt">c</span> goes.  <br /></td></tr>
+<tr class="memitem:ga55ca2b1975fe444d958ecba1c101dba4" id="r_ga55ca2b1975fe444d958ecba1c101dba4"><td class="memTemplParams" colspan="2">template&lt;symbol_sequence T, bits::word Index&gt; </td></tr>
+<tr class="memitem:ga55ca2b1975fe444d958ecba1c101dba4 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga55ca2b1975fe444d958ecba1c101dba4">snicholls::sequence::bucket_tails</a> (const T &amp;text, std::span&lt; Index &gt; tails) noexcept</td></tr>
+<tr class="memdesc:ga55ca2b1975fe444d958ecba1c101dba4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bucket tails: <span class="tt">tails[c]</span> is one past where the last suffix starting with <span class="tt">c</span> goes.  <br /></td></tr>
+<tr class="memitem:ga882551a059e20c839d40360855d83588" id="r_ga882551a059e20c839d40360855d83588"><td class="memTemplParams" colspan="2">template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Index&gt; </td></tr>
+<tr class="memitem:ga882551a059e20c839d40360855d83588 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; std::size_t, <a class="el" href="#ga434e987d0805c78ccdbb555c8b01f24e">suffix_array_error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga882551a059e20c839d40360855d83588">snicholls::sequence::sort_lms</a> (const T &amp;text, std::size_t sigma, std::span&lt; Index &gt; sa, std::span&lt; Index &gt; work) noexcept</td></tr>
+<tr class="memdesc:ga882551a059e20c839d40360855d83588"><td class="mdescLeft">&#160;</td><td class="mdescRight">Steps 1 to 3 and half of 4: leaves <span class="tt">sa</span> with the sorted LMS suffixes at their bucket ends and every other entry <span class="tt"><a class="el" href="#ga0f17b536c640f562d6baa27e8cf9c383" title="The value of an empty suffix-array entry while it is built: every bit set.">empty_v</a></span>, ready for <span class="tt"><a class="el" href="#ga47de6019b9900a3abdd6d6f035b8c6a1" title="The final induced sort&#39;s first write: suffix n - 1 at the head of its bucket.">induce_seed</a></span>, the L scan and the S scan.  <br /></td></tr>
+<tr class="memitem:ga47de6019b9900a3abdd6d6f035b8c6a1" id="r_ga47de6019b9900a3abdd6d6f035b8c6a1"><td class="memTemplParams" colspan="2">template&lt;symbol_sequence T, bits::word Index&gt; </td></tr>
+<tr class="memitem:ga47de6019b9900a3abdd6d6f035b8c6a1 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga47de6019b9900a3abdd6d6f035b8c6a1">snicholls::sequence::induce_seed</a> (const T &amp;text, std::span&lt; Index &gt; sa, std::span&lt; Index &gt; heads) noexcept</td></tr>
+<tr class="memdesc:ga47de6019b9900a3abdd6d6f035b8c6a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The final induced sort's first write: suffix <span class="tt">n - 1</span> at the head of its bucket.  <br /></td></tr>
+<tr class="memitem:ga8e9517dd1f6ef5a9f479f70f564d939b" id="r_ga8e9517dd1f6ef5a9f479f70f564d939b"><td class="memTemplParams" colspan="2">template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Index&gt; </td></tr>
+<tr class="memitem:ga8e9517dd1f6ef5a9f479f70f564d939b template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga8e9517dd1f6ef5a9f479f70f564d939b">snicholls::sequence::induce_l</a> (const T &amp;text, std::span&lt; Index &gt; sa, std::size_t first, std::size_t last, std::span&lt; Index &gt; heads) noexcept</td></tr>
+<tr class="memdesc:ga8e9517dd1f6ef5a9f479f70f564d939b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The L scan over <span class="tt">sa[first, last)</span>, left to right: each entry induces its L-type predecessor.  <br /></td></tr>
+<tr class="memitem:ga81bf2f393ffcbc28988f7b2c11593f69" id="r_ga81bf2f393ffcbc28988f7b2c11593f69"><td class="memTemplParams" colspan="2">template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Index&gt; </td></tr>
+<tr class="memitem:ga81bf2f393ffcbc28988f7b2c11593f69 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga81bf2f393ffcbc28988f7b2c11593f69">snicholls::sequence::induce_s</a> (const T &amp;text, std::span&lt; Index &gt; sa, std::size_t first, std::size_t last, std::span&lt; Index &gt; tails) noexcept</td></tr>
+<tr class="memdesc:ga81bf2f393ffcbc28988f7b2c11593f69"><td class="mdescLeft">&#160;</td><td class="mdescRight">The S scan over <span class="tt">sa[first, last)</span>, right to left: each marked entry induces its S-type predecessor.  <br /></td></tr>
+<tr class="memitem:ga2e6d111500a340638ccb8dcc928ac567" id="r_ga2e6d111500a340638ccb8dcc928ac567"><td class="memTemplParams" colspan="2">template&lt;symbol_sequence T, bits::word Index&gt; </td></tr>
+<tr class="memitem:ga2e6d111500a340638ccb8dcc928ac567 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2e6d111500a340638ccb8dcc928ac567">snicholls::sequence::gather_l</a> (const T &amp;text, std::type_identity_t&lt; std::span&lt; const Index &gt; &gt; sa, std::size_t first, std::size_t last, std::span&lt; <a class="el" href="structsnicholls_1_1sequence_1_1induced.html">induced</a>&lt; Index &gt; &gt; cache) noexcept</td></tr>
+<tr class="memdesc:ga2e6d111500a340638ccb8dcc928ac567"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pure half of the L scan over <span class="tt">sa[first, last)</span>: what each entry induces, into <span class="tt">cache</span>.  <br /></td></tr>
+<tr class="memitem:gad40bfb09edb65b3853812af0f3b05067" id="r_gad40bfb09edb65b3853812af0f3b05067"><td class="memTemplParams" colspan="2">template&lt;symbol_sequence T, bits::word Index&gt; </td></tr>
+<tr class="memitem:gad40bfb09edb65b3853812af0f3b05067 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad40bfb09edb65b3853812af0f3b05067">snicholls::sequence::place_l</a> (const T &amp;text, std::span&lt; Index &gt; sa, std::size_t first, std::size_t last, std::span&lt; <a class="el" href="structsnicholls_1_1sequence_1_1induced.html">induced</a>&lt; Index &gt; &gt; cache, std::span&lt; Index &gt; heads) noexcept</td></tr>
+<tr class="memdesc:gad40bfb09edb65b3853812af0f3b05067"><td class="mdescLeft">&#160;</td><td class="mdescRight">The sequential half of the L scan over <span class="tt">sa[first, last)</span>: places what <span class="tt"><a class="el" href="#ga2e6d111500a340638ccb8dcc928ac567" title="The pure half of the L scan over sa[first, last): what each entry induces, into cache.">gather_l</a></span> found, in order.  <br /></td></tr>
+<tr class="memitem:gaedc707d05a68d0d1859edab8e29f2853" id="r_gaedc707d05a68d0d1859edab8e29f2853"><td class="memTemplParams" colspan="2">template&lt;symbol_sequence T, bits::word Index&gt; </td></tr>
+<tr class="memitem:gaedc707d05a68d0d1859edab8e29f2853 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaedc707d05a68d0d1859edab8e29f2853">snicholls::sequence::gather_s</a> (const T &amp;text, std::type_identity_t&lt; std::span&lt; const Index &gt; &gt; sa, std::size_t first, std::size_t last, std::span&lt; <a class="el" href="structsnicholls_1_1sequence_1_1induced.html">induced</a>&lt; Index &gt; &gt; cache) noexcept</td></tr>
+<tr class="memdesc:gaedc707d05a68d0d1859edab8e29f2853"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pure half of the S scan over <span class="tt">sa[first, last)</span>: what each entry induces, into <span class="tt">cache</span>.  <br /></td></tr>
+<tr class="memitem:gae75ba9afee8e3e44422ab7d769cdbcc5" id="r_gae75ba9afee8e3e44422ab7d769cdbcc5"><td class="memTemplParams" colspan="2">template&lt;symbol_sequence T, bits::word Index&gt; </td></tr>
+<tr class="memitem:gae75ba9afee8e3e44422ab7d769cdbcc5 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae75ba9afee8e3e44422ab7d769cdbcc5">snicholls::sequence::place_s</a> (const T &amp;text, std::span&lt; Index &gt; sa, std::size_t first, std::size_t last, std::span&lt; <a class="el" href="structsnicholls_1_1sequence_1_1induced.html">induced</a>&lt; Index &gt; &gt; cache, std::span&lt; Index &gt; tails) noexcept</td></tr>
+<tr class="memdesc:gae75ba9afee8e3e44422ab7d769cdbcc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The sequential half of the S scan over <span class="tt">sa[first, last)</span>, right to left: places what <span class="tt"><a class="el" href="#gaedc707d05a68d0d1859edab8e29f2853" title="The pure half of the S scan over sa[first, last): what each entry induces, into cache.">gather_s</a></span> found and clears the marks it read.  <br /></td></tr>
+<tr class="memitem:gaec939d00d3e81a846c3936ac2102d9dd" id="r_gaec939d00d3e81a846c3936ac2102d9dd"><td class="memTemplParams" colspan="2">template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Index&gt; </td></tr>
+<tr class="memitem:gaec939d00d3e81a846c3936ac2102d9dd template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; void, <a class="el" href="#ga434e987d0805c78ccdbb555c8b01f24e">suffix_array_error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaec939d00d3e81a846c3936ac2102d9dd">snicholls::sequence::sa_is</a> (const T &amp;text, std::size_t sigma, std::span&lt; Index &gt; sa, std::span&lt; Index &gt; work) noexcept</td></tr>
+<tr class="memdesc:gaec939d00d3e81a846c3936ac2102d9dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The suffix array of <span class="tt">text</span> by SA-IS, into <span class="tt">sa[0, n)</span>.  <br /></td></tr>
+<tr class="memitem:ga4f33ccf9a5f80459aed393f605d0f52c" id="r_ga4f33ccf9a5f80459aed393f605d0f52c"><td class="memTemplParams" colspan="2">template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Index&gt; <br />
+requires (<a class="el" href="#gac378adc832f95a657fe4dadce886e286">default_alphabet_v</a>&lt;<a class="el" href="#ga2fdd34b1645604b2b41975add8ed3e26">symbol_t</a>&lt;T&gt;&gt; != 0)</td></tr>
+<tr class="memitem:ga4f33ccf9a5f80459aed393f605d0f52c template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; void, <a class="el" href="#ga434e987d0805c78ccdbb555c8b01f24e">suffix_array_error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4f33ccf9a5f80459aed393f605d0f52c">snicholls::sequence::sa_is</a> (const T &amp;text, std::span&lt; Index &gt; sa, std::span&lt; Index &gt; work) noexcept</td></tr>
+<tr class="memdesc:ga4f33ccf9a5f80459aed393f605d0f52c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The suffix array of <span class="tt">text</span> by SA-IS, with the symbol type's whole range as the alphabet.  <br /></td></tr>
+<tr class="memitem:gada1840c68c5d2a63387365a2fabca54f" id="r_gada1840c68c5d2a63387365a2fabca54f"><td class="memTemplParams" colspan="2">template&lt;symbol_sequence T, bits::word Index&gt; </td></tr>
+<tr class="memitem:gada1840c68c5d2a63387365a2fabca54f template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gada1840c68c5d2a63387365a2fabca54f">snicholls::sequence::naive_suffix_array</a> (const T &amp;text, std::span&lt; Index &gt; sa) noexcept</td></tr>
+<tr class="memdesc:gada1840c68c5d2a63387365a2fabca54f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The suffix array by sorting the suffixes: O(n^2 log n), the reference <span class="tt"><a class="el" href="#gaec939d00d3e81a846c3936ac2102d9dd" title="The suffix array of text by SA-IS, into sa[0, n).">sa_is</a></span> is tested against.  <br /></td></tr>
+<tr class="memitem:gafc04c773d15ca2b1dda649c09e4cfb4a" id="r_gafc04c773d15ca2b1dda649c09e4cfb4a"><td class="memTemplParams" colspan="2">template&lt;string_like S&gt; </td></tr>
+<tr class="memitem:gafc04c773d15ca2b1dda649c09e4cfb4a template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gafc04c773d15ca2b1dda649c09e4cfb4a">snicholls::sequence::symbols</a> (const S &amp;text) noexcept</td></tr>
+<tr class="memdesc:gafc04c773d15ca2b1dda649c09e4cfb4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">A string as a view of its characters, by the string rules (a literal's NUL is not a symbol).  <br /></td></tr>
+<tr class="memitem:gac120eb66c877021af25866b8b11e9b15" id="r_gac120eb66c877021af25866b8b11e9b15"><td class="memTemplParams" colspan="2">template&lt;symbol_range R&gt; </td></tr>
+<tr class="memitem:gac120eb66c877021af25866b8b11e9b15 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gac120eb66c877021af25866b8b11e9b15">snicholls::sequence::symbols</a> (const R &amp;text) noexcept</td></tr>
+<tr class="memdesc:gac120eb66c877021af25866b8b11e9b15"><td class="mdescLeft">&#160;</td><td class="mdescRight">A <span class="tt"><a class="el" href="conceptsnicholls_1_1sequence_1_1symbol__range.html" title="A sized random-access range of symbols that is not a string: token ids, bytes, a mapped or packed vie...">symbol_range</a></span> as a view, read by index.  <br /></td></tr>
+<tr class="memitem:ga7f8d7e5d7d16ea6ce6d4d24b5c506d13" id="r_ga7f8d7e5d7d16ea6ce6d4d24b5c506d13"><td class="memTemplParams" colspan="2">template&lt;std::ranges::random_access_range V&gt; </td></tr>
+<tr class="memitem:ga7f8d7e5d7d16ea6ce6d4d24b5c506d13 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga7f8d7e5d7d16ea6ce6d4d24b5c506d13">snicholls::sequence::symbol_at</a> (const V &amp;view, std::size_t i) noexcept</td></tr>
+<tr class="memdesc:ga7f8d7e5d7d16ea6ce6d4d24b5c506d13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Symbol <span class="tt">i</span> of a view from <span class="tt"><a class="el" href="#gafc04c773d15ca2b1dda649c09e4cfb4a" title="A string as a view of its characters, by the string rules (a literal&#39;s NUL is not a symbol).">symbols</a></span>, as an unsigned value.  <br /></td></tr>
 <tr class="memitem:ga4dd7b635947e2dcdd7ef62d8500f5262" id="r_ga4dd7b635947e2dcdd7ef62d8500f5262"><td class="memTemplParams" colspan="2">template&lt;typename T, typename I&gt; </td></tr>
 <tr class="memitem:ga4dd7b635947e2dcdd7ef62d8500f5262 template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4dd7b635947e2dcdd7ef62d8500f5262">snicholls::sparse::is_valid</a> (const <a class="el" href="structsnicholls_1_1sparse_1_1csc__view.html">csc_view</a>&lt; T, I &gt; &amp;a) noexcept</td></tr>
 <tr class="memdesc:ga4dd7b635947e2dcdd7ef62d8500f5262"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a view is a well-formed CSC matrix: offsets from 0, non-decreasing, spans long enough, row indices in range and strictly ascending within each column.  <br /></td></tr>
@@ -8766,6 +8933,9 @@ Variables</h2></td></tr>
 <tr class="memdesc:ga37d1dd6907c227cbee17fd9e0800828b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of bits of <span class="tt">T</span>.  <br /></td></tr>
 <tr class="memitem:ga0b1ea7e1c9bca403e95820e229ffe492" id="r_ga0b1ea7e1c9bca403e95820e229ffe492"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0b1ea7e1c9bca403e95820e229ffe492">snicholls::bits::hardware_compress</a> = false</td></tr>
 <tr class="memdesc:ga0b1ea7e1c9bca403e95820e229ffe492"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <span class="tt"><a class="el" href="#ga7efd00e530a0755cded88b92ff5b8bca" title="The bits of x picked by m, packed together at the bottom in the same order (PEXT).">compress</a></span> and <span class="tt"><a class="el" href="#ga586f547372edaf7e30fcda82295627de" title="The low bits of x spread out to the positions m picks, in the same order (PDEP).">expand</a></span> use the processor's PEXT and PDEP at run time in this translation unit.  <br /></td></tr>
+<tr class="memitem:gacd6098627becbf2068496914e195f614" id="r_gacd6098627becbf2068496914e195f614"><td class="memTemplParams" colspan="2">template&lt;unsigned W, word T&gt; </td></tr>
+<tr class="memitem:gacd6098627becbf2068496914e195f614 template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gacd6098627becbf2068496914e195f614">snicholls::bits::mark_v</a> = static_cast&lt;T&gt;(T{1} &lt;&lt; ((W == 0 ? <a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b">width_v</a>&lt;T&gt; : W) - 1))</td></tr>
+<tr class="memdesc:gacd6098627becbf2068496914e195f614"><td class="mdescLeft">&#160;</td><td class="mdescRight">The mark: the top bit of a <span class="tt">W</span>-bit index held in a <span class="tt">T</span>.  <br /></td></tr>
 <tr class="memitem:ga205d119e9449590c4c7f49c621e60c70" id="r_ga205d119e9449590c4c7f49c621e60c70"><td class="memItemLeft" align="right" valign="top">constexpr unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga205d119e9449590c4c7f49c621e60c70">snicholls::bits::never</a> = ~0u</td></tr>
 <tr class="memdesc:ga205d119e9449590c4c7f49c621e60c70"><td class="mdescLeft">&#160;</td><td class="mdescRight">What <span class="tt"><a class="el" href="#gabd4596c4c53f0dd08b0f60b18b4790cd" title="The number of steps taken when a path first stands at level.">first_hit</a></span> returns for a level that is never reached.  <br /></td></tr>
 <tr class="memitem:ga0d4912d07bdaead8635f61f29da6ff3e" id="r_ga0d4912d07bdaead8635f61f29da6ff3e"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0d4912d07bdaead8635f61f29da6ff3e">snicholls::ansi_reset</a> = &quot;\x1b[0m&quot;</td></tr>
@@ -9341,6 +9511,15 @@ Variables</h2></td></tr>
 <tr class="memitem:ga690aa0da63512a9297b4c2ea8c261017" id="r_ga690aa0da63512a9297b4c2ea8c261017"><td class="memTemplParams" colspan="2">template&lt;class E&gt; </td></tr>
 <tr class="memitem:ga690aa0da63512a9297b4c2ea8c261017 template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga690aa0da63512a9297b4c2ea8c261017">snicholls::is_traced_v</a> = <a class="el" href="structsnicholls_1_1is__traced.html">is_traced</a>&lt;std::remove_cvref_t&lt;E&gt;&gt;::value</td></tr>
 <tr class="memdesc:ga690aa0da63512a9297b4c2ea8c261017"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1is__traced.html" title="True for snicholls::traced&lt;X&gt;.">snicholls::is_traced</a>&lt;E&gt;::value</span>.  <br /></td></tr>
+<tr class="memitem:ga0f17b536c640f562d6baa27e8cf9c383" id="r_ga0f17b536c640f562d6baa27e8cf9c383"><td class="memTemplParams" colspan="2">template&lt;bits::word Index&gt; </td></tr>
+<tr class="memitem:ga0f17b536c640f562d6baa27e8cf9c383 template"><td class="memItemLeft" align="right" valign="top">constexpr Index&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0f17b536c640f562d6baa27e8cf9c383">snicholls::sequence::empty_v</a> = static_cast&lt;Index&gt;(~Index{0})</td></tr>
+<tr class="memdesc:ga0f17b536c640f562d6baa27e8cf9c383"><td class="mdescLeft">&#160;</td><td class="mdescRight">The value of an empty suffix-array entry while it is built: every bit set.  <br /></td></tr>
+<tr class="memitem:ga2099cce6ed7582777c4212656999b9da" id="r_ga2099cce6ed7582777c4212656999b9da"><td class="memTemplParams" colspan="2">template&lt;bits::word Index&gt; </td></tr>
+<tr class="memitem:ga2099cce6ed7582777c4212656999b9da template"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2099cce6ed7582777c4212656999b9da">snicholls::sequence::max_text_v</a> = static_cast&lt;std::size_t&gt;(static_cast&lt;Index&gt;(~Index{0}) &gt;&gt; 1)</td></tr>
+<tr class="memdesc:ga2099cce6ed7582777c4212656999b9da"><td class="mdescLeft">&#160;</td><td class="mdescRight">The longest text an <span class="tt">Index</span> can sort: the top bit is the mark, and the all-ones value means empty.  <br /></td></tr>
+<tr class="memitem:gac378adc832f95a657fe4dadce886e286" id="r_gac378adc832f95a657fe4dadce886e286"><td class="memTemplParams" colspan="2">template&lt;symbol S&gt; </td></tr>
+<tr class="memitem:gac378adc832f95a657fe4dadce886e286 template"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gac378adc832f95a657fe4dadce886e286">snicholls::sequence::default_alphabet_v</a></td></tr>
+<tr class="memdesc:gac378adc832f95a657fe4dadce886e286"><td class="mdescLeft">&#160;</td><td class="mdescRight">The alphabet of a symbol type, when it is 16 bits or fewer: <span class="tt">2^bits</span>; 0 (the caller states it) when wider.  <br /></td></tr>
 <tr class="memitem:gaaa139a2fc51943e1181fe013b6a2f523" id="r_gaaa139a2fc51943e1181fe013b6a2f523"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaaa139a2fc51943e1181fe013b6a2f523">snicholls::signal::fft_max_radix</a> = 31</td></tr>
 <tr class="memdesc:gaaa139a2fc51943e1181fe013b6a2f523"><td class="mdescLeft">&#160;</td><td class="mdescRight">The largest prime factor the mixed-radix transform handles itself; a length with a larger one uses Bluestein's algorithm.  <br /></td></tr>
 <tr class="memitem:gafb2f22c427d26ccf6ce8c3e0f33bf1c6" id="r_gafb2f22c427d26ccf6ce8c3e0f33bf1c6"><td class="memTemplParams" colspan="2">template&lt;math::math_number T, std::size_t N&gt; </td></tr>
@@ -9611,7 +9790,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;39</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;40</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -9629,7 +9808,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_PATCH&#160;&#160;&#160;1</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_PATCH&#160;&#160;&#160;0</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -12452,6 +12631,46 @@ template&lt;typename List&gt; </div>
 <p><span class="tt">Subsets[list]</span>: every sublist, by size and then in order of position: <span class="tt">2^n</span> of them. </p>
 
 <p class="definition">Definition at line <a class="el" href="type__list_8hpp_source.html#l01284">1284</a> of file <a class="el" href="type__list_8hpp_source.html">type_list.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga2fdd34b1645604b2b41975add8ed3e26" name="ga2fdd34b1645604b2b41975add8ed3e26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2fdd34b1645604b2b41975add8ed3e26">&#9670;&#160;</a></span>symbol_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;symbol_sequence T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ga2fdd34b1645604b2b41975add8ed3e26">snicholls::sequence::symbol_t</a> = std::make_unsigned_t&lt;std::remove_cv_t&lt;std::ranges::range_value_t&lt;<a class="el" href="#ga0f6eb4b9b9587240e1de7f957473538a">symbols_t</a>&lt;T&gt;&gt;&gt;&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The unsigned type a sequence's symbols are read as. </p>
+
+<p class="definition">Definition at line <a class="el" href="symbols_8hpp_source.html#l00106">106</a> of file <a class="el" href="symbols_8hpp_source.html">symbols.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga0f6eb4b9b9587240e1de7f957473538a" name="ga0f6eb4b9b9587240e1de7f957473538a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0f6eb4b9b9587240e1de7f957473538a">&#9670;&#160;</a></span>symbols_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;symbol_sequence T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ga0f6eb4b9b9587240e1de7f957473538a">snicholls::sequence::symbols_t</a> = decltype(<a class="el" href="#gafc04c773d15ca2b1dda649c09e4cfb4a">symbols</a>(std::declval&lt;const T&amp;&gt;()))</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The view <span class="tt"><a class="el" href="#gafc04c773d15ca2b1dda649c09e4cfb4a" title="A string as a view of its characters, by the string rules (a literal&#39;s NUL is not a symbol).">symbols</a></span> returns for a <span class="tt">T</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="symbols_8hpp_source.html#l00101">101</a> of file <a class="el" href="symbols_8hpp_source.html">symbols.hpp</a>.</p>
 
 </div>
 </div>
@@ -15614,6 +15833,42 @@ template&lt;template&lt; typename... &gt; class F, typename L1, typename L2&gt; 
 
 </div>
 </div>
+<a id="ga1fdf596daff072090f8b2b74a77e97e0" name="ga1fdf596daff072090f8b2b74a77e97e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1fdf596daff072090f8b2b74a77e97e0">&#9670;&#160;</a></span>locality</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga1fdf596daff072090f8b2b74a77e97e0">snicholls::bits::locality</a> : int</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How long a prefetched line should stay in the caches. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga1fdf596daff072090f8b2b74a77e97e0a334c4a4c42fdb79d7ebc3e73b517e6f8" name="gga1fdf596daff072090f8b2b74a77e97e0a334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>Used once: do not keep it. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7" name="gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7"></a>low&#160;</td><td class="fielddoc"><p>Keep it briefly. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1fdf596daff072090f8b2b74a77e97e0a7f0217cdcdd58ba86aae84d9d3d79f81" name="gga1fdf596daff072090f8b2b74a77e97e0a7f0217cdcdd58ba86aae84d9d3d79f81"></a>moderate&#160;</td><td class="fielddoc"><p>Keep it a while. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1fdf596daff072090f8b2b74a77e97e0a8d966b2253a917086c8604959e152243" name="gga1fdf596daff072090f8b2b74a77e97e0a8d966b2253a917086c8604959e152243"></a>high&#160;</td><td class="fielddoc"><p>Keep it in every level. </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="prefetch_8hpp_source.html#l00052">52</a> of file <a class="el" href="prefetch_8hpp_source.html">prefetch.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga4b154e8056588c9efea3626334d9451d" name="ga4b154e8056588c9efea3626334d9451d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga4b154e8056588c9efea3626334d9451d">&#9670;&#160;</a></span>logprob_reduction</h2>
 
@@ -17786,6 +18041,42 @@ template&lt;template&lt; typename... &gt; class F, typename L1, typename L2&gt; 
 </table>
 
 <p class="definition">Definition at line <a class="el" href="waterfall_8hpp_source.html#l00272">272</a> of file <a class="el" href="waterfall_8hpp_source.html">waterfall.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga434e987d0805c78ccdbb555c8b01f24e" name="ga434e987d0805c78ccdbb555c8b01f24e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga434e987d0805c78ccdbb555c8b01f24e">&#9670;&#160;</a></span>suffix_array_error</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga434e987d0805c78ccdbb555c8b01f24e">snicholls::sequence::suffix_array_error</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Why a suffix array could not be built. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga434e987d0805c78ccdbb555c8b01f24ead0fbeca65bb1a36c6f669ecb06801ae6" name="gga434e987d0805c78ccdbb555c8b01f24ead0fbeca65bb1a36c6f669ecb06801ae6"></a>short_output&#160;</td><td class="fielddoc"><p><span class="tt">sa</span> is shorter than the text. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga434e987d0805c78ccdbb555c8b01f24ead83a8a992bb65ed00933032608e640d1" name="gga434e987d0805c78ccdbb555c8b01f24ead83a8a992bb65ed00933032608e640d1"></a>short_work&#160;</td><td class="fielddoc"><p>The bucket counters do not fit in <span class="tt">work</span> and the free space. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga434e987d0805c78ccdbb555c8b01f24eaaff948359ebe2ca6c578061ca6eb2b0b" name="gga434e987d0805c78ccdbb555c8b01f24eaaff948359ebe2ca6c578061ca6eb2b0b"></a>text_too_long&#160;</td><td class="fielddoc"><p>The text does not fit the index with its mark: longer than <span class="tt"><a class="el" href="#ga2099cce6ed7582777c4212656999b9da" title="The longest text an Index can sort: the top bit is the mark, and the all-ones value means empty.">max_text_v</a></span>. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga434e987d0805c78ccdbb555c8b01f24ea09f14bfae4f94178fc9096bee11661f5" name="gga434e987d0805c78ccdbb555c8b01f24ea09f14bfae4f94178fc9096bee11661f5"></a>symbol_out_of_range&#160;</td><td class="fielddoc"><p>A symbol is not below the alphabet. </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00108">108</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -23374,6 +23665,138 @@ template&lt;word T&gt; </div>
 
 </div>
 </div>
+<a id="gaf416d0f75d8bbb739b05b2965760da1a" name="gaf416d0f75d8bbb739b05b2965760da1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf416d0f75d8bbb739b05b2965760da1a">&#9670;&#160;</a></span>broadcast_lanes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;unsigned L, word T&gt; <br />
+requires lane_width&lt;L, T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::bits::broadcast_lanes </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The word with <span class="tt">v</span> in every lane of <span class="tt">L</span> bits. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">L</td><td>The lane width. </td></tr>
+    <tr><td class="paramname">T</td><td>A word. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>The value, below <span class="tt">2^L</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The word. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="lanes_8hpp_source.html#l00075">75</a> of file <a class="el" href="lanes_8hpp_source.html">lanes.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga6d97750378d3486ef6efcd47e1fa6b33" name="ga6d97750378d3486ef6efcd47e1fa6b33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6d97750378d3486ef6efcd47e1fa6b33">&#9670;&#160;</a></span>bucket_heads()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;symbol_sequence T, bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::sequence::bucket_heads </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>heads</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bucket heads: <span class="tt">heads[c]</span> is where the first suffix starting with <span class="tt">c</span> goes. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+    <tr><td class="paramname">heads</td><td>Receives them; its size is the alphabet. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>every symbol below it. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00549">549</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga55ca2b1975fe444d958ecba1c101dba4" name="ga55ca2b1975fe444d958ecba1c101dba4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga55ca2b1975fe444d958ecba1c101dba4">&#9670;&#160;</a></span>bucket_tails()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;symbol_sequence T, bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::sequence::bucket_tails </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>tails</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bucket tails: <span class="tt">tails[c]</span> is one past where the last suffix starting with <span class="tt">c</span> goes. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+    <tr><td class="paramname">tails</td><td>Receives them; its size is the alphabet. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>every symbol below it. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00560">560</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga8d27e22f780a6f16ff339f9de00babf1" name="ga8d27e22f780a6f16ff339f9de00babf1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga8d27e22f780a6f16ff339f9de00babf1">&#9670;&#160;</a></span>business_days_between()</h2>
 
@@ -27252,6 +27675,57 @@ template&lt;holiday_calendar C&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The count. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="batched_8hpp_source.html#l00148">148</a> of file <a class="el" href="batched_8hpp_source.html">batched.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gac19c8bf5e5ac84e0f70aac4ac1efcb01" name="gac19c8bf5e5ac84e0f70aac4ac1efcb01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac19c8bf5e5ac84e0f70aac4ac1efcb01">&#9670;&#160;</a></span>count_lanes_equal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;unsigned L, word T&gt; <br />
+requires lane_width&lt;L, T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned snicholls::bits::count_lanes_equal </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::type_identity_t&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How many lanes of <span class="tt">x</span> hold <span class="tt">v</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">L</td><td>The lane width. </td></tr>
+    <tr><td class="paramname">T</td><td>A word. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>The word. </td></tr>
+    <tr><td class="paramname">v</td><td>The value, below <span class="tt">2^L</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The count. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="lanes_8hpp_source.html#l00135">135</a> of file <a class="el" href="lanes_8hpp_source.html">lanes.hpp</a>.</p>
 
 </div>
 </div>
@@ -35074,6 +35548,124 @@ template&lt;linalg::scalar T, std::size_t M&gt; </div>
 
 </div>
 </div>
+<a id="ga2e6d111500a340638ccb8dcc928ac567" name="ga2e6d111500a340638ccb8dcc928ac567"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2e6d111500a340638ccb8dcc928ac567">&#9670;&#160;</a></span>gather_l()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;symbol_sequence T, bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::sequence::gather_l </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::type_identity_t&lt; std::span&lt; const Index &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>sa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; <a class="el" href="structsnicholls_1_1sequence_1_1induced.html">induced</a>&lt; Index &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>cache</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The pure half of the L scan over <span class="tt">sa[first, last)</span>: what each entry induces, into <span class="tt">cache</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+    <tr><td class="paramname">sa</td><td>The suffix array being built; read only. </td></tr>
+    <tr><td class="paramname">first,last</td><td>The range. </td></tr>
+    <tr><td class="paramname">cache</td><td>At least <span class="tt">last - first</span> entries. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00629">629</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gaedc707d05a68d0d1859edab8e29f2853" name="gaedc707d05a68d0d1859edab8e29f2853"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaedc707d05a68d0d1859edab8e29f2853">&#9670;&#160;</a></span>gather_s()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;symbol_sequence T, bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::sequence::gather_s </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::type_identity_t&lt; std::span&lt; const Index &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>sa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; <a class="el" href="structsnicholls_1_1sequence_1_1induced.html">induced</a>&lt; Index &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>cache</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The pure half of the S scan over <span class="tt">sa[first, last)</span>: what each entry induces, into <span class="tt">cache</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+    <tr><td class="paramname">sa</td><td>The suffix array being built; read only. </td></tr>
+    <tr><td class="paramname">first,last</td><td>The range. </td></tr>
+    <tr><td class="paramname">cache</td><td>At least <span class="tt">last - first</span> entries. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00667">667</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga9420ad0693e937c915b371eab179333b" name="ga9420ad0693e937c915b371eab179333b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga9420ad0693e937c915b371eab179333b">&#9670;&#160;</a></span>gdop()</h2>
 
@@ -35868,6 +36460,52 @@ template&lt;word T&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if a byte is zero. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="swar_8hpp_source.html#l00103">103</a> of file <a class="el" href="swar_8hpp_source.html">swar.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga65a07787a5db44d3c8b157761cd5239e" name="ga65a07787a5db44d3c8b157761cd5239e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga65a07787a5db44d3c8b157761cd5239e">&#9670;&#160;</a></span>has_zero_lane()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;unsigned L, word T&gt; <br />
+requires lane_width&lt;L, T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool snicholls::bits::has_zero_lane </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether any lane of <span class="tt">x</span> is zero. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">L</td><td>The lane width. </td></tr>
+    <tr><td class="paramname">T</td><td>A word. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>The word. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if one is. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="lanes_8hpp_source.html#l00107">107</a> of file <a class="el" href="lanes_8hpp_source.html">lanes.hpp</a>.</p>
 
 </div>
 </div>
@@ -38323,6 +38961,184 @@ template&lt;std::size_t N, std::size_t R = N&gt; </div>
 
 </div>
 </div>
+<a id="ga8e9517dd1f6ef5a9f479f70f564d939b" name="ga8e9517dd1f6ef5a9f479f70f564d939b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8e9517dd1f6ef5a9f479f70f564d939b">&#9670;&#160;</a></span>induce_l()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::sequence::induce_l </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>sa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>heads</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The L scan over <span class="tt">sa[first, last)</span>, left to right: each entry induces its L-type predecessor. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">PrefetchDistance</td><td>How far ahead to prefetch, in entries. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+    <tr><td class="paramname">sa</td><td>The suffix array being built. </td></tr>
+    <tr><td class="paramname">first,last</td><td>The range; scans run over <span class="tt">[0, n)</span> in consecutive ranges. </td></tr>
+    <tr><td class="paramname">heads</td><td>The bucket heads, advanced as suffixes are placed. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00602">602</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga81bf2f393ffcbc28988f7b2c11593f69" name="ga81bf2f393ffcbc28988f7b2c11593f69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga81bf2f393ffcbc28988f7b2c11593f69">&#9670;&#160;</a></span>induce_s()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::sequence::induce_s </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>sa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>tails</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The S scan over <span class="tt">sa[first, last)</span>, right to left: each marked entry induces its S-type predecessor. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">PrefetchDistance</td><td>How far ahead to prefetch, in entries. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+    <tr><td class="paramname">sa</td><td>The suffix array being built. </td></tr>
+    <tr><td class="paramname">first,last</td><td>The range; scans run over <span class="tt">[0, n)</span> in consecutive ranges, from the right. </td></tr>
+    <tr><td class="paramname">tails</td><td>The bucket tails, moved down as suffixes are placed. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00616">616</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga47de6019b9900a3abdd6d6f035b8c6a1" name="ga47de6019b9900a3abdd6d6f035b8c6a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga47de6019b9900a3abdd6d6f035b8c6a1">&#9670;&#160;</a></span>induce_seed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;symbol_sequence T, bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::sequence::induce_seed </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>sa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>heads</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The final induced sort's first write: suffix <span class="tt">n - 1</span> at the head of its bucket. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text, not empty. </td></tr>
+    <tr><td class="paramname">sa</td><td>As <span class="tt"><a class="el" href="#ga882551a059e20c839d40360855d83588" title="Steps 1 to 3 and half of 4: leaves sa with the sorted LMS suffixes at their bucket ends and every oth...">sort_lms</a></span> left it. </td></tr>
+    <tr><td class="paramname">heads</td><td>From <span class="tt"><a class="el" href="#ga6d97750378d3486ef6efcd47e1fa6b33" title="Bucket heads: heads[c] is where the first suffix starting with c goes.">bucket_heads</a></span>; advanced. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00588">588</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga89f5a030118282a0365d198857e7a2dd" name="ga89f5a030118282a0365d198857e7a2dd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga89f5a030118282a0365d198857e7a2dd">&#9670;&#160;</a></span>information_update()</h2>
 
@@ -38383,6 +39199,61 @@ template&lt;linalg::scalar T, std::size_t N, std::size_t M&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The updated information state, or <span class="tt"><a class="el" href="#gga5022bc05054efff84b4729afa44d90a0a06b1e69e5f998b50580bad7ca8723964" title="Cholesky met a diagonal at or below the tolerance: the matrix is not (numerically) positive definite.">linalg::error::not_positive_definite</a></span>. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8hpp_source.html#l00340">340</a> of file <a class="el" href="kalman_8hpp_source.html">kalman.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gab05d0475598abdbf6a5020775b7e904a" name="gab05d0475598abdbf6a5020775b7e904a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab05d0475598abdbf6a5020775b7e904a">&#9670;&#160;</a></span>inherit_through_runs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;word T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::bits::inherit_through_runs </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>decided</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>equal</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>carry_in</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Each bit from <span class="tt">decided</span> where <span class="tt"><a class="el" href="namespacesnicholls.html#ac71e7fdd7a8455244d2d3d9932922ea7" title="Whether [first1, last1) equals the elements from first2, element by element with ==.">equal</a></span> is clear, and from the bit below where it is set. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>A word. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">decided</td><td>The flags of the positions that decide for themselves; read only where <span class="tt"><a class="el" href="namespacesnicholls.html#ac71e7fdd7a8455244d2d3d9932922ea7" title="Whether [first1, last1) equals the elements from first2, element by element with ==.">equal</a></span> is clear. </td></tr>
+    <tr><td class="paramname">equal</td><td>The positions that take the flag of the position below. </td></tr>
+    <tr><td class="paramname">carry_in</td><td>The flag below bit 0. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The flags; the top bit is the next word's <span class="tt">carry_in</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="runs_8hpp_source.html#l00068">68</a> of file <a class="el" href="runs_8hpp_source.html">runs.hpp</a>.</p>
 
 </div>
 </div>
@@ -40706,6 +41577,52 @@ template&lt;std::size_t K&gt; </div>
 
 </div>
 </div>
+<a id="ga19087e4841505015b5ec6bfc719b7f77" name="ga19087e4841505015b5ec6bfc719b7f77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga19087e4841505015b5ec6bfc719b7f77">&#9670;&#160;</a></span>is_marked()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;unsigned W = 0, word T&gt; <br />
+requires (W &lt;= <a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b">width_v</a>&lt;T&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool snicholls::bits::is_marked </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether <span class="tt">x</span> is marked. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">W</td><td>The index's width; 0 for the whole word. </td></tr>
+    <tr><td class="paramname">T</td><td>A word. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>The index. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Whether its mark is set. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="marks_8hpp_source.html#l00061">61</a> of file <a class="el" href="marks_8hpp_source.html">marks.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga9ce27e082ec6cd1a2c7516a5fcdc23c6" name="ga9ce27e082ec6cd1a2c7516a5fcdc23c6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga9ce27e082ec6cd1a2c7516a5fcdc23c6">&#9670;&#160;</a></span>is_monotone()</h2>
 
@@ -42370,6 +43287,60 @@ template&lt;std::size_t K&gt; </div>
 
 </div>
 </div>
+<a id="ga119589033a4bd0d80264553075d9b6f5" name="ga119589033a4bd0d80264553075d9b6f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga119589033a4bd0d80264553075d9b6f5">&#9670;&#160;</a></span>kasai()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;symbol_sequence T, bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::sequence::kasai </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::type_identity_t&lt; std::span&lt; const Index &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>sa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>lcp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>rank</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The LCP array by Kasai's algorithm: <span class="tt">lcp[i]</span> for the suffixes at <span class="tt">sa[i - 1]</span> and <span class="tt">sa[i]</span>, <span class="tt">lcp[0] = 0</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+    <tr><td class="paramname">sa</td><td>Its suffix array. </td></tr>
+    <tr><td class="paramname">lcp</td><td>Receives the LCP array; at least the text's length. </td></tr>
+    <tr><td class="paramname">rank</td><td>Work: at least the text's length; receives the inverse suffix array. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="lcp_8hpp_source.html#l00095">95</a> of file <a class="el" href="lcp_8hpp_source.html">lcp.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga45cf6f4321304909754013d683496a2f" name="ga45cf6f4321304909754013d683496a2f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga45cf6f4321304909754013d683496a2f">&#9670;&#160;</a></span>keccak_f1600()</h2>
 
@@ -43846,6 +44817,103 @@ template&lt;math_argument X&gt; </div>
 
 </div>
 </div>
+<a id="ga67d72b1e0d7ae22abfe64597188a9ebb" name="ga67d72b1e0d7ae22abfe64597188a9ebb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga67d72b1e0d7ae22abfe64597188a9ebb">&#9670;&#160;</a></span>lane_flags_to_mask()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;unsigned L, word T&gt; <br />
+requires lane_width&lt;L, T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::bits::lane_flags_to_mask </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>flags</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lane flags (the top bit of each lane, as the tests here and in <span class="tt"><a class="el" href="swar_8hpp.html" title="The bytes of a word tested all at once: bits::zero_bytes, bytes_equal, bytes_less,...">swar.hpp</a></span> return them) gathered into the low bits: lane <span class="tt">i</span> to bit <span class="tt">i</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">L</td><td>The lane width. </td></tr>
+    <tr><td class="paramname">T</td><td>A word. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">flags</td><td>The flags; every other bit zero. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The mask, in the low <span class="tt"><a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b" title="The number of bits of T.">width_v</a>&lt;T&gt; / L</span> bits. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="lanes_8hpp_source.html#l00164">164</a> of file <a class="el" href="lanes_8hpp_source.html">lanes.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gac59575f43df7faeea42e8d38c40cb193" name="gac59575f43df7faeea42e8d38c40cb193"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac59575f43df7faeea42e8d38c40cb193">&#9670;&#160;</a></span>lanes_equal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;unsigned L, word T&gt; <br />
+requires lane_width&lt;L, T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::bits::lanes_equal </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::type_identity_t&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The lanes of <span class="tt">x</span> equal to the lane of <span class="tt">y</span> in the same place. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">L</td><td>The lane width. </td></tr>
+    <tr><td class="paramname">T</td><td>A word. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>One word. </td></tr>
+    <tr><td class="paramname">y</td><td>The other; <span class="tt"><a class="el" href="#gaf416d0f75d8bbb739b05b2965760da1a" title="The word with v in every lane of L bits.">broadcast_lanes</a>&lt;L, T&gt;(v)</span> to compare every lane with <span class="tt">v</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The top bit of each equal lane. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="lanes_8hpp_source.html#l00121">121</a> of file <a class="el" href="lanes_8hpp_source.html">lanes.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga913f6dd3908958b749a4df4969585a92" name="ga913f6dd3908958b749a4df4969585a92"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga913f6dd3908958b749a4df4969585a92">&#9670;&#160;</a></span>last_day_of_month()</h2>
 
@@ -44112,6 +45180,103 @@ template&lt;std::size_t M, typename F, linalg::scalar T&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">(4 + 2m) n</span>. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="lbfgs_8hpp_source.html#l00262">262</a> of file <a class="el" href="lbfgs_8hpp_source.html">lbfgs.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gafd1328ac7963021df9d2d621ede87afd" name="gafd1328ac7963021df9d2d621ede87afd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafd1328ac7963021df9d2d621ede87afd">&#9670;&#160;</a></span>lcp_from_plcp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::sequence::lcp_from_plcp </td>
+          <td>(</td>
+          <td class="paramtype">std::type_identity_t&lt; std::span&lt; const Index &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>sa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::type_identity_t&lt; std::span&lt; const Index &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>plcp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>lcp</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The LCP array from the permuted LCP: <span class="tt">lcp[i] = plcp[sa[i]]</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sa</td><td>The suffix array. </td></tr>
+    <tr><td class="paramname">plcp</td><td>From <span class="tt"><a class="el" href="#ga25fe665f6d0297744952888f900005eb" title="The permuted LCP by Kärkkäinen&#39;s Phi: plcp[p] for the suffix starting at p and its predecessor in the...">plcp_phi</a></span>. </td></tr>
+    <tr><td class="paramname">lcp</td><td>Receives the LCP array; at least as long as <span class="tt">sa</span>. It may not be <span class="tt">plcp</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="lcp_8hpp_source.html#l00156">156</a> of file <a class="el" href="lcp_8hpp_source.html">lcp.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga227addea23bc62d0ccca474b1ec501a6" name="ga227addea23bc62d0ccca474b1ec501a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga227addea23bc62d0ccca474b1ec501a6">&#9670;&#160;</a></span>lcp_of()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;symbol_sequence T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t snicholls::sequence::lcp_of </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The length of the longest common prefix of the suffixes starting at <span class="tt">a</span> and <span class="tt">b</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+    <tr><td class="paramname">a,b</td><td>The positions. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>each at most the text's length. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The common prefix's length. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="lcp_8hpp_source.html#l00082">82</a> of file <a class="el" href="lcp_8hpp_source.html">lcp.hpp</a>.</p>
 
 </div>
 </div>
@@ -48354,6 +49519,57 @@ template&lt;class T&gt; </div>
 
 </div>
 </div>
+<a id="gaabe162f33234ea25f9782389b825cbcf" name="gaabe162f33234ea25f9782389b825cbcf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaabe162f33234ea25f9782389b825cbcf">&#9670;&#160;</a></span>mark_if()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;unsigned W = 0, word T&gt; <br />
+requires (W &lt;= <a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b">width_v</a>&lt;T&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::bits::mark_if </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">x</span> marked when <span class="tt">b</span> holds, unchanged when not: no branch. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">W</td><td>The index's width; 0 for the whole word. </td></tr>
+    <tr><td class="paramname">T</td><td>A word. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>The index. </td></tr>
+    <tr><td class="paramname">b</td><td>Whether to mark it. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">b ? <a class="el" href="#gaf154a731c69a96264dc3780cce4f82ac" title="x with its mark set.">with_mark</a>&lt;W&gt;(x) : x</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="marks_8hpp_source.html#l00114">114</a> of file <a class="el" href="marks_8hpp_source.html">marks.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga3f17b5c34a7f37377251685636e5f00f" name="ga3f17b5c34a7f37377251685636e5f00f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga3f17b5c34a7f37377251685636e5f00f">&#9670;&#160;</a></span>martingale_transform()</h2>
 
@@ -50073,6 +51289,49 @@ template&lt;word T&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The merged word. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="bits_8hpp_source.html#l00357">357</a> of file <a class="el" href="bits_8hpp_source.html">bits.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gada1840c68c5d2a63387365a2fabca54f" name="gada1840c68c5d2a63387365a2fabca54f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gada1840c68c5d2a63387365a2fabca54f">&#9670;&#160;</a></span>naive_suffix_array()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;symbol_sequence T, bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::sequence::naive_suffix_array </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>sa</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The suffix array by sorting the suffixes: O(n^2 log n), the reference <span class="tt"><a class="el" href="#gaec939d00d3e81a846c3936ac2102d9dd" title="The suffix array of text by SA-IS, into sa[0, n).">sa_is</a></span> is tested against. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+    <tr><td class="paramname">sa</td><td>Receives the suffix array. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>at least the text's length. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00751">751</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -55295,6 +56554,136 @@ template&lt;linalg::scalar T&gt; </div>
 
 </div>
 </div>
+<a id="gad40bfb09edb65b3853812af0f3b05067" name="gad40bfb09edb65b3853812af0f3b05067"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad40bfb09edb65b3853812af0f3b05067">&#9670;&#160;</a></span>place_l()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;symbol_sequence T, bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::sequence::place_l </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>sa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; <a class="el" href="structsnicholls_1_1sequence_1_1induced.html">induced</a>&lt; Index &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>cache</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>heads</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The sequential half of the L scan over <span class="tt">sa[first, last)</span>: places what <span class="tt"><a class="el" href="#ga2e6d111500a340638ccb8dcc928ac567" title="The pure half of the L scan over sa[first, last): what each entry induces, into cache.">gather_l</a></span> found, in order. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+    <tr><td class="paramname">sa</td><td>The suffix array being built. </td></tr>
+    <tr><td class="paramname">first,last</td><td>The range <span class="tt"><a class="el" href="#ga2e6d111500a340638ccb8dcc928ac567" title="The pure half of the L scan over sa[first, last): what each entry induces, into cache.">gather_l</a></span> read (it may have been gathered in parts). </td></tr>
+    <tr><td class="paramname">cache</td><td>From <span class="tt"><a class="el" href="#ga2e6d111500a340638ccb8dcc928ac567" title="The pure half of the L scan over sa[first, last): what each entry induces, into cache.">gather_l</a></span>; entries for suffixes induced into the range are recomputed here. </td></tr>
+    <tr><td class="paramname">heads</td><td>The bucket heads, advanced. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00645">645</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gae75ba9afee8e3e44422ab7d769cdbcc5" name="gae75ba9afee8e3e44422ab7d769cdbcc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae75ba9afee8e3e44422ab7d769cdbcc5">&#9670;&#160;</a></span>place_s()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;symbol_sequence T, bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::sequence::place_s </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>sa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; <a class="el" href="structsnicholls_1_1sequence_1_1induced.html">induced</a>&lt; Index &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>cache</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>tails</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The sequential half of the S scan over <span class="tt">sa[first, last)</span>, right to left: places what <span class="tt"><a class="el" href="#gaedc707d05a68d0d1859edab8e29f2853" title="The pure half of the S scan over sa[first, last): what each entry induces, into cache.">gather_s</a></span> found and clears the marks it read. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+    <tr><td class="paramname">sa</td><td>The suffix array being built. </td></tr>
+    <tr><td class="paramname">first,last</td><td>The range <span class="tt"><a class="el" href="#gaedc707d05a68d0d1859edab8e29f2853" title="The pure half of the S scan over sa[first, last): what each entry induces, into cache.">gather_s</a></span> read. </td></tr>
+    <tr><td class="paramname">cache</td><td>From <span class="tt"><a class="el" href="#gaedc707d05a68d0d1859edab8e29f2853" title="The pure half of the S scan over sa[first, last): what each entry induces, into cache.">gather_s</a></span>; entries for suffixes induced into the range are recomputed here. </td></tr>
+    <tr><td class="paramname">tails</td><td>The bucket tails, moved down. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00684">684</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga6ff3525ecf7219816b3c12d002999093" name="ga6ff3525ecf7219816b3c12d002999093"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga6ff3525ecf7219816b3c12d002999093">&#9670;&#160;</a></span>plane_fix()</h2>
 
@@ -55377,6 +56766,54 @@ template&lt;linalg::scalar T&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The fix, or <span class="tt"><a class="el" href="#gga4c4839e1b8255cf78efac2112acb4bf0aac956da8e2f470cbdd279c0db7023c02" title="The ray is parallel to the plane.">camera_error::parallel_to_plane</a></span> or <span class="tt"><a class="el" href="#gga4c4839e1b8255cf78efac2112acb4bf0a96c793532ea10cb2227b87e57dc68946" title="The point, or the ray&#39;s meeting with the plane, is behind the camera.">camera_error::behind_camera</a></span>. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="camera_8hpp_source.html#l00179">179</a> of file <a class="el" href="camera_8hpp_source.html">camera.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga25fe665f6d0297744952888f900005eb" name="ga25fe665f6d0297744952888f900005eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga25fe665f6d0297744952888f900005eb">&#9670;&#160;</a></span>plcp_phi()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;symbol_sequence T, bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::sequence::plcp_phi </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::type_identity_t&lt; std::span&lt; const Index &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>sa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>plcp</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The permuted LCP by Kärkkäinen's Phi: <span class="tt">plcp[p]</span> for the suffix starting at <span class="tt">p</span> and its predecessor in the suffix array (0 for the smallest suffix), with no other storage. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+    <tr><td class="paramname">sa</td><td>Its suffix array. </td></tr>
+    <tr><td class="paramname">plcp</td><td>Receives the permuted LCP; at least the text's length. It holds Phi while it is computed. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="lcp_8hpp_source.html#l00124">124</a> of file <a class="el" href="lcp_8hpp_source.html">lcp.hpp</a>.</p>
 
 </div>
 </div>
@@ -55960,6 +57397,92 @@ template&lt;linear_measurement_model S&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The measurement prediction. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="kalman_8hpp_source.html#l00196">196</a> of file <a class="el" href="kalman_8hpp_source.html">kalman.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga491128985c2f2ef74259479c0766f3ab" name="ga491128985c2f2ef74259479c0766f3ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga491128985c2f2ef74259479c0766f3ab">&#9670;&#160;</a></span>prefetch_read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="#ga1fdf596daff072090f8b2b74a77e97e0">locality</a> L = locality::high&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::bits::prefetch_read </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Asks for the line holding <span class="tt">p</span> to be fetched, for reading. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">L</td><td>How long to keep it. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Any address. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="prefetch_8hpp_source.html#l00064">64</a> of file <a class="el" href="prefetch_8hpp_source.html">prefetch.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga46f7e91b16d2490a2b4f7274f35907e5" name="ga46f7e91b16d2490a2b4f7274f35907e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga46f7e91b16d2490a2b4f7274f35907e5">&#9670;&#160;</a></span>prefetch_write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="#ga1fdf596daff072090f8b2b74a77e97e0">locality</a> L = locality::high&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::bits::prefetch_write </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Asks for the line holding <span class="tt">p</span> to be fetched, for writing. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">L</td><td>How long to keep it. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Any address. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="prefetch_8hpp_source.html#l00077">77</a> of file <a class="el" href="prefetch_8hpp_source.html">prefetch.hpp</a>.</p>
 
 </div>
 </div>
@@ -59565,6 +61088,63 @@ template&lt;word T&gt; </div>
 
 </div>
 </div>
+<a id="ga28dafe4598e61e64a141920abc2264ef" name="ga28dafe4598e61e64a141920abc2264ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga28dafe4598e61e64a141920abc2264ef">&#9670;&#160;</a></span>rank_lanes_equal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;unsigned L, word T&gt; <br />
+requires lane_width&lt;L, T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned snicholls::bits::rank_lanes_equal </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::type_identity_t&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>i</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How many of the lanes of <span class="tt">x</span> below lane <span class="tt">i</span> hold <span class="tt">v</span>: rank of a symbol in a packed word. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">L</td><td>The lane width. </td></tr>
+    <tr><td class="paramname">T</td><td>A word. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>The word. </td></tr>
+    <tr><td class="paramname">v</td><td>The value, below <span class="tt">2^L</span>. </td></tr>
+    <tr><td class="paramname">i</td><td>The lane, 0 to the number of lanes; lane <span class="tt">i</span> itself is not counted. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The count. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="lanes_8hpp_source.html#l00150">150</a> of file <a class="el" href="lanes_8hpp_source.html">lanes.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga25d861c0cb57aaf23a3b7d059fcc79e4" name="ga25d861c0cb57aaf23a3b7d059fcc79e4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga25d861c0cb57aaf23a3b7d059fcc79e4">&#9670;&#160;</a></span>ransac()</h2>
 
@@ -62704,6 +64284,199 @@ requires compatible_points&lt;A, B&gt;</div>
 
 </div>
 </div>
+<a id="gaec939d00d3e81a846c3936ac2102d9dd" name="gaec939d00d3e81a846c3936ac2102d9dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaec939d00d3e81a846c3936ac2102d9dd">&#9670;&#160;</a></span>sa_is() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; void, <a class="el" href="#ga434e987d0805c78ccdbb555c8b01f24e">suffix_array_error</a> &gt; snicholls::sequence::sa_is </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>sigma</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>sa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>work</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The suffix array of <span class="tt">text</span> by SA-IS, into <span class="tt">sa[0, n)</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">PrefetchDistance</td><td>How far ahead the scans prefetch, in entries. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text: a string or a range of symbols. </td></tr>
+    <tr><td class="paramname">sigma</td><td>Its alphabet: every symbol is below it. </td></tr>
+    <tr><td class="paramname">sa</td><td>Receives the suffix array; at least the text's length, and any entries past it are used as space. </td></tr>
+    <tr><td class="paramname">work</td><td>The bucket counters: at least <span class="tt">sa_is_work_size(n, sigma)</span>; <span class="tt"><a class="el" href="#gae707e78b1d0088539eecf07f52f428ee" title="The work entries with which sa_is never returns short_work, whatever the text: max(sigma,...">sa_is_work_bound</a></span> never runs short. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Nothing, or the error. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00713">713</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga4f33ccf9a5f80459aed393f605d0f52c" name="ga4f33ccf9a5f80459aed393f605d0f52c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4f33ccf9a5f80459aed393f605d0f52c">&#9670;&#160;</a></span>sa_is() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Index&gt; <br />
+requires (<a class="el" href="#gac378adc832f95a657fe4dadce886e286">default_alphabet_v</a>&lt;<a class="el" href="#ga2fdd34b1645604b2b41975add8ed3e26">symbol_t</a>&lt;T&gt;&gt; != 0)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; void, <a class="el" href="#ga434e987d0805c78ccdbb555c8b01f24e">suffix_array_error</a> &gt; snicholls::sequence::sa_is </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>sa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>work</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The suffix array of <span class="tt">text</span> by SA-IS, with the symbol type's whole range as the alphabet. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text: a string, bytes or 16-bit symbols. </td></tr>
+    <tr><td class="paramname">sa</td><td>Receives the suffix array. </td></tr>
+    <tr><td class="paramname">work</td><td>The bucket counters: at least <span class="tt"><a class="el" href="#gac378adc832f95a657fe4dadce886e286" title="The alphabet of a symbol type, when it is 16 bits or fewer: 2^bits; 0 (the caller states it) when wid...">default_alphabet_v</a></span> of the symbol type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Nothing, or the error. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00740">740</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gae707e78b1d0088539eecf07f52f428ee" name="gae707e78b1d0088539eecf07f52f428ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae707e78b1d0088539eecf07f52f428ee">&#9670;&#160;</a></span>sa_is_work_bound()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t snicholls::sequence::sa_is_work_bound </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>sigma</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The <span class="tt">work</span> entries with which <span class="tt"><a class="el" href="#gaec939d00d3e81a846c3936ac2102d9dd" title="The suffix array of text by SA-IS, into sa[0, n).">sa_is</a></span> never returns <span class="tt">short_work</span>, whatever the text: <span class="tt">max(sigma, n / 2)</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>The text's length. </td></tr>
+    <tr><td class="paramname">sigma</td><td>The alphabet. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">max(sigma, n / 2)</span>, or 0 for an empty text. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00145">145</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga944c0c34aeab01fdc77c816f88122e8a" name="ga944c0c34aeab01fdc77c816f88122e8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga944c0c34aeab01fdc77c816f88122e8a">&#9670;&#160;</a></span>sa_is_work_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t snicholls::sequence::sa_is_work_size </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>sigma</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The <span class="tt">work</span> entries to give <span class="tt"><a class="el" href="#gaec939d00d3e81a846c3936ac2102d9dd" title="The suffix array of text by SA-IS, into sa[0, n).">sa_is</a></span> for a text of <span class="tt">n</span> symbols below <span class="tt">sigma</span>: <span class="tt">max(sigma, min(n / 2, sigma + n / 64 + 1024))</span>, a few percent of <span class="tt">sa</span> on a large text. </p>
+<p>The top level needs <span class="tt">sigma</span>. A level below needs a counter per name, and on text that looks random (LMS suffixes a third of the text, nearly every name distinct) the free space inside <span class="tt">sa</span> falls short of the names by about the square root of the length; <span class="tt">n / 64 + 1024</span> covers that. Only <span class="tt"><a class="el" href="#gae707e78b1d0088539eecf07f52f428ee" title="The work entries with which sa_is never returns short_work, whatever the text: max(sigma,...">sa_is_work_bound</a></span> is a guarantee. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>The text's length. </td></tr>
+    <tr><td class="paramname">sigma</td><td>The alphabet. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The entries, or 0 for an empty text. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00135">135</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gad1ce3ffa86d8b4eaf304d5d5561f4fa1" name="gad1ce3ffa86d8b4eaf304d5d5561f4fa1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gad1ce3ffa86d8b4eaf304d5d5561f4fa1">&#9670;&#160;</a></span>same_value()</h2>
 
@@ -65486,6 +67259,67 @@ template&lt;std::size_t N, typename F, scalar T, typename... Theta&gt; </div>
 
 </div>
 </div>
+<a id="ga882551a059e20c839d40360855d83588" name="ga882551a059e20c839d40360855d83588"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga882551a059e20c839d40360855d83588">&#9670;&#160;</a></span>sort_lms()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; std::size_t, <a class="el" href="#ga434e987d0805c78ccdbb555c8b01f24e">suffix_array_error</a> &gt; snicholls::sequence::sort_lms </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>sigma</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>sa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>work</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Steps 1 to 3 and half of 4: leaves <span class="tt">sa</span> with the sorted LMS suffixes at their bucket ends and every other entry <span class="tt"><a class="el" href="#ga0f17b536c640f562d6baa27e8cf9c383" title="The value of an empty suffix-array entry while it is built: every bit set.">empty_v</a></span>, ready for <span class="tt"><a class="el" href="#ga47de6019b9900a3abdd6d6f035b8c6a1" title="The final induced sort&#39;s first write: suffix n - 1 at the head of its bucket.">induce_seed</a></span>, the L scan and the S scan. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">PrefetchDistance</td><td>How far ahead the scans prefetch, in entries. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+    <tr><td class="paramname">sigma</td><td>Its alphabet: every symbol is below it. </td></tr>
+    <tr><td class="paramname">sa</td><td>At least the text's length; free space past it is used. </td></tr>
+    <tr><td class="paramname">work</td><td>The bucket counters: at least <span class="tt">sa_is_work_size(n, sigma)</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The number of LMS suffixes, or the error. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00577">577</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga19879396e06cbb587e10ad2fcefa0b28" name="ga19879396e06cbb587e10ad2fcefa0b28"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga19879396e06cbb587e10ad2fcefa0b28">&#9670;&#160;</a></span>source_site()</h2>
 
@@ -68212,6 +70046,126 @@ template&lt;<a class="el" href="#gaf470dc4989996d28fba6103b5cadf2a4">option_kind
 <dl class="section return"><dt>Returns</dt><dd>The zone. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="time__zone__reference_8hpp_source.html#l00192">192</a> of file <a class="el" href="time__zone__reference_8hpp_source.html">time_zone_reference.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga7f8d7e5d7d16ea6ce6d4d24b5c506d13" name="ga7f8d7e5d7d16ea6ce6d4d24b5c506d13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7f8d7e5d7d16ea6ce6d4d24b5c506d13">&#9670;&#160;</a></span>symbol_at()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::ranges::random_access_range V&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::sequence::symbol_at </td>
+          <td>(</td>
+          <td class="paramtype">const V &amp;</td>          <td class="paramname"><span class="paramname"><em>view</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>i</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Symbol <span class="tt">i</span> of a view from <span class="tt"><a class="el" href="#gafc04c773d15ca2b1dda649c09e4cfb4a" title="A string as a view of its characters, by the string rules (a literal&#39;s NUL is not a symbol).">symbols</a></span>, as an unsigned value. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">view</td><td>The view. </td></tr>
+    <tr><td class="paramname">i</td><td>The position. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>below its size. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The symbol, <span class="tt">char</span> <span class="tt">-1</span> as 255. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="symbols_8hpp_source.html#l00114">114</a> of file <a class="el" href="symbols_8hpp_source.html">symbols.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gac120eb66c877021af25866b8b11e9b15" name="gac120eb66c877021af25866b8b11e9b15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac120eb66c877021af25866b8b11e9b15">&#9670;&#160;</a></span>symbols() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;symbol_range R&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::sequence::symbols </td>
+          <td>(</td>
+          <td class="paramtype">const R &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A <span class="tt"><a class="el" href="conceptsnicholls_1_1sequence_1_1symbol__range.html" title="A sized random-access range of symbols that is not a string: token ids, bytes, a mapped or packed vie...">symbol_range</a></span> as a view, read by index. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The range. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">std::views::all(text)</span>: a view of it, no copy. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="symbols_8hpp_source.html#l00093">93</a> of file <a class="el" href="symbols_8hpp_source.html">symbols.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gafc04c773d15ca2b1dda649c09e4cfb4a" name="gafc04c773d15ca2b1dda649c09e4cfb4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafc04c773d15ca2b1dda649c09e4cfb4a">&#9670;&#160;</a></span>symbols() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;string_like S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::sequence::symbols </td>
+          <td>(</td>
+          <td class="paramtype">const S &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A string as a view of its characters, by the string rules (a literal's NUL is not a symbol). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The string. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Its <span class="tt">std::basic_string_view</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="symbols_8hpp_source.html#l00083">83</a> of file <a class="el" href="symbols_8hpp_source.html">symbols.hpp</a>.</p>
 
 </div>
 </div>
@@ -71685,6 +73639,52 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The corners. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="box_8hpp_source.html#l00139">139</a> of file <a class="el" href="box_8hpp_source.html">box.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga1523c76cf2dbd2452dd74663c3018dbe" name="ga1523c76cf2dbd2452dd74663c3018dbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1523c76cf2dbd2452dd74663c3018dbe">&#9670;&#160;</a></span>toggle_mark()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;unsigned W = 0, word T&gt; <br />
+requires (W &lt;= <a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b">width_v</a>&lt;T&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::bits::toggle_mark </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">x</span> with its mark flipped. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">W</td><td>The index's width; 0 for the whole word. </td></tr>
+    <tr><td class="paramname">T</td><td>A word. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>The index. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>It, the mark the other way. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="marks_8hpp_source.html#l00100">100</a> of file <a class="el" href="marks_8hpp_source.html">marks.hpp</a>.</p>
 
 </div>
 </div>
@@ -76088,6 +78088,52 @@ template&lt;std::size_t N, typename F&gt; </div>
 
 </div>
 </div>
+<a id="gaf154a731c69a96264dc3780cce4f82ac" name="gaf154a731c69a96264dc3780cce4f82ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf154a731c69a96264dc3780cce4f82ac">&#9670;&#160;</a></span>with_mark()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;unsigned W = 0, word T&gt; <br />
+requires (W &lt;= <a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b">width_v</a>&lt;T&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::bits::with_mark </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">x</span> with its mark set. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">W</td><td>The index's width; 0 for the whole word. </td></tr>
+    <tr><td class="paramname">T</td><td>A word. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>The index. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>It, marked. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="marks_8hpp_source.html#l00074">74</a> of file <a class="el" href="marks_8hpp_source.html">marks.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gad62296439047aa81b58b2514c6d8ec25" name="gad62296439047aa81b58b2514c6d8ec25"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gad62296439047aa81b58b2514c6d8ec25">&#9670;&#160;</a></span>without()</h2>
 
@@ -76126,6 +78172,52 @@ template&lt;std::size_t N, typename F&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The coalition. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="coalition_8hpp_source.html#l00112">112</a> of file <a class="el" href="coalition_8hpp_source.html">coalition.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gabf127d172e6c7685ba263f92cf530f89" name="gabf127d172e6c7685ba263f92cf530f89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabf127d172e6c7685ba263f92cf530f89">&#9670;&#160;</a></span>without_mark()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;unsigned W = 0, word T&gt; <br />
+requires (W &lt;= <a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b">width_v</a>&lt;T&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::bits::without_mark </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">x</span> with its mark cleared: the index alone. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">W</td><td>The index's width; 0 for the whole word. </td></tr>
+    <tr><td class="paramname">T</td><td>A word. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>The index, marked or not. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The index. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="marks_8hpp_source.html#l00087">87</a> of file <a class="el" href="marks_8hpp_source.html">marks.hpp</a>.</p>
 
 </div>
 </div>
@@ -76556,6 +78648,63 @@ template&lt;typename... As&gt; </div>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="display_8hpp_source.html#l00476">476</a> of file <a class="el" href="display_8hpp_source.html">display.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gab6dc973d3f1dea2062b1972ba20fffe3" name="gab6dc973d3f1dea2062b1972ba20fffe3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab6dc973d3f1dea2062b1972ba20fffe3">&#9670;&#160;</a></span>write_positions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;word T, typename I, std::output_iterator&lt; I &gt; Out&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Out snicholls::bits::write_positions </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">I</td>          <td class="paramname"><span class="paramname"><em>base</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Out</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Writes <span class="tt">base + j</span> for every set bit <span class="tt">j</span> of <span class="tt">x</span>, lowest first. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>A word. </td></tr>
+    <tr><td class="paramname">I</td><td>The position type. </td></tr>
+    <tr><td class="paramname">Out</td><td>An output iterator of <span class="tt">I</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>The bits. </td></tr>
+    <tr><td class="paramname">base</td><td>The position of bit 0. </td></tr>
+    <tr><td class="paramname">out</td><td>Where to write. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The end of what was written. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="runs_8hpp_source.html#l00087">87</a> of file <a class="el" href="runs_8hpp_source.html">runs.hpp</a>.</p>
 
 </div>
 </div>
@@ -77305,6 +79454,52 @@ template&lt;word T&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A flag for each zero byte. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="swar_8hpp_source.html#l00114">114</a> of file <a class="el" href="swar_8hpp_source.html">swar.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga8344f38ee2180f01bf367f6f31a5ae5d" name="ga8344f38ee2180f01bf367f6f31a5ae5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8344f38ee2180f01bf367f6f31a5ae5d">&#9670;&#160;</a></span>zero_lanes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;unsigned L, word T&gt; <br />
+requires lane_width&lt;L, T&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::bits::zero_lanes </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The lanes of <span class="tt">x</span> that are zero. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">L</td><td>The lane width. </td></tr>
+    <tr><td class="paramname">T</td><td>A word. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>The word. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The top bit of each zero lane. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="lanes_8hpp_source.html#l00091">91</a> of file <a class="el" href="lanes_8hpp_source.html">lanes.hpp</a>.</p>
 
 </div>
 </div>
@@ -78818,6 +81013,39 @@ template&lt;auto... Vs&gt; </div>
 
 </div>
 </div>
+<a id="gac378adc832f95a657fe4dadce886e286" name="gac378adc832f95a657fe4dadce886e286"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac378adc832f95a657fe4dadce886e286">&#9670;&#160;</a></span>default_alphabet_v</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;symbol S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t snicholls::sequence::default_alphabet_v</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">= [] {</div>
+<div class="line">        <span class="keyword">constexpr</span> <span class="keywordtype">int</span> bits = std::numeric_limits&lt;std::make_unsigned_t&lt;S&gt;&gt;::digits;</div>
+<div class="line">        <span class="keywordflow">return</span> bits &lt;= 16 ? std::size_t{1} &lt;&lt; (bits &lt;= 16 ? bits : 0) : <a class="code hl_namespace" href="namespacestd.html">std</a>::size_t{0};</div>
+<div class="line">    }()</div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
+</div><!-- fragment -->
+<p>The alphabet of a symbol type, when it is 16 bits or fewer: <span class="tt">2^bits</span>; 0 (the caller states it) when wider. </p>
+
+<p class="definition">Definition at line <a class="el" href="symbols_8hpp_source.html#l00124">124</a> of file <a class="el" href="symbols_8hpp_source.html">symbols.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gac2eb77805639dc636d8f4ae8743362b3" name="gac2eb77805639dc636d8f4ae8743362b3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gac2eb77805639dc636d8f4ae8743362b3">&#9670;&#160;</a></span>default_root_iterations</h2>
 
@@ -79191,6 +81419,34 @@ template&lt;has_static_name... Ts&gt; </div>
 <p><span class="tt"><a class="el" href="#gaaf285faad142ff1b2124a21cc52657a7" title="elem(x, xs): whether x is an element (OCaml&#39;s List.mem).">elem(x, xs)</a></span>: whether <span class="tt">x</span> is an element (OCaml's <span class="tt">List.mem</span>). </p>
 
 <p class="definition">Definition at line <a class="el" href="list_8hpp_source.html#l00683">683</a> of file <a class="el" href="list_8hpp_source.html">list.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga0f17b536c640f562d6baa27e8cf9c383" name="ga0f17b536c640f562d6baa27e8cf9c383"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0f17b536c640f562d6baa27e8cf9c383">&#9670;&#160;</a></span>empty_v</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Index snicholls::sequence::empty_v = static_cast&lt;Index&gt;(~Index{0})</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The value of an empty suffix-array entry while it is built: every bit set. </p>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00118">118</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -82114,6 +84370,41 @@ template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">ba
 
 </div>
 </div>
+<a id="gacd6098627becbf2068496914e195f614" name="gacd6098627becbf2068496914e195f614"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacd6098627becbf2068496914e195f614">&#9670;&#160;</a></span>mark_v</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;unsigned W, word T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::bits::mark_v = static_cast&lt;T&gt;(T{1} &lt;&lt; ((W == 0 ? <a class="el" href="#ga37d1dd6907c227cbee17fd9e0800828b">width_v</a>&lt;T&gt; : W) - 1))</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The mark: the top bit of a <span class="tt">W</span>-bit index held in a <span class="tt">T</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">W</td><td>The index's width, 1 to the word's; 0 for the whole word. </td></tr>
+    <tr><td class="paramname">T</td><td>A word. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="marks_8hpp_source.html#l00051">51</a> of file <a class="el" href="marks_8hpp_source.html">marks.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gab7d49e9c55e334375b515cb783784c61" name="gab7d49e9c55e334375b515cb783784c61"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gab7d49e9c55e334375b515cb783784c61">&#9670;&#160;</a></span>masked_field_text</h2>
 
@@ -82406,6 +84697,34 @@ template&lt;utc_duration D&gt; </div>
 <p>The most players a table of every coalition may have: 2^30 entries. </p>
 
 <p class="definition">Definition at line <a class="el" href="coalition_8hpp_source.html#l00075">75</a> of file <a class="el" href="coalition_8hpp_source.html">coalition.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga2099cce6ed7582777c4212656999b9da" name="ga2099cce6ed7582777c4212656999b9da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2099cce6ed7582777c4212656999b9da">&#9670;&#160;</a></span>max_text_v</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;bits::word Index&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t snicholls::sequence::max_text_v = static_cast&lt;std::size_t&gt;(static_cast&lt;Index&gt;(~Index{0}) &gt;&gt; 1)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The longest text an <span class="tt">Index</span> can sort: the top bit is the mark, and the all-ones value means empty. </p>
+
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00123">123</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>

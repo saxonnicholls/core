@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.39.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.40.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -173,7 +173,7 @@ requires std::same_as&lt;<a class="el" href="group__core.html#gab64702f991c1102c
 <div class="line">    std::array&lt;float, n&gt; scores{};</div>
 <div class="line">    ml::indexer_scores(index_q, index_w, index_keys, scores);</div>
 <div class="line">    std::array&lt;std::uint32_t, k&gt; chosen{};</div>
-<div class="line">    <span class="keyword">const</span> std::size_t <a class="code hl_enumvalue" href="group__core.html#gga43f0a4ea29d88c436e524c4f31640d2cae2942a04780e223b215eb8b663cf5353">count</a> = ml::select_top_k(scores, std::span&lt;std::uint32_t&gt;(chosen));</div>
+<div class="line">    <span class="keyword">const</span> std::size_t count = ml::select_top_k(scores, std::span&lt;std::uint32_t&gt;(chosen));</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// Attention over the chosen keys only</span></div>
 <div class="line">    std::array&lt;float, d&gt; out{};</div>

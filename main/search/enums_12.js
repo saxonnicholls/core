@@ -18,5 +18,6 @@ var searchData=
   ['status_15',['status',['../group__core.html#gaf6d5e4acbd97a55c224ced751a3bb151',1,'snicholls::linalg']]],
   ['ste_16',['ste',['../group__core.html#ga522a99a029b76df6940c237f47e6128c',1,'snicholls::ml']]],
   ['step_5fstatus_17',['step_status',['../group__core.html#ga9ca000cd99f01ec1ebf1aeb98ed6336d',1,'snicholls::wf']]],
-  ['stop_5frule_18',['stop_rule',['../group__core.html#gabaaab7a39a7e15d2d09151e2e85ec329',1,'snicholls::wf']]]
+  ['stop_5frule_18',['stop_rule',['../group__core.html#gabaaab7a39a7e15d2d09151e2e85ec329',1,'snicholls::wf']]],
+  ['suffix_5farray_5ferror_19',['suffix_array_error',['../group__core.html#ga434e987d0805c78ccdbb555c8b01f24e',1,'snicholls::sequence']]]
 ];

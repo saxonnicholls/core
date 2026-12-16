@@ -140,7 +140,8 @@ var searchData=
   ['sum_137',['sum',['../structsnicholls_1_1ml_1_1online__softmax.html#a9016ad2bcccd86d2e81cf092b3b4bdfc',1,'snicholls::ml::online_softmax::sum'],['../group__core.html#ga087cefc3d78190bd0d58c866ec676bd9',1,'snicholls::fn::sum']]],
   ['swap_5fargs_138',['swap_args',['../group__core.html#ga210d184b592f44b2c4080ef28026e0bf',1,'snicholls::fn']]],
   ['swift_139',['swift',['../structsnicholls_1_1bank__details.html#abb31e61516a22c3fe11cae2dc7bf5f6e',1,'snicholls::bank_details']]],
-  ['symmetric_5fdifference_140',['symmetric_difference',['../group__core.html#ga305f19d7803f79188e745c73e4628681',1,'snicholls::fn']]],
-  ['symmetric_5fdifference_5fby_141',['symmetric_difference_by',['../group__core.html#ga1e849ba9f4a2194c375a9cc4dbd322fa',1,'snicholls::fn']]],
-  ['symmetric_5fdifference_5fon_142',['symmetric_difference_on',['../group__core.html#ga7c56027e0070816919bfdaaa8066fdca',1,'snicholls::fn']]]
+  ['symbol_140',['symbol',['../structsnicholls_1_1sequence_1_1induced.html#acf67827fed9c03d284471ac30c0aa1e9',1,'snicholls::sequence::induced']]],
+  ['symmetric_5fdifference_141',['symmetric_difference',['../group__core.html#ga305f19d7803f79188e745c73e4628681',1,'snicholls::fn']]],
+  ['symmetric_5fdifference_5fby_142',['symmetric_difference_by',['../group__core.html#ga1e849ba9f4a2194c375a9cc4dbd322fa',1,'snicholls::fn']]],
+  ['symmetric_5fdifference_5fon_143',['symmetric_difference_on',['../group__core.html#ga7c56027e0070816919bfdaaa8066fdca',1,'snicholls::fn']]]
 ];

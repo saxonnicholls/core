@@ -888,6 +888,7 @@ var hierarchy =
     [ "snicholls::country::IN", "structsnicholls_1_1country_1_1IN.html", null ],
     [ "snicholls::finance::instruments::kinds::index", "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1index.html", null ],
     [ "snicholls::containers::index_pool&lt; T, Index &gt;", "classsnicholls_1_1containers_1_1index__pool.html", null ],
+    [ "snicholls::sequence::induced&lt; Index &gt;", "structsnicholls_1_1sequence_1_1induced.html", null ],
     [ "snicholls::tracking::information_state&lt; T, N &gt;", "structsnicholls_1_1tracking_1_1information__state.html", null ],
     [ "snicholls::fsm::initial", "structsnicholls_1_1fsm_1_1initial.html", null ],
     [ "snicholls::linalg::inline_executor", "structsnicholls_1_1linalg_1_1inline__executor.html", null ],

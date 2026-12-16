@@ -1267,6 +1267,9 @@ var annotated_dup =
       [ "result_terminates", null, [
         [ "result", "classsnicholls_1_1result__terminates_1_1result.html", "classsnicholls_1_1result__terminates_1_1result" ]
       ] ],
+      [ "sequence", null, [
+        [ "induced", "structsnicholls_1_1sequence_1_1induced.html", "structsnicholls_1_1sequence_1_1induced" ]
+      ] ],
       [ "signal", "namespacesnicholls_1_1signal.html", [
         [ "complex", "structsnicholls_1_1signal_1_1complex.html", "structsnicholls_1_1signal_1_1complex" ],
         [ "fft_layout", "structsnicholls_1_1signal_1_1fft__layout.html", "structsnicholls_1_1signal_1_1fft__layout" ],

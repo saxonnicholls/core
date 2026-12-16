@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.39.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.40.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -95,7 +95,8 @@ $(function(){initNavTree('byte__map_8hpp.html','',''); });
 
 <p><span class="tt">containers::byte_map_view</span> and <span class="tt">containers::byte_map</span>: byte strings to 32-bit values in one flat table of 16-byte slots, with a lookup split in two so a batch of them overlaps its cache misses.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;<a class="el" href="wyhash_8hpp_source.html">snicholls/core/hash/wyhash.hpp</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;<a class="el" href="prefetch_8hpp_source.html">snicholls/core/bits/prefetch.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="wyhash_8hpp_source.html">snicholls/core/hash/wyhash.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="result_8hpp_source.html">snicholls/core/result.hpp</a>&gt;</code><br />
 <code>#include &lt;array&gt;</code><br />
 <code>#include &lt;bit&gt;</code><br />
@@ -186,8 +187,8 @@ std::uint32_t&gt;</span> and an open-addressing table written by hand (<span cla
 </table>
 <p>A table in L1 is 1.35x faster than the hand-written one (the head word answers most keys without touching the arena). A table past L2 is memory-bound and level with it one lookup at a time; the batched probe-then-find is what wins there, 1.2x the hand-written table and 4x <span class="tt">std::unordered_map</span>. In ts-moveables' BPE encoder (cl100k, 100,256 tokens) the batched lookup took serial encoding of 12.3 MB from 253 to 179 ms.</p>
 <p><b>Tests and demos.</b> <span class="tt">tests/containers/byte_map_test.cpp</span>, <span class="tt">demos/containers/byte_map_demo.cpp</span>.</p>
-<p><b>Dependencies.</b> <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;bit&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;cstdint&gt;</span>, <span class="tt">&lt;span&gt;</span>, <span class="tt">&lt;stdexcept&gt;</span>, <span class="tt">&lt;string_view&gt;</span>, <span class="tt">&lt;type_traits&gt;</span>, <span class="tt">&lt;utility&gt;</span>, <span class="tt"><a class="el" href="wyhash_8hpp.html" title="wyhash final version 4.3: a fast 64-bit hash, usable at compile time and the same on every machine.">hash/wyhash.hpp</a></span>, <span class="tt"><a class="el" href="result_8hpp.html" title="snicholls::result&lt;V, E&gt;: Rust&#39;s Result, zero overhead, rethrowable, with SNICHOLLS_TRY as ?...">result.hpp</a></span>.</p>
-<p><b>Known issues.</b> Keys are at most 255 bytes and the arena at most 16 MB (the slot packs a 24-bit offset and an 8-bit length). <span class="tt">byte_map_no_value</span> cannot be stored. The prefetch is GCC's and Clang's <span class="tt">__builtin_prefetch</span>; on MSVC <span class="tt">probe</span> only hashes, since core includes no platform header. A <span class="tt">byte_map</span> of a large vocabulary is megabytes: give it static storage, never the stack. Clang's default constant-evaluation budget limits a <span class="tt">consteval</span> build to a few thousand short keys; <span class="tt">-fconstexpr-steps=</span> raises it.</p>
+<p><b>Dependencies.</b> <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;bit&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;cstdint&gt;</span>, <span class="tt">&lt;span&gt;</span>, <span class="tt">&lt;stdexcept&gt;</span>, <span class="tt">&lt;string_view&gt;</span>, <span class="tt">&lt;type_traits&gt;</span>, <span class="tt">&lt;utility&gt;</span>, <span class="tt"><a class="el" href="prefetch_8hpp.html" title="A hint to fetch memory before it is used: bits::prefetch_read and prefetch_write.">bits/prefetch.hpp</a></span>, <span class="tt"><a class="el" href="wyhash_8hpp.html" title="wyhash final version 4.3: a fast 64-bit hash, usable at compile time and the same on every machine.">hash/wyhash.hpp</a></span>, <span class="tt"><a class="el" href="result_8hpp.html" title="snicholls::result&lt;V, E&gt;: Rust&#39;s Result, zero overhead, rethrowable, with SNICHOLLS_TRY as ?...">result.hpp</a></span>.</p>
+<p><b>Known issues.</b> Keys are at most 255 bytes and the arena at most 16 MB (the slot packs a 24-bit offset and an 8-bit length). <span class="tt">byte_map_no_value</span> cannot be stored. The prefetch is <span class="tt">bits::prefetch_read</span>: a no-op on MSVC, where <span class="tt">probe</span> only hashes, since core includes no platform header. A <span class="tt">byte_map</span> of a large vocabulary is megabytes: give it static storage, never the stack. Clang's default constant-evaluation budget limits a <span class="tt">consteval</span> build to a few thousand short keys; <span class="tt">-fconstexpr-steps=</span> raises it.</p>
 <p><b>Status.</b> Experimental, new in 0.7.0. </p>
 
 <p class="definition">Definition in file <a class="el" href="byte__map_8hpp_source.html">byte_map.hpp</a>.</p>
@@ -206,7 +207,7 @@ std::uint32_t&gt;</span> and an open-addressing table written by hand (<span cla
 
 <p>An entry of the reverse table: where the key of a value is in the arena. Unused entries have the length <span class="tt">byte_map_no_value</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="byte__map_8hpp_source.html#l00127">127</a> of file <a class="el" href="byte__map_8hpp_source.html">byte_map.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="byte__map_8hpp_source.html#l00128">128</a> of file <a class="el" href="byte__map_8hpp_source.html">byte_map.hpp</a>.</p>
 
 </div>
 </div>
@@ -245,7 +246,7 @@ std::uint32_t&gt;</span> and an open-addressing table written by hand (<span cla
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="byte__map_8hpp_source.html#l00108">108</a> of file <a class="el" href="byte__map_8hpp_source.html">byte_map.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="byte__map_8hpp_source.html#l00109">109</a> of file <a class="el" href="byte__map_8hpp_source.html">byte_map.hpp</a>.</p>
 
 </div>
 </div>
@@ -272,7 +273,7 @@ std::uint32_t&gt;</span> and an open-addressing table written by hand (<span cla
 
 <p>The value a lookup returns for a key that is not in the map; it cannot be stored. Equal to <span class="tt">ml::bpe_no_rank</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="byte__map_8hpp_source.html#l00105">105</a> of file <a class="el" href="byte__map_8hpp_source.html">byte_map.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="byte__map_8hpp_source.html#l00106">106</a> of file <a class="el" href="byte__map_8hpp_source.html">byte_map.hpp</a>.</p>
 
 </div>
 </div>

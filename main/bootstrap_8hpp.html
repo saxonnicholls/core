@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.39.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.40.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -183,7 +183,7 @@ Functions</h2></td></tr>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> sharpe = [](<span class="keyword">const</span> stats::weighted_moments&amp; m) { <span class="keywordflow">return</span> m.mean / m.standard_deviation() * std::sqrt(252.0); };</div>
 <div class="line">    stats::wyrand g(2026);</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> distribution = stats::bootstrap_moments(returns, 10000, g, sharpe);</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> [low, high] = distribution.percentile_interval(0.95);</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> [<a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">low</a>, <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a8d966b2253a917086c8604959e152243">high</a>] = distribution.percentile_interval(0.95);</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// Autocorrelated returns: resample in blocks of about 10 days instead of one at a time.</span></div>
 <div class="line">    std::vector&lt;double&gt; block_sharpes;</div>

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.39.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.40.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -610,9 +610,9 @@ $(function(){initNavTree('uint256_8hpp_source.html','',''); });
 <div class="line"><a id="l00685" name="l00685"></a><span class="lineno">  685</span>            std::uint64_t carry = 0;</div>
 <div class="line"><a id="l00686" name="l00686"></a><span class="lineno">  686</span>            <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; 4; ++i) {</div>
 <div class="line"><a id="l00687" name="l00687"></a><span class="lineno">  687</span>                <span class="keyword">const</span> detail::wide_product p = detail::umul128(limbs_[i], m);</div>
-<div class="line"><a id="l00688" name="l00688"></a><span class="lineno">  688</span>                <span class="keyword">const</span> std::uint64_t low = p.low + carry;</div>
-<div class="line"><a id="l00689" name="l00689"></a><span class="lineno">  689</span>                limbs_[i] = low;</div>
-<div class="line"><a id="l00690" name="l00690"></a><span class="lineno">  690</span>                carry = p.high + (low &lt; carry ? 1u : 0u);</div>
+<div class="line"><a id="l00688" name="l00688"></a><span class="lineno">  688</span>                <span class="keyword">const</span> std::uint64_t <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">low</a> = p.low + carry;</div>
+<div class="line"><a id="l00689" name="l00689"></a><span class="lineno">  689</span>                limbs_[i] = <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">low</a>;</div>
+<div class="line"><a id="l00690" name="l00690"></a><span class="lineno">  690</span>                carry = p.high + (<a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">low</a> &lt; carry ? 1u : 0u);</div>
 <div class="line"><a id="l00691" name="l00691"></a><span class="lineno">  691</span>            }</div>
 <div class="line"><a id="l00692" name="l00692"></a><span class="lineno">  692</span>            <span class="keywordflow">return</span> carry;</div>
 <div class="line"><a id="l00693" name="l00693"></a><span class="lineno">  693</span>        }</div>
@@ -626,12 +626,12 @@ $(function(){initNavTree('uint256_8hpp_source.html','',''); });
 <div class="line"><a id="l00701" name="l00701"></a><span class="lineno">  701</span>            std::uint64_t rem = 0;</div>
 <div class="line"><a id="l00702" name="l00702"></a><span class="lineno">  702</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 3; i &gt;= 0; --i) {</div>
 <div class="line"><a id="l00703" name="l00703"></a><span class="lineno">  703</span>                <span class="keyword">const</span> <span class="keyword">auto</span> idx = <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(i);</div>
-<div class="line"><a id="l00704" name="l00704"></a><span class="lineno">  704</span>                <span class="keyword">const</span> std::uint64_t high = (rem &lt;&lt; 32) | (limbs_[idx] &gt;&gt; 32);</div>
-<div class="line"><a id="l00705" name="l00705"></a><span class="lineno">  705</span>                <span class="keyword">const</span> std::uint64_t qh = high / d;</div>
-<div class="line"><a id="l00706" name="l00706"></a><span class="lineno">  706</span>                rem = high % d;</div>
-<div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span>                <span class="keyword">const</span> std::uint64_t low = (rem &lt;&lt; 32) | (limbs_[idx] &amp; 0xffffffffu);</div>
-<div class="line"><a id="l00708" name="l00708"></a><span class="lineno">  708</span>                <span class="keyword">const</span> std::uint64_t ql = low / d;</div>
-<div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span>                rem = low % d;</div>
+<div class="line"><a id="l00704" name="l00704"></a><span class="lineno">  704</span>                <span class="keyword">const</span> std::uint64_t <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a8d966b2253a917086c8604959e152243">high</a> = (rem &lt;&lt; 32) | (limbs_[idx] &gt;&gt; 32);</div>
+<div class="line"><a id="l00705" name="l00705"></a><span class="lineno">  705</span>                <span class="keyword">const</span> std::uint64_t qh = <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a8d966b2253a917086c8604959e152243">high</a> / d;</div>
+<div class="line"><a id="l00706" name="l00706"></a><span class="lineno">  706</span>                rem = <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a8d966b2253a917086c8604959e152243">high</a> % d;</div>
+<div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span>                <span class="keyword">const</span> std::uint64_t <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">low</a> = (rem &lt;&lt; 32) | (limbs_[idx] &amp; 0xffffffffu);</div>
+<div class="line"><a id="l00708" name="l00708"></a><span class="lineno">  708</span>                <span class="keyword">const</span> std::uint64_t ql = <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">low</a> / d;</div>
+<div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span>                rem = <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">low</a> % d;</div>
 <div class="line"><a id="l00710" name="l00710"></a><span class="lineno">  710</span>                limbs_[idx] = (qh &lt;&lt; 32) | ql;</div>
 <div class="line"><a id="l00711" name="l00711"></a><span class="lineno">  711</span>            }</div>
 <div class="line"><a id="l00712" name="l00712"></a><span class="lineno">  712</span>            <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>std::uint32_t<span class="keyword">&gt;</span>(rem);</div>
@@ -651,10 +651,10 @@ $(function(){initNavTree('uint256_8hpp_source.html','',''); });
 <div class="line"><a id="l00726" name="l00726"></a><span class="lineno">  726</span>                std::uint64_t carry = 0;</div>
 <div class="line"><a id="l00727" name="l00727"></a><span class="lineno">  727</span>                <span class="keywordflow">for</span> (std::size_t j = 0; j &lt; 4; ++j) {</div>
 <div class="line"><a id="l00728" name="l00728"></a><span class="lineno">  728</span>                    <span class="keyword">const</span> detail::wide_product p = detail::umul128(a.limbs_[i], b.limbs_[j]);</div>
-<div class="line"><a id="l00729" name="l00729"></a><span class="lineno">  729</span>                    std::uint64_t low = r[i + j] + p.low;</div>
-<div class="line"><a id="l00730" name="l00730"></a><span class="lineno">  730</span>                    std::uint64_t c = low &lt; p.low ? 1u : 0u;</div>
-<div class="line"><a id="l00731" name="l00731"></a><span class="lineno">  731</span>                    <span class="keyword">const</span> std::uint64_t with_carry = low + carry;</div>
-<div class="line"><a id="l00732" name="l00732"></a><span class="lineno">  732</span>                    c += with_carry &lt; low ? 1u : 0u;</div>
+<div class="line"><a id="l00729" name="l00729"></a><span class="lineno">  729</span>                    std::uint64_t <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">low</a> = r[i + j] + p.low;</div>
+<div class="line"><a id="l00730" name="l00730"></a><span class="lineno">  730</span>                    std::uint64_t c = <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">low</a> &lt; p.low ? 1u : 0u;</div>
+<div class="line"><a id="l00731" name="l00731"></a><span class="lineno">  731</span>                    <span class="keyword">const</span> std::uint64_t with_carry = <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">low</a> + carry;</div>
+<div class="line"><a id="l00732" name="l00732"></a><span class="lineno">  732</span>                    c += with_carry &lt; <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">low</a> ? 1u : 0u;</div>
 <div class="line"><a id="l00733" name="l00733"></a><span class="lineno">  733</span>                    r[i + j] = with_carry;</div>
 <div class="line"><a id="l00734" name="l00734"></a><span class="lineno">  734</span>                    carry = p.high + c;   <span class="comment">// p.high &lt;= 2^64 - 2, so no overflow</span></div>
 <div class="line"><a id="l00735" name="l00735"></a><span class="lineno">  735</span>                }</div>
@@ -857,6 +857,8 @@ $(function(){initNavTree('uint256_8hpp_source.html','',''); });
 <div class="ttc" id="agroup__core_html_ga16b0d838ea3260d7a8f3f8b39b446476"><div class="ttname"><a href="group__core.html#ga16b0d838ea3260d7a8f3f8b39b446476">snicholls::whole</a></div><div class="ttdeci">constexpr whole_value&lt; T &gt; whole(const T &amp;value) noexcept</div><div class="ttdoc">Mark a tuple to reach every call whole: thread_apply(f, tuple, whole(other_tuple)).</div><div class="ttdef"><b>Definition</b> <a href="thread__apply_8hpp_source.html#l00083">thread_apply.hpp:83</a></div></div>
 <div class="ttc" id="agroup__core_html_gabed8de3d913b71c6bd8d00a9a8f2151f"><div class="ttname"><a href="group__core.html#gabed8de3d913b71c6bd8d00a9a8f2151f">snicholls::hex</a></div><div class="ttdeci">constexpr colour_text&lt; 7 &gt; hex(colour c) noexcept</div><div class="ttdoc">CSS form, lowercase: &quot;\#rrggbb&quot;.</div><div class="ttdef"><b>Definition</b> <a href="colour_8hpp_source.html#l00165">colour.hpp:165</a></div></div>
 <div class="ttc" id="agroup__core_html_gace89d770a926ae46bba7e0481738a6fb"><div class="ttname"><a href="group__core.html#gace89d770a926ae46bba7e0481738a6fb">snicholls::hash_combine</a></div><div class="ttdeci">constexpr std::size_t hash_combine(std::size_t seed, std::size_t h) noexcept</div><div class="ttdoc">Mixes hash value h into seed (order-sensitive), in 64 bits on every platform.</div><div class="ttdef"><b>Definition</b> <a href="hash__combine_8hpp_source.html#l00081">hash_combine.hpp:81</a></div></div>
+<div class="ttc" id="agroup__core_html_gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7"><div class="ttname"><a href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">snicholls::bits::locality::low</a></div><div class="ttdeci">@ low</div><div class="ttdoc">Keep it briefly.</div><div class="ttdef"><b>Definition</b> <a href="prefetch_8hpp_source.html#l00054">prefetch.hpp:54</a></div></div>
+<div class="ttc" id="agroup__core_html_gga1fdf596daff072090f8b2b74a77e97e0a8d966b2253a917086c8604959e152243"><div class="ttname"><a href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a8d966b2253a917086c8604959e152243">snicholls::bits::locality::high</a></div><div class="ttdeci">@ high</div><div class="ttdoc">Keep it in every level.</div><div class="ttdef"><b>Definition</b> <a href="prefetch_8hpp_source.html#l00056">prefetch.hpp:56</a></div></div>
 <div class="ttc" id="ahash__combine_8hpp_html"><div class="ttname"><a href="hash__combine_8hpp.html">hash_combine.hpp</a></div><div class="ttdoc">snicholls::hash_combine: mix one hash value into a running seed, in 64 bits on every platform.</div></div>
 <div class="ttc" id="anamespacesnicholls_html"><div class="ttname"><a href="namespacesnicholls.html">snicholls</a></div><div class="ttdoc">Everything the snicholls libraries share, at the bottom of the stack.</div><div class="ttdef"><b>Definition</b> <a href="acout_8hpp_source.html#l00184">acout.hpp:184</a></div></div>
 <div class="ttc" id="anamespacesnicholls_html_a1233e9897a17b596f4838b5d21e92d74a1cb251ec0d568de6a929b520c4aed8d1"><div class="ttname"><a href="namespacesnicholls.html#a1233e9897a17b596f4838b5d21e92d74a1cb251ec0d568de6a929b520c4aed8d1">snicholls::code_unit_category::text</a></div><div class="ttdeci">@ text</div><div class="ttdef"><b>Definition</b> <a href="string__traits_8hpp_source.html#l00093">string_traits.hpp:93</a></div></div>

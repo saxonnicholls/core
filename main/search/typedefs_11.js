@@ -42,5 +42,7 @@ var searchData=
   ['subsets_5fof_5fsize_5ft_39',['subsets_of_size_t',['../group__core.html#ga38c339dc7678a2fef15b76d91c6a8d3a',1,'snicholls::meta']]],
   ['subsets_5ft_40',['subsets_t',['../group__core.html#gaa73ce77faec004ef7b19051c7bb61e31',1,'snicholls::meta']]],
   ['swap_5fon_41',['swap_on',['../structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a872118e478a003111672fd7edf390652',1,'snicholls::finance::instruments::instruments_of::swap_on'],['../instruments_8hpp.html#af8a77c44e8de9429239efeff4b541e09',1,'snicholls::finance::instruments::swap_on']]],
-  ['synth_5fthree_5fway_5fresult_5ft_42',['synth_three_way_result_t',['../group__core.html#ga5fd844dc744d3da574656896ab56376b',1,'snicholls']]]
+  ['symbol_5ft_42',['symbol_t',['../group__core.html#ga2fdd34b1645604b2b41975add8ed3e26',1,'snicholls::sequence']]],
+  ['symbols_5ft_43',['symbols_t',['../group__core.html#ga0f6eb4b9b9587240e1de7f957473538a',1,'snicholls::sequence']]],
+  ['synth_5fthree_5fway_5fresult_5ft_44',['synth_three_way_result_t',['../group__core.html#ga5fd844dc744d3da574656896ab56376b',1,'snicholls']]]
 ];

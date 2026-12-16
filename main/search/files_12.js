@@ -52,6 +52,8 @@ var searchData=
   ['strong_2ehpp_49',['strong.hpp',['../strong_8hpp.html',1,'']]],
   ['struct_5ftuple_2ehpp_50',['struct_tuple.hpp',['../struct__tuple_8hpp.html',1,'']]],
   ['subsets_2ehpp_51',['subsets.hpp',['../subsets_8hpp.html',1,'']]],
-  ['swap_2ehpp_52',['swap.hpp',['../swap_8hpp.html',1,'']]],
-  ['swar_2ehpp_53',['swar.hpp',['../swar_8hpp.html',1,'']]]
+  ['suffix_5farray_2ehpp_52',['suffix_array.hpp',['../suffix__array_8hpp.html',1,'']]],
+  ['swap_2ehpp_53',['swap.hpp',['../swap_8hpp.html',1,'']]],
+  ['swar_2ehpp_54',['swar.hpp',['../swar_8hpp.html',1,'']]],
+  ['symbols_2ehpp_55',['symbols.hpp',['../symbols_8hpp.html',1,'']]]
 ];

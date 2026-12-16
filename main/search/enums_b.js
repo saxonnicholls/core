@@ -7,6 +7,7 @@ var searchData=
   ['lifecycle_5fstate_4',['lifecycle_state',['../group__core.html#gac554d310f1c482ac846cdad3c888a1b1',1,'snicholls::fsm']]],
   ['line_5fsearch_5fstatus_5',['line_search_status',['../group__core.html#gac4c7d986d858470fc7fafa331cd88897',1,'snicholls::optim']]],
   ['local_5ftime_5fkind_6',['local_time_kind',['../group__core.html#ga407674dd0cfaabb2e026845282cfd111',1,'snicholls']]],
-  ['logprob_5freduction_7',['logprob_reduction',['../group__core.html#ga4b154e8056588c9efea3626334d9451d',1,'snicholls::ml']]],
-  ['lora_5finit_8',['lora_init',['../group__core.html#ga69e0b00a1cf8b092a4aa10715bb935e6',1,'snicholls::ml']]]
+  ['locality_7',['locality',['../group__core.html#ga1fdf596daff072090f8b2b74a77e97e0',1,'snicholls::bits']]],
+  ['logprob_5freduction_8',['logprob_reduction',['../group__core.html#ga4b154e8056588c9efea3626334d9451d',1,'snicholls::ml']]],
+  ['lora_5finit_9',['lora_init',['../group__core.html#ga69e0b00a1cf8b092a4aa10715bb935e6',1,'snicholls::ml']]]
 ];

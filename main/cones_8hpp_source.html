@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.39.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.40.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -451,7 +451,7 @@ $(function(){initNavTree('cones_8hpp_source.html','',''); });
 <div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>            <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; n; ++i)</div>
 <div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>                sum += y(i);</div>
 <div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>            T tau = (<a class="code hl_variable" href="group__core.html#ga087cefc3d78190bd0d58c866ec676bd9">sum</a> - r) / <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(n);</div>
-<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>            std::size_t <a class="code hl_enumvalue" href="group__core.html#gga43f0a4ea29d88c436e524c4f31640d2cae2942a04780e223b215eb8b663cf5353">count</a> = n;</div>
+<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>            std::size_t count = n;</div>
 <div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>            <span class="keywordflow">for</span> (std::size_t sweep = 0; sweep &lt;= n; ++sweep) {</div>
 <div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span>                T s(0);</div>
 <div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>                std::size_t c = 0;</div>
@@ -462,7 +462,7 @@ $(function(){initNavTree('cones_8hpp_source.html','',''); });
 <div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>                    }</div>
 <div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>                <span class="keywordflow">if</span> (c == count || c == 0)</div>
 <div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span>                <a class="code hl_enumvalue" href="group__core.html#gga43f0a4ea29d88c436e524c4f31640d2cae2942a04780e223b215eb8b663cf5353">count</a> = c;</div>
+<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span>                count = c;</div>
 <div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>                tau = (s - r) / <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(c);</div>
 <div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>            }</div>
 <div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span>            <span class="keywordflow">return</span> tau;</div>
@@ -1371,7 +1371,6 @@ $(function(){initNavTree('cones_8hpp_source.html','',''); });
 <div class="ttc" id="agroup__core_html_gga40534a2a6a1825197f0f5b010b49f3d3ad02c4c4cde7ae76252540d116a40f23a"><div class="ttname"><a href="group__core.html#gga40534a2a6a1825197f0f5b010b49f3d3ad02c4c4cde7ae76252540d116a40f23a">snicholls::optim::cone::zero</a></div><div class="ttdeci">@ zero</div><div class="ttdoc">{0}.</div><div class="ttdef"><b>Definition</b> <a href="#l00136">cones.hpp:136</a></div></div>
 <div class="ttc" id="agroup__core_html_gga40534a2a6a1825197f0f5b010b49f3d3af6d7022d02ebecf3d3b12aacad4ef7a3"><div class="ttname"><a href="group__core.html#gga40534a2a6a1825197f0f5b010b49f3d3af6d7022d02ebecf3d3b12aacad4ef7a3">snicholls::optim::cone::psd</a></div><div class="ttdeci">@ psd</div><div class="ttdoc">Positive semidefinite matrices, scaled svec; dimension n(n+1)/2.</div><div class="ttdef"><b>Definition</b> <a href="#l00141">cones.hpp:141</a></div></div>
 <div class="ttc" id="agroup__core_html_gga40534a2a6a1825197f0f5b010b49f3d3afe255f522f438e0dda7f4a4def682e89"><div class="ttname"><a href="group__core.html#gga40534a2a6a1825197f0f5b010b49f3d3afe255f522f438e0dda7f4a4def682e89">snicholls::optim::cone::rotated_second_order</a></div><div class="ttdeci">@ rotated_second_order</div><div class="ttdoc">{(u, v, w) : 2uv ≥ ‖w‖², u, v ≥ 0}.</div><div class="ttdef"><b>Definition</b> <a href="#l00140">cones.hpp:140</a></div></div>
-<div class="ttc" id="agroup__core_html_gga43f0a4ea29d88c436e524c4f31640d2cae2942a04780e223b215eb8b663cf5353"><div class="ttname"><a href="group__core.html#gga43f0a4ea29d88c436e524c4f31640d2cae2942a04780e223b215eb8b663cf5353">snicholls::finance::overdue_treatment::count</a></div><div class="ttdeci">@ count</div><div class="ttdoc">trusted to have happened: counted in the starting position</div><div class="ttdef"><b>Definition</b> <a href="cash__ladder_8hpp_source.html#l00095">cash_ladder.hpp:95</a></div></div>
 <div class="ttc" id="agroup__core_html_gga9169b87cd29a65326bf41a32255ed24da42d38ee80432181660f732e97703e887"><div class="ttname"><a href="group__core.html#gga9169b87cd29a65326bf41a32255ed24da42d38ee80432181660f732e97703e887">snicholls::optim::error::workspace_too_small</a></div><div class="ttdeci">@ workspace_too_small</div><div class="ttdoc">The caller&#39;s workspace is shorter than the operation needs.</div><div class="ttdef"><b>Definition</b> <a href="#l00127">cones.hpp:127</a></div></div>
 <div class="ttc" id="agroup__core_html_gga9169b87cd29a65326bf41a32255ed24daacda4b4490ccb13a5db5192c72bb6d68"><div class="ttname"><a href="group__core.html#gga9169b87cd29a65326bf41a32255ed24daacda4b4490ccb13a5db5192c72bb6d68">snicholls::optim::error::did_not_converge</a></div><div class="ttdeci">@ did_not_converge</div><div class="ttdoc">The eigen decomposition used its sweeps.</div><div class="ttdef"><b>Definition</b> <a href="#l00130">cones.hpp:130</a></div></div>
 <div class="ttc" id="agroup__core_html_gga9169b87cd29a65326bf41a32255ed24dad226a0d554d95f09ac17d33ef8b02bab"><div class="ttname"><a href="group__core.html#gga9169b87cd29a65326bf41a32255ed24dad226a0d554d95f09ac17d33ef8b02bab">snicholls::optim::error::not_interior</a></div><div class="ttdeci">@ not_interior</div><div class="ttdoc">A Nesterov-Todd scaling was asked of a point not strictly inside the cone.</div><div class="ttdef"><b>Definition</b> <a href="#l00129">cones.hpp:129</a></div></div>

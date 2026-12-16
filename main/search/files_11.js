@@ -30,9 +30,10 @@ var searchData=
   ['rope_2ehpp_27',['rope.hpp',['../rope_8hpp.html',1,'']]],
   ['rope_5fmodes_2ehpp_28',['rope_modes.hpp',['../rope__modes_8hpp.html',1,'']]],
   ['row_2ehpp_29',['row.hpp',['../row_8hpp.html',1,'']]],
-  ['rust_2ehpp_30',['rust.hpp',['../rust_8hpp.html',1,'']]],
-  ['rust_5fiter_2ehpp_31',['rust_iter.hpp',['../rust__iter_8hpp.html',1,'']]],
-  ['ruzicka_2ehpp_32',['ruzicka.hpp',['../ruzicka_8hpp.html',1,'']]],
-  ['rwkv_2ehpp_33',['rwkv.hpp',['../rwkv_8hpp.html',1,'']]],
-  ['rwkv_5ftokenizer_2ehpp_34',['rwkv_tokenizer.hpp',['../rwkv__tokenizer_8hpp.html',1,'']]]
+  ['runs_2ehpp_30',['runs.hpp',['../runs_8hpp.html',1,'']]],
+  ['rust_2ehpp_31',['rust.hpp',['../rust_8hpp.html',1,'']]],
+  ['rust_5fiter_2ehpp_32',['rust_iter.hpp',['../rust__iter_8hpp.html',1,'']]],
+  ['ruzicka_2ehpp_33',['ruzicka.hpp',['../ruzicka_8hpp.html',1,'']]],
+  ['rwkv_2ehpp_34',['rwkv.hpp',['../rwkv_8hpp.html',1,'']]],
+  ['rwkv_5ftokenizer_2ehpp_35',['rwkv_tokenizer.hpp',['../rwkv__tokenizer_8hpp.html',1,'']]]
 ];

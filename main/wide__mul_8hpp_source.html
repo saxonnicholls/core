@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.39.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.40.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -133,14 +133,16 @@ $(function(){initNavTree('wide__mul_8hpp_source.html','',''); });
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="keyword">const</span> std::uint64_t hh = a_hi * b_hi, hl = a_hi * b_lo, lh = a_lo * b_hi, ll = a_lo * b_lo;</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="comment">// The 2^32 column: three 32-bit values, so it fits in 64 bits with its carry.</span></div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keyword">const</span> std::uint64_t mid = (ll &gt;&gt; 32) + <span class="keyword">static_cast&lt;</span>std::uint32_t<span class="keyword">&gt;</span>(hl) + <span class="keyword">static_cast&lt;</span>std::uint32_t<span class="keyword">&gt;</span>(lh);</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="keyword">const</span> std::uint64_t low = (mid &lt;&lt; 32) | static_cast&lt;std::uint32_t&gt;(ll);</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keyword">const</span> std::uint64_t high = hh + (hl &gt;&gt; 32) + (lh &gt;&gt; 32) + (mid &gt;&gt; 32);</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keywordflow">return</span> {low, high};</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="keyword">const</span> std::uint64_t <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">low</a> = (mid &lt;&lt; 32) | static_cast&lt;std::uint32_t&gt;(ll);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keyword">const</span> std::uint64_t <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a8d966b2253a917086c8604959e152243">high</a> = hh + (hl &gt;&gt; 32) + (lh &gt;&gt; 32) + (mid &gt;&gt; 32);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keywordflow">return</span> {<a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">low</a>, <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a8d966b2253a917086c8604959e152243">high</a>};</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    }</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>} <span class="comment">// namespace snicholls::detail</span></div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="preprocessor">#endif </span><span class="comment">/* snicholls_core_detail_wide_mul_hpp */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="agroup__core_html_gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7"><div class="ttname"><a href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a53cced8d281a1a0ace3cb6594daaa4f7">snicholls::bits::locality::low</a></div><div class="ttdeci">@ low</div><div class="ttdoc">Keep it briefly.</div><div class="ttdef"><b>Definition</b> <a href="prefetch_8hpp_source.html#l00054">prefetch.hpp:54</a></div></div>
+<div class="ttc" id="agroup__core_html_gga1fdf596daff072090f8b2b74a77e97e0a8d966b2253a917086c8604959e152243"><div class="ttname"><a href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a8d966b2253a917086c8604959e152243">snicholls::bits::locality::high</a></div><div class="ttdeci">@ high</div><div class="ttdoc">Keep it in every level.</div><div class="ttdef"><b>Definition</b> <a href="prefetch_8hpp_source.html#l00056">prefetch.hpp:56</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
