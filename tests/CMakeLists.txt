@@ -451,6 +451,9 @@ add_executable(snicholls_core_tests
     reflect/string_access_test.cpp
     reflect/string_traits_test.cpp
     reflect/struct_tuple_test.cpp
+    sequence/lcp_test.cpp
+    sequence/suffix_array_test.cpp
+    sequence/symbols_test.cpp
     signal/complex_test.cpp
     signal/convolve_test.cpp
     signal/dct_test.cpp

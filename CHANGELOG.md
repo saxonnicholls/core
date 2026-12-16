@@ -3,6 +3,51 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.40.0 - 2026-12-17
+
+Suffix arrays and the LCP, in a new area, `sequence/`, with the bit routines they use.
+
+### Added
+
+- **`sequence/suffix_array.hpp`: the suffix array by SA-IS** (Nong, Zhang and Chan, 2009), O(n), into the caller's
+  storage. `sa_is(text, sigma, sa, work)` returns `result<void, suffix_array_error>`; with no `sigma` the symbol
+  type's whole range is the alphabet. One right-to-left pass classifies the suffixes with no type array, flags live
+  in the index's top bit (`bits/marks.hpp`), the scans prefetch in two stages (the symbol, then its counter;
+  `PrefetchDistance` is a template parameter), and the recursion is a loop over levels held inside `sa`, so it
+  uses no stack and runs at compile time. A level below the top finds its counters in the free space inside `sa`,
+  the space past the text and `work`, in up to two pieces. `sa_is_work_size(n, sigma)` (a few percent of `sa`)
+  covers real and random text; `sa_is_work_bound(n, sigma)` (`max(sigma, n / 2)`) covers every text, and below it
+  a text built against it is reported as `short_work`, never overrun. Index types 8 to 64 bits; texts up to the
+  index's top bit (`max_text_v`).
+- **The final induced sort in per-block pieces, for ts-moveables' parallel driver.** `sort_lms` leaves `sa` ready
+  for it; `induce_seed`, `induce_l` and `induce_s` are the sequential scans over a range; `gather_l` / `gather_s`
+  (pure: what each entry of a range induces, into an `induced<Index>` cache, safe for several workers over disjoint
+  parts of a round) and `place_l` / `place_s` (sequential, recomputing the cache for anything induced into the
+  round) split each scan; `bucket_heads` / `bucket_tails`. Tested to give `sa_is`'s array for every block size from
+  one entry up, with each round gathered in two halves.
+- `naive_suffix_array`, the reference: the suffixes sorted by comparison.
+- **`sequence/lcp.hpp`: the LCP array.** `kasai(text, sa, lcp, rank)` (Kasai et al., 2001) and `plcp_phi(text,
+  sa, plcp)` (Karkkainen, Manzini and Puglisi, 2009), the permuted LCP in one array with no other storage, with
+  `lcp_from_plcp`; `lcp_of(text, a, b)` for one pair. O(n); checked against the naive comparison.
+- **`sequence/symbols.hpp`: what a text is.** `symbol_sequence` admits every string `string_like` does (a literal's
+  NUL is not a symbol) and any sized random-access range of integers (token ids, bytes, a mapped or packed view);
+  `symbols(text)` is a view of it, `symbol_at` reads a symbol as unsigned (`char` -1 is 255), and
+  `default_alphabet_v` is `2^bits` up to 16 bits.
+- **`bits/`: the bit routines the suffix-array work uses.** `marks.hpp`: a mark in an index's top bit, generic over
+  the index's width (`mark_v`, `is_marked`, `with_mark`, `without_mark`, `toggle_mark`, `mark_if`). `prefetch.hpp`:
+  `prefetch_read` / `prefetch_write` with a `locality` (`__builtin_prefetch` on GCC and Clang, nothing elsewhere and
+  at compile time); `containers/byte_map.hpp` now uses it. `lanes.hpp`: SWAR lanes of any width (`broadcast_lanes`,
+  `zero_lanes`, `has_zero_lane`, `lanes_equal`, `count_lanes_equal`, `rank_lanes_equal`, `lane_flags_to_mask`), 8
+  times the loop over 2-bit DNA symbols. `runs.hpp`: `inherit_through_runs`, a flag carried through runs of equal
+  neighbours by one addition (suffix types 64 at a time, 4.6 times the loop), and `write_positions`.
+
+### Performance
+
+`sa_is` on 4 MB texts (Xeon W-3245, Release, 32-bit index): 10 to 16 MB/s, about divsufsort's speed and a third
+of libsais's single-threaded speed on the same machine. Still to come from the libsais analysis: names assigned
+inside the induce, unique-name compaction, the type-pair buckets that remove the LMS compaction pass, the BWT
+written during the final induce, and the per-block form of the first induced sort.
+
 ## 0.39.1 - 2026-12-16
 
 `geometry::sensor_rotation` is Stone Soup's `build_rotation_matrix`, as documented.
