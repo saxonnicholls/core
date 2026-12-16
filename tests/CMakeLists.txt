@@ -465,6 +465,7 @@ add_executable(snicholls_core_tests
     stats/accumulators_test.cpp
     stats/bootstrap_test.cpp
     stats/covariance_test.cpp
+    stats/kmeans_test.cpp
     stats/low_discrepancy_test.cpp
     stats/multivariate_normal_test.cpp
     stats/normal_test.cpp

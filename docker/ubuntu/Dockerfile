@@ -19,6 +19,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 # libclang-rt-18-dev is compiler-rt: without it -fsanitize=address,undefined,thread
 # compiles with Clang and then fails to link.
+# curl, zip and unzip: vcpkg's bootstrap needs them (check.vcpkg).
 RUN --mount=type=cache,target=/var/cache/apt \
     --mount=type=cache,target=/var/lib/apt \
     apt-get update && \
@@ -26,7 +27,7 @@ RUN --mount=type=cache,target=/var/cache/apt \
       build-essential g++-13 \
       clang-18 libclang-rt-18-dev \
       cmake ninja-build \
-      python3 git ca-certificates curl && \
+      python3 git ca-certificates curl zip unzip && \
     ln -sf /usr/bin/clang-18 /usr/local/bin/clang && \
     ln -sf /usr/bin/clang++-18 /usr/local/bin/clang++ && \
     rm -rf /var/lib/apt/lists/*

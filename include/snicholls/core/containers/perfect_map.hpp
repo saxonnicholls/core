@@ -145,7 +145,10 @@ namespace snicholls::containers {
         template <typename K>
         [[nodiscard]] constexpr bool contains(const K& key) const noexcept
         {
-            return find(key) != nullptr;
+            // the slot, not find() != nullptr: GCC under -fsanitize=undefined will not constant-evaluate a
+            // static object's address compared with null
+            const std::size_t s = slot(key, displacement_[bucket(key)]);
+            return used_[s] && table_[s].first == key;
         }
 
         /// \brief The number of entries.

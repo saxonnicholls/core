@@ -21,13 +21,14 @@ LABEL org.opencontainers.image.title="snicholls-core Ubuntu GCC 15 builder" \
 
 ENV DEBIAN_FRONTEND=noninteractive
 
+# curl, zip and unzip: vcpkg's bootstrap needs them (check.vcpkg).
 RUN --mount=type=cache,target=/var/cache/apt \
     --mount=type=cache,target=/var/lib/apt \
     apt-get update && \
     apt-get install -y --no-install-recommends \
       build-essential gcc-15 g++-15 \
       cmake ninja-build \
-      python3 git ca-certificates && \
+      python3 git ca-certificates curl zip unzip tar && \
     rm -rf /var/lib/apt/lists/* && \
     g++-15 --version | head -1
 

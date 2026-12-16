@@ -296,7 +296,10 @@ namespace snicholls {
         /// \brief Whether an implementation of that name is bound (an empty name is the default, always bound).
         /// \param implementation The name.
         /// \return Whether it is.
-        [[nodiscard]] static constexpr bool contains(std::string_view implementation) noexcept { return find(implementation) != nullptr; }
+        [[nodiscard]] static constexpr bool contains(std::string_view implementation) noexcept
+        {
+            return entries_.contains(implementation.empty() ? default_name : implementation);
+        }
 
         /// \brief Calls `f(std::type_identity<Impl>{}, name)` for every binding, in the order bound.
         /// \tparam F The callable.

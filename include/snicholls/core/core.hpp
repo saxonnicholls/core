@@ -462,6 +462,7 @@
 #include <snicholls/core/stats/accumulators.hpp>
 #include <snicholls/core/stats/bootstrap.hpp>
 #include <snicholls/core/stats/covariance.hpp>
+#include <snicholls/core/stats/kmeans.hpp>
 #include <snicholls/core/stats/low_discrepancy.hpp>
 #include <snicholls/core/stats/multivariate_normal.hpp>
 #include <snicholls/core/stats/normal.hpp>

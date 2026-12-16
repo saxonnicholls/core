@@ -3,6 +3,29 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.39.0 - 2026-12-16
+
+k-means, as SciPy does it.
+
+### Added
+
+- **`stats/kmeans.hpp`: k-means clustering with SciPy 1.18.1's semantics.** `kmeans(points, k, pick, restarts,
+  ...)` is `scipy.cluster.vq.kmeans` with an integer `k`: the lowest distortion over `restarts` runs of Lloyd's
+  algorithm, each from `k` distinct points chosen by `pick` (`random_points(g)` draws them with Floyd's algorithm;
+  a recorded start replays). `lloyd` is `_kmeans`: at least two passes, until the mean distance changes by no more
+  than `thresh`; a centroid with no points is dropped, the rest keep their order; the distortion is measured on the
+  final centroids. `assign` is `vq` (ties to the lower index). Points are `linalg::fixed_vector<T, D>`; the caller
+  owns every buffer; `constexpr`, no allocation, `noexcept` except through `pick`; errors are `kmeans_error`.
+  Checked against SciPy's own restarts to 1e-12 (`scripts/generate_kmeans_reference.py`), and as fast as the loop
+  written by hand (benchmark).
+
+### Fixed
+
+- `containers::perfect_map::contains` and `twin_bindings::contains` no longer compare a pointer with null, which
+  GCC under `-fsanitize=undefined` refuses to constant-evaluate (the Ubuntu gate's GCC ASan+UBSan build).
+- The Ubuntu gate's images install `zip` and `unzip`, which vcpkg's bootstrap needs: `check.vcpkg` failed there
+  in every configuration since 0.36.1.
+
 ## 0.38.0 - 2026-12-16
 
 The chain rule as function composition, for maps that carry their Jacobians; quaternions for attitude.
