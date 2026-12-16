@@ -3,6 +3,25 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.42.0 - 2026-12-17
+
+Every pass of `sa_is_parallel` runs in blocks.
+
+### Changed
+
+- **`sa_is_parallel` runs every pass in blocks**, at every level: placing the LMS suffixes in their buckets,
+  compacting them after the induce, their lengths and names, packing the reduced text, and placing the sorted LMS
+  suffixes back, as well as the counts and the four scans. A pass that needs a counter per symbol per block (the
+  counts, the scans, the two placements) does so where the level's alphabet fits `sigma`; a level of more names
+  than that gathers its scans in parallel and places them in order. Gathering counts as it goes, and a round that
+  cannot induce into itself finds its positions and places in one pass.
+
+### Performance
+
+- On one thread `sa_is_parallel` costs about 1.4 times `sa_is` (64 MB of random DNA), and 82 to 88% of its time at
+  256 MB is in passes the runner runs in parallel, up from 49% (Xeon W-3245, a machine under load: load average 14
+  to 120; ratios within one run). The rest is mostly the in-order placing at the levels below.
+
 ## 0.41.0 - 2026-12-17
 
 SA-IS with its passes over the full text placed in parallel, not only gathered.

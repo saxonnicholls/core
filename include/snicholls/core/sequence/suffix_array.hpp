@@ -338,8 +338,20 @@ namespace snicholls::sequence {
             sa[heads[c]++] = bits::mark_if(static_cast<Index>(q), q == 0 || at(t, q - 1) < c);
         }
 
-        // The scans one level runs: whole and in order here; sequence/parallel_suffix_array.hpp runs level 0's in
-        // rounds of blocks.
+        // Whether LMS substrings at p and q, of lengths lp and lq, are equal: the naming test.
+        template <typename V>
+        [[nodiscard]] constexpr bool same_lms(const V& t, std::size_t n, std::size_t p, std::size_t lp, std::size_t q,
+                                              std::size_t lq) noexcept
+        {
+            if (lp != lq || p + lp > n || q + lq > n)
+                return false;
+            for (std::size_t j = 0; j < lp; ++j)
+                if (at(t, p + j) != at(t, q + j))
+                    return false;
+            return true;
+        }
+
+        // The passes one level runs, whole and in order; sequence/parallel_suffix_array.hpp runs them in blocks.
         template <std::size_t D>
         struct sequential_scans {
             template <typename V, bits::word Index, typename Heads>
@@ -356,6 +368,107 @@ namespace snicholls::sequence {
             constexpr void count(const V& t, std::size_t n, counters<Index> c) const noexcept
             {
                 sais::count(t, n, c);
+            }
+            template <bits::word Index>
+            constexpr void fill(std::span<Index> s, Index v) const noexcept
+            {
+                std::ranges::fill(s, v);
+            }
+
+            // Every LMS suffix at the tail of its bucket, the rightmost last; returns how many.
+            template <typename V, bits::word Index, typename Tails>
+            constexpr std::size_t lms_to_tails(const V& t, std::size_t n, std::span<Index> sa, Tails tails) const noexcept
+            {
+                std::size_t m = 0;
+                for_each_lms(t, n, [&](std::size_t p) {
+                    sa[--tails[at(t, p)]] = static_cast<Index>(p);
+                    ++m;
+                });
+                return m;
+            }
+
+            // The LMS suffixes of the induced sa[0, n), in order, into sa[0, m).
+            template <typename V, bits::word Index>
+            constexpr void compact_lms(const V& t, std::size_t n, std::span<Index> sa) const noexcept
+            {
+                std::size_t k = 0;
+                for (std::size_t i = 0; i < n; ++i) {
+                    if (i + D < n && sa[i + D] != 0)
+                        prefetch_symbol(t, static_cast<std::size_t>(sa[i + D]) - 1);
+                    if (is_lms(t, n, sa[i]))
+                        sa[k++] = sa[i];
+                }
+            }
+
+            // Each LMS substring's length at m + p/2 (LMS positions are at least two apart); sa[m, n) is empty.
+            template <typename V, bits::word Index>
+            constexpr void lengths(const V& t, std::size_t n, std::span<Index> sa, std::size_t m) const noexcept
+            {
+                std::size_t next = n; // the sentinel
+                for_each_lms(t, n, [&](std::size_t p) {
+                    sa[m + p / 2] = static_cast<Index>(next - p + 1);
+                    next = p;
+                });
+            }
+
+            // Names in order of the sorted LMS substrings, over their lengths at m + p/2; returns how many.
+            template <typename V, bits::word Index>
+            constexpr std::size_t name(const V& t, std::size_t n, std::span<Index> sa, std::size_t m) const noexcept
+            {
+                std::size_t names = 0;
+                std::size_t prev = 0;
+                std::size_t prev_len = 0;
+                for (std::size_t i = 0; i < m; ++i) {
+                    if (i + D < m) {
+                        const std::size_t ahead = sa[i + D];
+                        bits::prefetch_read(&sa[m + ahead / 2]);
+                        prefetch_symbol(t, ahead);
+                    }
+                    const std::size_t p = sa[i];
+                    const std::size_t len = sa[m + p / 2];
+                    if (i == 0 || !same_lms(t, n, p, len, prev, prev_len))
+                        ++names;
+                    prev = p;
+                    prev_len = len;
+                    sa[m + p / 2] = static_cast<Index>(names - 1);
+                }
+                return names;
+            }
+
+            // The names in sa[m, n), in text order, packed into sa[n - m, n).
+            template <bits::word Index>
+            constexpr void to_end(std::span<Index> sa, std::size_t n, std::size_t m) const noexcept
+            {
+                std::size_t j = n;
+                for (std::size_t i = n; i-- > m;)
+                    if (sa[i] != empty_v<Index>)
+                        sa[--j] = sa[i];
+            }
+
+            // sa[0, m) holds indices into the list of LMS positions; replaces each with its position.
+            template <typename V, bits::word Index>
+            constexpr void lms_positions(const V& t, std::size_t n, std::span<Index> sa, std::size_t m) const noexcept
+            {
+                std::size_t at_list = n;
+                for_each_lms(t, n, [&](std::size_t p) { sa[--at_list] = static_cast<Index>(p); });
+                for (std::size_t i = 0; i < m; ++i) {
+                    if (i + D < m)
+                        bits::prefetch_read(&sa[n - m + sa[i + D]]);
+                    sa[i] = sa[n - m + sa[i]];
+                }
+            }
+
+            // The sorted LMS suffixes in sa[0, m) to the tails of their buckets; sa[m, n) is empty.
+            template <typename V, bits::word Index, typename Tails>
+            constexpr void place_sorted(const V& t, std::span<Index> sa, std::size_t m, Tails tails) const noexcept
+            {
+                for (std::size_t i = m; i-- > 0;) {
+                    if (i >= D)
+                        prefetch_symbol(t, sa[i - D]);
+                    const Index p = sa[i];
+                    sa[i] = empty_v<Index>;
+                    sa[--tails[at(t, p)]] = p;
+                }
             }
         };
 
@@ -390,94 +503,39 @@ namespace snicholls::sequence {
         };
 
         // Steps 1 and 2 on one level: the reduced text ends up in sa[n - m, n).
-        template <std::size_t D, typename V, bits::word Index, typename Scans>
+        template <typename V, bits::word Index, typename Scans>
         constexpr reduced reduce(const V& t, std::size_t n, std::span<Index> sa, buckets<Index> bk,
                                  const Scans& sc) noexcept
         {
-            constexpr Index empty = empty_v<Index>;
-            std::ranges::fill(sa, empty);
+            sc.fill(sa, empty_v<Index>);
             if (!bk.c.empty())
                 sc.count(t, n, bk.c);
             bounds(t, n, bk, true, sc);
-            std::size_t m = 0;
-            for_each_lms(t, n, [&](std::size_t p) {
-                sa[--bk.b[at(t, p)]] = static_cast<Index>(p);
-                ++m;
-            });
+            const std::size_t m = sc.lms_to_tails(t, n, sa, bk.b);
             induce(t, n, sa, bk, sc);
-
-            std::size_t k = 0;
-            for (std::size_t i = 0; i < n; ++i) {
-                if (i + D < n && sa[i + D] != 0)
-                    prefetch_symbol(t, static_cast<std::size_t>(sa[i + D]) - 1);
-                if (is_lms(t, n, sa[i]))
-                    sa[k++] = sa[i];
-            }
-
-            // Each LMS substring's length, at m + p/2 (LMS positions are at least two apart).
-            std::ranges::fill(sa.subspan(m), empty);
-            std::size_t next = n; // the sentinel
-            for_each_lms(t, n, [&](std::size_t p) {
-                sa[m + p / 2] = static_cast<Index>(next - p + 1);
-                next = p;
-            });
-
-            std::size_t names = 0;
-            std::size_t prev = 0;
-            std::size_t prev_len = 0;
-            for (std::size_t i = 0; i < m; ++i) {
-                if (i + D < m) {
-                    const std::size_t ahead = sa[i + D];
-                    bits::prefetch_read(&sa[m + ahead / 2]);
-                    prefetch_symbol(t, ahead);
-                }
-                const std::size_t p = sa[i];
-                const std::size_t len = sa[m + p / 2];
-                bool same = i > 0 && len == prev_len && p + len <= n && prev + len <= n;
-                for (std::size_t j = 0; same && j < len; ++j)
-                    same = at(t, p + j) == at(t, prev + j);
-                if (!same)
-                    ++names;
-                prev = p;
-                prev_len = len;
-                sa[m + p / 2] = static_cast<Index>(names - 1);
-            }
-
-            std::size_t j = n;
-            for (std::size_t i = n; i-- > m;)
-                if (sa[i] != empty)
-                    sa[--j] = sa[i];
+            sc.compact_lms(t, n, sa);
+            sc.fill(sa.subspan(m), empty_v<Index>);
+            sc.lengths(t, n, sa, m);
+            const std::size_t names = sc.name(t, n, sa, m);
+            sc.to_end(sa, n, m);
             return {m, names};
         }
 
         // Step 4's first half: the sorted LMS suffixes (indices into the LMS list, in sa[0, m)) at their bucket ends.
-        template <std::size_t D, typename V, bits::word Index, typename Scans>
+        template <typename V, bits::word Index, typename Scans>
         constexpr void place_lms(const V& t, std::size_t n, std::size_t m, std::span<Index> sa,
                                  buckets<Index> bk, const Scans& sc) noexcept
         {
-            constexpr Index empty = empty_v<Index>;
             if (!bk.c.empty())
                 sc.count(t, n, bk.c);
             if (m == 0) {
-                std::ranges::fill(sa, empty);
+                sc.fill(sa, empty_v<Index>);
                 return;
             }
-            std::size_t at_list = n;
-            for_each_lms(t, n, [&](std::size_t p) { sa[--at_list] = static_cast<Index>(p); });
-            for (std::size_t i = 0; i < m; ++i) {
-                if (i + D < m)
-                    bits::prefetch_read(&sa[n - m + sa[i + D]]);
-                sa[i] = sa[n - m + sa[i]];
-            }
-            std::ranges::fill(sa.subspan(m), empty);
+            sc.lms_positions(t, n, sa, m);
+            sc.fill(sa.subspan(m), empty_v<Index>);
             bounds(t, n, bk, true, sc);
-            for (std::size_t i = m; i-- > 0;) {
-                if (i >= D)
-                    prefetch_symbol(t, sa[i - D]);
-                const Index p = sa[i];
-                sa[i] = empty;
-                sa[--bk.b[at(t, p)]] = p;
-            }
+            sc.place_sorted(t, sa, m, bk.b);
         }
 
         struct level {
@@ -528,12 +586,11 @@ namespace snicholls::sequence {
             return true;
         }
 
-        // Level 0 runs its scans and counts with `top`; the levels below, a fraction of the work, sequentially.
+        // Every level runs its passes with `top`.
         template <std::size_t D, typename V, bits::word Index, typename Scans>
         [[nodiscard]] constexpr result<std::size_t, suffix_array_error>
         sort_lms(const V& t, std::size_t sigma, std::span<Index> sa, std::span<Index> work, const Scans& top) noexcept
         {
-            constexpr sequential_scans<D> below{};
             const std::size_t n = std::ranges::size(t);
             if (sa.size() < n)
                 return err(suffix_array_error::short_output);
@@ -551,7 +608,7 @@ namespace snicholls::sequence {
             std::size_t depth = 0;
             auto at_depth = [&](std::size_t d) { return std::span<const level>(levels.data(), d + 1); };
 
-            reduced r = reduce<D>(t, n, sa.first(n), storage(sa, work, at_depth(0), sigma), top);
+            reduced r = reduce(t, n, sa.first(n), storage(sa, work, at_depth(0), sigma), top);
             while (r.names < r.m) {
                 const std::size_t parent = levels[depth].n;
                 levels[++depth] = {r.m, r.names};
@@ -559,7 +616,7 @@ namespace snicholls::sequence {
                 const buckets<Index> bk = storage(sa, work, at_depth(depth), r.names);
                 if (bk.b.size() != r.names)
                     return err(suffix_array_error::short_work);
-                r = reduce<D>(text, r.m, sa.first(r.m), bk, below);
+                r = reduce(text, r.m, sa.first(r.m), bk, top);
             }
             // The deepest reduced text has distinct names: its suffix array is the inverse permutation.
             {
@@ -572,11 +629,11 @@ namespace snicholls::sequence {
                 const std::span<const Index> text = sa.subspan(levels[d - 1].n - nd, nd);
                 const buckets<Index> bk = storage(sa, work, at_depth(d), levels[d].sigma);
                 const std::size_t m = d == depth ? r.m : levels[d + 1].n;
-                place_lms<D>(text, nd, m, sa.first(nd), bk, below);
-                induce(text, nd, sa.first(nd), bk, below);
+                place_lms(text, nd, m, sa.first(nd), bk, top);
+                induce(text, nd, sa.first(nd), bk, top);
             }
             const std::size_t m = depth == 0 ? r.m : levels[1].n;
-            place_lms<D>(t, n, m, sa.first(n), storage(sa, work, at_depth(0), sigma), top);
+            place_lms(t, n, m, sa.first(n), storage(sa, work, at_depth(0), sigma), top);
             return ok(m);
         }
 

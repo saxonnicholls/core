@@ -134,6 +134,30 @@ TEST(SequenceParallelSuffixArray, EqualsTheNaiveSortOnBytes)
     EXPECT_EQ(sa, naive);
 }
 
+TEST(SequenceParallelSuffixArray, LevelsBelowWiderThanTheRowsGatherInParallelAndPlaceInOrder)
+{
+    // Over two symbols the names of the level below outnumber the rows' 2 columns, so its scans and counts take the
+    // wide path; a period-five pattern with mutations makes several levels.
+    std::mt19937_64 g(11);
+    std::vector<unsigned> t(40000);
+    for (std::size_t i = 0; i < t.size(); ++i)
+        t[i] = static_cast<unsigned>((i % 5 == 1 || i % 5 == 3) ^ (g() % 97 == 0));
+    const auto expected = sequential(t, 2);
+    EXPECT_EQ(parallel(t, 2, {7, 300}, backwards_runner{}), expected);
+    EXPECT_EQ(parallel(t, 2, {3, 4096}, interleaved_runner{}), expected);
+}
+
+TEST(SequenceParallelSuffixArray, WideIntegerAlphabet)
+{
+    std::mt19937_64 g(13);
+    std::vector<unsigned> t(30000);
+    for (auto& x : t)
+        x = static_cast<unsigned>(g() % 5000);
+    for (std::size_t i = 10000; i < 20000; ++i) // a long repeat, for a level below
+        t[i] = t[i - 10000];
+    EXPECT_EQ(parallel(t, 5000, {6, 1000}, backwards_runner{}), sequential(t, 5000));
+}
+
 TEST(SequenceParallelSuffixArray, OneSymbolRunsFallBackToTheSequentialScan)
 {
     // Every L suffix of a run induces the next entry: each round cuts at once and a block is scanned in order.
