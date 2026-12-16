@@ -18,8 +18,11 @@
 /// - `cart_to_az_el_range(x, y, z)` → `(azimuth, elevation, range)`, the radar-face convention in which the boresight
 ///   is `z`: azimuth `asin(x / r)`, elevation `asin(y / r)`; `az_el_range_to_cart`.
 /// - `rotation_x`, `rotation_y`, `rotation_z(θ)`: the 3 x 3 rotations about each axis; `rotation_2d(θ)`;
-///   `sensor_rotation(roll, pitch, yaw)` = `R_z(-yaw) R_y(pitch) R_x(-roll)`, the map from the world into a
-///   sensor's frame (Stone Soup's `build_rotation_matrix`).
+///   `sensor_rotation(roll, pitch, yaw)` = `R_x(-roll) R_y(pitch) R_z(-yaw)`, the map from the world into a
+///   sensor's frame (Stone Soup's `build_rotation_matrix`); `sensor_axes(roll, pitch, yaw)` =
+///   `R_z(-yaw) R_y(pitch) R_x(-roll)` (Stone Soup's `build_rotation_matrix_xyz`), which turns a sensor's x axis into
+///   its pointing direction when a mounting offset is composed with a platform's orientation. The two agree when
+///   roll and pitch are 0; before 0.39.1 `sensor_rotation` computed `sensor_axes` by mistake.
 ///
 /// - Jacobians, closed form (they are the hot path of a filter): `cart_to_polar_jacobian`, `polar_to_cart_jacobian`,
 ///   `cart_to_sphere_jacobian`, `sphere_to_cart_jacobian`; and the first-order covariance transforms `J P Jᵀ` through
@@ -303,7 +306,8 @@ namespace snicholls::geometry {
     }
 
     /// \brief The rotation from the world into a sensor's frame, given the sensor's roll, pitch and yaw:
-    /// `R_z(-yaw) R_y(pitch) R_x(-roll)` (Stone Soup's `build_rotation_matrix`).
+    /// `R_x(-roll) R_y(pitch) R_z(-yaw)` (Stone Soup's `build_rotation_matrix`, which every Stone Soup measurement
+    /// model applies as `R (x - t)`).
     /// \ingroup core
     /// \tparam T The number type.
     /// \param roll The rotation about x, radians.
@@ -312,6 +316,22 @@ namespace snicholls::geometry {
     /// \return The rotation.
     template <linalg::scalar T>
     [[nodiscard]] constexpr linalg::fixed_matrix<T, 3, 3> sensor_rotation(T roll, T pitch, T yaw) noexcept(linalg::detail::nothrow_scalar<T>)
+    {
+        return rotation_x(-roll) * rotation_y(pitch) * rotation_z(-yaw);
+    }
+
+    /// \brief The same three angles composed the other way round: `R_z(-yaw) R_y(pitch) R_x(-roll)` (Stone Soup's
+    /// `build_rotation_matrix_xyz`). Stone Soup uses it to turn a sensor's x axis into its pointing direction when it
+    /// composes a platform's orientation with a mounting offset (`PlatformMountable.orientation`). Equal to
+    /// `sensor_rotation` when roll and pitch are 0, and different otherwise.
+    /// \ingroup core
+    /// \tparam T The number type.
+    /// \param roll The rotation about x, radians.
+    /// \param pitch The rotation about y (elevation), radians.
+    /// \param yaw The rotation about z (azimuth), radians.
+    /// \return The rotation.
+    template <linalg::scalar T>
+    [[nodiscard]] constexpr linalg::fixed_matrix<T, 3, 3> sensor_axes(T roll, T pitch, T yaw) noexcept(linalg::detail::nothrow_scalar<T>)
     {
         return rotation_z(-yaw) * rotation_y(pitch) * rotation_x(-roll);
     }

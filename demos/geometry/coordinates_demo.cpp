@@ -56,7 +56,12 @@ int main()
     std::printf("  range %.2f m, bearing %+.3f deg, elevation %+.3f deg\n", rbe[0], rbe[1] * 180 / pi, rbe[2] * 180 / pi);
     ok &= check(std::abs(rbe[0] - la::norm(target)) < 1e-9, "a rotation keeps the range");
     ok &= check(near(back, target, 1e-9), "sphere_to_cart inverts cart_to_sphere");
-    ok &= check(near(to_sensor, geo::rotation_z(-30 * pi / 180) * geo::rotation_y(5 * pi / 180) * geo::rotation_x(-0.0)), "sensor_rotation = R_z(-yaw) R_y(pitch) R_x(-roll)");
+    ok &= check(near(to_sensor, geo::rotation_x(-0.0) * geo::rotation_y(5 * pi / 180) * geo::rotation_z(-30 * pi / 180)), "sensor_rotation = R_x(-roll) R_y(pitch) R_z(-yaw)");
+    // sensor_axes composes the same angles the other way (Stone Soup's build_rotation_matrix_xyz): a sensor's x axis
+    // in the world is where it points; with roll and pitch 0 the two are one matrix
+    const auto axes = geo::sensor_axes(0.0, 5 * pi / 180, 30 * pi / 180);
+    ok &= check(near(axes, geo::rotation_z(-30 * pi / 180) * geo::rotation_y(5 * pi / 180) * geo::rotation_x(-0.0)), "sensor_axes = R_z(-yaw) R_y(pitch) R_x(-roll)");
+    ok &= check(!near(axes, to_sensor, 1e-6) && near(geo::sensor_axes(0.0, 0.0, 0.7), geo::sensor_rotation(0.0, 0.0, 0.7)), "they differ once pitched, agree on yaw alone");
     const auto angles = geo::cart_to_angles(local[0], local[1], local[2]);
     ok &= check(angles[0] == rbe[1] && angles[1] == rbe[2], "cart_to_angles is the bearing and elevation");
 

@@ -3,6 +3,26 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.39.1 - 2026-12-16
+
+`geometry::sensor_rotation` is Stone Soup's `build_rotation_matrix`, as documented.
+
+### Fixed
+
+- **`geometry::sensor_rotation(roll, pitch, yaw)` composed its rotations the wrong way round.** It computed
+  `R_z(-yaw) R_y(pitch) R_x(-roll)`, which is Stone Soup's `build_rotation_matrix_xyz`, not the documented
+  `build_rotation_matrix`, `R_x(-roll) R_y(pitch) R_z(-yaw)`, which every Stone Soup measurement model applies as
+  `R (x - t)`. The two agree when roll and pitch are 0, so every yaw-only (2-D) use was right; a 3-D sensor with
+  non-zero roll or pitch measured wrong. Found by the stone-soup port; its test's reference had been computed from
+  the xyz builder. The tests now check both builders against Stone Soup 1.9.1 itself. A caller that passed non-zero
+  roll or pitch gets a different matrix.
+
+### Added
+
+- `geometry::sensor_axes(roll, pitch, yaw)` = `R_z(-yaw) R_y(pitch) R_x(-roll)`, Stone Soup's
+  `build_rotation_matrix_xyz`: the old body under its right name, which Stone Soup uses to turn a sensor's x axis
+  into its pointing direction when composing a platform's orientation with a mounting offset.
+
 ## 0.39.0 - 2026-12-16
 
 k-means, as SciPy does it.

@@ -7,7 +7,7 @@
 //  Tests for <snicholls/core/geometry/coordinates.hpp>: polar, spherical and radar-face coordinates against Stone
 //  Soup's formulas (cart2pol, cart2sphere, cart2az_el_rg), their inverses and round trips, the zero angles at the
 //  origin and on the poles, the edge of the radar face, the rotations' orthogonality and known values, and
-//  sensor_rotation against Stone Soup's build_rotation_matrix (computed with numpy).
+//  sensor_rotation and sensor_axes against Stone Soup 1.9.1's build_rotation_matrix and build_rotation_matrix_xyz.
 //
 
 #include <snicholls/core/geometry/coordinates.hpp>
@@ -40,7 +40,8 @@ static_assert(geo::cart_to_sphere(0.0, 0.0, 0.0) == la::make_vector(0.0, 0.0, 0.
 static_assert(geo::cart_to_sphere(1.0, 2.0, 2.0)[0] == 3.0);
 static_assert(geo::cart_to_az_el_range(0.0, 0.0, 5.0) == la::make_vector(0.0, 0.0, 5.0));
 static_assert(geo::rotation_x(0.0) == m33::identity() && geo::rotation_y(0.0) == m33::identity() && geo::rotation_z(0.0) == m33::identity());
-static_assert(geo::sensor_rotation(0.0, 0.0, 0.0) == m33::identity());
+static_assert(geo::sensor_rotation(0.0, 0.0, 0.0) == m33::identity() && geo::sensor_axes(0.0, 0.0, 0.0) == m33::identity());
+static_assert(noexcept(geo::sensor_axes(1.0, 2.0, 3.0)));
 static_assert(geo::polar_to_cart(2.0, 0.0) == la::make_vector(2.0, 0.0));
 constexpr auto rz = geo::rotation_z(pi / 2);
 static_assert(rz(0, 1) == -1.0 && rz(1, 0) == 1.0 && rz(0, 0) < 1e-15 && rz(0, 0) > -1e-15);
@@ -194,13 +195,48 @@ TEST(GeometryCoordinatesRotation, AreOrthogonalWithDeterminantOne)
 
 TEST(GeometryCoordinatesRotation, SensorRotationIsStoneSoupBuildRotationMatrix)
 {
-    // numpy: rotz(-0.3) @ roty(0.2) @ rotx(-0.1), Stone Soup's build_rotation_matrix([[0.1], [0.2], [0.3]])
-    const m33 ref{{0.9362933635841992, 0.2750958473182437, 0.21835066314633444, -0.28962947762551555, 0.9564250858492325, 0.03695701352462508,
-                   -0.19866933079506122, -0.09784339500725571, 0.975170327201816}};
-    expect_near(geo::sensor_rotation(0.1, 0.2, 0.3), ref, 1e-15);
-    expect_near(geo::sensor_rotation(0.1, 0.2, 0.3), geo::rotation_z(-0.3) * geo::rotation_y(0.2) * geo::rotation_x(-0.1), 1e-16);
+    // Stone Soup 1.9.1, build_rotation_matrix([[roll], [pitch], [yaw]]) = rotx(-roll) @ roty(pitch) @ rotz(-yaw), and
+    // build_rotation_matrix_xyz = rotz(-yaw) @ roty(pitch) @ rotx(-roll), computed by stonesoup itself. Before 0.39.1
+    // sensor_rotation computed the second (stone-soup's port found it: they differ once roll or pitch is non-zero)
+    struct reference {
+        double roll, pitch, yaw;
+        m33 build, xyz;
+    };
+    const reference refs[] = {
+        {0.1, 0.2, 0.3,
+         {{0.9362933635841992, 0.28962947762551555, 0.19866933079506122, -0.31299182578546797, 0.9447024859948943, 0.09784339500725571,
+           -0.1593450793079779, -0.1537919979889642, 0.975170327201816}},
+         {{0.9362933635841992, 0.2750958473182437, 0.21835066314633444, -0.28962947762551555, 0.9564250858492325, 0.03695701352462508,
+           -0.19866933079506122, -0.09784339500725571, 0.975170327201816}}},
+        {-0.7, 1.1, 2.9,
+         {{-0.44042285777834944, 0.10852256778513349, 0.8912073600614354, -0.7404456911169903, -0.605269179928903, -0.2922146442847723,
+           0.5077084644287848, -0.7885886583698212, 0.34692944965489897}},
+         {{-0.44042285777834944, -0.37446973059225236, -0.8159657635075861, -0.10852256778513349, -0.8799903536605899, 0.4624281887446214,
+           -0.8912073600614354, 0.2922146442847723, 0.34692944965489897}}},
+        {0.4, -1.3, -2.2,
+         {{-0.15742335951006595, -0.2162718409689317, -0.963558185417193, 0.5238528565150984, -0.8454152911385808, 0.10416895041249259,
+           -0.8371356345309501, -0.48836408171872936, 0.24638273698756985}},
+         {{-0.15742335951006595, -0.9654961461845608, 0.2074489758550898, 0.2162718409689317, -0.2386755569234537, -0.9467103407754605,
+           0.963558185417193, -0.10416895041249259, 0.24638273698756985}}},
+    };
+    for (const reference& r : refs) {
+        expect_near(geo::sensor_rotation(r.roll, r.pitch, r.yaw), r.build, 1e-15);
+        expect_near(geo::sensor_axes(r.roll, r.pitch, r.yaw), r.xyz, 1e-15);
+        expect_near(geo::sensor_rotation(r.roll, r.pitch, r.yaw), geo::rotation_x(-r.roll) * geo::rotation_y(r.pitch) * geo::rotation_z(-r.yaw), 1e-16);
+        expect_near(geo::sensor_axes(r.roll, r.pitch, r.yaw), geo::rotation_z(-r.yaw) * geo::rotation_y(r.pitch) * geo::rotation_x(-r.roll), 1e-16);
+        EXPECT_GT(la::norm(geo::sensor_rotation(r.roll, r.pitch, r.yaw) - geo::sensor_axes(r.roll, r.pitch, r.yaw)), 0.05);   // not the same
+    }
     // A sensor yawed 90 degrees sees the world's y axis ahead, along its own x
     expect_near(geo::sensor_rotation(0.0, 0.0, pi / 2) * la::make_vector(0.0, 1.0, 0.0), la::make_vector(1.0, 0.0, 0.0), 1e-15);
+}
+
+TEST(GeometryCoordinatesRotation, SensorAxesAndSensorRotationAgreeOnYawAlone)
+{
+    for (double yaw = -3.1; yaw <= 3.1; yaw += 0.29) {
+        EXPECT_EQ(geo::sensor_rotation(0.0, 0.0, yaw), geo::rotation_z(-yaw));
+        EXPECT_EQ(geo::sensor_axes(0.0, 0.0, yaw), geo::rotation_z(-yaw));
+        expect_rotation(geo::sensor_axes(yaw, -0.4 * yaw, 0.7 * yaw));
+    }
 }
 
 TEST(GeometryCoordinatesFloat, WorksInFloat)
