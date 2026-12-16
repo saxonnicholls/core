@@ -46,6 +46,7 @@ using eb = tr::elevation_bearing<double, 6, pos3>;
 using ebr = tr::elevation_bearing_range<double, 6, pos3>;
 using brr2 = tr::bearing_range_rate<double, 4, pos2, vel2>;
 using brr3 = tr::bearing_range_rate<double, 6, pos3, vel3>;
+using ebrr = tr::elevation_bearing_range_rate<double, 6, pos3, vel3>;
 
 using v4 = la::fixed_vector<double, 4>;
 using v6 = la::fixed_vector<double, 6>;
@@ -59,6 +60,11 @@ static_assert(tr::measurement_model<ebr> && !tr::linear_measurement_model<ebr> &
 static_assert(lin::mapping == pos2 && brg::mapping == pos2 && br::mapping == pos2 && eb::mapping == pos3 && ebr::mapping == pos3);
 static_assert(brr2::mapping == pos2 && brr2::velocity_mapping == vel2 && brr3::mapping == pos3 && brr3::velocity_mapping == vel3);
 static_assert(tr::measurement_model<brr2> && tr::measurement_model<brr3> && !tr::linear_measurement_model<brr3> && !tr::reversible_measurement_model<brr2>);
+static_assert(tr::measurement_model<ebrr> && !tr::linear_measurement_model<ebrr> && tr::reversible_measurement_model<ebrr>);
+static_assert(ebrr::mapping == pos3 && ebrr::velocity_mapping == vel3 && ebrr::state_dim == 6 && ebrr::measurement_dim == 4);
+static_assert(ebrr::kinds == ge::angle_kinds<4>{ge::angle_kind::elevation, ge::angle_kind::bearing, ge::angle_kind::linear, ge::angle_kind::linear});
+static_assert(std::is_trivially_copyable_v<ebrr> && std::is_aggregate_v<ebrr>);
+static_assert(noexcept(ebrr{}.measure(std::declval<const v6&>())) && noexcept(ebrr{}.jacobian(std::declval<const v6&>())) && noexcept(ebrr{}.inverse({})));
 // A model without kinds is not one
 struct no_kinds {
     using value_type = double;
@@ -244,6 +250,59 @@ TEST(TrackingMeasurementBearingRangeRate, RateIsTheRelativeVelocityAlongTheLineO
     EXPECT_EQ(t.covariance()(2, 2), 3.0);
 }
 
+TEST(TrackingMeasurementElevationBearingRangeRate, IsElevationBearingRangeAndTheRateAlongTheLineOfSight)
+{
+    // Relative position (3, 4, 12), relative velocity (0, 0, 1): elevation asin(12/13), bearing atan2(4, 3), range 13,
+    // rate 12/13, the closed forms of Stone Soup's cart2sphere
+    ebrr s{};
+    s.translation = {{1, 1, 1}};
+    const v6 x{{4, 0, 5, 0, 13, 1}};
+    const auto z = s.measure(x);
+    EXPECT_NEAR(z[0], std::asin(12.0 / 13), 1e-15);
+    EXPECT_NEAR(z[1], std::atan2(4.0, 3.0), 1e-15);
+    EXPECT_NEAR(z[2], 13, 1e-14);
+    EXPECT_NEAR(z[3], 12.0 / 13, 1e-15);
+    // Its first three components are elevation_bearing_range's, for any attitude; the rate is bearing_range_rate's
+    s.rotation = ge::sensor_rotation(5 * deg, -20 * deg, 130 * deg);
+    s.velocity = {{0.5, -2, 0.25}};
+    const ebr e{{}, s.translation, s.rotation};
+    const brr3 r{{}, s.translation, s.rotation, s.velocity};
+    const v6 y{{-40, 2, 5, -3, -13, 1}};
+    const auto zy = s.measure(y);
+    for (std::size_t i = 0; i < 3; ++i)
+        EXPECT_NEAR(zy[i], e.measure(y)[i], 1e-14) << i;
+    EXPECT_NEAR(zy[3], r.measure(y)[2], 1e-14);
+    // A rotation leaves the rate alone: it is taken from the unrotated relative position, as Stone Soup does
+    ebrr level = s;
+    level.rotation = la::fixed_matrix<double, 3, 3>::identity();
+    EXPECT_NEAR(level.measure(y)[3], zy[3], 1e-14);
+    s.noise = {{1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4}};
+    EXPECT_EQ(s.covariance()(3, 3), 4.0);
+}
+
+TEST(TrackingMeasurementElevationBearingRangeRate, InverseRecoversThePositionAndTheRadialVelocity)
+{
+    ebrr s{};
+    s.translation = {{1, 1, 1}};
+    s.rotation = ge::sensor_rotation(5 * deg, -20 * deg, 130 * deg);
+    s.velocity = {{0.5, -2, 0.25}};
+    const la::fixed_vector<double, 4> z{{-0.4, 2.9, 250, -7.5}};
+    const auto x = s.inverse(z);
+    expect_near(s.measure(x), z, 1e-12, "round trip");
+    // The velocity is the sensor's plus the whole rate along the line of sight: no cross-range part
+    const la::fixed_vector<double, 3> rel{{x[0] - 1, x[2] - 1, x[4] - 1}};
+    const la::fixed_vector<double, 3> radial{{x[1] - 0.5, x[3] + 2, x[5] - 0.25}};
+    EXPECT_NEAR(la::norm(radial), 7.5, 1e-12);
+    EXPECT_NEAR(la::dot(rel, radial) / (la::norm(rel) * la::norm(radial)), -1.0, 1e-12);
+    // A target moving radially round-trips in the state, not only in the measurement
+    const v6 t{{4, 0.3, 5, 0.4, 13, 1.2}};
+    ebrr still{};
+    still.translation = {{1, 1, 1}};
+    const auto back = still.inverse(still.measure(t));
+    for (std::size_t i = 0; i < 6; ++i)
+        EXPECT_NEAR(back[i], t[i], 1e-12) << i;
+}
+
 TEST(TrackingMeasurementJacobian, EveryModelMatchesCentralDifferences)
 {
     const auto yaw = ge::sensor_rotation(0.0, 0.0, 30 * deg);
@@ -257,6 +316,8 @@ TEST(TrackingMeasurementJacobian, EveryModelMatchesCentralDifferences)
     expect_jacobian(ebr{{}, {{1, 1, 1}}, full}, v6{{-40, 2, 5, -3, -13, 1}}, 1e-9, "elevation_bearing_range below");
     expect_jacobian(brr2{{}, {{1, 2}}, yaw, {{0.5, -0.5}}}, v4{{11, 5, 12, -1}}, 1e-9, "bearing_range_rate 2-D");
     expect_jacobian(brr3{{}, {{1, 1, 1}}, ge::sensor_rotation(0.0, 0.0, 40 * deg), {{0.2, 0.1, 0}}}, v6{{4, 2, 5, -3, 13, 1}}, 1e-9, "bearing_range_rate 3-D");
+    expect_jacobian(ebrr{{}, {{1, 1, 1}}, full, {{0.2, 0.1, -0.3}}}, v6{{4, 2, 5, -3, 13, 1}}, 1e-9, "elevation_bearing_range_rate");
+    expect_jacobian(ebrr{{}, {{1, 1, 1}}, full, {{0.2, 0.1, -0.3}}}, v6{{-40, 2, 5, -3, -13, 1}}, 1e-9, "elevation_bearing_range_rate below");
 }
 
 TEST(TrackingMeasurementJacobian, BearingRangeClosedForm)
@@ -286,6 +347,9 @@ TEST(TrackingMeasurementDegenerate, AtTheSensorsPositionAnglesAndRowsAreZero)
     EXPECT_EQ(r.measure(at3)[2], 0.0);
     EXPECT_EQ(r.jacobian(at3), (la::fixed_matrix<double, 3, 6>{}));
     EXPECT_EQ(brr2{}.jacobian({}), (la::fixed_matrix<double, 3, 4>{}));
+    const ebrr er{{}, {{1, 1, 1}}, ge::sensor_rotation(0.0, 0.0, 30 * deg), {{1, 2, 3}}};
+    EXPECT_EQ(er.measure(at3), (la::fixed_vector<double, 4>{}));
+    EXPECT_EQ(er.jacobian(at3), (la::fixed_matrix<double, 4, 6>{}));
 }
 
 TEST(TrackingMeasurementDegenerate, AtThePoleElevationIsRightAngleAndBearingZero)

@@ -32,11 +32,12 @@
 /// | `elevation_bearing<T, N, Map>` (3-D) | `(θ, φ)` | elevation, bearing | no |
 /// | `elevation_bearing_range<T, N, Map>` (3-D) | `(θ, φ, ρ)` | elevation, bearing, linear | yes |
 /// | `bearing_range_rate<T, N, Map, VelMap>` (2-D or 3-D) | `(φ, ρ, ρ̇)` | bearing, linear, linear | no |
+/// | `elevation_bearing_range_rate<T, N, Map, VelMap>` (3-D) | `(θ, φ, ρ, ρ̇)` | elevation, bearing, linear, linear | yes |
 ///
 /// The functions and component order are Stone Soup's (`LinearGaussian`, `Cartesian2DToBearing`,
 /// `CartesianToBearingRange`, `CartesianToElevationBearing`, `CartesianToElevationBearingRange`,
-/// `CartesianToBearingRangeRate`, `CartesianToBearingRangeRate2D`). Where Stone Soup differentiates numerically,
-/// these differentiate exactly.
+/// `CartesianToBearingRangeRate`, `CartesianToBearingRangeRate2D`, `CartesianToElevationBearingRangeRate`). Where
+/// Stone Soup differentiates numerically, these differentiate exactly.
 ///
 /// \snippet tracking/measurement_demo.cpp measurement
 ///
@@ -59,7 +60,8 @@
 /// **Known issues.** The 2-D models use the upper-left 2 x 2 block of the rotation, as Stone Soup does (a roll or
 /// pitch is ignored in the plane).
 ///
-/// **Status.** Experimental, new in 0.19.0; the generic `h` in 0.29.0; `mapping` and `velocity_mapping` in 0.35.0.
+/// **Status.** Experimental, new in 0.19.0; the generic `h` in 0.29.0; `mapping` and `velocity_mapping` in 0.35.0;
+/// `elevation_bearing_range_rate` in 0.43.0.
 
 #ifndef snicholls_core_tracking_measurement_hpp
 #define snicholls_core_tracking_measurement_hpp
@@ -526,6 +528,88 @@ namespace snicholls::tracking {
         }
         /// \brief `R`. \return The noise covariance.
         [[nodiscard]] constexpr linalg::fixed_matrix<T, 3, 3> covariance() const noexcept { return noise; }
+    };
+
+    /// \brief Elevation, bearing, range and range rate of a target in space, `(θ, φ, ρ, ρ̇)` (Stone Soup's
+    /// `CartesianToElevationBearingRangeRate`).
+    /// \ingroup core
+    ///
+    /// The angles and range are `elevation_bearing_range`'s, of `R (x - t)`. The range rate is the relative velocity
+    /// along the line of sight, `(x - t) . (v - u) / |x - t|`, from the unrotated relative position, as Stone Soup
+    /// computes it (a rotation leaves it unchanged). At the sensor's own position every component and the whole
+    /// Jacobian are zero. `inverse` puts the whole range rate along the line of sight, as Stone Soup's
+    /// `inverse_function` does: the cross-range velocity is not observed.
+    /// \tparam T The number type.
+    /// \tparam N The state dimension.
+    /// \tparam Map The state's (x, y, z) components.
+    /// \tparam VelMap The state's velocity components, (vx, vy, vz).
+    template <linalg::scalar T, std::size_t N, std::array Map, std::array VelMap>
+    struct elevation_bearing_range_rate {
+        static_assert(Map.size() == 3 && VelMap.size() == 3 && detail::measurement::valid_map<N, Map>() && detail::measurement::valid_map<N, VelMap>(),
+                      "snicholls::tracking::elevation_bearing_range_rate: map (x, y, z) and (vx, vy, vz) inside the state");
+        using value_type = T;                          ///< The number type.
+        static constexpr std::size_t state_dim = N;    ///< The state dimension.
+        static constexpr auto mapping = Map;           ///< The state's position components, x first (Stone Soup's `mapping`).
+        static constexpr auto velocity_mapping = VelMap;  ///< The state's velocity components (Stone Soup's `velocity_mapping`).
+        static constexpr std::size_t measurement_dim = 4;  ///< The measurement dimension.
+        static constexpr geometry::angle_kinds<4> kinds{geometry::angle_kind::elevation, geometry::angle_kind::bearing, geometry::angle_kind::linear,
+                                                        geometry::angle_kind::linear};  ///< Elevation, bearing, range, range rate.
+        linalg::fixed_matrix<T, 4, 4> noise{};          ///< `R`.
+        linalg::fixed_vector<T, 3> translation{};       ///< The sensor's position.
+        linalg::fixed_matrix<T, 3, 3> rotation = linalg::fixed_matrix<T, 3, 3>::identity();  ///< World to sensor.
+        linalg::fixed_vector<T, 3> velocity{};          ///< The sensor's velocity.
+
+        /// \brief `(θ, φ, ρ, ρ̇)`. \param x The state. \return The measurement.
+        [[nodiscard]] constexpr linalg::fixed_vector<T, 4> measure(const linalg::fixed_vector<T, N>& x) const noexcept(linalg::detail::nothrow_scalar<T>)
+        {
+            return h(x);
+        }
+        /// \brief `h(x)` generic in the number, which `measure` calls with T: a state of duals gives the Jacobian.
+        /// \tparam U The state's number type. \param x The state. \return (elevation, bearing, range, range rate).
+        template <linalg::scalar U>
+        [[nodiscard]] constexpr linalg::fixed_vector<U, 4> h(const linalg::fixed_vector<U, N>& x) const noexcept(linalg::detail::nothrow_scalar<U>)
+        {
+            const auto rel = detail::measurement::gather<U, 3, N, Map>(x) - linalg::element_cast<U>(translation);
+            const auto vel = detail::measurement::gather<U, 3, N, VelMap>(x) - linalg::element_cast<U>(velocity);
+            const auto s = detail::measurement::sphere_value(linalg::element_cast<U>(rotation) * rel);
+            const U rho = linalg::norm(rel);
+            return {{s[0], s[1], s[2], rho > U(0) ? linalg::dot(rel, vel) / rho : U(0)}};
+        }
+        /// \brief `∂(θ, φ, ρ, ρ̇)/∂x`: `elevation_bearing_range`'s rows, then the range rate's,
+        /// `∂ρ̇/∂p = (v - u)/ρ - ρ̇ (x - t)/ρ²` and `∂ρ̇/∂v = (x - t)/ρ`. \param x The state. \return The Jacobian.
+        [[nodiscard]] constexpr linalg::fixed_matrix<T, 4, N> jacobian(const linalg::fixed_vector<T, N>& x) const noexcept(linalg::detail::nothrow_scalar<T>)
+        {
+            const auto rel = detail::measurement::gather<T, 3, N, Map>(x) - translation;
+            const auto vel = detail::measurement::gather<T, 3, N, VelMap>(x) - velocity;
+            const T rho = linalg::norm(rel);
+            if (rho == T(0))
+                return {};
+            const auto s = detail::measurement::sphere(rotation * rel);
+            const T rate = linalg::dot(rel, vel) / rho;
+            auto j = detail::measurement::scatter<N, Map>(linalg::stack(linalg::stack(linalg::stack(s.dtheta, s.dphi), s.drho) * rotation,
+                                                                        linalg::fixed_matrix<T, 1, 3>{}));
+            for (std::size_t k = 0; k < 3; ++k) {
+                j(3, static_cast<std::size_t>(Map[k])) += vel[k] / rho - rate * rel[k] / (rho * rho);
+                j(3, static_cast<std::size_t>(VelMap[k])) += rel[k] / rho;
+            }
+            return j;
+        }
+        /// \brief `R`. \return The noise covariance.
+        [[nodiscard]] constexpr linalg::fixed_matrix<T, 4, 4> covariance() const noexcept { return noise; }
+        /// \brief The state at `(θ, φ, ρ, ρ̇)`: the position, and the sensor's velocity plus `ρ̇` along the line of
+        /// sight; other components zero. \param z The measurement. \return The state.
+        [[nodiscard]] constexpr linalg::fixed_vector<T, N> inverse(const linalg::fixed_vector<T, 4>& z) const noexcept(linalg::detail::nothrow_scalar<T>)
+        {
+            const auto back = linalg::transpose(rotation);
+            const auto p = back * geometry::sphere_to_cart(z[2], z[1], z[0]) + translation;
+            const auto v = back * geometry::sphere_to_cart(z[3], z[1], z[0]) + velocity;
+            linalg::fixed_vector<T, N> x{};
+            for (std::size_t i = 0; i < 3; ++i) {
+                x[static_cast<std::size_t>(Map[i])] = p[i];
+                x[static_cast<std::size_t>(VelMap[i])] = v[i];
+            }
+            return x;
+        }
     };
 
 } // namespace snicholls::tracking

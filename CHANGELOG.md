@@ -3,6 +3,17 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.43.0 - 2026-12-17
+
+### Added
+
+- **`tracking::elevation_bearing_range_rate<T, N, Map, VelMap>`**, Stone Soup's
+  `CartesianToElevationBearingRangeRate`: `(θ, φ, ρ, ρ̇)` of a target in space from a translated, rotated, moving
+  sensor. The angles and range are `elevation_bearing_range`'s; the rate is the relative velocity along the line of
+  sight from the unrotated relative position, as Stone Soup computes it. Analytic Jacobian (equal to central
+  differences and to the generated one), zero at the sensor's own position, and `inverse`, which puts the whole rate
+  along the line of sight as Stone Soup's `inverse_function` does.
+
 ## 0.42.0 - 2026-12-17
 
 Every pass of `sa_is_parallel` runs in blocks.

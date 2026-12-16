@@ -104,6 +104,17 @@ int main()
     const auto jd = doppler.jacobian(aircraft);
     ok &= check(near(je(1, 0), -4.0 / 25, 1e-15) && near(jd(2, 5), 12.0 / 13, 1e-15) && near(jr(2, 4), 12.0 / 13, 1e-15), "3-D Jacobians: bearing, range and rate rows");
 
+    // A 3-D Doppler radar: elevation, bearing, range and range rate, reversible with the rate along the line of sight
+    const tr::elevation_bearing_range_rate<double, 6, xyz, vxyz> radar4{{{1e-6, 0, 0, 0, 0, 1e-6, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0.01}}, site};
+    const auto z4 = radar4.measure(aircraft);
+    const auto j4 = radar4.jacobian(aircraft);
+    const auto back4 = radar4.inverse(z4);
+    ok &= check(near(z4[0], ze[0], 1e-15) && near(z4[1], ze[1], 1e-15) && near(z4[2], 13, 1e-14) && near(z4[3], zd[2], 1e-15) && radar4.covariance()(3, 3) == 0.01,
+                "elevation, bearing, range and rate");
+    ok &= check(near(j4(3, 5), 12.0 / 13, 1e-15) && near(j4(2, 4), 12.0 / 13, 1e-15) && near(back4[4], 13, 1e-12) && near(back4[5], 12.0 / 13 * 12.0 / 13, 1e-12) &&
+                    radar4.h(aircraft) == radar4.measure(aircraft),
+                "its Jacobian, and its inverse puts the rate along the line of sight");
+
     // In the plane with a moving sensor: a sensor keeping pace with the target sees no range rate
     tr::bearing_range_rate<double, 4, xy, vxy> doppler2{};
     doppler2.velocity = {{10, -3}};

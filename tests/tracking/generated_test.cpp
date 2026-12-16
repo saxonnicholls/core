@@ -46,13 +46,15 @@ using eb = tr::elevation_bearing<double, 6, pos3>;
 using ebr = tr::elevation_bearing_range<double, 6, pos3>;
 using brr2 = tr::bearing_range_rate<double, 4, pos2, vel2>;
 using brr3 = tr::bearing_range_rate<double, 6, pos3, vel3>;
+using ebrr = tr::elevation_bearing_range_rate<double, 6, pos3, vel3>;
 using cv = tr::constant_velocity<double>;
 using v4 = la::fixed_vector<double, 4>;
 using v6 = la::fixed_vector<double, 6>;
 
 // The concepts: every core model is generic, and generated<> keeps the model concepts
 static_assert(tr::generic_measurement_model<lin> && tr::generic_measurement_model<brg> && tr::generic_measurement_model<br> && tr::generic_measurement_model<eb> &&
-              tr::generic_measurement_model<ebr> && tr::generic_measurement_model<brr2> && tr::generic_measurement_model<brr3>);
+              tr::generic_measurement_model<ebr> && tr::generic_measurement_model<brr2> && tr::generic_measurement_model<brr3> &&
+              tr::generic_measurement_model<ebrr>);
 static_assert(tr::generic_transition_model<cv> && tr::generic_transition_model<tr::constant_acceleration<double>> && tr::generic_transition_model<tr::singer<double>> &&
               tr::generic_transition_model<tr::singer_approximate<double>> && tr::generic_transition_model<tr::known_turn_rate<double>> &&
               tr::generic_transition_model<tr::constant_turn<double>> && tr::generic_transition_model<tr::combined<cv, cv>>);
@@ -105,6 +107,7 @@ TEST(TrackingGeneratedMeasurement, EqualsTheHandWrittenJacobianAtRandomStates)
         expect_same_jacobian(ebr{{}, {{1.0, 2.0, -3.0}}, rot}, x6, 1e-14);
         expect_same_jacobian(brr2{{}, {{3.0, -4.0}}, rot, {{0.5, 0.25}}}, x4, 1e-13);
         expect_same_jacobian(brr3{{}, {{1.0, 2.0, -3.0}}, rot, {{0.5, 0.25, -1.0}}}, x6, 1e-13);
+        expect_same_jacobian(ebrr{{}, {{1.0, 2.0, -3.0}}, rot, {{0.5, 0.25, -1.0}}}, x6, 1e-13);
     }
 }
 
