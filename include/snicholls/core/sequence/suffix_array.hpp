@@ -78,7 +78,8 @@
 ///
 /// **Known issues.** Written from the papers (Nong, Zhang and Chan 2009; Xie, Nong, Lao and Xu 2020) and an
 /// analysis of libsais's design, not from its code. Not yet here: names assigned inside the induce, unique-name
-/// compaction, the BWT written during the final induce, and the per-block form of step 2.
+/// compaction and the BWT written during the final induce. Step 2 in parallel is `sa_is_parallel`
+/// (`sequence/parallel_suffix_array.hpp`).
 ///
 /// **Status.** Experimental, new in 0.40.0.
 
@@ -110,6 +111,7 @@ namespace snicholls::sequence {
         short_work = 2,          ///< The bucket counters do not fit in `work` and the free space.
         text_too_long = 3,       ///< The text does not fit the index with its mark: longer than `max_text_v`.
         symbol_out_of_range = 4, ///< A symbol is not below the alphabet.
+        short_scratch = 5,       ///< `sa_is_parallel`'s scratch is smaller than `parallel_scratch_size`.
     };
 
     /// \brief The value of an empty suffix-array entry while it is built: every bit set.
@@ -336,14 +338,50 @@ namespace snicholls::sequence {
             sa[heads[c]++] = bits::mark_if(static_cast<Index>(q), q == 0 || at(t, q - 1) < c);
         }
 
-        template <std::size_t D, typename V, bits::word Index>
-        constexpr void induce(const V& t, std::size_t n, std::span<Index> sa, buckets<Index> bk) noexcept
+        // The scans one level runs: whole and in order here; sequence/parallel_suffix_array.hpp runs level 0's in
+        // rounds of blocks.
+        template <std::size_t D>
+        struct sequential_scans {
+            template <typename V, bits::word Index, typename Heads>
+            constexpr void l(const V& t, std::span<Index> sa, Heads heads) const noexcept
+            {
+                scan_l<D>(t, sa, 0, sa.size(), heads);
+            }
+            template <typename V, bits::word Index, typename Tails>
+            constexpr void s(const V& t, std::span<Index> sa, Tails tails) const noexcept
+            {
+                scan_s<D>(t, sa, 0, sa.size(), tails);
+            }
+            template <typename V, bits::word Index>
+            constexpr void count(const V& t, std::size_t n, counters<Index> c) const noexcept
+            {
+                sais::count(t, n, c);
+            }
+        };
+
+        template <typename V, bits::word Index, typename Scans>
+        constexpr void bounds(const V& t, std::size_t n, buckets<Index> bk, bool tails, const Scans& sc) noexcept
         {
-            bounds(t, n, bk, false);
+            if (bk.c.empty())
+                sc.count(t, n, bk.b);
+            const counters<Index> c = bk.c.empty() ? bk.b : bk.c;
+            Index sum = 0;
+            for (std::size_t k = 0; k < bk.b.size(); ++k) {
+                const Index x = c[k];
+                bk.b[k] = tails ? static_cast<Index>(sum + x) : sum;
+                sum = static_cast<Index>(sum + x);
+            }
+        }
+
+        template <typename V, bits::word Index, typename Scans>
+        constexpr void induce(const V& t, std::size_t n, std::span<Index> sa, buckets<Index> bk,
+                              const Scans& sc) noexcept
+        {
+            bounds(t, n, bk, false, sc);
             seed(t, n, sa, bk.b);
-            scan_l<D>(t, sa, 0, n, bk.b);
-            bounds(t, n, bk, true);
-            scan_s<D>(t, sa, 0, n, bk.b);
+            sc.l(t, sa.first(n), bk.b);
+            bounds(t, n, bk, true, sc);
+            sc.s(t, sa.first(n), bk.b);
         }
 
         struct reduced {
@@ -352,20 +390,21 @@ namespace snicholls::sequence {
         };
 
         // Steps 1 and 2 on one level: the reduced text ends up in sa[n - m, n).
-        template <std::size_t D, typename V, bits::word Index>
-        constexpr reduced reduce(const V& t, std::size_t n, std::span<Index> sa, buckets<Index> bk) noexcept
+        template <std::size_t D, typename V, bits::word Index, typename Scans>
+        constexpr reduced reduce(const V& t, std::size_t n, std::span<Index> sa, buckets<Index> bk,
+                                 const Scans& sc) noexcept
         {
             constexpr Index empty = empty_v<Index>;
             std::ranges::fill(sa, empty);
             if (!bk.c.empty())
-                count(t, n, bk.c);
-            bounds(t, n, bk, true);
+                sc.count(t, n, bk.c);
+            bounds(t, n, bk, true, sc);
             std::size_t m = 0;
             for_each_lms(t, n, [&](std::size_t p) {
                 sa[--bk.b[at(t, p)]] = static_cast<Index>(p);
                 ++m;
             });
-            induce<D>(t, n, sa, bk);
+            induce(t, n, sa, bk, sc);
 
             std::size_t k = 0;
             for (std::size_t i = 0; i < n; ++i) {
@@ -412,13 +451,13 @@ namespace snicholls::sequence {
         }
 
         // Step 4's first half: the sorted LMS suffixes (indices into the LMS list, in sa[0, m)) at their bucket ends.
-        template <std::size_t D, typename V, bits::word Index>
+        template <std::size_t D, typename V, bits::word Index, typename Scans>
         constexpr void place_lms(const V& t, std::size_t n, std::size_t m, std::span<Index> sa,
-                                 buckets<Index> bk) noexcept
+                                 buckets<Index> bk, const Scans& sc) noexcept
         {
             constexpr Index empty = empty_v<Index>;
             if (!bk.c.empty())
-                count(t, n, bk.c);
+                sc.count(t, n, bk.c);
             if (m == 0) {
                 std::ranges::fill(sa, empty);
                 return;
@@ -431,7 +470,7 @@ namespace snicholls::sequence {
                 sa[i] = sa[n - m + sa[i]];
             }
             std::ranges::fill(sa.subspan(m), empty);
-            bounds(t, n, bk, true);
+            bounds(t, n, bk, true, sc);
             for (std::size_t i = m; i-- > 0;) {
                 if (i >= D)
                     prefetch_symbol(t, sa[i - D]);
@@ -489,10 +528,12 @@ namespace snicholls::sequence {
             return true;
         }
 
-        template <std::size_t D, typename V, bits::word Index>
+        // Level 0 runs its scans and counts with `top`; the levels below, a fraction of the work, sequentially.
+        template <std::size_t D, typename V, bits::word Index, typename Scans>
         [[nodiscard]] constexpr result<std::size_t, suffix_array_error>
-        sort_lms(const V& t, std::size_t sigma, std::span<Index> sa, std::span<Index> work) noexcept
+        sort_lms(const V& t, std::size_t sigma, std::span<Index> sa, std::span<Index> work, const Scans& top) noexcept
         {
+            constexpr sequential_scans<D> below{};
             const std::size_t n = std::ranges::size(t);
             if (sa.size() < n)
                 return err(suffix_array_error::short_output);
@@ -510,7 +551,7 @@ namespace snicholls::sequence {
             std::size_t depth = 0;
             auto at_depth = [&](std::size_t d) { return std::span<const level>(levels.data(), d + 1); };
 
-            reduced r = reduce<D>(t, n, sa.first(n), storage(sa, work, at_depth(0), sigma));
+            reduced r = reduce<D>(t, n, sa.first(n), storage(sa, work, at_depth(0), sigma), top);
             while (r.names < r.m) {
                 const std::size_t parent = levels[depth].n;
                 levels[++depth] = {r.m, r.names};
@@ -518,7 +559,7 @@ namespace snicholls::sequence {
                 const buckets<Index> bk = storage(sa, work, at_depth(depth), r.names);
                 if (bk.b.size() != r.names)
                     return err(suffix_array_error::short_work);
-                r = reduce<D>(text, r.m, sa.first(r.m), bk);
+                r = reduce<D>(text, r.m, sa.first(r.m), bk, below);
             }
             // The deepest reduced text has distinct names: its suffix array is the inverse permutation.
             {
@@ -531,12 +572,28 @@ namespace snicholls::sequence {
                 const std::span<const Index> text = sa.subspan(levels[d - 1].n - nd, nd);
                 const buckets<Index> bk = storage(sa, work, at_depth(d), levels[d].sigma);
                 const std::size_t m = d == depth ? r.m : levels[d + 1].n;
-                place_lms<D>(text, nd, m, sa.first(nd), bk);
-                induce<D>(text, nd, sa.first(nd), bk);
+                place_lms<D>(text, nd, m, sa.first(nd), bk, below);
+                induce(text, nd, sa.first(nd), bk, below);
             }
             const std::size_t m = depth == 0 ? r.m : levels[1].n;
-            place_lms<D>(t, n, m, sa.first(n), storage(sa, work, at_depth(0), sigma));
+            place_lms<D>(t, n, m, sa.first(n), storage(sa, work, at_depth(0), sigma), top);
             return ok(m);
+        }
+
+        // Steps 1 to 4 with level 0's scans and counts run by `top`.
+        template <std::size_t D, typename V, bits::word Index, typename Scans>
+        [[nodiscard]] constexpr result<void, suffix_array_error>
+        sa_is(const V& t, std::size_t sigma, std::span<Index> sa, std::span<Index> work, const Scans& top) noexcept
+        {
+            const std::size_t n = std::ranges::size(t);
+            const auto sorted = sort_lms<D>(t, sigma, sa, work, top);
+            if (!sorted)
+                return err(sorted.unwrap_err_unchecked());
+            if (n == 0)
+                return ok();
+            const buckets<Index> bk{{work.first(sigma), {}}, {}};
+            induce(t, n, sa, bk, top);
+            return ok();
         }
 
     } // namespace detail::sais
@@ -576,7 +633,8 @@ namespace snicholls::sequence {
     [[nodiscard]] constexpr result<std::size_t, suffix_array_error>
     sort_lms(const T& text, std::size_t sigma, std::span<Index> sa, std::span<Index> work) noexcept
     {
-        return detail::sais::sort_lms<PrefetchDistance>(symbols(text), sigma, sa, work);
+        return detail::sais::sort_lms<PrefetchDistance>(symbols(text), sigma, sa, work,
+                                                        detail::sais::sequential_scans<PrefetchDistance>{});
     }
 
     /// \brief The final induced sort's first write: suffix `n - 1` at the head of its bucket.
@@ -712,21 +770,8 @@ namespace snicholls::sequence {
     [[nodiscard]] constexpr result<void, suffix_array_error>
     sa_is(const T& text, std::size_t sigma, std::span<Index> sa, std::span<Index> work) noexcept
     {
-        const auto t = symbols(text);
-        const std::size_t n = std::ranges::size(t);
-        const auto sorted = detail::sais::sort_lms<PrefetchDistance>(t, sigma, sa, work);
-        if (!sorted)
-            return err(sorted.unwrap_err_unchecked());
-        if (n == 0)
-            return ok();
-        const std::span<Index> b = work.first(sigma);
-        const detail::sais::buckets<Index> bk{{b, {}}, {}};
-        detail::sais::bounds(t, n, bk, false);
-        detail::sais::seed(t, n, sa, b);
-        detail::sais::scan_l<PrefetchDistance>(t, sa, 0, n, b);
-        detail::sais::bounds(t, n, bk, true);
-        detail::sais::scan_s<PrefetchDistance>(t, sa, 0, n, b);
-        return ok();
+        return detail::sais::sa_is<PrefetchDistance>(symbols(text), sigma, sa, work,
+                                                     detail::sais::sequential_scans<PrefetchDistance>{});
     }
 
     /// \brief The suffix array of `text` by SA-IS, with the symbol type's whole range as the alphabet.

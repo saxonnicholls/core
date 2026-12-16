@@ -3,6 +3,28 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.41.0 - 2026-12-17
+
+SA-IS with its passes over the full text placed in parallel, not only gathered.
+
+### Added
+
+- **`sequence/parallel_suffix_array.hpp`: `sa_is_parallel`**, the same suffix array as `sa_is`, with level 0's
+  bucket counts and all four induce scans run as rounds of blocks by a runner the caller supplies (`run(count, f)`;
+  core starts no thread). A round gathers, counts per block, turns the counts into each block's offsets in each
+  bucket, and places, every step a block or a slice of the alphabet each. A round that induces into itself commits
+  up to the first such position and the next round starts there; when that is less than a block, a block is
+  scanned in order and the rounds shrink. `parallel_layout`, `parallel_scratch_size`, `block_runner`,
+  `sequential_runner`. Tested equal to `sa_is` for every layout, with blocks run in order, backwards and
+  interleaved.
+- `suffix_array_error::short_scratch`.
+
+### Performance
+
+- On one thread, 49% of `sa_is_parallel`'s time on 256 MB of random DNA is in the passes that now run in parallel
+  (Xeon W-3245, load average 16 to 50): the speed-up is capped at about 1.9x until the other level-0 passes (LMS
+  placement, compaction, lengths, naming) and the levels below run in parallel too. Those are next.
+
 ## 0.40.0 - 2026-12-17
 
 Suffix arrays and the LCP, in a new area, `sequence/`, with the bit routines they use.

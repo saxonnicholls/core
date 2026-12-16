@@ -1,6 +1,6 @@
 {
   "name": "snicholls-core",
-  "version": "0.40.0",
+  "version": "0.41.0",
   "description": "Standard-library-only C++ building blocks: concepts with interface twins, results, containers, numerics.",
   "homepage": "https://github.com/saxonnicholls/core",
   "license": "MIT",

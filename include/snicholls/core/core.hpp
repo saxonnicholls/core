@@ -449,6 +449,7 @@
 #include <snicholls/core/reflect/string_traits.hpp>
 #include <snicholls/core/reflect/struct_tuple.hpp>
 #include <snicholls/core/sequence/lcp.hpp>
+#include <snicholls/core/sequence/parallel_suffix_array.hpp>
 #include <snicholls/core/sequence/suffix_array.hpp>
 #include <snicholls/core/sequence/symbols.hpp>
 #include <snicholls/core/signal/complex.hpp>
