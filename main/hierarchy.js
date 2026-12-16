@@ -978,6 +978,7 @@ var hierarchy =
     [ "snicholls::country::KI", "structsnicholls_1_1country_1_1KI.html", null ],
     [ "snicholls::metric::kl_divergence", "structsnicholls_1_1metric_1_1kl__divergence.html", null ],
     [ "snicholls::country::KM", "structsnicholls_1_1country_1_1KM.html", null ],
+    [ "snicholls::stats::kmeans_result&lt; T &gt;", "structsnicholls_1_1stats_1_1kmeans__result.html", null ],
     [ "snicholls::currency::KMF", "structsnicholls_1_1currency_1_1KMF.html", null ],
     [ "snicholls::country::KN", "structsnicholls_1_1country_1_1KN.html", null ],
     [ "snicholls::tracking::known_turn_rate&lt; T &gt;", "structsnicholls_1_1tracking_1_1known__turn__rate.html", null ],

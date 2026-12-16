@@ -1322,6 +1322,7 @@ var annotated_dup =
         [ "bootstrap_distribution", "structsnicholls_1_1stats_1_1bootstrap__distribution.html", "structsnicholls_1_1stats_1_1bootstrap__distribution" ],
         [ "weighted_moments", "structsnicholls_1_1stats_1_1weighted__moments.html", "structsnicholls_1_1stats_1_1weighted__moments" ],
         [ "covariance_matrix", "structsnicholls_1_1stats_1_1covariance__matrix.html", "structsnicholls_1_1stats_1_1covariance__matrix" ],
+        [ "kmeans_result", "structsnicholls_1_1stats_1_1kmeans__result.html", "structsnicholls_1_1stats_1_1kmeans__result" ],
         [ "halton", "classsnicholls_1_1stats_1_1halton.html", "classsnicholls_1_1stats_1_1halton" ],
         [ "sobol", "classsnicholls_1_1stats_1_1sobol.html", "classsnicholls_1_1stats_1_1sobol" ],
         [ "normal_inverse_cdf", "structsnicholls_1_1stats_1_1normal__inverse__cdf.html", "structsnicholls_1_1stats_1_1normal__inverse__cdf" ],

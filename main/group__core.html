@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.38.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.39.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -956,6 +956,8 @@ Files</h2></td></tr>
 <tr class="memdesc:bootstrap_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bootstrap, fast: resampling by indices, by multinomial or Poisson counts, balanced, or in blocks for time series. <br /></td></tr>
 <tr class="memitem:covariance_2Ehpp" id="r_covariance_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="covariance_8hpp.html">covariance.hpp</a></td></tr>
 <tr class="memdesc:covariance_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Covariance matrices from a history of returns: the sample estimate and Ledoit and Wolf's shrinkage. <br /></td></tr>
+<tr class="memitem:kmeans_2Ehpp" id="r_kmeans_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="kmeans_8hpp.html">kmeans.hpp</a></td></tr>
+<tr class="memdesc:kmeans_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gad70ef22ba80b651b061f1e0e245f07f9" title="k-means from restarts starts of k distinct points each (SciPy&#39;s kmeans with an integer k).">snicholls::stats::kmeans</a></span>, <span class="tt">lloyd</span> and <span class="tt">assign</span>: k-means clustering as SciPy's <span class="tt">scipy.cluster.vq.kmeans</span> does it. <br /></td></tr>
 <tr class="memitem:low_5Fdiscrepancy_2Ehpp" id="r_low_5Fdiscrepancy_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="low__discrepancy_8hpp.html">low_discrepancy.hpp</a></td></tr>
 <tr class="memdesc:low__discrepancy_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sobol and Halton sequences: points that fill the unit cube evenly, for faster-converging Monte Carlo. <br /></td></tr>
 <tr class="memitem:multivariate_5Fnormal_2Ehpp" id="r_multivariate_5Fnormal_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="multivariate__normal_8hpp.html">multivariate_normal.hpp</a></td></tr>
@@ -1370,6 +1372,8 @@ Concepts</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A streaming accumulator of <span class="tt">T</span>: <span class="tt">add(t)</span>, <span class="tt">value()</span>, and <span class="tt">merge</span> with another of its kind. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Astats_3A_3Amergeable" id="r_snicholls_3A_3Astats_3A_3Amergeable"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1stats_1_1mergeable.html">snicholls::stats::mergeable</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An accumulator whose partial results can be combined: parallel workers each build one. <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Astats_3A_3Apoint_5Frange" id="r_snicholls_3A_3Astats_3A_3Apoint_5Frange"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1stats_1_1point__range.html">snicholls::stats::point_range</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A contiguous, sized range of points, each a <span class="tt">linalg::fixed_vector&lt;T, D&gt;</span> of a floating-point <span class="tt">T</span>. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Astats_3A_3Anormal_5Fsampler" id="r_snicholls_3A_3Astats_3A_3Anormal_5Fsampler"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1stats_1_1normal__sampler.html">snicholls::stats::normal_sampler</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A source of standard normal draws: <span class="tt">s(g)</span> takes what it needs from the generator <span class="tt">g</span>. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Astats_3A_3Afull_5Frange_5Fgenerator" id="r_snicholls_3A_3Astats_3A_3Afull_5Frange_5Fgenerator"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1stats_1_1full__range__generator.html">snicholls::stats::full_range_generator</a></td></tr>
@@ -3198,6 +3202,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weighted moments of data under resampling counts: total weight, mean and unbiased variance.  <a href="structsnicholls_1_1stats_1_1weighted__moments.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Astats_3A_3Acovariance_5Fmatrix" id="r_snicholls_3A_3Astats_3A_3Acovariance_5Fmatrix"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1stats_1_1covariance__matrix.html">snicholls::stats::covariance_matrix</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A covariance matrix, row-major, with the shrinkage applied to it (0 for the sample estimate).  <a href="structsnicholls_1_1stats_1_1covariance__matrix.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Astats_3A_3Akmeans_5Fresult_3C_20T_20_3E" id="r_snicholls_3A_3Astats_3A_3Akmeans_5Fresult_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1stats_1_1kmeans__result.html">snicholls::stats::kmeans_result&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a clustering found.  <a href="structsnicholls_1_1stats_1_1kmeans__result.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Astats_3A_3Ahalton_3C_20Dims_20_3E" id="r_snicholls_3A_3Astats_3A_3Ahalton_3C_20Dims_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1stats_1_1halton.html">snicholls::stats::halton&lt; Dims &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Halton sequence in <span class="tt">Dims</span> dimensions: dimension <span class="tt">d</span> is the radical inverse in the d-th prime.  <a href="classsnicholls_1_1stats_1_1halton.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Astats_3A_3Asobol_3C_20Dims_20_3E" id="r_snicholls_3A_3Astats_3A_3Asobol_3C_20Dims_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1stats_1_1sobol.html">snicholls::stats::sobol&lt; Dims &gt;</a></td></tr>
@@ -3467,7 +3473,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:gaa1583aa0ec8823339a420408e653e40a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Portable <span class="tt">?</span> as a statement, discarding the value: returns the error of <span class="tt">expr</span> if there is one.  <br /></td></tr>
 <tr class="memitem:ga4402bc98a6b5059cc7188522bf2c869a" id="r_ga4402bc98a6b5059cc7188522bf2c869a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4402bc98a6b5059cc7188522bf2c869a">SNICHOLLS_CORE_VERSION_MAJOR</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga4402bc98a6b5059cc7188522bf2c869a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Major version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;38</td></tr>
+<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;39</td></tr>
 <tr class="memdesc:gadf931df5254614d71dc7949035714742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minor version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga1c04de6f815f1793a0d304d63ec0ea57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patch version of snicholls-core.  <br /></td></tr>
@@ -4953,6 +4959,12 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#gga6637c07c34c92b444b0751e0ac2a418da2c7fa5b4147150b7dfdb1ff83dbfab3e">resampling::poisson</a>
  }</td></tr>
 <tr class="memdesc:ga6637c07c34c92b444b0751e0ac2a418d"><td class="mdescLeft">&#160;</td><td class="mdescRight">How <span class="tt">bootstrap_moments</span> resamples.  <a href="#ga6637c07c34c92b444b0751e0ac2a418d">More...</a><br /></td></tr>
+<tr class="memitem:ga6cb567e916e0e2c5e4b328cde164db21" id="r_ga6cb567e916e0e2c5e4b328cde164db21"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6cb567e916e0e2c5e4b328cde164db21">snicholls::stats::kmeans_error</a> : std::uint8_t { <a class="el" href="#gga6cb567e916e0e2c5e4b328cde164db21a43c7ff3afa4b81a9477c446a84af55f1">kmeans_error::no_points</a> = 1
+, <a class="el" href="#gga6cb567e916e0e2c5e4b328cde164db21adf62546ddce9e97e150c4ea4935d8b52">kmeans_error::no_clusters</a> = 2
+, <a class="el" href="#gga6cb567e916e0e2c5e4b328cde164db21a97d959d93c4ecd7491653c04729d843e">kmeans_error::too_many_clusters</a> = 3
+, <a class="el" href="#gga6cb567e916e0e2c5e4b328cde164db21a938a4176674822f61042d1f76c096b4c">kmeans_error::short_buffer</a> = 4
+ }</td></tr>
+<tr class="memdesc:ga6cb567e916e0e2c5e4b328cde164db21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Why k-means could not run.  <a href="#ga6cb567e916e0e2c5e4b328cde164db21">More...</a><br /></td></tr>
 <tr class="memitem:ga8deca0bb48f6c5bfaf90224029fc69ba" id="r_ga8deca0bb48f6c5bfaf90224029fc69ba"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga8deca0bb48f6c5bfaf90224029fc69ba">snicholls::stats::ransac_error</a> : std::uint8_t { <a class="el" href="#gga8deca0bb48f6c5bfaf90224029fc69baa7c15379f4469cf7c00598e32cf875d4e">ransac_error::too_few_data</a> = 1
 , <a class="el" href="#gga8deca0bb48f6c5bfaf90224029fc69baaa2f620f88fad2183e3e1902f5c3ffa58">ransac_error::no_model</a> = 2
  }</td></tr>
@@ -8180,6 +8192,21 @@ requires plain_struct&lt;S&gt; &amp;&amp; tuple_like&lt;Tup&gt;</td></tr>
 <tr class="memitem:ga2d0ddbcfa95cd97a02100d7818c45148" id="r_ga2d0ddbcfa95cd97a02100d7818c45148"><td class="memTemplParams" colspan="2">template&lt;std::ranges::input_range Rows&gt; </td></tr>
 <tr class="memitem:ga2d0ddbcfa95cd97a02100d7818c45148 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structsnicholls_1_1stats_1_1covariance__matrix.html">covariance_matrix</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2d0ddbcfa95cd97a02100d7818c45148">snicholls::stats::ledoit_wolf</a> (const Rows &amp;rows)</td></tr>
 <tr class="memdesc:ga2d0ddbcfa95cd97a02100d7818c45148"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ledoit and Wolf's shrunk covariance: <span class="tt">(1 - s) S + s mu I</span>, with <span class="tt">s</span> estimated from the data.  <br /></td></tr>
+<tr class="memitem:gae52cf54be1a13351ab24468bcbd1cc56" id="r_gae52cf54be1a13351ab24468bcbd1cc56"><td class="memTemplParams" colspan="2">template&lt;point_range P, point_range C&gt; <br />
+requires std::same_as&lt;std::ranges::range_value_t&lt;P&gt;, std::remove_cv_t&lt;std::ranges::range_value_t&lt;C&gt;&gt;&gt;</td></tr>
+<tr class="memitem:gae52cf54be1a13351ab24468bcbd1cc56 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae52cf54be1a13351ab24468bcbd1cc56">snicholls::stats::assign</a> (const P &amp;points, const C &amp;centroids, std::span&lt; std::size_t &gt; labels) noexcept</td></tr>
+<tr class="memdesc:gae52cf54be1a13351ab24468bcbd1cc56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assigns each point to its nearest centroid (SciPy's <span class="tt">vq</span>).  <br /></td></tr>
+<tr class="memitem:ga58619abf11eef6c6515413f6cec555fa" id="r_ga58619abf11eef6c6515413f6cec555fa"><td class="memTemplParams" colspan="2">template&lt;point_range P, point_range C&gt; <br />
+requires std::same_as&lt;std::ranges::range_value_t&lt;P&gt;, std::ranges::range_value_t&lt;C&gt;&gt;</td></tr>
+<tr class="memitem:ga58619abf11eef6c6515413f6cec555fa template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga58619abf11eef6c6515413f6cec555fa">snicholls::stats::lloyd</a> (const P &amp;points, C &amp;&amp;centroids, std::span&lt; std::size_t &gt; labels, std::span&lt; std::size_t &gt; counts, detail::kmeans::scalar_t&lt; P &gt; thresh=detail::kmeans::scalar_t&lt; P &gt;(1e-5)) noexcept -&gt; <a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; <a class="el" href="structsnicholls_1_1stats_1_1kmeans__result.html">kmeans_result</a>&lt; detail::kmeans::scalar_t&lt; P &gt; &gt;, <a class="el" href="#ga6cb567e916e0e2c5e4b328cde164db21">kmeans_error</a> &gt;</td></tr>
+<tr class="memdesc:ga58619abf11eef6c6515413f6cec555fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lloyd's algorithm from the caller's starting centroids (SciPy's <span class="tt">_kmeans</span>).  <br /></td></tr>
+<tr class="memitem:gad70ef22ba80b651b061f1e0e245f07f9" id="r_gad70ef22ba80b651b061f1e0e245f07f9"><td class="memTemplParams" colspan="2">template&lt;point_range P, point_range B, point_range W, typename Pick&gt; <br />
+requires std::same_as&lt;std::ranges::range_value_t&lt;P&gt;, std::ranges::range_value_t&lt;B&gt;&gt; &amp;&amp; std::same_as&lt;std::ranges::range_value_t&lt;P&gt;, std::ranges::range_value_t&lt;W&gt;&gt; &amp;&amp; std::invocable&lt;Pick&amp;, std::span&lt;std::size_t&gt;, std::size_t&gt;</td></tr>
+<tr class="memitem:gad70ef22ba80b651b061f1e0e245f07f9 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad70ef22ba80b651b061f1e0e245f07f9">snicholls::stats::kmeans</a> (const P &amp;points, std::size_t k, Pick &amp;&amp;pick, std::size_t restarts, B &amp;&amp;best, W &amp;&amp;trial, std::span&lt; std::size_t &gt; labels, std::span&lt; std::size_t &gt; counts, detail::kmeans::scalar_t&lt; P &gt; thresh=detail::kmeans::scalar_t&lt; P &gt;(1e-5)) noexcept(std::is_nothrow_invocable_v&lt; Pick &amp;, std::span&lt; std::size_t &gt;, std::size_t &gt;) -&gt; <a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; <a class="el" href="structsnicholls_1_1stats_1_1kmeans__result.html">kmeans_result</a>&lt; detail::kmeans::scalar_t&lt; P &gt; &gt;, <a class="el" href="#ga6cb567e916e0e2c5e4b328cde164db21">kmeans_error</a> &gt;</td></tr>
+<tr class="memdesc:gad70ef22ba80b651b061f1e0e245f07f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">k-means from <span class="tt">restarts</span> starts of <span class="tt">k</span> distinct points each (SciPy's <span class="tt"><a class="el" href="#gad70ef22ba80b651b061f1e0e245f07f9" title="k-means from restarts starts of k distinct points each (SciPy&#39;s kmeans with an integer k).">kmeans</a></span> with an integer <span class="tt">k</span>).  <br /></td></tr>
+<tr class="memitem:ga2231ed50fc87595f6a490fd75fe1291d" id="r_ga2231ed50fc87595f6a490fd75fe1291d"><td class="memTemplParams" colspan="2">template&lt;full_range_generator G&gt; </td></tr>
+<tr class="memitem:ga2231ed50fc87595f6a490fd75fe1291d template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2231ed50fc87595f6a490fd75fe1291d">snicholls::stats::random_points</a> (G &amp;g) noexcept</td></tr>
+<tr class="memdesc:ga2231ed50fc87595f6a490fd75fe1291d"><td class="mdescLeft">&#160;</td><td class="mdescRight">A <span class="tt">pick</span> for <span class="tt"><a class="el" href="#gad70ef22ba80b651b061f1e0e245f07f9" title="k-means from restarts starts of k distinct points each (SciPy&#39;s kmeans with an integer k).">kmeans</a></span> drawing distinct indices uniformly with Floyd's algorithm through <span class="tt"><a class="el" href="#ga994076086c4d4ef3f1d8877fe5bd0929" title="An unbiased index in [0, n) (Lemire&#39;s nearly divisionless method): one draw almost always.">uniform_index</a></span>.  <br /></td></tr>
 <tr class="memitem:gaa7a250b519634660eec04304e82f1d9c" id="r_gaa7a250b519634660eec04304e82f1d9c"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa7a250b519634660eec04304e82f1d9c">snicholls::stats::radical_inverse</a> (std::uint64_t base, std::uint64_t i) noexcept</td></tr>
 <tr class="memdesc:gaa7a250b519634660eec04304e82f1d9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The radical inverse of <span class="tt">i</span> in <span class="tt">base</span>: its digits mirrored about the point, <span class="tt">0.d0 d1 d2...</span>.  <br /></td></tr>
 <tr class="memitem:gafd4aa290094b9e09e9a34db3e612efd8" id="r_gafd4aa290094b9e09e9a34db3e612efd8"><td class="memTemplParams" colspan="2">template&lt;typename S, full_range_generator G, typename T, std::size_t N&gt; <br />
@@ -9581,7 +9608,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;38</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;39</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -15208,6 +15235,42 @@ template&lt;template&lt; typename... &gt; class F, typename L1, typename L2&gt; 
 
 </div>
 </div>
+<a id="ga6cb567e916e0e2c5e4b328cde164db21" name="ga6cb567e916e0e2c5e4b328cde164db21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6cb567e916e0e2c5e4b328cde164db21">&#9670;&#160;</a></span>kmeans_error</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga6cb567e916e0e2c5e4b328cde164db21">snicholls::stats::kmeans_error</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Why k-means could not run. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga6cb567e916e0e2c5e4b328cde164db21a43c7ff3afa4b81a9477c446a84af55f1" name="gga6cb567e916e0e2c5e4b328cde164db21a43c7ff3afa4b81a9477c446a84af55f1"></a>no_points&#160;</td><td class="fielddoc"><p>There are no points. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6cb567e916e0e2c5e4b328cde164db21adf62546ddce9e97e150c4ea4935d8b52" name="gga6cb567e916e0e2c5e4b328cde164db21adf62546ddce9e97e150c4ea4935d8b52"></a>no_clusters&#160;</td><td class="fielddoc"><p><span class="tt">k</span> is 0. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6cb567e916e0e2c5e4b328cde164db21a97d959d93c4ecd7491653c04729d843e" name="gga6cb567e916e0e2c5e4b328cde164db21a97d959d93c4ecd7491653c04729d843e"></a>too_many_clusters&#160;</td><td class="fielddoc"><p><span class="tt">k</span> is more than the points. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6cb567e916e0e2c5e4b328cde164db21a938a4176674822f61042d1f76c096b4c" name="gga6cb567e916e0e2c5e4b328cde164db21a938a4176674822f61042d1f76c096b4c"></a>short_buffer&#160;</td><td class="fielddoc"><p>A buffer is shorter than its documented length. </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="kmeans_8hpp_source.html#l00093">93</a> of file <a class="el" href="kmeans_8hpp_source.html">kmeans.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga1e088b8ad1cec39db5d1b87ae3c97680" name="ga1e088b8ad1cec39db5d1b87ae3c97680"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga1e088b8ad1cec39db5d1b87ae3c97680">&#9670;&#160;</a></span>krylov_status</h2>
 
@@ -20204,7 +20267,7 @@ template&lt;typename T, std::size_t E&gt; </div>
 </div>
 </div>
 <a id="gad7ac249a2636cbf84e87a3fc02850f5f" name="gad7ac249a2636cbf84e87a3fc02850f5f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gad7ac249a2636cbf84e87a3fc02850f5f">&#9670;&#160;</a></span>assign() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gad7ac249a2636cbf84e87a3fc02850f5f">&#9670;&#160;</a></span>assign() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -20259,7 +20322,7 @@ template&lt;word T&gt; </div>
 </div>
 </div>
 <a id="gaef8d39d6d3e1b064ce0a235d98334236" name="gaef8d39d6d3e1b064ce0a235d98334236"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaef8d39d6d3e1b064ce0a235d98334236">&#9670;&#160;</a></span>assign() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gaef8d39d6d3e1b064ce0a235d98334236">&#9670;&#160;</a></span>assign() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -20310,6 +20373,70 @@ template&lt;word T&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The new word. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="bits_8hpp_source.html#l00343">343</a> of file <a class="el" href="bits_8hpp_source.html">bits.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gae52cf54be1a13351ab24468bcbd1cc56" name="gae52cf54be1a13351ab24468bcbd1cc56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae52cf54be1a13351ab24468bcbd1cc56">&#9670;&#160;</a></span>assign() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;point_range P, point_range C&gt; <br />
+requires std::same_as&lt;std::ranges::range_value_t&lt;P&gt;, std::remove_cv_t&lt;std::ranges::range_value_t&lt;C&gt;&gt;&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::stats::assign </td>
+          <td>(</td>
+          <td class="paramtype">const P &amp;</td>          <td class="paramname"><span class="paramname"><em>points</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const C &amp;</td>          <td class="paramname"><span class="paramname"><em>centroids</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::size_t &gt;</td>          <td class="paramname"><span class="paramname"><em>labels</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Assigns each point to its nearest centroid (SciPy's <span class="tt">vq</span>). </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">P</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1point__range.html" title="A contiguous, sized range of points, each a linalg::fixed_vector&lt;T, D&gt; of a floating-point T.">point_range</a></span>. </td></tr>
+    <tr><td class="paramname">C</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1point__range.html" title="A contiguous, sized range of points, each a linalg::fixed_vector&lt;T, D&gt; of a floating-point T.">point_range</a></span> of the same point type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">points</td><td>The points. </td></tr>
+    <tr><td class="paramname">centroids</td><td>The centroids. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>not empty. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">labels</td><td>Receives each point's centroid index; at least as long as the points (</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The mean distance from a point to its centroid, 0 for no points. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="kmeans_8hpp_source.html#l00120">120</a> of file <a class="el" href="kmeans_8hpp_source.html">kmeans.hpp</a>.</p>
 
 </div>
 </div>
@@ -24416,7 +24543,7 @@ template&lt;typename Bindings, typename Kit&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>What failed, each line prefixed <span class="tt">name: </span>; empty when every implementation conforms. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="twin__bindings_8hpp_source.html#l00427">427</a> of file <a class="el" href="twin__bindings_8hpp_source.html">twin_bindings.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="twin__bindings_8hpp_source.html#l00430">430</a> of file <a class="el" href="twin__bindings_8hpp_source.html">twin_bindings.hpp</a>.</p>
 
 </div>
 </div>
@@ -42447,6 +42574,101 @@ template&lt;linalg::scalar T, std::size_t N&gt; </div>
 
 </div>
 </div>
+<a id="gad70ef22ba80b651b061f1e0e245f07f9" name="gad70ef22ba80b651b061f1e0e245f07f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad70ef22ba80b651b061f1e0e245f07f9">&#9670;&#160;</a></span>kmeans()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;point_range P, point_range B, point_range W, typename Pick&gt; <br />
+requires std::same_as&lt;std::ranges::range_value_t&lt;P&gt;, std::ranges::range_value_t&lt;B&gt;&gt; &amp;&amp; std::same_as&lt;std::ranges::range_value_t&lt;P&gt;, std::ranges::range_value_t&lt;W&gt;&gt; &amp;&amp; std::invocable&lt;Pick&amp;, std::span&lt;std::size_t&gt;, std::size_t&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::stats::kmeans </td>
+          <td>(</td>
+          <td class="paramtype">const P &amp;</td>          <td class="paramname"><span class="paramname"><em>points</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>k</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Pick &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>pick</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>restarts</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">B &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>best</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">W &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>trial</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::size_t &gt;</td>          <td class="paramname"><span class="paramname"><em>labels</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::size_t &gt;</td>          <td class="paramname"><span class="paramname"><em>counts</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">detail::kmeans::scalar_t&lt; P &gt;</td>          <td class="paramname"><span class="paramname"><em>thresh</em></span><span class="paramdefsep"> = </span><span class="paramdefval">detail::kmeans::scalar_t&lt;P&gt;(1e-5)</span>&#160;)-&gt;<a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; <a class="el" href="structsnicholls_1_1stats_1_1kmeans__result.html">kmeans_result</a>&lt; detail::kmeans::scalar_t&lt; P &gt; &gt;, <a class="el" href="#ga6cb567e916e0e2c5e4b328cde164db21">kmeans_error</a> &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>k-means from <span class="tt">restarts</span> starts of <span class="tt">k</span> distinct points each (SciPy's <span class="tt"><a class="el" href="#gad70ef22ba80b651b061f1e0e245f07f9" title="k-means from restarts starts of k distinct points each (SciPy&#39;s kmeans with an integer k).">kmeans</a></span> with an integer <span class="tt">k</span>). </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">P</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1point__range.html" title="A contiguous, sized range of points, each a linalg::fixed_vector&lt;T, D&gt; of a floating-point T.">point_range</a></span>. </td></tr>
+    <tr><td class="paramname">B</td><td>A mutable <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1point__range.html" title="A contiguous, sized range of points, each a linalg::fixed_vector&lt;T, D&gt; of a floating-point T.">point_range</a></span> of the same point type. </td></tr>
+    <tr><td class="paramname">W</td><td>A mutable <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1point__range.html" title="A contiguous, sized range of points, each a linalg::fixed_vector&lt;T, D&gt; of a floating-point T.">point_range</a></span> of the same point type. </td></tr>
+    <tr><td class="paramname">Pick</td><td><span class="tt">pick(std::span&lt;std::size_t&gt; indices, std::size_t n)</span> fills <span class="tt">indices</span> with distinct indices below <span class="tt">n</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">points</td><td>The points. </td></tr>
+    <tr><td class="paramname">k</td><td>The clusters wanted. </td></tr>
+    <tr><td class="paramname">pick</td><td>Chooses each start. </td></tr>
+    <tr><td class="paramname">restarts</td><td>The runs, at least 1 (0 is taken as 1). </td></tr>
+    <tr><td class="paramname">best</td><td>Receives the best run's centroids in its first <span class="tt">k</span>; at least <span class="tt">k</span> long. </td></tr>
+    <tr><td class="paramname">trial</td><td>Working space; at least <span class="tt">k</span> long. </td></tr>
+    <tr><td class="paramname">labels</td><td>Receives each point's centroid in <span class="tt">best</span>; at least as long as the points. </td></tr>
+    <tr><td class="paramname">counts</td><td>Working space; at least <span class="tt">k</span> long. </td></tr>
+    <tr><td class="paramname">thresh</td><td>As for <span class="tt"><a class="el" href="#ga58619abf11eef6c6515413f6cec555fa" title="Lloyd&#39;s algorithm from the caller&#39;s starting centroids (SciPy&#39;s _kmeans).">lloyd</a></span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The best run's result, or a <span class="tt"><a class="el" href="#ga6cb567e916e0e2c5e4b328cde164db21" title="Why k-means could not run.">kmeans_error</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="kmeans_8hpp_source.html#l00222">222</a> of file <a class="el" href="kmeans_8hpp_source.html">kmeans.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga34bb5bc3b2b8c91888fc7dfb6fe42b2a" name="ga34bb5bc3b2b8c91888fc7dfb6fe42b2a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga34bb5bc3b2b8c91888fc7dfb6fe42b2a">&#9670;&#160;</a></span>kv_bytes_of() <span class="overload">[1/2]</span></h2>
 
@@ -45499,6 +45721,75 @@ template&lt;linalg::scalar T&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">(x, y, z)</span>, metres. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="geodetic_8hpp_source.html#l00083">83</a> of file <a class="el" href="geodetic_8hpp_source.html">geodetic.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga58619abf11eef6c6515413f6cec555fa" name="ga58619abf11eef6c6515413f6cec555fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga58619abf11eef6c6515413f6cec555fa">&#9670;&#160;</a></span>lloyd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;point_range P, point_range C&gt; <br />
+requires std::same_as&lt;std::ranges::range_value_t&lt;P&gt;, std::ranges::range_value_t&lt;C&gt;&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::stats::lloyd </td>
+          <td>(</td>
+          <td class="paramtype">const P &amp;</td>          <td class="paramname"><span class="paramname"><em>points</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">C &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>centroids</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::size_t &gt;</td>          <td class="paramname"><span class="paramname"><em>labels</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::size_t &gt;</td>          <td class="paramname"><span class="paramname"><em>counts</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">detail::kmeans::scalar_t&lt; P &gt;</td>          <td class="paramname"><span class="paramname"><em>thresh</em></span><span class="paramdefsep"> = </span><span class="paramdefval">detail::kmeans::scalar_t&lt;P&gt;(1e-5)</span>&#160;)-&gt;<a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; <a class="el" href="structsnicholls_1_1stats_1_1kmeans__result.html">kmeans_result</a>&lt; detail::kmeans::scalar_t&lt; P &gt; &gt;, <a class="el" href="#ga6cb567e916e0e2c5e4b328cde164db21">kmeans_error</a> &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lloyd's algorithm from the caller's starting centroids (SciPy's <span class="tt">_kmeans</span>). </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">P</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1point__range.html" title="A contiguous, sized range of points, each a linalg::fixed_vector&lt;T, D&gt; of a floating-point T.">point_range</a></span>. </td></tr>
+    <tr><td class="paramname">C</td><td>A mutable <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1point__range.html" title="A contiguous, sized range of points, each a linalg::fixed_vector&lt;T, D&gt; of a floating-point T.">point_range</a></span> of the same point type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">points</td><td>The points. </td></tr>
+    <tr><td class="paramname">centroids</td><td>The starting centroids, <span class="tt">k</span> of them; receives the result's centroids in its first <span class="tt">k</span>. </td></tr>
+    <tr><td class="paramname">labels</td><td>Receives each point's centroid among those kept; at least as long as the points. </td></tr>
+    <tr><td class="paramname">counts</td><td>Working space; at least <span class="tt">k</span> long. </td></tr>
+    <tr><td class="paramname">thresh</td><td>Stop when the mean distance changes by no more than this from one pass to the next. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The result, or a <span class="tt"><a class="el" href="#ga6cb567e916e0e2c5e4b328cde164db21" title="Why k-means could not run.">kmeans_error</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="kmeans_8hpp_source.html#l00159">159</a> of file <a class="el" href="kmeans_8hpp_source.html">kmeans.hpp</a>.</p>
 
 </div>
 </div>
@@ -59081,6 +59372,50 @@ template&lt;linalg::scalar T&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A value in <span class="tt">[0, 1)</span>. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="low__discrepancy_8hpp_source.html#l00137">137</a> of file <a class="el" href="low__discrepancy_8hpp_source.html">low_discrepancy.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga2231ed50fc87595f6a490fd75fe1291d" name="ga2231ed50fc87595f6a490fd75fe1291d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2231ed50fc87595f6a490fd75fe1291d">&#9670;&#160;</a></span>random_points()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;full_range_generator G&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::stats::random_points </td>
+          <td>(</td>
+          <td class="paramtype">G &amp;</td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A <span class="tt">pick</span> for <span class="tt"><a class="el" href="#gad70ef22ba80b651b061f1e0e245f07f9" title="k-means from restarts starts of k distinct points each (SciPy&#39;s kmeans with an integer k).">kmeans</a></span> drawing distinct indices uniformly with Floyd's algorithm through <span class="tt"><a class="el" href="#ga994076086c4d4ef3f1d8877fe5bd0929" title="An unbiased index in [0, n) (Lemire&#39;s nearly divisionless method): one draw almost always.">uniform_index</a></span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">G</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1full__range__generator.html" title="A generator of 32 or 64 full bits: [0, 2^32) or [0, 2^64).">full_range_generator</a></span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>The generator, held by reference: it must outlive the picker. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The picker: <span class="tt">k</span> draws per start, in no particular order, without allocation. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="kmeans_8hpp_source.html#l00263">263</a> of file <a class="el" href="kmeans_8hpp_source.html">kmeans.hpp</a>.</p>
 
 </div>
 </div>

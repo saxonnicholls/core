@@ -88,6 +88,7 @@ var concepts =
       [ "stats", null, [
         [ "accumulator", "conceptsnicholls_1_1stats_1_1accumulator.html", null ],
         [ "mergeable", "conceptsnicholls_1_1stats_1_1mergeable.html", null ],
+        [ "point_range", "conceptsnicholls_1_1stats_1_1point__range.html", null ],
         [ "normal_sampler", "conceptsnicholls_1_1stats_1_1normal__sampler.html", null ],
         [ "full_range_generator", "conceptsnicholls_1_1stats_1_1full__range__generator.html", null ],
         [ "standard_int_type", "conceptsnicholls_1_1stats_1_1standard__int__type.html", null ]

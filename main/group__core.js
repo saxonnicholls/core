@@ -429,6 +429,7 @@ var group__core =
     [ "accumulators.hpp", "accumulators_8hpp.html", null ],
     [ "bootstrap.hpp", "bootstrap_8hpp.html", null ],
     [ "covariance.hpp", "covariance_8hpp.html", null ],
+    [ "kmeans.hpp", "kmeans_8hpp.html", null ],
     [ "low_discrepancy.hpp", "low__discrepancy_8hpp.html", null ],
     [ "multivariate_normal.hpp", "multivariate__normal_8hpp.html", null ],
     [ "normal.hpp", "normal_8hpp.html", null ],
@@ -633,6 +634,7 @@ var group__core =
     [ "snicholls::plain_struct", "conceptsnicholls_1_1plain__struct.html", null ],
     [ "snicholls::stats::accumulator", "conceptsnicholls_1_1stats_1_1accumulator.html", null ],
     [ "snicholls::stats::mergeable", "conceptsnicholls_1_1stats_1_1mergeable.html", null ],
+    [ "snicholls::stats::point_range", "conceptsnicholls_1_1stats_1_1point__range.html", null ],
     [ "snicholls::stats::normal_sampler", "conceptsnicholls_1_1stats_1_1normal__sampler.html", null ],
     [ "snicholls::stats::full_range_generator", "conceptsnicholls_1_1stats_1_1full__range__generator.html", null ],
     [ "snicholls::stats::standard_int_type", "conceptsnicholls_1_1stats_1_1standard__int__type.html", null ],
@@ -7084,6 +7086,11 @@ var group__core =
       [ "target", "structsnicholls_1_1stats_1_1covariance__matrix.html#a39a6fa37faa238dd0cd06a8840e37d21", null ],
       [ "values", "structsnicholls_1_1stats_1_1covariance__matrix.html#ae04892ff1623dddd1f498ef35c720d84", null ]
     ] ],
+    [ "snicholls::stats::kmeans_result&lt; T &gt;", "structsnicholls_1_1stats_1_1kmeans__result.html", [
+      [ "distortion", "structsnicholls_1_1stats_1_1kmeans__result.html#a75332a3e427db757aa7e0fc69e86797b", null ],
+      [ "iterations", "structsnicholls_1_1stats_1_1kmeans__result.html#a3ae59907f7fdf8af2119244905b85c07", null ],
+      [ "k", "structsnicholls_1_1stats_1_1kmeans__result.html#a565b511158bdaa7f193c8494806567de", null ]
+    ] ],
     [ "snicholls::stats::halton&lt; Dims &gt;", "classsnicholls_1_1stats_1_1halton.html", [
       [ "halton", "classsnicholls_1_1stats_1_1halton.html#a1bd1961c503ef7ebb7a0260c2ee797f5", null ],
       [ "index", "classsnicholls_1_1stats_1_1halton.html#af0cfb0053314baa50cfe6bcb8c69b54d", null ],
@@ -8467,6 +8474,12 @@ var group__core =
       [ "snicholls::key_state::retired", "group__core.html#gga1bd9cafcc1c899d658e91e900e9df863aa5597e8979d5ae6e4c58a4bc14cefd05", null ],
       [ "snicholls::key_state::destroyed", "group__core.html#gga1bd9cafcc1c899d658e91e900e9df863aff9a344674366cee6d23a1e3bda6c176", null ]
     ] ],
+    [ "snicholls::stats::kmeans_error", "group__core.html#ga6cb567e916e0e2c5e4b328cde164db21", [
+      [ "snicholls::stats::kmeans_error::no_points", "group__core.html#gga6cb567e916e0e2c5e4b328cde164db21a43c7ff3afa4b81a9477c446a84af55f1", null ],
+      [ "snicholls::stats::kmeans_error::no_clusters", "group__core.html#gga6cb567e916e0e2c5e4b328cde164db21adf62546ddce9e97e150c4ea4935d8b52", null ],
+      [ "snicholls::stats::kmeans_error::too_many_clusters", "group__core.html#gga6cb567e916e0e2c5e4b328cde164db21a97d959d93c4ecd7491653c04729d843e", null ],
+      [ "snicholls::stats::kmeans_error::short_buffer", "group__core.html#gga6cb567e916e0e2c5e4b328cde164db21a938a4176674822f61042d1f76c096b4c", null ]
+    ] ],
     [ "snicholls::linalg::krylov_status", "group__core.html#ga1e088b8ad1cec39db5d1b87ae3c97680", [
       [ "snicholls::linalg::krylov_status::converged", "group__core.html#gga1e088b8ad1cec39db5d1b87ae3c97680a7de33615d7fbc1cb7bc608d12f1993d2", null ],
       [ "snicholls::linalg::krylov_status::iteration_limit", "group__core.html#gga1e088b8ad1cec39db5d1b87ae3c97680a9b7f0e4566f0d9d3e6563474a5d6aad1", null ],
@@ -9101,6 +9114,7 @@ var group__core =
     [ "snicholls::ascii_iequals", "group__core.html#gaaf0ac55b1d0545adf81f5a1e395c041b", null ],
     [ "snicholls::bits::assign", "group__core.html#gad7ac249a2636cbf84e87a3fc02850f5f", null ],
     [ "snicholls::bits::assign", "group__core.html#gaef8d39d6d3e1b064ce0a235d98334236", null ],
+    [ "snicholls::stats::assign", "group__core.html#gae52cf54be1a13351ab24468bcbd1cc56", null ],
     [ "snicholls::wf::at_least", "group__core.html#ga2839bf606d1d9c8089fb16af84698ad1", null ],
     [ "snicholls::game::attribute_change", "group__core.html#gafc4bb2e658c2a44aeb783033722ac6e3", null ],
     [ "snicholls::game::attribute_change", "group__core.html#gacfc919e6f74ca5d44dcd6ab472a9bf00", null ],
@@ -9566,6 +9580,7 @@ var group__core =
     [ "snicholls::kind_of", "group__core.html#ga67a2e9ee22e404d279459d5aaeb4c9d8", null ],
     [ "snicholls::math::kl_div", "group__core.html#gad6f7f57ff9d7138df2643b8c6401f45a", null ],
     [ "snicholls::tracking::kl_divergence", "group__core.html#gaaa4ac84a5e14df4272baafb55873dc56", null ],
+    [ "snicholls::stats::kmeans", "group__core.html#gad70ef22ba80b651b061f1e0e245f07f9", null ],
     [ "snicholls::kv_backup_adapter", "group__core.html#ga3b716b445df3461b17e06b254865886d", null ],
     [ "snicholls::kv_bytes_of", "group__core.html#ga34bb5bc3b2b8c91888fc7dfb6fe42b2a", null ],
     [ "snicholls::kv_bytes_of", "group__core.html#ga8f7eeb3cc169b798f4c1ffd2fa91ce30", null ],
@@ -9632,6 +9647,7 @@ var group__core =
     [ "snicholls::math::linearised", "group__core.html#ga9f8454af0b2008a0c8e157647b18a139", null ],
     [ "snicholls::stochastic::ljung_box", "group__core.html#ga1a8796ffd5bd8dd716d8121912324f1c", null ],
     [ "snicholls::geometry::lla_to_ecef", "group__core.html#gaa7b42d39f25423b87f38ce6e9a9e9f81", null ],
+    [ "snicholls::stats::lloyd", "group__core.html#ga58619abf11eef6c6515413f6cec555fa", null ],
     [ "snicholls::fsm::load", "group__core.html#ga45b0d84db57e05d7b870a2272646f25e", null ],
     [ "snicholls::fsm::load_version", "group__core.html#ga6e50f8e93a59eeb99b66f80d3842beae", null ],
     [ "snicholls::tracking::log_likelihood", "group__core.html#gac4815ff1a2a151ed6039ac4535e33997", null ],
@@ -9917,6 +9933,7 @@ var group__core =
     [ "snicholls::stochastic::quadratic_variation", "group__core.html#ga5d7cf5201ffb578dc72357bfeacfc13f", null ],
     [ "snicholls::geometry::radians", "group__core.html#gaf9b81f0ed02d73da3888e1eee4a8508c", null ],
     [ "snicholls::stats::radical_inverse", "group__core.html#gaa7a250b519634660eec04304e82f1d9c", null ],
+    [ "snicholls::stats::random_points", "group__core.html#ga2231ed50fc87595f6a490fd75fe1291d", null ],
     [ "snicholls::stats::random_u64", "group__core.html#gaca0a11c5b3d6279bc5d29641b8e073b8", null ],
     [ "snicholls::bits::range_mask", "group__core.html#gaf152479a5aaa63aeb178ba1c0986aa8d", null ],
     [ "snicholls::bits::rank", "group__core.html#ga71bd8710c7736e0a293e11bd3d6b4dec", null ],

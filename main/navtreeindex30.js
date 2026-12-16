@@ -1,5 +1,16 @@
 var NAVTREEINDEX30 =
 {
+"structsnicholls_1_1currency_1_1CHF.html#adcb51e95e3e269dbe568effc95822315":[11,0,0,5,58,0],
+"structsnicholls_1_1currency_1_1CHW.html":[11,0,0,5,59],
+"structsnicholls_1_1currency_1_1CHW.html#a169d86d85014dd86dfdef64de445f5dd":[11,0,0,5,59,0],
+"structsnicholls_1_1currency_1_1CLF.html":[11,0,0,5,60],
+"structsnicholls_1_1currency_1_1CLF.html#ae23d4d4bd11d547376b5188068354ee3":[11,0,0,5,60,0],
+"structsnicholls_1_1currency_1_1CLP.html":[11,0,0,5,61],
+"structsnicholls_1_1currency_1_1CLP.html#adce54eda0a711eba34e8ec7f10dc7d07":[11,0,0,5,61,0],
+"structsnicholls_1_1currency_1_1CNY.html":[11,0,0,5,62],
+"structsnicholls_1_1currency_1_1CNY.html#a420edcee0013ceef1e5b2e863f3b007b":[11,0,0,5,62,0],
+"structsnicholls_1_1currency_1_1COP.html":[11,0,0,5,63],
+"structsnicholls_1_1currency_1_1COP.html#aee0892a2b2ae227a8e4961ea7f46812a":[11,0,0,5,63,0],
 "structsnicholls_1_1currency_1_1COU.html":[11,0,0,5,64],
 "structsnicholls_1_1currency_1_1COU.html#ae948755f09efb6864c16217e01874223":[11,0,0,5,64,0],
 "structsnicholls_1_1currency_1_1CRC.html":[11,0,0,5,65],
@@ -238,16 +249,5 @@ var NAVTREEINDEX30 =
 "structsnicholls_1_1currency_1_1NIC.html#a2790c16f6fc14196e861f5242e4aa599":[11,0,0,5,181,0],
 "structsnicholls_1_1currency_1_1NIO.html":[11,0,0,5,182],
 "structsnicholls_1_1currency_1_1NIO.html#a5f63f3404dc987106f69ac993364b091":[11,0,0,5,182,0],
-"structsnicholls_1_1currency_1_1NLG.html":[11,0,0,5,183],
-"structsnicholls_1_1currency_1_1NLG.html#a539ee0af49996c0ed1838660f58402c0":[11,0,0,5,183,0],
-"structsnicholls_1_1currency_1_1NOK.html":[11,0,0,5,184],
-"structsnicholls_1_1currency_1_1NOK.html#a4c2a79778a25e8f3dbd42710537f4532":[11,0,0,5,184,0],
-"structsnicholls_1_1currency_1_1NPR.html":[11,0,0,5,185],
-"structsnicholls_1_1currency_1_1NPR.html#a4c5e5ab71cf626c31ab99a197c4656da":[11,0,0,5,185,0],
-"structsnicholls_1_1currency_1_1NZD.html":[11,0,0,5,186],
-"structsnicholls_1_1currency_1_1NZD.html#aa5813f134dc24dfa2546818d2c013e69":[11,0,0,5,186,0],
-"structsnicholls_1_1currency_1_1OMR.html":[11,0,0,5,187],
-"structsnicholls_1_1currency_1_1OMR.html#aee684f549c09dbd00882bf2fe2e10336":[11,0,0,5,187,0],
-"structsnicholls_1_1currency_1_1PAB.html":[11,0,0,5,188],
-"structsnicholls_1_1currency_1_1PAB.html#ac673894510f20d9474fc8e501f70127a":[11,0,0,5,188,0]
+"structsnicholls_1_1currency_1_1NLG.html":[11,0,0,5,183]
 };
