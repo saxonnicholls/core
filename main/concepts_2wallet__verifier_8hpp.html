@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.38.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -149,7 +149,7 @@ Functions</h2></td></tr>
 <div class="line">{</div>
 <div class="line">    <span class="keywordflow">if</span> (!<a class="code hl_function" href="group__core.html#gaae92cb9ff581158c9065b3b30cca019d">is_lowercase_evm_address</a>(address))</div>
 <div class="line">        <span class="keywordflow">return</span> <a class="code hl_function" href="group__core.html#gae7a96680635c6f39f92f52e7f2634565">fail</a>(<a class="code hl_enumvalue" href="group__core.html#gga997cdf403bc1fdb65d339be4800d8bacae55d43eabeefe5a8271b4a3c898bd18f">capability_errc::invalid_argument</a>, {}, <span class="stringliteral">&quot;not a lowercase EVM address&quot;</span>);</div>
-<div class="line">    <span class="keywordflow">return</span> v.verify({chain, address, siwe_message, <a class="code hl_struct" href="structsnicholls_1_1signature.html">signature</a>});</div>
+<div class="line">    <span class="keywordflow">return</span> v.verify({<a class="code hl_variable" href="group__core.html#ga883900fe7ba99376c265a7e26f5d6aeb">chain</a>, address, siwe_message, <a class="code hl_struct" href="structsnicholls_1_1signature.html">signature</a>});</div>
 <div class="line">}</div>
 </div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="sha3_8hpp.html" title="SHA3-224/256/384/512 and SHAKE128/256 (FIPS 202), and Ethereum&#39;s Keccak-256, on one Keccak-f[1600].">hash/sha3.hpp</a></span> (<span class="tt">keccak256</span>), <span class="tt"><a class="el" href="capability__error_8hpp.html" title="snicholls::capability_error: the one error of every capability contract, its code capability_errc,...">capability_error.hpp</a></span>, <span class="tt"><a class="el" href="capability__ids_8hpp.html" title="The identifiers of the capability contracts: bounded inplace_strings, one alias per kind of id,...">capability_ids.hpp</a></span> (<span class="tt">wallet_address</span>); the twin <span class="tt"><a class="el" href="interfaces_2wallet__verifier_8hpp.html" title="snicholls::wallet_verifier_interface: the pure virtual twin of wallet_verifier, and the adapters both...">interfaces/wallet_verifier.hpp</a></span>, the reference <span class="tt"><a class="el" href="wallet__verifier__reference_8hpp.html" title="snicholls::memory_wallet_verifier: the standard-library reference wallet_verifier,...">interfaces/wallet_verifier_reference.hpp</a></span>, the kit <span class="tt"><a class="el" href="wallet__verifier__conformance_8hpp.html" title="snicholls::run_wallet_verifier_conformance: the conformance kit of the wallet_verifier contract.">interfaces/wallet_verifier_conformance.hpp</a></span>. Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Implementations.</b></p><ul>

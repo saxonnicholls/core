@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.38.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -209,7 +209,7 @@ Variables</h2></td></tr>
 </div><!-- fragment --><div class="fragment"><div class="line">    <span class="comment">// Reaching 40 times past a trained context of 4096: the five rescalings of a head of 64 rotary channels, pair by pair</span></div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> method = [](ml::rope_scaling_kind kind) { <span class="keywordflow">return</span> ml::rope_scaling&lt;double&gt;{kind, 40.0, 4096, 32.0, 1.0, 1.0}; };</div>
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_enumvalue" href="group__core.html#ggaa013d97c8c3b51bc39c61b77c316c7b1aac7938d40cfc2307e2bf325d28e7884e">plain</a> = ml::rope_frequency&lt;double&gt;(31, 64), fast = ml::rope_frequency&lt;double&gt;(0, 64);</div>
-<div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_function" href="linear_8hpp.html#a7f753dcb3fe22677ab0d494d93c058bd">linear</a> = ml::rope_scaled_frequency(31, 64, 10000.0, method(ml::rope_scaling_kind::linear));   <span class="comment">// θ / 40</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_function" href="group__core.html#gaa088e9daf4efb4c4cc3d9d1210bd6d25">linear</a> = ml::rope_scaled_frequency(31, 64, 10000.0, method(ml::rope_scaling_kind::linear));   <span class="comment">// θ / 40</span></div>
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_enumvalue" href="group__core.html#gga1b1f83a6f20af477f93e246c8d25a67dab933ce2550c84139419deebb29f405a5">ntk</a> = ml::rope_scaled_frequency(16, 64, 10000.0, method(ml::rope_scaling_kind::ntk));         <span class="comment">// a larger base:</span></div>
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> mid = ml::rope_frequency&lt;double&gt;(16, 64);                                                     <span class="comment">// between the two</span></div>
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_enumvalue" href="group__core.html#gga1b1f83a6f20af477f93e246c8d25a67dabb3462b62cd8db3f9ba007d86f8d1c6d">yarn</a> = ml::rope_scaled_frequency(31, 64, 10000.0, method(ml::rope_scaling_kind::yarn));       <span class="comment">// slow pairs: θ / 40</span></div>

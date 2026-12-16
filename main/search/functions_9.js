@@ -23,5 +23,6 @@ var searchData=
   ['json_5fvalue_5fcodec_20',['json_value_codec',['../classsnicholls_1_1json__value__codec.html#a121f2f3da22f02f688cc380ae48b9aaa',1,'snicholls::json_value_codec::json_value_codec() noexcept=default'],['../classsnicholls_1_1json__value__codec.html#a2eca6b935404be50832457f393e03743',1,'snicholls::json_value_codec::json_value_codec(json_codec_options options) noexcept']]],
   ['json_5fvalue_5finterface_21',['json_value_interface',['../classsnicholls_1_1json__value__interface.html#ab60adea3745b39d832ef8930e4f891cd',1,'snicholls::json_value_interface']]],
   ['json_5fwriter_22',['json_writer',['../classsnicholls_1_1json__writer.html#ab7fc637fb02d80f1d21b2c298a483266',1,'snicholls::json_writer']]],
-  ['jwa_5fconcat_5fkdf_23',['jwa_concat_kdf',['../group__core.html#ga2b515ba49594731b806ad3082696f29a',1,'snicholls']]]
+  ['jvp_23',['jvp',['../group__core.html#ga3379be5d5b4c89d462296e41aa8ed57f',1,'snicholls::math']]],
+  ['jwa_5fconcat_5fkdf_24',['jwa_concat_kdf',['../group__core.html#ga2b515ba49594731b806ad3082696f29a',1,'snicholls']]]
 ];

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.38.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -205,7 +205,7 @@ Functions</h2></td></tr>
 <div class="line">    std::vector&lt;ml::token_data&lt;float&gt;&gt; storage(logits.size());</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// The chain fixed at compile time: penalties over the history, top-k, top-p, temperature, then a draw.</span></div>
-<div class="line">    ml::sampler_chain chain{ml::penalties_sampler&lt;float, 32&gt;{.last_n = 32, .repeat = 1.3f}, ml::top_k_sampler{5},</div>
+<div class="line">    ml::sampler_chain <a class="code hl_variable" href="group__core.html#ga883900fe7ba99376c265a7e26f5d6aeb">chain</a>{ml::penalties_sampler&lt;float, 32&gt;{.last_n = 32, .repeat = 1.3f}, ml::top_k_sampler{5},</div>
 <div class="line">                            ml::top_p_sampler&lt;float&gt;{0.9f}, ml::temperature_sampler&lt;float&gt;{0.8f}, ml::dist_sampler{}};</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// The same chain built at run time, from a request, say.</span></div>
@@ -220,10 +220,10 @@ Functions</h2></td></tr>
 <div class="line">    wyrand g1(2026), g2(2026);</div>
 <div class="line">    std::vector&lt;ml::token_id&gt; <a class="code hl_enumvalue" href="namespacesnicholls.html#a1233e9897a17b596f4838b5d21e92d74a1cb251ec0d568de6a929b520c4aed8d1">text</a>;</div>
 <div class="line">    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> step = 0; <a class="code hl_function" href="activations_8hpp.html#a915a3289564e16b60f8689a66ad9e786">step</a> &lt; 12; ++<a class="code hl_function" href="activations_8hpp.html#a915a3289564e16b60f8689a66ad9e786">step</a>) {</div>
-<div class="line">        <span class="keyword">const</span> ml::token_id a = chain.sample(logits, std::span(storage), g1);</div>
+<div class="line">        <span class="keyword">const</span> ml::token_id a = <a class="code hl_variable" href="group__core.html#ga883900fe7ba99376c265a7e26f5d6aeb">chain</a>.sample(logits, std::span(storage), g1);</div>
 <div class="line">        <span class="keyword">const</span> ml::token_id b = dynamic.sample(logits, std::span(storage), g2);</div>
 <div class="line">        <a class="code hl_function" href="group__core.html#gab1366a52fc6758364b5de782e34cab51">ok</a> &amp;= a == b;   <span class="comment">// the same seed, the same chain: the same token</span></div>
-<div class="line">        chain.accept(a);</div>
+<div class="line">        <a class="code hl_variable" href="group__core.html#ga883900fe7ba99376c265a7e26f5d6aeb">chain</a>.accept(a);</div>
 <div class="line">        dynamic.accept(b);</div>
 <div class="line">        <a class="code hl_enumvalue" href="namespacesnicholls.html#a1233e9897a17b596f4838b5d21e92d74a1cb251ec0d568de6a929b520c4aed8d1">text</a>.push_back(a);</div>
 <div class="line">    }</div>

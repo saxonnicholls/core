@@ -1405,6 +1405,7 @@ var hierarchy =
     [ "snicholls::ml::quantized_kv_cache&lt; C, Layers, Capacity, KBlock, VBlock &gt;", "classsnicholls_1_1ml_1_1quantized__kv__cache.html", null ],
     [ "snicholls::ml::quantized_kv_cache_view&lt; C, KBlock, VBlock &gt;", "classsnicholls_1_1ml_1_1quantized__kv__cache__view.html", null ],
     [ "snicholls::ml::quantized_weights&lt; Block &gt;", "structsnicholls_1_1ml_1_1quantized__weights.html", null ],
+    [ "snicholls::geometry::quaternion&lt; T &gt;", "structsnicholls_1_1geometry_1_1quaternion.html", null ],
     [ "snicholls::fsm::queue_capacity&lt; N &gt;", "structsnicholls_1_1fsm_1_1queue__capacity.html", null ],
     [ "snicholls::quote_request", "structsnicholls_1_1quote__request.html", null ],
     [ "snicholls::game::quotient_game&lt; V &gt;", "classsnicholls_1_1game_1_1quotient__game.html", null ],
@@ -1873,6 +1874,7 @@ var hierarchy =
     [ "snicholls::country::VA", "structsnicholls_1_1country_1_1VA.html", null ],
     [ "snicholls::finance::valuation", "structsnicholls_1_1finance_1_1valuation.html", null ],
     [ "snicholls::math::value_and_jacobian&lt; T, M, N &gt;", "structsnicholls_1_1math_1_1value__and__jacobian.html", null ],
+    [ "snicholls::math::value_and_tangent&lt; T, M &gt;", "structsnicholls_1_1math_1_1value__and__tangent.html", null ],
     [ "snicholls::value_codec_interface&lt; T &gt;", "classsnicholls_1_1value__codec__interface.html", [
       [ "snicholls::value_codec_adapter< T, Impl >", "classsnicholls_1_1value__codec__adapter.html", null ]
     ] ],

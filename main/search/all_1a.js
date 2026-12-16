@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['z_0',['z',['../structsnicholls_1_1ml_1_1moe__losses.html#a179df4b80ff3368cc5a11c86d26be7c5',1,'snicholls::ml::moe_losses']]],
+  ['z_0',['z',['../structsnicholls_1_1geometry_1_1quaternion.html#a0939f8d614918f56573e3b270ea2b253',1,'snicholls::geometry::quaternion::z'],['../structsnicholls_1_1ml_1_1moe__losses.html#a179df4b80ff3368cc5a11c86d26be7c5',1,'snicholls::ml::moe_losses::z']]],
   ['z1_1',['z1',['../structsnicholls_1_1signal_1_1biquad__state.html#ab9bacd5b4620723af21fa14568edfd14',1,'snicholls::signal::biquad_state']]],
   ['z2_2',['z2',['../structsnicholls_1_1signal_1_1biquad__state.html#ad05823df8a70364f7ee026c0ffbedd94',1,'snicholls::signal::biquad_state']]],
   ['z_5floss_5fweight_3',['z_loss_weight',['../structsnicholls_1_1ml_1_1transformer__config.html#aa90d1fb2c2d6056b19a6f68fd5b6f6d8',1,'snicholls::ml::transformer_config']]],

@@ -916,7 +916,8 @@ var annotated_dup =
         [ "pinhole", "structsnicholls_1_1geometry_1_1pinhole.html", "structsnicholls_1_1geometry_1_1pinhole" ],
         [ "plane_fix_result", "structsnicholls_1_1geometry_1_1plane__fix__result.html", "structsnicholls_1_1geometry_1_1plane__fix__result" ],
         [ "ellipsoid", "structsnicholls_1_1geometry_1_1ellipsoid.html", "structsnicholls_1_1geometry_1_1ellipsoid" ],
-        [ "local_frame", "classsnicholls_1_1geometry_1_1local__frame.html", "classsnicholls_1_1geometry_1_1local__frame" ]
+        [ "local_frame", "classsnicholls_1_1geometry_1_1local__frame.html", "classsnicholls_1_1geometry_1_1local__frame" ],
+        [ "quaternion", "structsnicholls_1_1geometry_1_1quaternion.html", "structsnicholls_1_1geometry_1_1quaternion" ]
       ] ],
       [ "linalg", null, [
         [ "inline_executor", "structsnicholls_1_1linalg_1_1inline__executor.html", "structsnicholls_1_1linalg_1_1inline__executor" ],
@@ -949,6 +950,7 @@ var annotated_dup =
       ] ],
       [ "math", null, [
         [ "value_and_jacobian", "structsnicholls_1_1math_1_1value__and__jacobian.html", "structsnicholls_1_1math_1_1value__and__jacobian" ],
+        [ "value_and_tangent", "structsnicholls_1_1math_1_1value__and__tangent.html", "structsnicholls_1_1math_1_1value__and__tangent" ],
         [ "math_limits", "structsnicholls_1_1math_1_1math__limits.html", null ],
         [ "math_limits&lt; double &gt;", "structsnicholls_1_1math_1_1math__limits_3_01double_01_4.html", "structsnicholls_1_1math_1_1math__limits_3_01double_01_4" ],
         [ "math_limits&lt; float &gt;", "structsnicholls_1_1math_1_1math__limits_3_01float_01_4.html", "structsnicholls_1_1math_1_1math__limits_3_01float_01_4" ],

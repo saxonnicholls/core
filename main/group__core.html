@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.38.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -400,6 +400,8 @@ Files</h2></td></tr>
 <tr class="memdesc:coordinates_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga5d748f83a22ec9580a9ea747770c704c" title="(range, bearing) of a point in the plane.">snicholls::geometry::cart_to_polar</a></span>, <span class="tt">cart_to_sphere</span>, <span class="tt">rotation_z</span> and friends: Cartesian, polar and spherical coordinates, and rotations, in Stone Soup's conventions. <br /></td></tr>
 <tr class="memitem:geodetic_2Ehpp" id="r_geodetic_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="geodetic_8hpp.html">geodetic.hpp</a></td></tr>
 <tr class="memdesc:geodetic_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gaa7b42d39f25423b87f38ce6e9a9e9f81" title="ECEF (x, y, z) of a geodetic point.">snicholls::geometry::lla_to_ecef</a></span>, <span class="tt">ecef_to_lla</span> and <span class="tt">local_frame</span>: WGS 84 geodetic, Earth-centred and local East-North-Up coordinates. <br /></td></tr>
+<tr class="memitem:quaternion_2Ehpp" id="r_quaternion_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="quaternion_8hpp.html">quaternion.hpp</a></td></tr>
+<tr class="memdesc:quaternion_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html" title="A Hamilton quaternion w + xi + yj + zk, scalar first; a unit one is a rotation. The default is the id...">snicholls::geometry::quaternion</a></span>: rotations in space as unit quaternions, generic in the number, so a dual number differentiates through them. <br /></td></tr>
 <tr class="memitem:blake2_2Ehpp" id="r_blake2_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blake2_8hpp.html">blake2.hpp</a></td></tr>
 <tr class="memdesc:blake2_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">BLAKE2b and BLAKE2s (RFC 7693), keyed or not, with any output length, usable at compile time. <br /></td></tr>
 <tr class="memitem:blake3_2Ehpp" id="r_blake3_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blake3_8hpp.html">blake3.hpp</a></td></tr>
@@ -664,6 +666,8 @@ Files</h2></td></tr>
 <tr class="memdesc:linalg_2types_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The vocabulary of <span class="tt">snicholls::linalg</span>: matrix and vector views, the error and status codes, triangles, pivots, tolerances. <br /></td></tr>
 <tr class="memitem:autodiff_2Ehpp" id="r_autodiff_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="autodiff_8hpp.html">autodiff.hpp</a></td></tr>
 <tr class="memdesc:autodiff_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derivatives of vector functions by dual numbers: gradients, Jacobians, linearisations and Hessians in one pass, and central differences to check them. <br /></td></tr>
+<tr class="memitem:chain_5Frule_2Ehpp" id="r_chain_5Frule_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="chain__rule_8hpp.html">chain_rule.hpp</a></td></tr>
+<tr class="memdesc:chain__rule_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The chain rule as function composition: maps that carry their Jacobians, composed, fanned out and run side by side. <br /></td></tr>
 <tr class="memitem:constexpr_5Fmath_2Ehpp" id="r_constexpr_5Fmath_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="constexpr__math_8hpp.html">constexpr_math.hpp</a></td></tr>
 <tr class="memdesc:constexpr__math_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">snicholls::math</span>: exp, log, log10, expm1, log1p, sqrt, pow, the trigonometric and hyperbolic functions, erf, gamma, the Bessel function I0, and the normal and chi-square distributions, all <span class="tt">constexpr</span>, for any floating-point type. <br /></td></tr>
 <tr class="memitem:dual_2Ehpp" id="r_dual_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dual_8hpp.html">dual.hpp</a></td></tr>
@@ -1258,6 +1262,8 @@ Concepts</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A source of random test matrices for <span class="tt">truncated_svd</span>: <span class="tt">s(omega, rows, cols)</span> fills <span class="tt">rows x cols</span>, row-major. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Alinalg_3A_3Ascalar" id="r_snicholls_3A_3Alinalg_3A_3Ascalar"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1linalg_1_1scalar.html">snicholls::linalg::scalar</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A number the operations accept: a <span class="tt">math::scalar</span> with <span class="tt">std::numeric_limits</span> and <span class="tt">math::math_limits</span> specialised (<span class="tt">float</span>, <span class="tt">double</span>, <span class="tt">math::dual&lt;T, N&gt;</span>; later half and quantised types). <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Amath_3A_3Alinearised_5Fmap" id="r_snicholls_3A_3Amath_3A_3Alinearised_5Fmap"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1math_1_1linearised__map.html">snicholls::math::linearised_map</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A callable that returns its value and Jacobian at a <span class="tt">fixed_vector&lt;T, N&gt;</span>: <span class="tt">f(x)</span> is a <span class="tt">value_and_jacobian&lt;T, M, N&gt;</span>. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Amath_3A_3Amath_5Fnumber" id="r_snicholls_3A_3Amath_3A_3Amath_5Fnumber"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1math_1_1math__number.html">snicholls::math::math_number</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A number type the functions accept as it is: one with <span class="tt">math_limits</span>. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Amath_3A_3Amath_5Fargument" id="r_snicholls_3A_3Amath_3A_3Amath_5Fargument"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1math_1_1math__argument.html">snicholls::math::math_argument</a></td></tr>
@@ -2101,6 +2107,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An ellipsoid of revolution: semi-major axis <span class="tt"><a class="el" href="structsnicholls_1_1geometry_1_1ellipsoid.html#aaa5cce642f36433ee132ba6c43efd527" title="The semi-major (equatorial) axis, metres.">a</a></span> and flattening <span class="tt"><a class="el" href="structsnicholls_1_1geometry_1_1ellipsoid.html#a45d92ded3362a68264561575d87bf2cd" title="The flattening, (a - b) / a.">f</a></span>.  <a href="structsnicholls_1_1geometry_1_1ellipsoid.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Ageometry_3A_3Alocal_5Fframe_3C_20T_20_3E" id="r_snicholls_3A_3Ageometry_3A_3Alocal_5Fframe_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1geometry_1_1local__frame.html">snicholls::geometry::local_frame&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A local East-North-Up frame anchored at a geodetic origin; its rotation and the origin's ECEF position are computed once.  <a href="classsnicholls_1_1geometry_1_1local__frame.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Ageometry_3A_3Aquaternion_3C_20T_20_3E" id="r_snicholls_3A_3Ageometry_3A_3Aquaternion_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">snicholls::geometry::quaternion&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Hamilton quaternion <span class="tt"><a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html#aa4bc2695771d72dfd690a484821cf8a6" title="The scalar part.">w</a> + xi + yj + zk</span>, scalar first; a unit one is a rotation. The default is the identity.  <a href="structsnicholls_1_1geometry_1_1quaternion.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Ablake2_5Fhash_3C_20Traits_2C_20N_20_3E" id="r_snicholls_3A_3Ablake2_5Fhash_3C_20Traits_2C_20N_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1blake2__hash.html">snicholls::blake2_hash&lt; Traits, N &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">BLAKE2 (RFC 7693) with an <span class="tt">N</span>-byte output: the class behind <span class="tt"><a class="el" href="#gaeb8029f78daff7890b767aae66db965b" title="BLAKE2b with an N-byte output, 1 to 64 (64-bit words, 128-byte blocks).">blake2b</a>&lt;N&gt;</span> and <span class="tt"><a class="el" href="#ga037b80f2df2af2c95232b0e60b130b8d" title="BLAKE2s with an N-byte output, 1 to 32 (32-bit words, 64-byte blocks).">blake2s</a>&lt;N&gt;</span>.  <a href="classsnicholls_1_1blake2__hash.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Ablake3" id="r_snicholls_3A_3Ablake3"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1blake3.html">snicholls::blake3</a></td></tr>
@@ -2483,6 +2491,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A determinant as a sign and a logarithm, so it neither overflows nor underflows: <span class="tt">det = <a class="el" href="structsnicholls_1_1linalg_1_1signed__log__det.html#af5d43a8c3ac4c6988f3a40840f0d5c3d" title="+1, -1, or 0 for a singular factor (then log_abs is minus infinity).">sign</a> * exp(log_abs)</span>.  <a href="structsnicholls_1_1linalg_1_1signed__log__det.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Amath_3A_3Avalue_5Fand_5Fjacobian_3C_20T_2C_20M_2C_20N_20_3E" id="r_snicholls_3A_3Amath_3A_3Avalue_5Fand_5Fjacobian_3C_20T_2C_20M_2C_20N_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1math_1_1value__and__jacobian.html">snicholls::math::value_and_jacobian&lt; T, M, N &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A function's value and Jacobian at a point.  <a href="structsnicholls_1_1math_1_1value__and__jacobian.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Amath_3A_3Avalue_5Fand_5Ftangent_3C_20T_2C_20M_20_3E" id="r_snicholls_3A_3Amath_3A_3Avalue_5Fand_5Ftangent_3C_20T_2C_20M_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1math_1_1value__and__tangent.html">snicholls::math::value_and_tangent&lt; T, M &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A function's value and its derivative along one direction.  <a href="structsnicholls_1_1math_1_1value__and__tangent.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Amath_3A_3Amath_5Flimits_3C_20T_20_3E" id="r_snicholls_3A_3Amath_3A_3Amath_5Flimits_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1math_1_1math__limits.html">snicholls::math::math_limits&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the kernels need to know about a number type: specialise it for a type of your own, as <span class="tt">std::numeric_limits</span> is.  <a href="structsnicholls_1_1math_1_1math__limits.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Amath_3A_3Adual_3C_20T_2C_20N_20_3E" id="r_snicholls_3A_3Amath_3A_3Adual_3C_20T_2C_20N_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1math_1_1dual.html">snicholls::math::dual&lt; T, N &gt;</a></td></tr>
@@ -3457,9 +3467,9 @@ Macros</h2></td></tr>
 <tr class="memdesc:gaa1583aa0ec8823339a420408e653e40a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Portable <span class="tt">?</span> as a statement, discarding the value: returns the error of <span class="tt">expr</span> if there is one.  <br /></td></tr>
 <tr class="memitem:ga4402bc98a6b5059cc7188522bf2c869a" id="r_ga4402bc98a6b5059cc7188522bf2c869a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4402bc98a6b5059cc7188522bf2c869a">SNICHOLLS_CORE_VERSION_MAJOR</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga4402bc98a6b5059cc7188522bf2c869a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Major version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;37</td></tr>
+<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;38</td></tr>
 <tr class="memdesc:gadf931df5254614d71dc7949035714742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minor version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga1c04de6f815f1793a0d304d63ec0ea57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patch version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:ga1e7069d6d9a404d68423cd8a030af191" id="r_ga1e7069d6d9a404d68423cd8a030af191"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1e7069d6d9a404d68423cd8a030af191">SNICHOLLS_CORE_VERSION_CHECK</a>(major,  minor,  patch)</td></tr>
 <tr class="memdesc:ga1e7069d6d9a404d68423cd8a030af191"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode a version as one integer the preprocessor can compare.  <br /></td></tr>
@@ -6693,6 +6703,66 @@ requires std::is_arithmetic_v&lt;T&gt;</td></tr>
 <tr class="memitem:ga25df870e58924d33e0f4b03fd2fdd3d7" id="r_ga25df870e58924d33e0f4b03fd2fdd3d7"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
 <tr class="memitem:ga25df870e58924d33e0f4b03fd2fdd3d7 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga25df870e58924d33e0f4b03fd2fdd3d7">snicholls::geometry::enu_rotation</a> (T lat, T lon) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
 <tr class="memdesc:ga25df870e58924d33e0f4b03fd2fdd3d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rotation from ECEF into East-North-Up at a latitude and longitude.  <br /></td></tr>
+<tr class="memitem:ga4188c9df4614fbf0984812aadd5e0426" id="r_ga4188c9df4614fbf0984812aadd5e0426"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga4188c9df4614fbf0984812aadd5e0426 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4188c9df4614fbf0984812aadd5e0426">snicholls::geometry::conjugate</a> (const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;q) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga4188c9df4614fbf0984812aadd5e0426"><td class="mdescLeft">&#160;</td><td class="mdescRight">The conjugate <span class="tt">w - xi - yj - zk</span>: the inverse rotation of a unit quaternion.  <br /></td></tr>
+<tr class="memitem:ga92dd351d725e65700af3c43295d62273" id="r_ga92dd351d725e65700af3c43295d62273"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga92dd351d725e65700af3c43295d62273 template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga92dd351d725e65700af3c43295d62273">snicholls::geometry::dot</a> (const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;a, const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;b) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga92dd351d725e65700af3c43295d62273"><td class="mdescLeft">&#160;</td><td class="mdescRight">The four-dimensional dot product.  <br /></td></tr>
+<tr class="memitem:ga038a2eff1405c35df52a96b53f280113" id="r_ga038a2eff1405c35df52a96b53f280113"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga038a2eff1405c35df52a96b53f280113 template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga038a2eff1405c35df52a96b53f280113">snicholls::geometry::squared_norm</a> (const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;q) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga038a2eff1405c35df52a96b53f280113"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">|q|²</span>.  <br /></td></tr>
+<tr class="memitem:gae4561c240cd128dbde27a37089921ea1" id="r_gae4561c240cd128dbde27a37089921ea1"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:gae4561c240cd128dbde27a37089921ea1 template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae4561c240cd128dbde27a37089921ea1">snicholls::geometry::norm</a> (const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;q) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:gae4561c240cd128dbde27a37089921ea1"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">|q|</span>.  <br /></td></tr>
+<tr class="memitem:ga952e92cf49028843c3f1cda5de0ccc54" id="r_ga952e92cf49028843c3f1cda5de0ccc54"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga952e92cf49028843c3f1cda5de0ccc54 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga952e92cf49028843c3f1cda5de0ccc54">snicholls::geometry::normalised</a> (const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;q) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga952e92cf49028843c3f1cda5de0ccc54"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">q / |q|</span>, a rotation.  <br /></td></tr>
+<tr class="memitem:ga0338fb1a2f1fee395a7e44e0453253a2" id="r_ga0338fb1a2f1fee395a7e44e0453253a2"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga0338fb1a2f1fee395a7e44e0453253a2 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga0338fb1a2f1fee395a7e44e0453253a2">snicholls::geometry::inverse</a> (const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;q) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga0338fb1a2f1fee395a7e44e0453253a2"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">q⁻¹ = q* / |q|²</span>; for a unit quaternion, the conjugate.  <br /></td></tr>
+<tr class="memitem:ga68b55b2a6c39fcc13037198831709739" id="r_ga68b55b2a6c39fcc13037198831709739"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga68b55b2a6c39fcc13037198831709739 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga68b55b2a6c39fcc13037198831709739">snicholls::geometry::as_vector</a> (const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;q) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga68b55b2a6c39fcc13037198831709739"><td class="mdescLeft">&#160;</td><td class="mdescRight">The four numbers <span class="tt">(w, x, y, z)</span> as a vector, for a filter's state or a dual pass.  <br /></td></tr>
+<tr class="memitem:ga381dd727a1f4ca55babf9fca8b998a56" id="r_ga381dd727a1f4ca55babf9fca8b998a56"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga381dd727a1f4ca55babf9fca8b998a56 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga381dd727a1f4ca55babf9fca8b998a56">snicholls::geometry::from_vector</a> (const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt; &amp;v) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga381dd727a1f4ca55babf9fca8b998a56"><td class="mdescLeft">&#160;</td><td class="mdescRight">The quaternion of four numbers <span class="tt">(w, x, y, z)</span>; not normalised.  <br /></td></tr>
+<tr class="memitem:ga7a6733744a627a41b94a6f3da6666859" id="r_ga7a6733744a627a41b94a6f3da6666859"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga7a6733744a627a41b94a6f3da6666859 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga7a6733744a627a41b94a6f3da6666859">snicholls::geometry::from_axis_angle</a> (const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; &amp;axis, const T &amp;angle) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga7a6733744a627a41b94a6f3da6666859"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rotation by <span class="tt">angle</span> about <span class="tt">axis</span>, right-handed.  <br /></td></tr>
+<tr class="memitem:ga15e9785799fe907b3a27840b4a3008b7" id="r_ga15e9785799fe907b3a27840b4a3008b7"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga15e9785799fe907b3a27840b4a3008b7 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga15e9785799fe907b3a27840b4a3008b7">snicholls::geometry::from_rotation_vector</a> (const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; &amp;v) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga15e9785799fe907b3a27840b4a3008b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The exponential map: the rotation by <span class="tt">|v|</span> about <span class="tt">v / |v|</span>.  <br /></td></tr>
+<tr class="memitem:gaff27b0433ed1bed8e23fcdd03553c215" id="r_gaff27b0433ed1bed8e23fcdd03553c215"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:gaff27b0433ed1bed8e23fcdd03553c215 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaff27b0433ed1bed8e23fcdd03553c215">snicholls::geometry::to_rotation_vector</a> (const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;q) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:gaff27b0433ed1bed8e23fcdd03553c215"><td class="mdescLeft">&#160;</td><td class="mdescRight">The logarithm map: the rotation vector <span class="tt">θ axis</span>, <span class="tt">θ</span> in <span class="tt">[0, π]</span>.  <br /></td></tr>
+<tr class="memitem:gad04c51f50f3c9b202aa14df591a36ad6" id="r_gad04c51f50f3c9b202aa14df591a36ad6"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:gad04c51f50f3c9b202aa14df591a36ad6 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad04c51f50f3c9b202aa14df591a36ad6">snicholls::geometry::to_rotation_matrix</a> (const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;q) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:gad04c51f50f3c9b202aa14df591a36ad6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rotation matrix <span class="tt">R</span> with <span class="tt">R v = rotate(q, v)</span>.  <br /></td></tr>
+<tr class="memitem:gaa9f4667afad11be6b2a98c0fef31cd12" id="r_gaa9f4667afad11be6b2a98c0fef31cd12"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:gaa9f4667afad11be6b2a98c0fef31cd12 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa9f4667afad11be6b2a98c0fef31cd12">snicholls::geometry::from_rotation_matrix</a> (const <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt; &amp;r) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:gaa9f4667afad11be6b2a98c0fef31cd12"><td class="mdescLeft">&#160;</td><td class="mdescRight">The unit quaternion of a rotation matrix, by Shepperd's method (the largest of four pivots), <span class="tt">w &gt;= 0</span>.  <br /></td></tr>
+<tr class="memitem:ga15a6928d3e08aab71434fd0437a6c10d" id="r_ga15a6928d3e08aab71434fd0437a6c10d"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga15a6928d3e08aab71434fd0437a6c10d template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga15a6928d3e08aab71434fd0437a6c10d">snicholls::geometry::from_euler</a> (const T &amp;roll, const T &amp;pitch, const T &amp;yaw) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga15a6928d3e08aab71434fd0437a6c10d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The attitude <span class="tt">R_z(yaw) R_y(pitch) R_x(roll)</span> (aerospace Z-Y-X, body to world).  <br /></td></tr>
+<tr class="memitem:ga1ad41cb43b2fdd7422a8dbffb0e33a2a" id="r_ga1ad41cb43b2fdd7422a8dbffb0e33a2a"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga1ad41cb43b2fdd7422a8dbffb0e33a2a template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1ad41cb43b2fdd7422a8dbffb0e33a2a">snicholls::geometry::to_euler</a> (const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;q) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga1ad41cb43b2fdd7422a8dbffb0e33a2a"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">(roll, pitch, yaw)</span> of <span class="tt"><a class="el" href="#ga15a6928d3e08aab71434fd0437a6c10d" title="The attitude R_z(yaw) R_y(pitch) R_x(roll) (aerospace Z-Y-X, body to world).">from_euler</a></span>, pitch in <span class="tt">[-π/2, π/2]</span>, the others in <span class="tt">(-π, π]</span>; roll 0 at gimbal lock.  <br /></td></tr>
+<tr class="memitem:ga06bdf23fc1ed6b4cb72306d4ccbf573d" id="r_ga06bdf23fc1ed6b4cb72306d4ccbf573d"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga06bdf23fc1ed6b4cb72306d4ccbf573d template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga06bdf23fc1ed6b4cb72306d4ccbf573d">snicholls::geometry::rotate</a> (const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;q, const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; &amp;v) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga06bdf23fc1ed6b4cb72306d4ccbf573d"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">q v q*</span>: <span class="tt">v</span> turned by the rotation <span class="tt">q</span>, as <span class="tt">v + w t + u × t</span> with <span class="tt">t = 2 u × v</span>.  <br /></td></tr>
+<tr class="memitem:ga52945a610357711ed4c707be73119652" id="r_ga52945a610357711ed4c707be73119652"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga52945a610357711ed4c707be73119652 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga52945a610357711ed4c707be73119652">snicholls::geometry::power</a> (const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;q, const T &amp;t) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga52945a610357711ed4c707be73119652"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">q^t</span>: the rotation about the same axis by <span class="tt">t</span> times the angle.  <br /></td></tr>
+<tr class="memitem:ga7e354eaa31a33d76b279de93a16a2271" id="r_ga7e354eaa31a33d76b279de93a16a2271"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga7e354eaa31a33d76b279de93a16a2271 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga7e354eaa31a33d76b279de93a16a2271">snicholls::geometry::slerp</a> (const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;a, const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;b, const T &amp;t) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga7e354eaa31a33d76b279de93a16a2271"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spherical linear interpolation, the shorter arc at constant angular speed: <span class="tt">a</span> at <span class="tt">t = 0</span>, <span class="tt">b</span> (or <span class="tt">-b</span>) at <span class="tt">t = 1</span>.  <br /></td></tr>
+<tr class="memitem:ga55b3452cfb7f8174ee477b9856c1c031" id="r_ga55b3452cfb7f8174ee477b9856c1c031"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga55b3452cfb7f8174ee477b9856c1c031 template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga55b3452cfb7f8174ee477b9856c1c031">snicholls::geometry::angle_between</a> (const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;a, const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;b) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga55b3452cfb7f8174ee477b9856c1c031"><td class="mdescLeft">&#160;</td><td class="mdescRight">The angle of the rotation taking <span class="tt">a</span> to <span class="tt">b</span>, in <span class="tt">[0, π]</span>.  <br /></td></tr>
+<tr class="memitem:ga12c65003c79e796de6242851ad4bcc30" id="r_ga12c65003c79e796de6242851ad4bcc30"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga12c65003c79e796de6242851ad4bcc30 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga12c65003c79e796de6242851ad4bcc30">snicholls::geometry::integrate</a> (const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;q, const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; &amp;omega, const T &amp;dt) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga12c65003c79e796de6242851ad4bcc30"><td class="mdescLeft">&#160;</td><td class="mdescRight">An attitude advanced by body rates <span class="tt">ω</span> held over <span class="tt">dt</span>: <span class="tt">q exp(ω dt)</span>.  <br /></td></tr>
 <tr class="memitem:gace89d770a926ae46bba7e0481738a6fb" id="r_gace89d770a926ae46bba7e0481738a6fb"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gace89d770a926ae46bba7e0481738a6fb">snicholls::hash_combine</a> (std::size_t seed, std::size_t h) noexcept</td></tr>
 <tr class="memdesc:gace89d770a926ae46bba7e0481738a6fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mixes hash value <span class="tt">h</span> into <span class="tt">seed</span> (order-sensitive), in 64 bits on every platform.  <br /></td></tr>
 <tr class="memitem:ga14ac7f6aef25066baa0cefc8417a328f" id="r_ga14ac7f6aef25066baa0cefc8417a328f"><td class="memTemplParams" colspan="2">template&lt;hash_function H, hash_input S, hash_input K&gt; </td></tr>
@@ -7406,6 +7476,36 @@ requires (std::same_as&lt;detail::value_t&lt;EA&gt;, T&gt; &amp;&amp; blas_backe
 <tr class="memitem:gafd9bc6a367c2c55ee9c6693635b762c7" id="r_gafd9bc6a367c2c55ee9c6693635b762c7"><td class="memTemplParams" colspan="2">template&lt;typename F, scalar T, std::size_t N&gt; </td></tr>
 <tr class="memitem:gafd9bc6a367c2c55ee9c6693635b762c7 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gafd9bc6a367c2c55ee9c6693635b762c7">snicholls::math::gradient_fd</a> (F &amp;&amp;f, const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &amp;x, std::type_identity_t&lt; T &gt; step) noexcept(noexcept(f(x)))</td></tr>
 <tr class="memdesc:gafd9bc6a367c2c55ee9c6693635b762c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The gradient of a scalar function by central differences.  <br /></td></tr>
+<tr class="memitem:ga246dd4ac423aa1e0adbd1191244cb157" id="r_ga246dd4ac423aa1e0adbd1191244cb157"><td class="memTemplParams" colspan="2">template&lt;std::size_t N1, typename F, typename G&gt; </td></tr>
+<tr class="memitem:ga246dd4ac423aa1e0adbd1191244cb157 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga246dd4ac423aa1e0adbd1191244cb157">snicholls::math::parallel</a> (F &amp;&amp;f, G &amp;&amp;g) noexcept(std::is_nothrow_constructible_v&lt; std::decay_t&lt; F &gt;, F &gt; &amp;&amp;std::is_nothrow_constructible_v&lt; std::decay_t&lt; G &gt;, G &gt;)</td></tr>
+<tr class="memdesc:ga246dd4ac423aa1e0adbd1191244cb157"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga246dd4ac423aa1e0adbd1191244cb157" title="parallel&lt;N1&gt;(f, g)(x): f of the first N1 inputs and g of the rest, values stacked,...">parallel</a>&lt;N1&gt;(f, g)(x)</span>: <span class="tt">f</span> of the first <span class="tt">N1</span> inputs and <span class="tt">g</span> of the rest, values stacked, Jacobian block-diagonal (<span class="tt">***</span>).  <br /></td></tr>
+<tr class="memitem:ga4cc385404c5db676cd456ae5249516c5" id="r_ga4cc385404c5db676cd456ae5249516c5"><td class="memTemplParams" colspan="2">template&lt;typename F&gt; </td></tr>
+<tr class="memitem:ga4cc385404c5db676cd456ae5249516c5 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4cc385404c5db676cd456ae5249516c5">snicholls::math::by_duals</a> (F &amp;&amp;f) noexcept(std::is_nothrow_constructible_v&lt; std::decay_t&lt; F &gt;, F &gt;)</td></tr>
+<tr class="memdesc:ga4cc385404c5db676cd456ae5249516c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">A template lambda as a linearised map: <span class="tt">by_duals(f)(x)</span> is <span class="tt">linearise(f, x)</span>.  <br /></td></tr>
+<tr class="memitem:ga9c970e5630ed71c7bba0d390e8dda633" id="r_ga9c970e5630ed71c7bba0d390e8dda633"><td class="memTemplParams" colspan="2">template&lt;typename F, typename D&gt; </td></tr>
+<tr class="memitem:ga9c970e5630ed71c7bba0d390e8dda633 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga9c970e5630ed71c7bba0d390e8dda633">snicholls::math::from_parts</a> (F &amp;&amp;f, D &amp;&amp;df) noexcept(std::is_nothrow_constructible_v&lt; std::decay_t&lt; F &gt;, F &gt; &amp;&amp;std::is_nothrow_constructible_v&lt; std::decay_t&lt; D &gt;, D &gt;)</td></tr>
+<tr class="memdesc:ga9c970e5630ed71c7bba0d390e8dda633"><td class="mdescLeft">&#160;</td><td class="mdescRight">A value function and its Jacobian function as one linearised map.  <br /></td></tr>
+<tr class="memitem:ga19087a42abf7620dd2ac7ba410d0610b" id="r_ga19087a42abf7620dd2ac7ba410d0610b"><td class="memTemplParams" colspan="2">template&lt;scalar T, std::size_t M, std::size_t N&gt; </td></tr>
+<tr class="memitem:ga19087a42abf7620dd2ac7ba410d0610b template"><td class="memItemLeft" align="right" valign="top">constexpr detail::chain_rule::affine_map&lt; T, M, N &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga19087a42abf7620dd2ac7ba410d0610b">snicholls::math::affine</a> (const <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, M, N &gt; &amp;a, const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, M &gt; &amp;b) noexcept(detail::chain_rule::nt&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga19087a42abf7620dd2ac7ba410d0610b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">x -&gt; A x + b</span>, whose Jacobian is <span class="tt">A</span> everywhere.  <br /></td></tr>
+<tr class="memitem:gaa088e9daf4efb4c4cc3d9d1210bd6d25" id="r_gaa088e9daf4efb4c4cc3d9d1210bd6d25"><td class="memTemplParams" colspan="2">template&lt;scalar T, std::size_t M, std::size_t N&gt; </td></tr>
+<tr class="memitem:gaa088e9daf4efb4c4cc3d9d1210bd6d25 template"><td class="memItemLeft" align="right" valign="top">constexpr detail::chain_rule::linear_map&lt; T, M, N &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa088e9daf4efb4c4cc3d9d1210bd6d25">snicholls::math::linear</a> (const <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, M, N &gt; &amp;a) noexcept(detail::chain_rule::nt&lt; T &gt;)</td></tr>
+<tr class="memdesc:gaa088e9daf4efb4c4cc3d9d1210bd6d25"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">x -&gt; A x</span>, whose Jacobian is <span class="tt">A</span> everywhere.  <br /></td></tr>
+<tr class="memitem:ga5127dfcdc72dfd819575b704b6930623" id="r_ga5127dfcdc72dfd819575b704b6930623"><td class="memTemplParams" colspan="2">template&lt;typename Model&gt; <br />
+requires requires(const Model&amp; m, const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt;typename Model::value_type, Model::state_dim&gt;&amp; x) { m.measure(x); m.jacobian(x); }</td></tr>
+<tr class="memitem:ga5127dfcdc72dfd819575b704b6930623 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5127dfcdc72dfd819575b704b6930623">snicholls::math::linearised</a> (const Model &amp;model) noexcept(std::is_nothrow_copy_constructible_v&lt; Model &gt;)</td></tr>
+<tr class="memdesc:ga5127dfcdc72dfd819575b704b6930623"><td class="mdescLeft">&#160;</td><td class="mdescRight">A measurement model as a linearised map: <span class="tt">measure(x)</span> and its analytic <span class="tt">jacobian(x)</span>.  <br /></td></tr>
+<tr class="memitem:ga9f8454af0b2008a0c8e157647b18a139" id="r_ga9f8454af0b2008a0c8e157647b18a139"><td class="memTemplParams" colspan="2">template&lt;typename Model&gt; <br />
+requires requires(const Model&amp; m, const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt;typename Model::value_type, Model::dim&gt;&amp; x, typename Model::value_type dt) { m.apply(x, dt); m.jacobian(x, dt); }</td></tr>
+<tr class="memitem:ga9f8454af0b2008a0c8e157647b18a139 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga9f8454af0b2008a0c8e157647b18a139">snicholls::math::linearised</a> (const Model &amp;model, typename Model::value_type dt) noexcept(std::is_nothrow_copy_constructible_v&lt; Model &gt; &amp;&amp;std::is_nothrow_copy_constructible_v&lt; typename Model::value_type &gt;)</td></tr>
+<tr class="memdesc:ga9f8454af0b2008a0c8e157647b18a139"><td class="mdescLeft">&#160;</td><td class="mdescRight">A transition model over a fixed step as a linearised map: <span class="tt">apply(x, dt)</span> and its analytic <span class="tt">jacobian(x, dt)</span>.  <br /></td></tr>
+<tr class="memitem:ga3379be5d5b4c89d462296e41aa8ed57f" id="r_ga3379be5d5b4c89d462296e41aa8ed57f"><td class="memTemplParams" colspan="2">template&lt;typename F, scalar T, std::size_t N&gt; </td></tr>
+<tr class="memitem:ga3379be5d5b4c89d462296e41aa8ed57f template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga3379be5d5b4c89d462296e41aa8ed57f">snicholls::math::jvp</a> (F &amp;&amp;f, const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &amp;x, const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &amp;v) noexcept(noexcept(f(std::declval&lt; const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; <a class="el" href="structsnicholls_1_1math_1_1dual.html">dual</a>&lt; T, 1 &gt;, N &gt; &amp; &gt;())))</td></tr>
+<tr class="memdesc:ga3379be5d5b4c89d462296e41aa8ed57f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Jacobian-vector product <span class="tt">J_f(x) v</span> of a template lambda, without forming <span class="tt">J</span>: one dual tangent, seeded along <span class="tt">v</span>.  <br /></td></tr>
+<tr class="memitem:ga2582624daddc6b2bc96cbc2ba37e3b4c" id="r_ga2582624daddc6b2bc96cbc2ba37e3b4c"><td class="memTemplParams" colspan="2">template&lt;typename F, scalar T, std::size_t N&gt; <br />
+requires linearised_map&lt;F, T, N&gt;</td></tr>
+<tr class="memitem:ga2582624daddc6b2bc96cbc2ba37e3b4c template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; <a class="el" href="structsnicholls_1_1math_1_1value__and__jacobian.html">value_and_jacobian</a>&lt; T, N, N &gt;, <a class="el" href="#ga5022bc05054efff84b4729afa44d90a0">linalg::error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2582624daddc6b2bc96cbc2ba37e3b4c">snicholls::math::linearise_inverse</a> (const F &amp;f, const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &amp;x) noexcept(noexcept(f(x)) &amp;&amp;detail::chain_rule::nt&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga2582624daddc6b2bc96cbc2ba37e3b4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The linearisation of <span class="tt">f⁻¹</span> at <span class="tt">y = f(x)</span>: the value <span class="tt">x</span> and the Jacobian <span class="tt">J_f(x)⁻¹</span> (the inverse function theorem).  <br /></td></tr>
 <tr class="memitem:ga88d04404b8471c25e6ed537aedeff085" id="r_ga88d04404b8471c25e6ed537aedeff085"><td class="memTemplParams" colspan="2">template&lt;std::size_t I, std::size_t N, scalar T&gt; </td></tr>
 <tr class="memitem:ga88d04404b8471c25e6ed537aedeff085 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1math_1_1dual.html">dual</a>&lt; T, N &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga88d04404b8471c25e6ed537aedeff085">snicholls::math::variable</a> (const T &amp;x) noexcept(std::is_nothrow_copy_constructible_v&lt; T &gt;)</td></tr>
 <tr class="memdesc:ga88d04404b8471c25e6ed537aedeff085"><td class="mdescLeft">&#160;</td><td class="mdescRight">The input <span class="tt">I</span> of <span class="tt">N</span>: <span class="tt">x</span> with tangent <span class="tt">I</span> one and the others zero.  <br /></td></tr>
@@ -9143,6 +9243,10 @@ Variables</h2></td></tr>
 <tr class="memitem:ga37ee354616cf4a8ee6c49613650e55a7" id="r_ga37ee354616cf4a8ee6c49613650e55a7"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ga37ee354616cf4a8ee6c49613650e55a7 template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga37ee354616cf4a8ee6c49613650e55a7">snicholls::linalg::nothrow_scalar_v</a> = detail::nothrow_scalar&lt;T&gt;</td></tr>
 <tr class="memdesc:ga37ee354616cf4a8ee6c49613650e55a7"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1linalg_1_1nothrow__scalar.html" title="Whether T&#39;s arithmetic, comparisons and copies cannot throw: the condition of every conditional noexc...">nothrow_scalar</a>&lt;T&gt;::value</span>.  <br /></td></tr>
+<tr class="memitem:ga883900fe7ba99376c265a7e26f5d6aeb" id="r_ga883900fe7ba99376c265a7e26f5d6aeb"><td class="memItemLeft" align="right" valign="top">constexpr detail::chain_rule::chain_fn&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga883900fe7ba99376c265a7e26f5d6aeb">snicholls::math::chain</a> {}</td></tr>
+<tr class="memdesc:ga883900fe7ba99376c265a7e26f5d6aeb"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga883900fe7ba99376c265a7e26f5d6aeb" title="chain(g, f)(x): the value g(f(x)) and the Jacobian J_g(f(x)) · J_f(x); chain(h, g,...">chain(g, f)</a>(x)</span>: the value <span class="tt">g(f(x))</span> and the Jacobian <span class="tt">J_g(f(x)) · J_f(x)</span>; <span class="tt"><a class="el" href="#ga883900fe7ba99376c265a7e26f5d6aeb" title="chain(g, f)(x): the value g(f(x)) and the Jacobian J_g(f(x)) · J_f(x); chain(h, g,...">chain(h, g, f)</a></span> folds right to left.  <br /></td></tr>
+<tr class="memitem:gaa60adce86d3a3bb58f85d948d7b0bb78" id="r_gaa60adce86d3a3bb58f85d948d7b0bb78"><td class="memItemLeft" align="right" valign="top">constexpr detail::chain_rule::fanout_fn&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa60adce86d3a3bb58f85d948d7b0bb78">snicholls::math::fanout</a> {}</td></tr>
+<tr class="memdesc:gaa60adce86d3a3bb58f85d948d7b0bb78"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gaa60adce86d3a3bb58f85d948d7b0bb78" title="fanout(f, g)(x): f(x) above g(x), values and Jacobians stacked (Haskell&#39;s &amp;&amp;&amp;); any number of maps.">fanout(f, g)</a>(x)</span>: <span class="tt">f(x)</span> above <span class="tt">g(x)</span>, values and Jacobians stacked (Haskell's <span class="tt">&amp;&amp;&amp;</span>); any number of maps.  <br /></td></tr>
 <tr class="memitem:gac2eb77805639dc636d8f4ae8743362b3" id="r_gac2eb77805639dc636d8f4ae8743362b3"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:gac2eb77805639dc636d8f4ae8743362b3 template"><td class="memItemLeft" align="right" valign="top">constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gac2eb77805639dc636d8f4ae8743362b3">snicholls::math::default_root_iterations</a></td></tr>
 <tr class="memdesc:gac2eb77805639dc636d8f4ae8743362b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The evaluation budget the root finders default to: enough for bisection to reach adjacent numbers from any finite bracket.  <br /></td></tr>
@@ -9477,7 +9581,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;37</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;38</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -9495,7 +9599,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_PATCH&#160;&#160;&#160;1</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_PATCH&#160;&#160;&#160;0</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -19057,6 +19161,49 @@ template&lt;holiday_calendar C&gt; </div>
 
 </div>
 </div>
+<a id="ga19087a42abf7620dd2ac7ba410d0610b" name="ga19087a42abf7620dd2ac7ba410d0610b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga19087a42abf7620dd2ac7ba410d0610b">&#9670;&#160;</a></span>affine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;scalar T, std::size_t M, std::size_t N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">detail::chain_rule::affine_map&lt; T, M, N &gt; snicholls::math::affine </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, M, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, M &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">x -&gt; A x + b</span>, whose Jacobian is <span class="tt">A</span> everywhere. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>The matrix.</td></tr>
+    <tr><td class="paramname">b</td><td>The offset. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The linearised map. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="chain__rule_8hpp_source.html#l00303">303</a> of file <a class="el" href="chain__rule_8hpp_source.html">chain_rule.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gab02e0798fd8802e1956d5a99fa4dda8a" name="gab02e0798fd8802e1956d5a99fa4dda8a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gab02e0798fd8802e1956d5a99fa4dda8a">&#9670;&#160;</a></span>align_2d()</h2>
 
@@ -19598,6 +19745,49 @@ template&lt;definite_inner_product G, scalar U, std::size_t N&gt; </div>
 
 </div>
 </div>
+<a id="ga55b3452cfb7f8174ee477b9856c1c031" name="ga55b3452cfb7f8174ee477b9856c1c031"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga55b3452cfb7f8174ee477b9856c1c031">&#9670;&#160;</a></span>angle_between()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::geometry::angle_between </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The angle of the rotation taking <span class="tt">a</span> to <span class="tt">b</span>, in <span class="tt">[0, π]</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>A unit quaternion.</td></tr>
+    <tr><td class="paramname">b</td><td>A unit quaternion. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Radians. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00319">319</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga323c1cfe42754d71fca518b78feada60" name="ga323c1cfe42754d71fca518b78feada60"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga323c1cfe42754d71fca518b78feada60">&#9670;&#160;</a></span>annuity()</h2>
 
@@ -19889,8 +20079,46 @@ template&lt;std::floating_point T&gt; </div>
 
 </div>
 </div>
+<a id="ga68b55b2a6c39fcc13037198831709739" name="ga68b55b2a6c39fcc13037198831709739"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga68b55b2a6c39fcc13037198831709739">&#9670;&#160;</a></span>as_vector() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt; snicholls::geometry::as_vector </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>q</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The four numbers <span class="tt">(w, x, y, z)</span> as a vector, for a filter's state or a dual pass. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">q</td><td>The quaternion. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The vector. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00171">171</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga6943f185f8cc68ed349d153cbee308c4" name="ga6943f185f8cc68ed349d153cbee308c4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga6943f185f8cc68ed349d153cbee308c4">&#9670;&#160;</a></span>as_vector()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6943f185f8cc68ed349d153cbee308c4">&#9670;&#160;</a></span>as_vector() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -23058,6 +23286,44 @@ template&lt;word T&gt; </div>
 
 </div>
 </div>
+<a id="ga4cc385404c5db676cd456ae5249516c5" name="ga4cc385404c5db676cd456ae5249516c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4cc385404c5db676cd456ae5249516c5">&#9670;&#160;</a></span>by_duals()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::math::by_duals </td>
+          <td>(</td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>f</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A template lambda as a linearised map: <span class="tt">by_duals(f)(x)</span> is <span class="tt">linearise(f, x)</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">f</td><td>A function written once as a template over the number type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The linearised map. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="chain__rule_8hpp_source.html#l00284">284</a> of file <a class="el" href="chain__rule_8hpp_source.html">chain_rule.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga7686fde70e2d2f311be0404cca14603d" name="ga7686fde70e2d2f311be0404cca14603d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga7686fde70e2d2f311be0404cca14603d">&#9670;&#160;</a></span>by_sign()</h2>
 
@@ -26110,6 +26376,44 @@ template&lt;linalg::scalar T&gt; </div>
 
 </div>
 </div>
+<a id="ga4188c9df4614fbf0984812aadd5e0426" name="ga4188c9df4614fbf0984812aadd5e0426"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4188c9df4614fbf0984812aadd5e0426">&#9670;&#160;</a></span>conjugate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; snicholls::geometry::conjugate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>q</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The conjugate <span class="tt">w - xi - yj - zk</span>: the inverse rotation of a unit quaternion. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">q</td><td>The quaternion. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">q*</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00123">123</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gafa751ea6340c28668fcd098e946cedfc" name="gafa751ea6340c28668fcd098e946cedfc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gafa751ea6340c28668fcd098e946cedfc">&#9670;&#160;</a></span>conjugate_gradient()</h2>
 
@@ -28582,8 +28886,51 @@ template&lt;word T&gt; </div>
 
 </div>
 </div>
+<a id="ga92dd351d725e65700af3c43295d62273" name="ga92dd351d725e65700af3c43295d62273"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga92dd351d725e65700af3c43295d62273">&#9670;&#160;</a></span>dot() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::geometry::dot </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The four-dimensional dot product. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>The left.</td></tr>
+    <tr><td class="paramname">b</td><td>The right. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">a.w b.w + a.x b.x + a.y b.y + a.z b.z</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00131">131</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gaadbc16e6e7853c802ba1f818a4ba36f2" name="gaadbc16e6e7853c802ba1f818a4ba36f2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaadbc16e6e7853c802ba1f818a4ba36f2">&#9670;&#160;</a></span>dot() <span class="overload">[1/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gaadbc16e6e7853c802ba1f818a4ba36f2">&#9670;&#160;</a></span>dot() <span class="overload">[2/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -28643,7 +28990,7 @@ requires (scalar&lt;detail::value_t&lt;EX&gt;&gt; &amp;&amp; std::same_as&lt;det
 </div>
 </div>
 <a id="gacacf6cb068af06388fc858baef9fddf5" name="gacacf6cb068af06388fc858baef9fddf5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gacacf6cb068af06388fc858baef9fddf5">&#9670;&#160;</a></span>dot() <span class="overload">[2/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gacacf6cb068af06388fc858baef9fddf5">&#9670;&#160;</a></span>dot() <span class="overload">[3/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -28693,7 +29040,7 @@ template&lt;scalar T, std::size_t N&gt; </div>
 </div>
 </div>
 <a id="ga7f188d4a6d38b989389346fa14a6169f" name="ga7f188d4a6d38b989389346fa14a6169f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga7f188d4a6d38b989389346fa14a6169f">&#9670;&#160;</a></span>dot() <span class="overload">[3/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7f188d4a6d38b989389346fa14a6169f">&#9670;&#160;</a></span>dot() <span class="overload">[4/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -33373,6 +33720,49 @@ template&lt;typename D1, typename D2, typename Tau&gt; </div>
 
 </div>
 </div>
+<a id="ga7a6733744a627a41b94a6f3da6666859" name="ga7a6733744a627a41b94a6f3da6666859"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7a6733744a627a41b94a6f3da6666859">&#9670;&#160;</a></span>from_axis_angle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; snicholls::geometry::from_axis_angle </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>axis</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>angle</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The rotation by <span class="tt">angle</span> about <span class="tt">axis</span>, right-handed. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">axis</td><td>A unit vector.</td></tr>
+    <tr><td class="paramname">angle</td><td>Radians. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The unit quaternion <span class="tt">(cos θ/2, sin θ/2 axis)</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00187">187</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gad3617760e067b5443f6fc918928f3218" name="gad3617760e067b5443f6fc918928f3218"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gad3617760e067b5443f6fc918928f3218">&#9670;&#160;</a></span>from_bytes_view()</h2>
 
@@ -33631,6 +34021,55 @@ template&lt;game_value T&gt; </div>
 
 </div>
 </div>
+<a id="ga15a6928d3e08aab71434fd0437a6c10d" name="ga15a6928d3e08aab71434fd0437a6c10d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga15a6928d3e08aab71434fd0437a6c10d">&#9670;&#160;</a></span>from_euler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; snicholls::geometry::from_euler </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>roll</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>pitch</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>yaw</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The attitude <span class="tt">R_z(yaw) R_y(pitch) R_x(roll)</span> (aerospace Z-Y-X, body to world). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">roll</td><td>About x, radians.</td></tr>
+    <tr><td class="paramname">pitch</td><td>About y.</td></tr>
+    <tr><td class="paramname">yaw</td><td>About z. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The unit quaternion. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00267">267</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga11942d4fbf25bdd67e93b12c78c5b080" name="ga11942d4fbf25bdd67e93b12c78c5b080"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga11942d4fbf25bdd67e93b12c78c5b080">&#9670;&#160;</a></span>from_gray()</h2>
 
@@ -33769,6 +34208,49 @@ template&lt;time_zone Z, utc_duration D&gt; </div>
 
 </div>
 </div>
+<a id="ga9c970e5630ed71c7bba0d390e8dda633" name="ga9c970e5630ed71c7bba0d390e8dda633"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9c970e5630ed71c7bba0d390e8dda633">&#9670;&#160;</a></span>from_parts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F, typename D&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::math::from_parts </td>
+          <td>(</td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">D &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>df</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A value function and its Jacobian function as one linearised map. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">f</td><td><span class="tt">x -&gt; fixed_vector&lt;T, M&gt;</span>.</td></tr>
+    <tr><td class="paramname">df</td><td><span class="tt">x -&gt; fixed_matrix&lt;T, M, N&gt;</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The linearised map. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="chain__rule_8hpp_source.html#l00293">293</a> of file <a class="el" href="chain__rule_8hpp_source.html">chain_rule.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gad89910d9d4f9e2b0beb101eeeaff0fed" name="gad89910d9d4f9e2b0beb101eeeaff0fed"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gad89910d9d4f9e2b0beb101eeeaff0fed">&#9670;&#160;</a></span>from_record()</h2>
 
@@ -33845,6 +34327,82 @@ template&lt;class SM&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The node. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="tree__index_8hpp_source.html#l00189">189</a> of file <a class="el" href="tree__index_8hpp_source.html">tree_index.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gaa9f4667afad11be6b2a98c0fef31cd12" name="gaa9f4667afad11be6b2a98c0fef31cd12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa9f4667afad11be6b2a98c0fef31cd12">&#9670;&#160;</a></span>from_rotation_matrix()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; snicholls::geometry::from_rotation_matrix </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>r</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The unit quaternion of a rotation matrix, by Shepperd's method (the largest of four pivots), <span class="tt">w &gt;= 0</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">r</td><td>A rotation matrix. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Its quaternion. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00244">244</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga15e9785799fe907b3a27840b4a3008b7" name="ga15e9785799fe907b3a27840b4a3008b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga15e9785799fe907b3a27840b4a3008b7">&#9670;&#160;</a></span>from_rotation_vector()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; snicholls::geometry::from_rotation_vector </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The exponential map: the rotation by <span class="tt">|v|</span> about <span class="tt">v / |v|</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>The rotation vector, radians. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The unit quaternion; the identity for <span class="tt">v = 0</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00196">196</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
 
 </div>
 </div>
@@ -34073,6 +34631,44 @@ requires (Unit::period::num == 1)</div>
 <dl class="section return"><dt>Returns</dt><dd>a Unix time in Unit as decimal text: -?DIGITS(.DIGITS)?, e.g. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="rfc3339_8hpp_source.html#l00751">751</a> of file <a class="el" href="rfc3339_8hpp_source.html">rfc3339.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga381dd727a1f4ca55babf9fca8b998a56" name="ga381dd727a1f4ca55babf9fca8b998a56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga381dd727a1f4ca55babf9fca8b998a56">&#9670;&#160;</a></span>from_vector()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; snicholls::geometry::from_vector </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The quaternion of four numbers <span class="tt">(w, x, y, z)</span>; not normalised. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>The vector. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The quaternion. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00179">179</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
 
 </div>
 </div>
@@ -37926,6 +38522,55 @@ template&lt;typename F, bool D, scalar U, std::size_t N&gt; </div>
 
 </div>
 </div>
+<a id="ga12c65003c79e796de6242851ad4bcc30" name="ga12c65003c79e796de6242851ad4bcc30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga12c65003c79e796de6242851ad4bcc30">&#9670;&#160;</a></span>integrate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; snicholls::geometry::integrate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>omega</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>dt</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>An attitude advanced by body rates <span class="tt">ω</span> held over <span class="tt">dt</span>: <span class="tt">q exp(ω dt)</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">q</td><td>The body-to-world attitude.</td></tr>
+    <tr><td class="paramname">omega</td><td>The body rates, radians per second.</td></tr>
+    <tr><td class="paramname">dt</td><td>The step, seconds. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The new attitude, unit to rounding. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00328">328</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gae85658ab9f57f60d93ed5764000317e1" name="gae85658ab9f57f60d93ed5764000317e1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gae85658ab9f57f60d93ed5764000317e1">&#9670;&#160;</a></span>interleave()</h2>
 
@@ -38237,8 +38882,46 @@ template&lt;std::size_t N, class F, char_text S, class... A&gt; </div>
 
 </div>
 </div>
+<a id="ga0338fb1a2f1fee395a7e44e0453253a2" name="ga0338fb1a2f1fee395a7e44e0453253a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0338fb1a2f1fee395a7e44e0453253a2">&#9670;&#160;</a></span>inverse() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; snicholls::geometry::inverse </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>q</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">q⁻¹ = q* / |q|²</span>; for a unit quaternion, the conjugate. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">q</td><td>A non-zero quaternion. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The inverse. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00163">163</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga97ca375a51546c86f0cb32997de55b18" name="ga97ca375a51546c86f0cb32997de55b18"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga97ca375a51546c86f0cb32997de55b18">&#9670;&#160;</a></span>inverse()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga97ca375a51546c86f0cb32997de55b18">&#9670;&#160;</a></span>inverse() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -41396,6 +42079,55 @@ template&lt;json_value J&gt; </div>
 
 </div>
 </div>
+<a id="ga3379be5d5b4c89d462296e41aa8ed57f" name="ga3379be5d5b4c89d462296e41aa8ed57f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3379be5d5b4c89d462296e41aa8ed57f">&#9670;&#160;</a></span>jvp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F, scalar T, std::size_t N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::math::jvp </td>
+          <td>(</td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The Jacobian-vector product <span class="tt">J_f(x) v</span> of a template lambda, without forming <span class="tt">J</span>: one dual tangent, seeded along <span class="tt">v</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">f</td><td>A function written once as a template over the number type, returning a <span class="tt">fixed_vector</span>. </td></tr>
+    <tr><td class="paramname">x</td><td>The point.</td></tr>
+    <tr><td class="paramname">v</td><td>The direction. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The value and <span class="tt">J v</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="chain__rule_8hpp_source.html#l00361">361</a> of file <a class="el" href="chain__rule_8hpp_source.html">chain_rule.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga2b515ba49594731b806ad3082696f29a" name="ga2b515ba49594731b806ad3082696f29a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga2b515ba49594731b806ad3082696f29a">&#9670;&#160;</a></span>jwa_concat_kdf()</h2>
 
@@ -44421,6 +45153,44 @@ template&lt;code_unit_sequence S&gt; </div>
 
 </div>
 </div>
+<a id="gaa088e9daf4efb4c4cc3d9d1210bd6d25" name="gaa088e9daf4efb4c4cc3d9d1210bd6d25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa088e9daf4efb4c4cc3d9d1210bd6d25">&#9670;&#160;</a></span>linear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;scalar T, std::size_t M, std::size_t N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">detail::chain_rule::linear_map&lt; T, M, N &gt; snicholls::math::linear </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, M, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">x -&gt; A x</span>, whose Jacobian is <span class="tt">A</span> everywhere. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>The matrix. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The linearised map. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="chain__rule_8hpp_source.html#l00313">313</a> of file <a class="el" href="chain__rule_8hpp_source.html">chain_rule.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga7a842ff21188a2f23f74dd2dd59eb146" name="ga7a842ff21188a2f23f74dd2dd59eb146"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga7a842ff21188a2f23f74dd2dd59eb146">&#9670;&#160;</a></span>linear_assignment()</h2>
 
@@ -44512,6 +45282,133 @@ template&lt;typename F, scalar T, std::size_t N&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">f(x)</span> and <span class="tt">J(i, j) = df_i / dx_j</span>; M is read from <span class="tt">f</span>'s result. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="autodiff_8hpp_source.html#l00109">109</a> of file <a class="el" href="autodiff_8hpp_source.html">autodiff.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga2582624daddc6b2bc96cbc2ba37e3b4c" name="ga2582624daddc6b2bc96cbc2ba37e3b4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2582624daddc6b2bc96cbc2ba37e3b4c">&#9670;&#160;</a></span>linearise_inverse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F, scalar T, std::size_t N&gt; <br />
+requires linearised_map&lt;F, T, N&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; <a class="el" href="structsnicholls_1_1math_1_1value__and__jacobian.html">value_and_jacobian</a>&lt; T, N, N &gt;, <a class="el" href="#ga5022bc05054efff84b4729afa44d90a0">linalg::error</a> &gt; snicholls::math::linearise_inverse </td>
+          <td>(</td>
+          <td class="paramtype">const F &amp;</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The linearisation of <span class="tt">f⁻¹</span> at <span class="tt">y = f(x)</span>: the value <span class="tt">x</span> and the Jacobian <span class="tt">J_f(x)⁻¹</span> (the inverse function theorem). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">f</td><td>A linearised map from N inputs to N outputs.</td></tr>
+    <tr><td class="paramname">x</td><td>The point. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">{x, J_f(x)⁻¹}</span>, or <span class="tt"><a class="el" href="#gga5022bc05054efff84b4729afa44d90a0a6558000adbdbb1f87a94fe236eeae5e8" title="A pivot (LU, LDLT, a triangular diagonal, R&#39;s diagonal) is zero or below the tolerance.">linalg::error::singular</a></span> when <span class="tt">J_f(x)</span> is singular (f is not locally invertible there). </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="chain__rule_8hpp_source.html#l00382">382</a> of file <a class="el" href="chain__rule_8hpp_source.html">chain_rule.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga5127dfcdc72dfd819575b704b6930623" name="ga5127dfcdc72dfd819575b704b6930623"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5127dfcdc72dfd819575b704b6930623">&#9670;&#160;</a></span>linearised() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Model&gt; <br />
+requires requires(const Model&amp; m, const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt;typename Model::value_type, Model::state_dim&gt;&amp; x) { m.measure(x); m.jacobian(x); }</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::math::linearised </td>
+          <td>(</td>
+          <td class="paramtype">const Model &amp;</td>          <td class="paramname"><span class="paramname"><em>model</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A measurement model as a linearised map: <span class="tt">measure(x)</span> and its analytic <span class="tt">jacobian(x)</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">model</td><td>Anything with <span class="tt">value_type</span>, <span class="tt">state_dim</span>, <span class="tt">measurement_dim</span>, <span class="tt">measure(x)</span> and <span class="tt">jacobian(x)</span>, copied. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The linearised map from the state to the measurement. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="chain__rule_8hpp_source.html#l00327">327</a> of file <a class="el" href="chain__rule_8hpp_source.html">chain_rule.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga9f8454af0b2008a0c8e157647b18a139" name="ga9f8454af0b2008a0c8e157647b18a139"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9f8454af0b2008a0c8e157647b18a139">&#9670;&#160;</a></span>linearised() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Model&gt; <br />
+requires requires(const Model&amp; m, const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt;typename Model::value_type, Model::dim&gt;&amp; x, typename Model::value_type dt) { m.apply(x, dt); m.jacobian(x, dt); }</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::math::linearised </td>
+          <td>(</td>
+          <td class="paramtype">const Model &amp;</td>          <td class="paramname"><span class="paramname"><em>model</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">typename Model::value_type</td>          <td class="paramname"><span class="paramname"><em>dt</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A transition model over a fixed step as a linearised map: <span class="tt">apply(x, dt)</span> and its analytic <span class="tt">jacobian(x, dt)</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">model</td><td>Anything with <span class="tt">value_type</span>, <span class="tt">dim</span>, <span class="tt">apply(x, dt)</span> and <span class="tt">jacobian(x, dt)</span>, copied.</td></tr>
+    <tr><td class="paramname">dt</td><td>The step. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The linearised map from the state to the predicted state. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="chain__rule_8hpp_source.html#l00341">341</a> of file <a class="el" href="chain__rule_8hpp_source.html">chain_rule.hpp</a>.</p>
 
 </div>
 </div>
@@ -49754,8 +50651,46 @@ template&lt;typename T, std::size_t D, typename S&gt; </div>
 
 </div>
 </div>
+<a id="gae4561c240cd128dbde27a37089921ea1" name="gae4561c240cd128dbde27a37089921ea1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae4561c240cd128dbde27a37089921ea1">&#9670;&#160;</a></span>norm() <span class="overload">[1/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::geometry::norm </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>q</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">|q|</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">q</td><td>The quaternion. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The norm. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00147">147</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gae09494fdd2dc08d0ab9ed4cea43daead" name="gae09494fdd2dc08d0ab9ed4cea43daead"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gae09494fdd2dc08d0ab9ed4cea43daead">&#9670;&#160;</a></span>norm() <span class="overload">[1/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gae09494fdd2dc08d0ab9ed4cea43daead">&#9670;&#160;</a></span>norm() <span class="overload">[2/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -49801,7 +50736,7 @@ template&lt;scalar T, std::size_t R, std::size_t C&gt; </div>
 </div>
 </div>
 <a id="gab9310525a62f8c5ef86e0e340738aa8e" name="gab9310525a62f8c5ef86e0e340738aa8e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gab9310525a62f8c5ef86e0e340738aa8e">&#9670;&#160;</a></span>norm() <span class="overload">[2/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gab9310525a62f8c5ef86e0e340738aa8e">&#9670;&#160;</a></span>norm() <span class="overload">[3/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -49852,7 +50787,7 @@ template&lt;definite_inner_product G, scalar U, std::size_t N&gt; </div>
 </div>
 </div>
 <a id="ga220532e1bd0063e03252f09de18db264" name="ga220532e1bd0063e03252f09de18db264"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga220532e1bd0063e03252f09de18db264">&#9670;&#160;</a></span>norm() <span class="overload">[3/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga220532e1bd0063e03252f09de18db264">&#9670;&#160;</a></span>norm() <span class="overload">[4/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -49909,7 +50844,7 @@ template&lt;typename F, scalar U, std::size_t N&gt; </div>
 </div>
 </div>
 <a id="ga81eb29bf9307e49401de4fb869f34238" name="ga81eb29bf9307e49401de4fb869f34238"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga81eb29bf9307e49401de4fb869f34238">&#9670;&#160;</a></span>norm() <span class="overload">[4/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga81eb29bf9307e49401de4fb869f34238">&#9670;&#160;</a></span>norm() <span class="overload">[5/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -50084,6 +51019,44 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The log of the normalising constant (the log marginal likelihood of an update). </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="stats_2resample_8hpp_source.html#l00166">166</a> of file <a class="el" href="stats_2resample_8hpp_source.html">resample.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga952e92cf49028843c3f1cda5de0ccc54" name="ga952e92cf49028843c3f1cda5de0ccc54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga952e92cf49028843c3f1cda5de0ccc54">&#9670;&#160;</a></span>normalised()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; snicholls::geometry::normalised </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>q</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">q / |q|</span>, a rotation. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">q</td><td>A non-zero quaternion. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The unit quaternion. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00155">155</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
 
 </div>
 </div>
@@ -52355,6 +53328,55 @@ template&lt;leg_sequence Leg, typename Df&gt; </div>
 
 </div>
 </div>
+<a id="ga246dd4ac423aa1e0adbd1191244cb157" name="ga246dd4ac423aa1e0adbd1191244cb157"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga246dd4ac423aa1e0adbd1191244cb157">&#9670;&#160;</a></span>parallel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::size_t N1, typename F, typename G&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::math::parallel </td>
+          <td>(</td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">G &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>g</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#ga246dd4ac423aa1e0adbd1191244cb157" title="parallel&lt;N1&gt;(f, g)(x): f of the first N1 inputs and g of the rest, values stacked,...">parallel</a>&lt;N1&gt;(f, g)(x)</span>: <span class="tt">f</span> of the first <span class="tt">N1</span> inputs and <span class="tt">g</span> of the rest, values stacked, Jacobian block-diagonal (<span class="tt">***</span>). </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">N1</td><td>The inputs that go to <span class="tt">f</span>; a compile error unless <span class="tt">0 &lt; N1 &lt; N</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">f</td><td>The first map.</td></tr>
+    <tr><td class="paramname">g</td><td>The second map. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The linearised map of the pair. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="chain__rule_8hpp_source.html#l00274">274</a> of file <a class="el" href="chain__rule_8hpp_source.html">chain_rule.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga15b77fd852036f2a97c653bffea079a2" name="ga15b77fd852036f2a97c653bffea079a2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga15b77fd852036f2a97c653bffea079a2">&#9670;&#160;</a></span>parent() <span class="overload">[1/4]</span></h2>
 
@@ -54367,6 +55389,49 @@ template&lt;word T&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The count, 0 to the width. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="bits_8hpp_source.html#l00520">520</a> of file <a class="el" href="bits_8hpp_source.html">bits.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga52945a610357711ed4c707be73119652" name="ga52945a610357711ed4c707be73119652"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga52945a610357711ed4c707be73119652">&#9670;&#160;</a></span>power()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; snicholls::geometry::power </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>t</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">q^t</span>: the rotation about the same axis by <span class="tt">t</span> times the angle. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">q</td><td>A unit quaternion.</td></tr>
+    <tr><td class="paramname">t</td><td>The exponent. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The unit quaternion. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00303">303</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
 
 </div>
 </div>
@@ -59683,6 +60748,49 @@ template&lt;typename X, linalg::scalar T, std::size_t N&gt; </div>
 
 </div>
 </div>
+<a id="ga06bdf23fc1ed6b4cb72306d4ccbf573d" name="ga06bdf23fc1ed6b4cb72306d4ccbf573d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga06bdf23fc1ed6b4cb72306d4ccbf573d">&#9670;&#160;</a></span>rotate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; snicholls::geometry::rotate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">q v q*</span>: <span class="tt">v</span> turned by the rotation <span class="tt">q</span>, as <span class="tt">v + w t + u × t</span> with <span class="tt">t = 2 u × v</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">q</td><td>A unit quaternion.</td></tr>
+    <tr><td class="paramname">v</td><td>The vector. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The rotated vector. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00293">293</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga320ab45da3c3a905ec00c09ad2730219" name="ga320ab45da3c3a905ec00c09ad2730219"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga320ab45da3c3a905ec00c09ad2730219">&#9670;&#160;</a></span>rotation_2d()</h2>
 
@@ -63576,6 +64684,55 @@ template&lt;signed_word S&gt; </div>
 
 </div>
 </div>
+<a id="ga7e354eaa31a33d76b279de93a16a2271" name="ga7e354eaa31a33d76b279de93a16a2271"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7e354eaa31a33d76b279de93a16a2271">&#9670;&#160;</a></span>slerp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; snicholls::geometry::slerp </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>t</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Spherical linear interpolation, the shorter arc at constant angular speed: <span class="tt">a</span> at <span class="tt">t = 0</span>, <span class="tt">b</span> (or <span class="tt">-b</span>) at <span class="tt">t = 1</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>A unit quaternion.</td></tr>
+    <tr><td class="paramname">b</td><td>A unit quaternion.</td></tr>
+    <tr><td class="paramname">t</td><td>The fraction. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">a (a* b)^t</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00311">311</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga13b328f590e7a1b2ed78fd48e6a6d57b" name="ga13b328f590e7a1b2ed78fd48e6a6d57b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga13b328f590e7a1b2ed78fd48e6a6d57b">&#9670;&#160;</a></span>smat()</h2>
 
@@ -65349,8 +66506,46 @@ template&lt;linalg::scalar T, std::size_t N&gt; </div>
 
 </div>
 </div>
+<a id="ga038a2eff1405c35df52a96b53f280113" name="ga038a2eff1405c35df52a96b53f280113"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga038a2eff1405c35df52a96b53f280113">&#9670;&#160;</a></span>squared_norm() <span class="overload">[1/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::geometry::squared_norm </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>q</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">|q|²</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">q</td><td>The quaternion. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The squared norm. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00139">139</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga24ff05419ee227c6acf1be33c053cc39" name="ga24ff05419ee227c6acf1be33c053cc39"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga24ff05419ee227c6acf1be33c053cc39">&#9670;&#160;</a></span>squared_norm() <span class="overload">[1/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga24ff05419ee227c6acf1be33c053cc39">&#9670;&#160;</a></span>squared_norm() <span class="overload">[2/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -65396,7 +66591,7 @@ template&lt;scalar T, std::size_t R, std::size_t C&gt; </div>
 </div>
 </div>
 <a id="ga87f234e759cef07fa29d46a71e78ae39" name="ga87f234e759cef07fa29d46a71e78ae39"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga87f234e759cef07fa29d46a71e78ae39">&#9670;&#160;</a></span>squared_norm() <span class="overload">[2/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga87f234e759cef07fa29d46a71e78ae39">&#9670;&#160;</a></span>squared_norm() <span class="overload">[3/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -65448,7 +66643,7 @@ requires requires(const G&amp; g, const <a class="el" href="#ga97ac816b3c130c658
 </div>
 </div>
 <a id="ga2a9d1d0c1406be4ab6a5328e6038ba8f" name="ga2a9d1d0c1406be4ab6a5328e6038ba8f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga2a9d1d0c1406be4ab6a5328e6038ba8f">&#9670;&#160;</a></span>squared_norm() <span class="overload">[3/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2a9d1d0c1406be4ab6a5328e6038ba8f">&#9670;&#160;</a></span>squared_norm() <span class="overload">[4/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -65506,7 +66701,7 @@ template&lt;typename F, bool D, scalar U, std::size_t N&gt; </div>
 </div>
 </div>
 <a id="ga405792b3b0df07023ae30e7fac67103b" name="ga405792b3b0df07023ae30e7fac67103b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga405792b3b0df07023ae30e7fac67103b">&#9670;&#160;</a></span>squared_norm() <span class="overload">[4/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga405792b3b0df07023ae30e7fac67103b">&#9670;&#160;</a></span>squared_norm() <span class="overload">[5/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -68545,6 +69740,44 @@ template&lt;class Def, class... Ps&gt; </div>
 
 </div>
 </div>
+<a id="ga1ad41cb43b2fdd7422a8dbffb0e33a2a" name="ga1ad41cb43b2fdd7422a8dbffb0e33a2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1ad41cb43b2fdd7422a8dbffb0e33a2a">&#9670;&#160;</a></span>to_euler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; snicholls::geometry::to_euler </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>q</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">(roll, pitch, yaw)</span> of <span class="tt"><a class="el" href="#ga15a6928d3e08aab71434fd0437a6c10d" title="The attitude R_z(yaw) R_y(pitch) R_x(roll) (aerospace Z-Y-X, body to world).">from_euler</a></span>, pitch in <span class="tt">[-π/2, π/2]</span>, the others in <span class="tt">(-π, π]</span>; roll 0 at gimbal lock. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">q</td><td>A unit quaternion. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The angles, radians. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00277">277</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gaf684f5bee9fe3d56f232747556779a84" name="gaf684f5bee9fe3d56f232747556779a84"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaf684f5bee9fe3d56f232747556779a84">&#9670;&#160;</a></span>to_gray()</h2>
 
@@ -69125,6 +70358,82 @@ template&lt;class SM&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>Its path; empty for the root. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="tree__index_8hpp_source.html#l00178">178</a> of file <a class="el" href="tree__index_8hpp_source.html">tree_index.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gad04c51f50f3c9b202aa14df591a36ad6" name="gad04c51f50f3c9b202aa14df591a36ad6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad04c51f50f3c9b202aa14df591a36ad6">&#9670;&#160;</a></span>to_rotation_matrix()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt; snicholls::geometry::to_rotation_matrix </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>q</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The rotation matrix <span class="tt">R</span> with <span class="tt">R v = rotate(q, v)</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">q</td><td>A unit quaternion. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">R</span>, orthogonal with determinant 1 to rounding. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00232">232</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gaff27b0433ed1bed8e23fcdd03553c215" name="gaff27b0433ed1bed8e23fcdd03553c215"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaff27b0433ed1bed8e23fcdd03553c215">&#9670;&#160;</a></span>to_rotation_vector()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; snicholls::geometry::to_rotation_vector </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1quaternion.html">quaternion</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>q</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The logarithm map: the rotation vector <span class="tt">θ axis</span>, <span class="tt">θ</span> in <span class="tt">[0, π]</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">q</td><td>A unit quaternion. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The rotation vector; zero for the identity. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00214">214</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
 
 </div>
 </div>
@@ -76711,6 +78020,33 @@ template&lt;<a class="el" href="structsnicholls_1_1basic__fixed__string.html">ba
 
 </div>
 </div>
+<a id="ga883900fe7ba99376c265a7e26f5d6aeb" name="ga883900fe7ba99376c265a7e26f5d6aeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga883900fe7ba99376c265a7e26f5d6aeb">&#9670;&#160;</a></span>chain</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">detail::chain_rule::chain_fn snicholls::math::chain {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#ga883900fe7ba99376c265a7e26f5d6aeb" title="chain(g, f)(x): the value g(f(x)) and the Jacobian J_g(f(x)) · J_f(x); chain(h, g,...">chain(g, f)</a>(x)</span>: the value <span class="tt">g(f(x))</span> and the Jacobian <span class="tt">J_g(f(x)) · J_f(x)</span>; <span class="tt"><a class="el" href="#ga883900fe7ba99376c265a7e26f5d6aeb" title="chain(g, f)(x): the value g(f(x)) and the Jacobian J_g(f(x)) · J_f(x); chain(h, g,...">chain(h, g, f)</a></span> folds right to left. </p>
+<p>A function object, so it can itself be passed and curried. <span class="tt"><a class="el" href="#ga883900fe7ba99376c265a7e26f5d6aeb" title="chain(g, f)(x): the value g(f(x)) and the Jacobian J_g(f(x)) · J_f(x); chain(h, g,...">chain(f)</a></span> is a copy of <span class="tt">f</span>. Each map is stored by value. A shape mismatch between links is a compile error; the result is a linearised map. </p>
+
+<p class="definition">Definition at line <a class="el" href="chain__rule_8hpp_source.html#l00261">261</a> of file <a class="el" href="chain__rule_8hpp_source.html">chain_rule.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga0258313d4a620f334275357bbb68066f" name="ga0258313d4a620f334275357bbb68066f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga0258313d4a620f334275357bbb68066f">&#9670;&#160;</a></span>colour_reset</h2>
 
@@ -77906,6 +79242,33 @@ template&lt;point P&gt; </div>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="metric_2concepts_8hpp_source.html#l00200">200</a> of file <a class="el" href="metric_2concepts_8hpp_source.html">concepts.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gaa60adce86d3a3bb58f85d948d7b0bb78" name="gaa60adce86d3a3bb58f85d948d7b0bb78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa60adce86d3a3bb58f85d948d7b0bb78">&#9670;&#160;</a></span>fanout</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">detail::chain_rule::fanout_fn snicholls::math::fanout {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="#gaa60adce86d3a3bb58f85d948d7b0bb78" title="fanout(f, g)(x): f(x) above g(x), values and Jacobians stacked (Haskell&#39;s &amp;&amp;&amp;); any number of maps.">fanout(f, g)</a>(x)</span>: <span class="tt">f(x)</span> above <span class="tt">g(x)</span>, values and Jacobians stacked (Haskell's <span class="tt">&amp;&amp;&amp;</span>); any number of maps. </p>
+<p>For a composite measurement of one state by several sensors. Each map is stored by value. </p>
+
+<p class="definition">Definition at line <a class="el" href="chain__rule_8hpp_source.html#l00267">267</a> of file <a class="el" href="chain__rule_8hpp_source.html">chain_rule.hpp</a>.</p>
 
 </div>
 </div>

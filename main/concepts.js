@@ -47,6 +47,7 @@ var concepts =
         [ "scalar", "conceptsnicholls_1_1linalg_1_1scalar.html", null ]
       ] ],
       [ "math", null, [
+        [ "linearised_map", "conceptsnicholls_1_1math_1_1linearised__map.html", null ],
         [ "math_number", "conceptsnicholls_1_1math_1_1math__number.html", null ],
         [ "math_argument", "conceptsnicholls_1_1math_1_1math__argument.html", null ],
         [ "dual_or_value", "conceptsnicholls_1_1math_1_1dual__or__value.html", null ],

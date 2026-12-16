@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.37.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.38.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -162,8 +162,9 @@ requires (!stage_spec&lt;Sink&gt;)</td></tr>
 <div class="line">           | transform([](<span class="keyword">const</span> quote&amp; q) { <span class="keywordflow">return</span> mid_of(q); })</div>
 <div class="line">           | <a class="code hl_variable" href="group__core.html#ga82f3e84784ab12b8043922d33055bd5e">tap</a>([&amp;](<span class="keywordtype">double</span> m) { <a class="code hl_variable" href="namespacesnicholls_1_1fn_1_1rust_1_1iter.html#a45a83fa3862cfc15826459c5d27f3803">last</a> = m; })</div>
 <div class="line">           | sink;                                     <span class="comment">// any callable</span></div>
-<div class="line">chain(q);                                              <span class="comment">// all inlined: no allocation, no virtual call</span></div>
+<div class="line"><a class="code hl_variable" href="group__core.html#ga883900fe7ba99376c265a7e26f5d6aeb">chain</a>(q);                                              <span class="comment">// all inlined: no allocation, no virtual call</span></div>
 <div class="ttc" id="agroup__core_html_ga82f3e84784ab12b8043922d33055bd5e"><div class="ttname"><a href="group__core.html#ga82f3e84784ab12b8043922d33055bd5e">snicholls::fn::tap</a></div><div class="ttdeci">constexpr detail::unary_maker&lt; detail::tap_op &gt; tap</div><div class="ttdoc">tap(f)(x) calls f(x) (as const) for its effect and returns x.</div><div class="ttdef"><b>Definition</b> <a href="combinators_8hpp_source.html#l00565">combinators.hpp:565</a></div></div>
+<div class="ttc" id="agroup__core_html_ga883900fe7ba99376c265a7e26f5d6aeb"><div class="ttname"><a href="group__core.html#ga883900fe7ba99376c265a7e26f5d6aeb">snicholls::math::chain</a></div><div class="ttdeci">constexpr detail::chain_rule::chain_fn chain</div><div class="ttdoc">chain(g, f)(x): the value g(f(x)) and the Jacobian J_g(f(x)) · J_f(x); chain(h, g,...</div><div class="ttdef"><b>Definition</b> <a href="chain__rule_8hpp_source.html#l00261">chain_rule.hpp:261</a></div></div>
 <div class="ttc" id="anamespacesnicholls_1_1fn_1_1rust_1_1iter_html_a45a83fa3862cfc15826459c5d27f3803"><div class="ttname"><a href="namespacesnicholls_1_1fn_1_1rust_1_1iter.html#a45a83fa3862cfc15826459c5d27f3803">snicholls::fn::rust::iter::last</a></div><div class="ttdeci">constexpr detail::last_fn last</div><div class="ttdoc">last(r): the last element, or empty.</div><div class="ttdef"><b>Definition</b> <a href="rust__iter_8hpp_source.html#l00466">rust_iter.hpp:466</a></div></div>
 </div><!-- fragment --><p>A <em>stage spec</em> (filter, transform, tap, batch&lt;T&gt;) describes a step; <span class="tt">spec | spec</span> composes specs, and <span class="tt">spec | callable</span> binds the chain to its final sink, giving a plain callable struct whose members are the specs' functions and the sink. Every call is a direct, inlinable call (the zero-cost form; benchmarked against a hand-written loop). For run-time plug-and-play, connect any chain to a run-time emitter or observer in the consuming library. </p>
 

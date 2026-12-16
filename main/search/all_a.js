@@ -72,5 +72,6 @@ var searchData=
   ['jump_5ftable_69',['jump_table',['../structsnicholls_1_1fsm_1_1jump__table.html',1,'snicholls::fsm']]],
   ['june_70',['june',['../group__core.html#gga214996c78e99561fc1ab571ffd41050ba11501255f17710952e79563ddc090a4d',1,'snicholls::calendar']]],
   ['juxt_71',['juxt',['../group__core.html#ga355f8ac8d7f8865dddd39eb8540ccb20',1,'snicholls::fn']]],
-  ['jwa_5fconcat_5fkdf_72',['jwa_concat_kdf',['../group__core.html#ga2b515ba49594731b806ad3082696f29a',1,'snicholls']]]
+  ['jvp_72',['jvp',['../group__core.html#ga3379be5d5b4c89d462296e41aa8ed57f',1,'snicholls::math']]],
+  ['jwa_5fconcat_5fkdf_73',['jwa_concat_kdf',['../group__core.html#ga2b515ba49594731b806ad3082696f29a',1,'snicholls']]]
 ];

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['w_0',['w',['../structsnicholls_1_1ml_1_1rope__sections.html#a6b62e16b3e24923b4095dbe16036128d',1,'snicholls::ml::rope_sections::w'],['../structsnicholls_1_1ml_1_1rope__position.html#ab82a5b2c35cd24af507c10cb86d22f6a',1,'snicholls::ml::rope_position::w']]],
+  ['w_0',['w',['../structsnicholls_1_1geometry_1_1quaternion.html#aa4bc2695771d72dfd690a484821cf8a6',1,'snicholls::geometry::quaternion::w'],['../structsnicholls_1_1ml_1_1rope__sections.html#a6b62e16b3e24923b4095dbe16036128d',1,'snicholls::ml::rope_sections::w'],['../structsnicholls_1_1ml_1_1rope__position.html#ab82a5b2c35cd24af507c10cb86d22f6a',1,'snicholls::ml::rope_position::w']]],
   ['wait_1',['wait',['../structsnicholls_1_1wf_1_1retry__t.html#a8502048939091e38978306666f5c7e44',1,'snicholls::wf::retry_t']]],
   ['wallet_2',['wallet',['../structsnicholls_1_1token__claims.html#a52af438e04dcef84fe1d2e05bdf805e7',1,'snicholls::token_claims']]],
   ['wallet_5fconformance_5fmessage_3',['wallet_conformance_message',['../group__core.html#ga5d110e0a12e52e91c8460b02679e4eb9',1,'snicholls']]],
