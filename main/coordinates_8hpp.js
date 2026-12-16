@@ -16,6 +16,7 @@ var coordinates_8hpp =
     [ "snicholls::geometry::rotation_x", "group__core.html#gaf443093916348b4c4b0c5ff373626771", null ],
     [ "snicholls::geometry::rotation_y", "group__core.html#gab1173f6e7052f457fb5c6409bc06014d", null ],
     [ "snicholls::geometry::rotation_z", "group__core.html#gac3d74c912b94058bb24fa539b4016bc5", null ],
+    [ "snicholls::geometry::sensor_axes", "group__core.html#gadedd5b07c1a489523d1a97cc24a0e80a", null ],
     [ "snicholls::geometry::sensor_rotation", "group__core.html#ga9e290ad6d8f701087f03efb4653e794c", null ],
     [ "snicholls::geometry::sphere_to_cart", "group__core.html#gab7adced5013d6d3b98fc2e451dababa6", null ],
     [ "snicholls::geometry::sphere_to_cart_covariance", "group__core.html#gaa20b0d845be504a99c0852466a47a696", null ],

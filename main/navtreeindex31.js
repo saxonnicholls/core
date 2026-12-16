@@ -1,5 +1,6 @@
 var NAVTREEINDEX31 =
 {
+"structsnicholls_1_1currency_1_1NLG.html":[11,0,0,5,183],
 "structsnicholls_1_1currency_1_1NLG.html#a539ee0af49996c0ed1838660f58402c0":[11,0,0,5,183,0],
 "structsnicholls_1_1currency_1_1NOK.html":[11,0,0,5,184],
 "structsnicholls_1_1currency_1_1NOK.html#a4c2a79778a25e8f3dbd42710537f4532":[11,0,0,5,184,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX31 =
 "structsnicholls_1_1currency_1_1ZWR.html":[11,0,0,5,306],
 "structsnicholls_1_1currency_1_1ZWR.html#a34f5336854031ed57060ef99da867dd2":[11,0,0,5,306,0],
 "structsnicholls_1_1debouncer_1_1options.html":[8,0,825,0],
-"structsnicholls_1_1debouncer_1_1options.html#a073aabc3aa5bf428d70c246389770c71":[8,0,825,0,1],
-"structsnicholls_1_1debouncer_1_1options.html#abbeb4d6ad2636be469987677d532e445":[8,0,825,0,0]
+"structsnicholls_1_1debouncer_1_1options.html#a073aabc3aa5bf428d70c246389770c71":[8,0,825,0,1]
 };

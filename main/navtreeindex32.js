@@ -1,5 +1,6 @@
 var NAVTREEINDEX32 =
 {
+"structsnicholls_1_1debouncer_1_1options.html#abbeb4d6ad2636be469987677d532e445":[8,0,825,0,0],
 "structsnicholls_1_1debouncer_1_1options.html#acedbabd629fba6d36ce0fca40657d13a":[8,0,825,0,2],
 "structsnicholls_1_1decimal__text.html":[8,0,827],
 "structsnicholls_1_1decimal__text.html#a0b4dbee7e716bdbc2f7b575976a94f86":[8,0,827,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX32 =
 "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#ac7f9bacfb0833ffc76d648b847adca95":[8,0,913,16],
 "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#acb8c2c7e8668e312f17b1c6943ce3313":[8,0,913,13],
 "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#ace2c06721e25f1f0d0b00afbf9565ab3":[8,0,913,5],
-"structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#ae170ea9ec44da9790169b5a487e0fc45":[8,0,913,0],
-"structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#af287ffa741a9d5a05cc617f66ecd2482":[8,0,913,10]
+"structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#ae170ea9ec44da9790169b5a487e0fc45":[8,0,913,0]
 };

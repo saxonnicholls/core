@@ -1,5 +1,6 @@
 var NAVTREEINDEX25 =
 {
+"namespacesnicholls_1_1finance_1_1literals.html":[8,0,483],
 "namespacesnicholls_1_1finance_1_1literals.html#ad02ec80e1c61cb2bc6a80a23fbf578b9":[9,0,0,3,1,0],
 "namespacesnicholls_1_1fn_1_1ocaml.html":[8,0,490],
 "namespacesnicholls_1_1fn_1_1ocaml_1_1list.html":[8,0,493],
@@ -248,6 +249,5 @@ var NAVTREEINDEX25 =
 "namespacesnicholls_1_1signal.html#a7c39b3f11f80646ed9d7679d429c6e84":[9,0,0,7,47],
 "namespacesnicholls_1_1signal.html#a80d5e1f7965b1e4fffd9a9e9476bbbbc":[9,0,0,7,145],
 "namespacesnicholls_1_1signal.html#a81a414b5ab6d6546f521f1c33934caaa":[9,0,0,7,125],
-"namespacesnicholls_1_1signal.html#a8202afcc7279e90ad82e4bf114159691":[9,0,0,7,62],
-"namespacesnicholls_1_1signal.html#a83fcabb28b44be6513a588f0726805f8":[9,0,0,7,144]
+"namespacesnicholls_1_1signal.html#a8202afcc7279e90ad82e4bf114159691":[9,0,0,7,62]
 };

@@ -1,5 +1,6 @@
 var NAVTREEINDEX44 =
 {
+"structsnicholls_1_1signal_1_1log__compression.html":[8,0,1508],
 "structsnicholls_1_1signal_1_1log__compression.html#a08175cd51740097755fc155d780fbccd":[8,0,1508,0],
 "structsnicholls_1_1signal_1_1log__compression.html#a16ccf4e7b736acd7e66027814468e5b7":[8,0,1508,2],
 "structsnicholls_1_1signal_1_1log__compression.html#a7a66dd1b8a4d0936bdc456ec553991ea":[8,0,1508,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX44 =
 "structsnicholls_1_1stats_1_1mean.html#a1e686b05c64373ab99750ffcae29053d":[8,0,1535,1],
 "structsnicholls_1_1stats_1_1mean.html#a7e93e9a7a31212e5f6cdbcfba3b2002d":[8,0,1535,0],
 "structsnicholls_1_1stats_1_1mean.html#a95c02019b5e7efac272683859dc7429b":[8,0,1535,5],
-"structsnicholls_1_1stats_1_1mean.html#aafa2bf94249d00473faa4522295306f5":[8,0,1535,2],
-"structsnicholls_1_1stats_1_1mean.html#acc771bfe6808d5d7fae52176b986aab7":[8,0,1535,4]
+"structsnicholls_1_1stats_1_1mean.html#aafa2bf94249d00473faa4522295306f5":[8,0,1535,2]
 };

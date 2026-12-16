@@ -1,5 +1,6 @@
 var NAVTREEINDEX42 =
 {
+"structsnicholls_1_1ml_1_1xtc__sampler.html#aad2ecdcccdaf17ce83961be3af929d6a":[8,0,1420,1],
 "structsnicholls_1_1ml_1_1xtc__sampler.html#adedc40c078f4752d820aba62cbe05d49":[8,0,1420,3],
 "structsnicholls_1_1named.html":[8,0,656],
 "structsnicholls_1_1named.html#acfd129091cea0177474706743fad2760":[8,0,656,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX42 =
 "structsnicholls_1_1pipeline_1_1transform__stage.html#a674b6653b6527788281c06de9b54fe57":[11,0,0,19,1,0],
 "structsnicholls_1_1postgres__dialect.html":[8,0,1136],
 "structsnicholls_1_1postgres__dialect.html#a2471267eaece5eb161ff05a1af60600d":[8,0,1136,1],
-"structsnicholls_1_1postgres__dialect.html#a2c4ee36ff6ee07567d34bbfeb2fa2ce9":[8,0,1136,0],
-"structsnicholls_1_1postgres__dialect.html#a6a8679a9a7d067eced29183d13b2a413":[8,0,1136,2]
+"structsnicholls_1_1postgres__dialect.html#a2c4ee36ff6ee07567d34bbfeb2fa2ce9":[8,0,1136,0]
 };

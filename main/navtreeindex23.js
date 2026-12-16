@@ -1,5 +1,6 @@
 var NAVTREEINDEX23 =
 {
+"group__core.html#ggaf012a44bad56cf52754d2093ba36943ba8325324b47e1e62a1c2998a640cbdc72":[8,0,1942,1],
 "group__core.html#ggaf012a44bad56cf52754d2093ba36943ba94f62abe70b8508c30e6f4b045cf83d8":[8,0,1942,3],
 "group__core.html#ggaf012a44bad56cf52754d2093ba36943baa459adbc556e21df0bc952c587886dfa":[8,0,1942,10],
 "group__core.html#ggaf012a44bad56cf52754d2093ba36943baaafc1104de71285a950a8d9f17e139df":[8,0,1942,25],
@@ -248,6 +249,5 @@ var NAVTREEINDEX23 =
 "money_2asset_8hpp.html":[8,0,390],
 "money_8hpp.html":[8,0,392],
 "money__ratio_8hpp.html":[8,0,101],
-"mul__div_8hpp.html":[12,0,0,0,5,6],
-"mul__div_8hpp_source.html":[12,0,0,0,5,6]
+"mul__div_8hpp.html":[12,0,0,0,5,6]
 };

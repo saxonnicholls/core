@@ -1,5 +1,6 @@
 var NAVTREEINDEX24 =
 {
+"mul__div_8hpp_source.html":[12,0,0,0,5,6],
 "multi__token__prediction_8hpp.html":[8,0,349],
 "multivariate__normal_8hpp.html":[8,0,431],
 "muon_8hpp.html":[8,0,350],
@@ -248,6 +249,5 @@ var NAVTREEINDEX24 =
 "namespacesnicholls_1_1calendar.html#a2080b8cf99f30bd02d9ee344c049e4a0":[9,0,0,9,3],
 "namespacesnicholls_1_1calendar.html#a8102e46ac468a4375590954f8c92eaab":[9,0,0,9,2],
 "namespacesnicholls_1_1core.html":[9,0,0,10],
-"namespacesnicholls_1_1finance_1_1instruments_1_1kinds.html":[8,0,482],
-"namespacesnicholls_1_1finance_1_1literals.html":[8,0,483]
+"namespacesnicholls_1_1finance_1_1instruments_1_1kinds.html":[8,0,482]
 };

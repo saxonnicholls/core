@@ -1,5 +1,6 @@
 var NAVTREEINDEX27 =
 {
+"stats_2resample_8hpp.html":[8,0,437],
 "stft_8hpp.html":[8,0,420],
 "string_8hpp.html":[8,0,308],
 "string__access_8hpp.html":[8,0,405],
@@ -248,6 +249,5 @@ var NAVTREEINDEX27 =
 "structsnicholls_1_1code__unit_3_01S_01_4.html#a960b761fb1aadefe0aefe68953cc9705":[11,0,0,375,0],
 "structsnicholls_1_1collection.html":[8,0,742],
 "structsnicholls_1_1collection.html#a74e52bdb5dbbbe30e432bdcf374d251c":[8,0,742,2],
-"structsnicholls_1_1collection.html#aaf3d465cef0086ae648f2beac9c587b7":[8,0,742,1],
-"structsnicholls_1_1collection.html#ae086611ee57da530b615226b2043af53":[8,0,742,0]
+"structsnicholls_1_1collection.html#aaf3d465cef0086ae648f2beac9c587b7":[8,0,742,1]
 };

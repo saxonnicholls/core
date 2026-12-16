@@ -1,5 +1,6 @@
 var NAVTREEINDEX45 =
 {
+"structsnicholls_1_1stats_1_1mean.html#acc771bfe6808d5d7fae52176b986aab7":[8,0,1535,4],
 "structsnicholls_1_1stats_1_1measure.html":[8,0,1556],
 "structsnicholls_1_1stats_1_1member.html":[8,0,1554],
 "structsnicholls_1_1stats_1_1member.html#a598bc6af360f993831483e32fa6a4eb3":[8,0,1554,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX45 =
 "structsnicholls_1_1tracking_1_1constant__nth__derivative.html":[8,0,1624],
 "structsnicholls_1_1tracking_1_1constant__nth__derivative.html#a280f2617d31eb62513526f39e16f031e":[8,0,1624,6],
 "structsnicholls_1_1tracking_1_1constant__nth__derivative.html#a788f0d8d58583e230bc92d9119dc6a4d":[8,0,1624,2],
-"structsnicholls_1_1tracking_1_1constant__nth__derivative.html#a82befa1ed09a04d3d23fceee58285a59":[8,0,1624,5],
-"structsnicholls_1_1tracking_1_1constant__nth__derivative.html#aa009f175fe7fdc6c38be76bc44eb5f60":[8,0,1624,1]
+"structsnicholls_1_1tracking_1_1constant__nth__derivative.html#a82befa1ed09a04d3d23fceee58285a59":[8,0,1624,5]
 };

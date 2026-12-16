@@ -1,5 +1,6 @@
 var NAVTREEINDEX43 =
 {
+"structsnicholls_1_1postgres__dialect.html#a6a8679a9a7d067eced29183d13b2a413":[8,0,1136,2],
 "structsnicholls_1_1postgres__dialect.html#a791354ba487972de3fad16fde7ac5d86":[8,0,1136,4],
 "structsnicholls_1_1postgres__dialect.html#ab2ee36bdc5e4913017941da84bd3c426":[8,0,1136,5],
 "structsnicholls_1_1postgres__dialect.html#af7d250cb0a64745ec13448f14878b016":[8,0,1136,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX43 =
 "structsnicholls_1_1signal_1_1hann.html#a394c901b4be0954692b23dc60c4d5796":[8,0,1513,0],
 "structsnicholls_1_1signal_1_1kaiser.html":[8,0,1517],
 "structsnicholls_1_1signal_1_1kaiser.html#a49b139fc27975177a6a8d7ef87bd00cc":[8,0,1517,1],
-"structsnicholls_1_1signal_1_1kaiser.html#abe21792307cee6eca6b31d43b308f324":[8,0,1517,0],
-"structsnicholls_1_1signal_1_1log__compression.html":[8,0,1508]
+"structsnicholls_1_1signal_1_1kaiser.html#abe21792307cee6eca6b31d43b308f324":[8,0,1517,0]
 };

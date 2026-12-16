@@ -1,5 +1,6 @@
 var NAVTREEINDEX26 =
 {
+"namespacesnicholls_1_1signal.html#a83fcabb28b44be6513a588f0726805f8":[9,0,0,7,144],
 "namespacesnicholls_1_1signal.html#a85de30313753ea39ec0e2e6afca24c22":[9,0,0,7,49],
 "namespacesnicholls_1_1signal.html#a85ed05f5043f260b0cd4741c3e449fa8":[9,0,0,7,140],
 "namespacesnicholls_1_1signal.html#a86555eec44e2cc5322ab3391ff892d2c":[9,0,0,7,75],
@@ -248,6 +249,5 @@ var NAVTREEINDEX26 =
 "state_8hpp.html#ac45d25b63f68fd9a9f182237bde4c289":[9,0,0,5,65],
 "state__machine_8hpp.html":[8,0,116],
 "static__map_8hpp.html":[8,0,77],
-"statistical_8hpp.html":[8,0,307],
-"stats_2resample_8hpp.html":[8,0,437]
+"statistical_8hpp.html":[8,0,307]
 };

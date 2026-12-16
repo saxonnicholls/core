@@ -10032,6 +10032,7 @@ var group__core =
     [ "snicholls::math::seed", "group__core.html#gabad533c9a220ce5823fe2bf8e9cea4cc", null ],
     [ "snicholls::bits::segment_leaf", "group__core.html#ga0505778cee261dd1f4d46f98d4bee25a", null ],
     [ "snicholls::bits::select", "group__core.html#ga7ff5a16cf9bab9b40d9319b48a70a54b", null ],
+    [ "snicholls::geometry::sensor_axes", "group__core.html#gadedd5b07c1a489523d1a97cc24a0e80a", null ],
     [ "snicholls::geometry::sensor_rotation", "group__core.html#ga9e290ad6d8f701087f03efb4653e794c", null ],
     [ "snicholls::game::sequential", "group__core.html#gae1389c1a9f213f9afb6e4b54e502d9fa", null ],
     [ "snicholls::bits::set", "group__core.html#ga2a012d9386eae712bcfffb2629327888", null ],

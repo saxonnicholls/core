@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.39.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.39.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -3475,7 +3475,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:ga4402bc98a6b5059cc7188522bf2c869a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Major version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;39</td></tr>
 <tr class="memdesc:gadf931df5254614d71dc7949035714742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minor version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;1</td></tr>
 <tr class="memdesc:ga1c04de6f815f1793a0d304d63ec0ea57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patch version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:ga1e7069d6d9a404d68423cd8a030af191" id="r_ga1e7069d6d9a404d68423cd8a030af191"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1e7069d6d9a404d68423cd8a030af191">SNICHOLLS_CORE_VERSION_CHECK</a>(major,  minor,  patch)</td></tr>
 <tr class="memdesc:ga1e7069d6d9a404d68423cd8a030af191"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode a version as one integer the preprocessor can compare.  <br /></td></tr>
@@ -6705,7 +6705,10 @@ requires std::is_arithmetic_v&lt;T&gt;</td></tr>
 <tr class="memdesc:ga320ab45da3c3a905ec00c09ad2730219"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rotation by <span class="tt">theta</span> in the plane.  <br /></td></tr>
 <tr class="memitem:ga9e290ad6d8f701087f03efb4653e794c" id="r_ga9e290ad6d8f701087f03efb4653e794c"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
 <tr class="memitem:ga9e290ad6d8f701087f03efb4653e794c template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga9e290ad6d8f701087f03efb4653e794c">snicholls::geometry::sensor_rotation</a> (T roll, T pitch, T yaw) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
-<tr class="memdesc:ga9e290ad6d8f701087f03efb4653e794c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rotation from the world into a sensor's frame, given the sensor's roll, pitch and yaw: <span class="tt">R_z(-yaw) R_y(pitch) R_x(-roll)</span> (Stone Soup's <span class="tt">build_rotation_matrix</span>).  <br /></td></tr>
+<tr class="memdesc:ga9e290ad6d8f701087f03efb4653e794c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rotation from the world into a sensor's frame, given the sensor's roll, pitch and yaw: <span class="tt">R_x(-roll) R_y(pitch) R_z(-yaw)</span> (Stone Soup's <span class="tt">build_rotation_matrix</span>, which every Stone Soup measurement model applies as <span class="tt">R (x - t)</span>).  <br /></td></tr>
+<tr class="memitem:gadedd5b07c1a489523d1a97cc24a0e80a" id="r_gadedd5b07c1a489523d1a97cc24a0e80a"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:gadedd5b07c1a489523d1a97cc24a0e80a template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadedd5b07c1a489523d1a97cc24a0e80a">snicholls::geometry::sensor_axes</a> (T roll, T pitch, T yaw) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:gadedd5b07c1a489523d1a97cc24a0e80a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The same three angles composed the other way round: <span class="tt">R_z(-yaw) R_y(pitch) R_x(-roll)</span> (Stone Soup's <span class="tt">build_rotation_matrix_xyz</span>). Stone Soup uses it to turn a sensor's x axis into its pointing direction when it composes a platform's orientation with a mounting offset (<span class="tt">PlatformMountable.orientation</span>). Equal to <span class="tt"><a class="el" href="#ga9e290ad6d8f701087f03efb4653e794c" title="The rotation from the world into a sensor&#39;s frame, given the sensor&#39;s roll, pitch and yaw: R_x(-roll)...">sensor_rotation</a></span> when roll and pitch are 0, and different otherwise.  <br /></td></tr>
 <tr class="memitem:gaa7b42d39f25423b87f38ce6e9a9e9f81" id="r_gaa7b42d39f25423b87f38ce6e9a9e9f81"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
 <tr class="memitem:gaa7b42d39f25423b87f38ce6e9a9e9f81 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa7b42d39f25423b87f38ce6e9a9e9f81">snicholls::geometry::lla_to_ecef</a> (const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; &amp;lla, const <a class="el" href="structsnicholls_1_1geometry_1_1ellipsoid.html">ellipsoid</a>&lt; T &gt; &amp;e=<a class="el" href="#ga5e490f4278dadbc6c60ff10f6a3afb7e">wgs84</a>&lt; T &gt;) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
 <tr class="memdesc:gaa7b42d39f25423b87f38ce6e9a9e9f81"><td class="mdescLeft">&#160;</td><td class="mdescRight">ECEF <span class="tt">(x, y, z)</span> of a geodetic point.  <br /></td></tr>
@@ -9626,7 +9629,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_PATCH&#160;&#160;&#160;0</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_PATCH&#160;&#160;&#160;1</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -21139,7 +21142,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The point, <span class="tt">z ≥ 0</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00151">151</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00154">154</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -23948,7 +23951,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The two angles. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00129">129</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00132">132</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -24003,7 +24006,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">(asin(x / r), asin(y / r), r)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00139">139</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00142">142</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -24052,7 +24055,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">(√(x² + y²), atan2(y, x))</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00086">86</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00089">89</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -24107,7 +24110,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The covariance of (range, bearing). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00239">239</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00242">242</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -24156,7 +24159,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The 2 x 2 Jacobian, rows (range, bearing). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00163">163</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00166">166</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -24211,7 +24214,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">(r, atan2(y, x), asin(z / r))</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00106">106</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00109">109</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -24272,7 +24275,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The covariance of (range, bearing, elevation). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00260">260</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00263">263</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -24328,7 +24331,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The 3 x 3 Jacobian. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00191">191</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00194">194</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -55531,7 +55534,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The point. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00096">96</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00099">99</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -55586,7 +55589,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The covariance of (x, y), by <span class="tt"><a class="el" href="#gac81d1d2bf46c355c1599d35b70c3cf79" title="A P Aᵀ, the covariance of A x for x of covariance P.">linalg::sandwich</a></span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00229">229</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00232">232</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -55635,7 +55638,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The 2 x 2 Jacobian, columns (range, bearing). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00177">177</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00180">180</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -61166,7 +61169,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">[[c, -s], [s, c]]</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00299">299</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00302">302</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -61210,7 +61213,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">[[1, 0, 0], [0, c, -s], [0, s, c]]</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00269">269</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00272">272</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -61254,7 +61257,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">[[c, 0, s], [0, 1, 0], [-s, 0, c]]</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00279">279</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00282">282</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -61298,7 +61301,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">[[c, -s, 0], [s, c, 0], [0, 0, 1]]</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00289">289</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00292">292</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -63787,6 +63790,61 @@ template&lt;word T&gt; </div>
 
 </div>
 </div>
+<a id="gadedd5b07c1a489523d1a97cc24a0e80a" name="gadedd5b07c1a489523d1a97cc24a0e80a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadedd5b07c1a489523d1a97cc24a0e80a">&#9670;&#160;</a></span>sensor_axes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt; snicholls::geometry::sensor_axes </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>roll</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>pitch</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>yaw</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The same three angles composed the other way round: <span class="tt">R_z(-yaw) R_y(pitch) R_x(-roll)</span> (Stone Soup's <span class="tt">build_rotation_matrix_xyz</span>). Stone Soup uses it to turn a sensor's x axis into its pointing direction when it composes a platform's orientation with a mounting offset (<span class="tt">PlatformMountable.orientation</span>). Equal to <span class="tt"><a class="el" href="#ga9e290ad6d8f701087f03efb4653e794c" title="The rotation from the world into a sensor&#39;s frame, given the sensor&#39;s roll, pitch and yaw: R_x(-roll)...">sensor_rotation</a></span> when roll and pitch are 0, and different otherwise. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The number type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">roll</td><td>The rotation about x, radians. </td></tr>
+    <tr><td class="paramname">pitch</td><td>The rotation about y (elevation), radians. </td></tr>
+    <tr><td class="paramname">yaw</td><td>The rotation about z (azimuth), radians. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The rotation. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00334">334</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga9e290ad6d8f701087f03efb4653e794c" name="ga9e290ad6d8f701087f03efb4653e794c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga9e290ad6d8f701087f03efb4653e794c">&#9670;&#160;</a></span>sensor_rotation()</h2>
 
@@ -63821,7 +63879,7 @@ template&lt;linalg::scalar T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>The rotation from the world into a sensor's frame, given the sensor's roll, pitch and yaw: <span class="tt">R_z(-yaw) R_y(pitch) R_x(-roll)</span> (Stone Soup's <span class="tt">build_rotation_matrix</span>). </p>
+<p>The rotation from the world into a sensor's frame, given the sensor's roll, pitch and yaw: <span class="tt">R_x(-roll) R_y(pitch) R_z(-yaw)</span> (Stone Soup's <span class="tt">build_rotation_matrix</span>, which every Stone Soup measurement model applies as <span class="tt">R (x - t)</span>). </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>The number type. </td></tr>
@@ -63838,7 +63896,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The rotation. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00314">314</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00318">318</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -65605,7 +65663,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The point. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00119">119</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00122">122</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -65666,7 +65724,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The covariance of (x, y, z). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00250">250</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00253">253</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -65721,7 +65779,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">[[cb ce, -r sb ce, -r cb se], [sb ce, r cb ce, -r sb se], [se, 0, r ce]]</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00217">217</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00220">220</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>

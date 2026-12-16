@@ -1,5 +1,6 @@
 var NAVTREEINDEX41 =
 {
+"structsnicholls_1_1ml_1_1sincos__table__2d.html":[8,0,1338],
 "structsnicholls_1_1ml_1_1sincos__table__2d.html#ab0e4de39d9b7b3ba6b76c2cd7b00841f":[8,0,1338,2],
 "structsnicholls_1_1ml_1_1sincos__table__2d.html#ad50f66eddca6b5af7c87062b98104d56":[8,0,1338,1],
 "structsnicholls_1_1ml_1_1sincos__table__2d.html#ae798072e523ef097babf8cbd99e9e5d6":[8,0,1338,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX41 =
 "structsnicholls_1_1ml_1_1xielu__parameters.html#acfd0acc18943fffeeb50a4823291f8cb":[8,0,1243,3],
 "structsnicholls_1_1ml_1_1xtc__sampler.html":[8,0,1420],
 "structsnicholls_1_1ml_1_1xtc__sampler.html#a57966a61f3165b980e9e680067f92a05":[8,0,1420,0],
-"structsnicholls_1_1ml_1_1xtc__sampler.html#a7dbf718b3c0b15ef7fa99f89a8299111":[8,0,1420,2],
-"structsnicholls_1_1ml_1_1xtc__sampler.html#aad2ecdcccdaf17ce83961be3af929d6a":[8,0,1420,1]
+"structsnicholls_1_1ml_1_1xtc__sampler.html#a7dbf718b3c0b15ef7fa99f89a8299111":[8,0,1420,2]
 };

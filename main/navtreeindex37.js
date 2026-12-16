@@ -1,5 +1,6 @@
 var NAVTREEINDEX37 =
 {
+"structsnicholls_1_1ml_1_1attention__accumulator.html#a17c71ecd3f11c00372668b3a1b6622e6":[8,0,1245,2],
 "structsnicholls_1_1ml_1_1attention__accumulator.html#a83356396fab59103e6f6a4fec08aa58e":[8,0,1245,4],
 "structsnicholls_1_1ml_1_1attention__accumulator.html#abbafc749aa74aecb8d3fcfeac88f4f4e":[8,0,1245,1],
 "structsnicholls_1_1ml_1_1attention__accumulator.html#ad41f3d961b096b1ec8592abde485c057":[8,0,1245,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX37 =
 "structsnicholls_1_1ml_1_1block__tq2__0.html#a7e255a26984160a8ae89121b5f9a058f":[8,0,1380,1],
 "structsnicholls_1_1ml_1_1block__tq2__0.html#a832b8e87c797eb7002908182d29cbe59":[8,0,1380,2],
 "structsnicholls_1_1ml_1_1block__tq2__0.html#ac5e013b236366373a2e1d1fcadc4283f":[8,0,1380,0],
-"structsnicholls_1_1ml_1_1block__traits.html":[8,0,1382],
-"structsnicholls_1_1ml_1_1block__traits.html#a115ad3d51697a57d5e0586f8b3313e9b":[8,0,1382,0]
+"structsnicholls_1_1ml_1_1block__traits.html":[8,0,1382]
 };

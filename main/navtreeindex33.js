@@ -1,5 +1,6 @@
 var NAVTREEINDEX33 =
 {
+"structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#af287ffa741a9d5a05cc617f66ecd2482":[8,0,913,10],
 "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1bond.html":[9,0,0,3,0,0,4],
 "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1bond.html":[11,0,0,7,0,0,4],
 "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1cash.html":[9,0,0,3,0,0,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX33 =
 "structsnicholls_1_1fsm_1_1dispatch.html":[8,0,942],
 "structsnicholls_1_1fsm_1_1dispatch.html#a94e1d670dc8e2be89655cda64018360d":[8,0,942,0],
 "structsnicholls_1_1fsm_1_1event__expr.html":[8,0,934],
-"structsnicholls_1_1fsm_1_1event__expr.html#a0a55f2a2e1aead13ce8c1fc2272434d7":[8,0,934,1],
-"structsnicholls_1_1fsm_1_1event__expr.html#a3f02f91b44e347e4ef716d0d9c978a74":[8,0,934,2]
+"structsnicholls_1_1fsm_1_1event__expr.html#a0a55f2a2e1aead13ce8c1fc2272434d7":[8,0,934,1]
 };
