@@ -51,7 +51,7 @@
 ///
 /// \snippet math/constexpr_math_demo.cpp in_range
 ///
-/// **Status.** New in 0.5.0; `in_range` new in 0.29.0.
+/// **Status.** New in 0.5.0; `in_range` new in 0.29.0; `normal_quantile` by AS241 on core's own kernels at run time in 0.47.1.
 
 #ifndef snicholls_core_math_constexpr_math_hpp
 #define snicholls_core_math_constexpr_math_hpp
@@ -1033,18 +1033,43 @@ constexpr real_t<X> normal_cdf(X x)
 
 namespace detail
 {
-    // Acklam's rational approximation to the normal quantile, relative error below 1.15e-9.
-    inline constexpr double acklam_a[] = {-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02,
-                                          1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00};
-    inline constexpr double acklam_b[] = {-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02,
-                                          6.680131188771972e+01, -1.328068155288572e+01};
-    inline constexpr double acklam_c[] = {-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00,
-                                          -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00};
-    inline constexpr double acklam_d[] = {7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00};
+    // Wichura's AS241 (PPND16), the normal quantile to about 1e-16 relative: a rational function of p in the centre,
+    // of sqrt(-log p) in the tails. Checked against mpmath at 340 digits from p = 1e-300 to 0.5: worst 6.6e-16.
+    inline constexpr double as241_a[] = {3.3871328727963666080e0, 1.3314166789178437745e+2, 1.9715909503065514427e+3,
+                                         1.3731693765509461125e+4, 4.5921953931549871457e+4, 6.7265770927008700853e+4,
+                                         3.3430575583588128105e+4, 2.5090809287301226727e+3};
+    inline constexpr double as241_b[] = {1.0, 4.2313330701600911252e+1, 6.8718700749205790830e+2, 5.3941960214247511077e+3,
+                                         2.1213794301586595867e+4, 3.9307895800092710610e+4, 2.8729085735721942674e+4,
+                                         5.2264952788528545610e+3};
+    inline constexpr double as241_c[] = {1.42343711074968357734e0, 4.63033784615654529590e0, 5.76949722146069140550e0,
+                                         3.64784832476320460504e0, 1.27045825245236838258e0, 2.41780725177450611770e-1,
+                                         2.27238449892691845833e-2, 7.74545014278341407640e-4};
+    inline constexpr double as241_d[] = {1.0, 2.05319162663775882187e0, 1.67638483018380384940e0, 6.89767334985100004550e-1,
+                                         1.48103976427480074590e-1, 1.51986665636164571966e-2, 5.47593808499534494600e-4,
+                                         1.05075007164441684324e-9};
+    inline constexpr double as241_e[] = {6.65790464350110377720e0, 5.46378491116411436990e0, 1.78482653991729133580e0,
+                                         2.96560571828504891230e-1, 2.65321895265761230930e-2, 1.24266094738807843860e-3,
+                                         2.71155556874348757815e-5, 2.01033439929228813265e-7};
+    inline constexpr double as241_f[] = {1.0, 5.99832206555887937690e-1, 1.36929880922735805310e-1, 1.48753612908506148525e-2,
+                                         7.86869131145613259100e-4, 1.84631831751005468180e-5, 1.42151175831644588870e-7,
+                                         2.04426310338993978564e-15};
+
+    // k[0] + k[1] r + ... + k[7] r^7, by Horner.
+    template <typename T>
+    constexpr T as241_poly(const double (&k)[8], T r)
+    {
+        T s = T(k[7]);
+        for (int i = 6; i >= 0; --i)
+            s = s * r + T(k[i]);
+        return s;
+    }
 } // namespace detail
 
 namespace detail
 {
+// Core's own kernels throughout, at run time too: the quantile is the same bits on every platform and in constant
+// evaluation, which normal draws (stats::normal_inverse_cdf) and every seeded simulation built on them rely on.
+// AS241 needs no correction in double; a type wider than double takes one Halley step on F(x) - p.
 template <typename T>
 constexpr T normal_quantile_c(T p_in)
 {
@@ -1052,33 +1077,39 @@ constexpr T normal_quantile_c(T p_in)
     if (detail::nan_(p) || p < T(0.0) || p > T(1.0)) return std::numeric_limits<T>::quiet_NaN();
     if (p == T(0.0)) return -std::numeric_limits<T>::infinity();
     if (p == T(1.0)) return std::numeric_limits<T>::infinity();
-    const auto A = [](int i) { return T(detail::acklam_a[i]); };
-    const auto B = [](int i) { return T(detail::acklam_b[i]); };
-    const auto C = [](int i) { return T(detail::acklam_c[i]); };
-    const auto D = [](int i) { return T(detail::acklam_d[i]); };
-    const T low = T(0.02425);
+    const T q = p - T(0.5);
     T x = T(0);
-    if (p < low) {
-        const T q = sqrt(T(-2.0) * log(p));
-        x = (((((C(0) * q + C(1)) * q + C(2)) * q + C(3)) * q + C(4)) * q + C(5)) / ((((D(0) * q + D(1)) * q + D(2)) * q + D(3)) * q + T(1.0));
-    } else if (p <= T(1.0) - low) {
-        const T q = p - T(0.5), r = q * q;
-        x = (((((A(0) * r + A(1)) * r + A(2)) * r + A(3)) * r + A(4)) * r + A(5)) * q /
-            (((((B(0) * r + B(1)) * r + B(2)) * r + B(3)) * r + B(4)) * r + T(1.0));
+    if (q <= T(0.425) && q >= T(-0.425)) {
+        const T r = T(0.180625) - q * q;
+        x = q * as241_poly(as241_a, r) / as241_poly(as241_b, r);
     } else {
-        const T q = sqrt(T(-2.0) * log(T(1.0) - p));
-        x = -(((((C(0) * q + C(1)) * q + C(2)) * q + C(3)) * q + C(4)) * q + C(5)) / ((((D(0) * q + D(1)) * q + D(2)) * q + D(3)) * q + T(1.0));
+        T r = sqrt_ct(-log_ct(q < T(0) ? p : T(1.0) - p));
+        if (r <= T(5.0)) {
+            r -= T(1.6);
+            x = as241_poly(as241_c, r) / as241_poly(as241_d, r);
+        } else {
+            r -= T(5.0);
+            x = as241_poly(as241_e, r) / as241_poly(as241_f, r);
+        }
+        if (q < T(0))
+            x = -x;
     }
-    // One Halley step on F(x) - p, using the accurate tail of erfc
-    const T e = normal_cdf(x) - p;
-    const T u = e * static_cast<T>(detail::limits<T>::sqrt_2pi) * exp(T(0.5) * x * x);
-    return x - u / (T(1.0) + T(0.5) * x * u);
+    if constexpr (std::numeric_limits<T>::digits > 53) {   // long double: one Halley step, using the accurate tail of erfc
+        const T e = T(0.5) * erfc_ct(-x * static_cast<T>(detail::limits<T>::inv_sqrt2)) - p;
+        const T u = e * static_cast<T>(detail::limits<T>::sqrt_2pi) * exp_ct(T(0.5) * x * x);
+        x = x - u / (T(1.0) + T(0.5) * x * u);
+    }
+    return x;
 }
 } // namespace detail
 
-/// \brief The standard normal quantile, the inverse of `normal_cdf`: Acklam's approximation, then one Halley step.
+/// \brief The standard normal quantile, the inverse of `normal_cdf`: Wichura's AS241, about 1e-16 relative (one Halley
+/// step more for a type wider than `double`).
 ///
-/// 0 and 1 give -inf and +inf; anything outside [0, 1] is NaN.
+/// 0 and 1 give -inf and +inf; anything outside [0, 1] is NaN. Unlike `exp`, `log` and the other kernels, which call
+/// `<cmath>` at run time, it runs on core's own kernels at run time too (since 0.47.1): the same bits on every
+/// platform and in constant evaluation, so normal draws from a seed reproduce everywhere (given IEEE double and no
+/// floating-point contraction, which core's builds turn off with `-ffp-contract=off`).
 /// \tparam X An integer or a `math_number`.
 /// \param p The probability.
 /// \return The result.

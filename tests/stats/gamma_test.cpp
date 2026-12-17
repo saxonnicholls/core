@@ -215,12 +215,13 @@ TEST(StatsGamma, PinnedDrawsMatchAnIndependentImplementation)
     }
 }
 
-TEST(StatsGamma, ACompileTimeDrawIsTheRunTimeDrawToRounding)
+TEST(StatsGamma, ACompileTimeDrawIsTheRunTimeDrawBitForBit)
 {
-    // The normal quantile uses core's kernels in a constant expression and <cmath> at run time: the draws agree to
-    // rounding, and the accept-or-reject decisions are the same
+    // Every operation, the normal quantile's included, is core's own kernels in a constant expression and at run
+    // time alike: the same bits, so the same on every platform
     constexpr double ct = compile_time_sum(2.5);
     constexpr double ct_small = compile_time_sum(0.3);
-    expect_relative(compile_time_sum(2.5), ct, 1e-13);
-    expect_relative(compile_time_sum(0.3), ct_small, 1e-13);
+    volatile double shape = 2.5, small = 0.3;   // run-time arguments: no constant folding
+    EXPECT_EQ(compile_time_sum(shape), ct);
+    EXPECT_EQ(compile_time_sum(small), ct_small);
 }

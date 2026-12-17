@@ -3,6 +3,21 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.47.1 - 2026-12-17
+
+### Fixed
+
+- **`math::normal_quantile` is the same bits on every platform, and twice as fast.** It called `<cmath>`'s `log`,
+  `sqrt`, `exp` and `erfc` at run time, so `stats::normal_inverse_cdf`, documented as giving the same draws from a
+  seed everywhere, did not: its last bits followed the standard library, and a run-time draw could differ from a
+  constant-evaluated one. It is now Wichura's AS241 on core's own `log` and `sqrt` kernels at run time too (as
+  `poisson` and `gamma` already did), in place of Acklam's approximation plus a Halley step: about 1e-16 relative
+  (worst 6.6e-16 against mpmath at 340 digits from p = 1e-300 to 0.5), no `erfc` or `exp` at all in `double`, and a
+  rational function alone in the centre. Normal draws by the inverse CDF go from 21.5 to 43.9 million a second;
+  gamma draws at shape 2.5 from 10.4 to 17.0 million. A type wider than `double` keeps one Halley step, on core's
+  kernels. Tested bit for bit between run time and constant evaluation for the quantile, a seeded stream of normal
+  draws and the gamma draws on top of them. Values change in the last bits from 0.47.0.
+
 ## 0.47.0 - 2026-12-17
 
 Stochastic-process and filtering primitives for a controller that acts on filtered state: a mean-reverting level

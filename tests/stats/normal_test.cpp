@@ -126,6 +126,27 @@ constexpr bool compile_time()
     return a > -9 && a < 9 && b > -9 && b < 9 && c > -9 && c < 9 && b != c;
 }
 static_assert(compile_time());
+
+// The inverse CDF's draws from a seed are the same bits at run time as in constant evaluation: the same on every
+// platform, which seeded simulations (gamma draws, Monte Carlo) rely on.
+struct draws {
+    double v[64];
+};
+constexpr draws compile_time_draws = [] {
+    draws d{};
+    st::wyrand g(20261217);
+    for (double& x : d.v)
+        x = st::normal_inverse_cdf{}(g);
+    return d;
+}();
+
+TEST(StatsNormal, TheInverseCdfDrawsAreTheSameBitsAtRunTimeAsInConstantEvaluation)
+{
+    volatile std::uint64_t seed = 20261217;   // a run-time seed: no constant folding
+    st::wyrand g(seed);
+    for (const double expected : compile_time_draws.v)
+        ASSERT_EQ(st::normal_inverse_cdf{}(g), expected);
+}
 static_assert(noexcept(st::normal_inverse_cdf{}(std::declval<st::wyrand&>())));
 
 } // namespace

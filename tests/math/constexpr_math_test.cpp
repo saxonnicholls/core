@@ -15,6 +15,8 @@
 #include <gtest/gtest.h>
 
 #include <cmath>
+#include <cstddef>
+#include <iterator>
 #include <limits>
 #include <string_view>
 #include <type_traits>
@@ -111,6 +113,28 @@ TEST(ConstexprMath, TheRunTimePathIsCmathToTheBit)
         }
     EXPECT_EQ(m::exp(1.7), std::exp(1.7));
     EXPECT_EQ(m::erfc(2.5), std::erfc(2.5));
+}
+
+// normal_quantile runs on core's own kernels at run time too: the same bits as in constant evaluation, so on every
+// platform (the constant-evaluated value is the compiler's IEEE arithmetic, not the standard library's).
+constexpr double quantile_points[] = {1e-300, 1e-100, 1e-20, 1e-10, 1e-5, 0.001, 0.02, 0.02425, 0.1, 0.3, 0.5,
+                                      0.7, 0.9, 0.97575, 0.98, 0.999, 1 - 1e-10};
+struct quantile_table {
+    double v[std::size(quantile_points)];
+};
+constexpr quantile_table compile_time_quantiles = [] {
+    quantile_table t{};
+    for (std::size_t i = 0; i < std::size(quantile_points); ++i)
+        t.v[i] = m::normal_quantile(quantile_points[i]);
+    return t;
+}();
+
+TEST(NormalDistribution, QuantileIsTheSameBitsAtRunTimeAsInConstantEvaluation)
+{
+    for (std::size_t i = 0; i < std::size(quantile_points); ++i) {
+        volatile double p = quantile_points[i];   // a run-time argument: no constant folding
+        EXPECT_EQ(m::normal_quantile(static_cast<double>(p)), compile_time_quantiles.v[i]) << quantile_points[i];
+    }
 }
 
 TEST(NormalDistribution, QuantileInvertsTheCdfAcrossTheRange)

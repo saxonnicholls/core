@@ -33,16 +33,18 @@
 /// and a cosine per pair.
 ///
 /// **Guarantees.** `constexpr`, `noexcept` when the generator is, no allocation; the same seed gives the same draws on
-/// every platform for `normal_inverse_cdf` (its arithmetic is core's); `normal_box_muller` uses core's `log`, `sin` and
+/// every platform for `normal_inverse_cdf` (its arithmetic is core's, `math::normal_quantile` on core's own kernels at
+/// run time too since 0.47.1; before that it followed `<cmath>`); `normal_box_muller` uses core's `log`, `sin` and
 /// `cos`, which follow `<cmath>` at run time, so its last bits may differ between standard libraries. Neither draw is
 /// ever infinite: the uniforms stay inside `(0, 1)`.
 ///
 /// **Errors.** None.
 ///
 /// **Performance.** Each against the same draws written by hand over the same stream, after a bit-for-bit check, a
-/// million draws (`benchmarks/stats/normal_benchmark.cpp`; Release, Apple clang 17, Xeon W-3245, 2026-11-16): the
-/// inverse CDF 21.5 million draws a second (by hand 21.2), Box-Muller 82.8 million (by hand 81.3). Box-Muller is the
-/// faster by four; the inverse CDF is the default for being the same on every platform and monotone.
+/// million draws (`benchmarks/stats/normal_benchmark.cpp`; Release, Apple clang 17, Xeon W-3245, 2026-12-17): the
+/// inverse CDF 43.9 million draws a second (by hand 44.3; 21.5 million in 0.47.0, by Acklam's approximation and a
+/// Halley step), Box-Muller 81.6 million (by hand 81.2). Box-Muller is the faster by about two; the inverse CDF is the
+/// default for being the same on every platform and monotone.
 ///
 /// **Tests and demos.** `tests/stats/normal_test.cpp`, `demos/stats/normal_demo.cpp`.
 ///
@@ -50,7 +52,7 @@
 ///
 /// **Known issues.** Draws are `double`; convert for `float`.
 ///
-/// **Status.** Experimental, new in 0.9.0.
+/// **Status.** Experimental, new in 0.9.0; `normal_inverse_cdf` the same on every platform since 0.47.1.
 
 #ifndef snicholls_core_stats_normal_hpp
 #define snicholls_core_stats_normal_hpp

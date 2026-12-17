@@ -24,10 +24,9 @@
 ///
 /// The normals are `normal_inverse_cdf` (one generator call each), the uniforms `1 - uniform_real(g)` in `(0, 1]`
 /// (so their logarithm is finite), and every operation after them is core's own IEEE arithmetic (`math`'s
-/// compile-time `exp`, `log` and `sqrt` kernels, never `<cmath>`'s), so a seed gives the same draws everywhere the
-/// normals are the same. `normal_quantile` itself calls `<cmath>`'s `log`, `sqrt` and `exp` at run time, so the last
-/// bits of a draw can differ between standard libraries, and between a constant expression and a run-time call
-/// (pinned draws are tested to 1e-13).
+/// compile-time `exp`, `log` and `sqrt` kernels, never `<cmath>`'s), as is `normal_quantile` behind the normals
+/// (since 0.47.1), so a seed gives the same draws on every platform and in a constant expression (tested bit for bit
+/// between the two; the pinned draws come from an independent Python implementation, so they agree to 1e-13).
 ///
 /// \snippet stats/gamma_demo.cpp gamma
 ///
@@ -46,15 +45,15 @@
 ///
 /// **Performance.** Against the same draws written by hand over the same stream, after a bit-for-bit check, a million
 /// draws each (`benchmarks/stats/gamma_benchmark.cpp`; Release, Apple clang 17, Xeon W-3245, a shared and loaded
-/// machine, 2026-12-17): shape 2.5, 10.4 million draws a second (by hand 9.1); shape 0.4, 4.0 million (by hand 3.9).
-/// The normal's inverse CDF is most of the cost above shape 1; below it, the boost's logarithm and exponential
-/// (core's own kernels, slower than `<cmath>`'s) more than double it.
+/// machine, 2026-12-17, with 0.47.1's AS241 normal quantile): shape 2.5, 17.0 million draws a second (by hand 17.3);
+/// shape 0.4, 5.6 million (by hand 5.6). Below shape 1 the boost's logarithm and exponential (core's own kernels,
+/// slower than `<cmath>`'s) cost more than the normal.
 ///
 /// **Tests and demos.** `tests/stats/gamma_test.cpp`, `demos/stats/gamma_demo.cpp`.
 ///
 /// **Dependencies.** `<cassert>`, `math/constexpr_math.hpp`, `stats/normal.hpp`, `stats/random.hpp`.
 ///
-/// **Known issues.** The draws follow the normal quantile's last bits (Overview). For a shape below about 0.01 a Gamma draw underflows to zero with visible probability (`u^(1/a)`
+/// **Known issues.** For a shape below about 0.01 a Gamma draw underflows to zero with visible probability (`u^(1/a)`
 /// below the smallest double); `beta` is safe there, `gamma` returns the zero. A compiler that contracts `a * b + c`
 /// into a fused multiply-add (Clang's default on ARM64) may round a few operations differently; an accept-or-reject
 /// decision changes only when a draw lands within an ulp of the boundary.
