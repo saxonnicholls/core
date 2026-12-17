@@ -1565,6 +1565,7 @@ var annotated_dup =
       [ "keccak_sponge", "classsnicholls_1_1keccak__sponge.html", "classsnicholls_1_1keccak__sponge" ],
       [ "keccak_xof", "classsnicholls_1_1keccak__xof.html", "classsnicholls_1_1keccak__xof" ],
       [ "http_header", "structsnicholls_1_1http__header.html", "structsnicholls_1_1http__header" ],
+      [ "int256", "classsnicholls_1_1int256.html", "classsnicholls_1_1int256" ],
       [ "asset_interface", "classsnicholls_1_1asset__interface.html", "classsnicholls_1_1asset__interface" ],
       [ "currency_interface", "classsnicholls_1_1currency__interface.html", "classsnicholls_1_1currency__interface" ],
       [ "asset_model", "classsnicholls_1_1asset__model.html", "classsnicholls_1_1asset__model" ],
@@ -1837,6 +1838,7 @@ var annotated_dup =
       [ "result", "classsnicholls_1_1result__terminates_1_1result.html", "classsnicholls_1_1result__terminates_1_1result" ]
     ] ],
     [ "std", "namespacestd.html", [
+      [ "hash&lt; snicholls::int256 &gt;", "structstd_1_1hash_3_01snicholls_1_1int256_01_4.html", "structstd_1_1hash_3_01snicholls_1_1int256_01_4" ],
       [ "numeric_limits&lt; snicholls::math::dual&lt; T, N &gt; &gt;", "structstd_1_1numeric__limits_3_01snicholls_1_1math_1_1dual_3_01T_00_01N_01_4_01_4.html", "structstd_1_1numeric__limits_3_01snicholls_1_1math_1_1dual_3_01T_00_01N_01_4_01_4" ],
       [ "hash&lt; snicholls::result&lt; V, E &gt; &gt;", "structstd_1_1hash_3_01snicholls_1_1result_3_01V_00_01E_01_4_01_4.html", "structstd_1_1hash_3_01snicholls_1_1result_3_01V_00_01E_01_4_01_4" ],
       [ "hash&lt; snicholls::traced&lt; E &gt; &gt;", "structstd_1_1hash_3_01snicholls_1_1traced_3_01E_01_4_01_4.html", "structstd_1_1hash_3_01snicholls_1_1traced_3_01E_01_4_01_4" ],

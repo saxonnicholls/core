@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.45.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.46.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -444,6 +444,8 @@ Files</h2></td></tr>
 <tr class="memdesc:http__header_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1http__header.html" title="One header field.">snicholls::http_header</a></span>, a header field (HTTP, a webhook's), and <span class="tt">find_header</span>, the case-insensitive lookup. <br /></td></tr>
 <tr class="memitem:check_5Fdigits_2Ehpp" id="r_check_5Fdigits_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="check__digits_8hpp.html">check_digits.hpp</a></td></tr>
 <tr class="memdesc:check__digits_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check digits of financial and retail identifiers, validated and computed at compile time: Luhn, ISIN (ISO 6166), IBAN (ISO 13616, MOD 97-10), LEI (ISO 17442, MOD 97-10), CUSIP, SEDOL and GTIN (EAN-13, EAN-8, UPC-A). <br /></td></tr>
+<tr class="memitem:int256_2Ehpp" id="r_int256_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="int256_8hpp.html">int256.hpp</a></td></tr>
+<tr class="memdesc:int256_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1int256.html" title="A 256-bit signed integer: two&#39;s complement over a uint256, constexpr throughout.">snicholls::int256</a></span>: a 256-bit signed integer, two's complement over <span class="tt">uint256</span>, constexpr, exact. <br /></td></tr>
 <tr class="memitem:asset_2Ehpp" id="r_asset_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaces_2asset_8hpp.html">asset.hpp</a></td></tr>
 <tr class="memdesc:interfaces_2asset_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="classsnicholls_1_1asset__interface.html" title="An asset chosen at run time.">snicholls::asset_interface</a></span> and <span class="tt"><a class="el" href="classsnicholls_1_1currency__interface.html" title="A currency chosen at run time.">snicholls::currency_interface</a></span>: the virtual twins of <span class="tt">asset_like</span> and <span class="tt">currency_like</span>, and the adapters between them. <br /></td></tr>
 <tr class="memitem:asset_5Fconformance_2Ehpp" id="r_asset_5Fconformance_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="asset__conformance_8hpp.html">asset_conformance.hpp</a></td></tr>
@@ -2167,6 +2169,10 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Keccak extendable-output function: the class behind <span class="tt"><a class="el" href="#gab9b18ecdd549799909c7cb7cbe8f3d04" title="SHAKE128 (FIPS 202): rate 168, any output length, 128-bit security.">shake128</a></span> and <span class="tt"><a class="el" href="#ga2fa5758adf4b0bfaf98e17dd6a49d952" title="SHAKE256 (FIPS 202): rate 136, any output length, 256-bit security.">shake256</a></span>.  <a href="classsnicholls_1_1keccak__xof.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Ahttp_5Fheader" id="r_snicholls_3A_3Ahttp_5Fheader"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1http__header.html">snicholls::http_header</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One header field.  <a href="structsnicholls_1_1http__header.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Aint256" id="r_snicholls_3A_3Aint256"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1int256.html">snicholls::int256</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A 256-bit signed integer: two's complement over a <span class="tt"><a class="el" href="classsnicholls_1_1uint256.html" title="A 256-bit unsigned integer: four 64-bit limbs, little-endian, constexpr throughout.">uint256</a></span>, constexpr throughout.  <a href="classsnicholls_1_1int256.html#details">More...</a><br /></td></tr>
+<tr class="memitem:std_3A_3Ahash_3C_20snicholls_3A_3Aint256_20_3E" id="r_std_3A_3Ahash_3C_20snicholls_3A_3Aint256_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structstd_1_1hash_3_01snicholls_1_1int256_01_4.html">std::hash&lt; snicholls::int256 &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">std::hash</span> of a <span class="tt"><a class="el" href="classsnicholls_1_1int256.html" title="A 256-bit signed integer: two&#39;s complement over a uint256, constexpr throughout.">snicholls::int256</a></span>: the hash of its bits.  <a href="structstd_1_1hash_3_01snicholls_1_1int256_01_4.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Acapability_5Fconformance_5Ffailure" id="r_snicholls_3A_3Acapability_5Fconformance_5Ffailure"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1capability__conformance__failure.html">snicholls::capability_conformance_failure</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One expectation that failed: the check's name and what was expected (both static strings).  <a href="structsnicholls_1_1capability__conformance__failure.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Acapability_5Fconformance_5Freport" id="r_snicholls_3A_3Acapability_5Fconformance_5Freport"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1capability__conformance__report.html">snicholls::capability_conformance_report</a></td></tr>
@@ -3521,7 +3527,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:gaa1583aa0ec8823339a420408e653e40a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Portable <span class="tt">?</span> as a statement, discarding the value: returns the error of <span class="tt">expr</span> if there is one.  <br /></td></tr>
 <tr class="memitem:ga4402bc98a6b5059cc7188522bf2c869a" id="r_ga4402bc98a6b5059cc7188522bf2c869a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4402bc98a6b5059cc7188522bf2c869a">SNICHOLLS_CORE_VERSION_MAJOR</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga4402bc98a6b5059cc7188522bf2c869a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Major version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;45</td></tr>
+<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;46</td></tr>
 <tr class="memdesc:gadf931df5254614d71dc7949035714742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minor version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga1c04de6f815f1793a0d304d63ec0ea57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patch version of snicholls-core.  <br /></td></tr>
@@ -8931,6 +8937,8 @@ requires std::convertible_to&lt;const S&amp;, std::string_view&gt;</td></tr>
 <tr class="memitem:ga522b9e233cd64714cc4e96aca0626150" id="r_ga522b9e233cd64714cc4e96aca0626150"><td class="memTemplParams" colspan="2">template&lt;typename Bindings&gt; </td></tr>
 <tr class="memitem:ga522b9e233cd64714cc4e96aca0626150 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; <a class="el" href="#ga141260cfb603c3f579e8664e1ea6b6af">twin_key</a>, <a class="el" href="structsnicholls_1_1twin__error.html">twin_error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga522b9e233cd64714cc4e96aca0626150">snicholls::twin_select</a> (const <a class="el" href="structsnicholls_1_1twin__request.html">twin_request</a>&lt; <a class="el" href="#gaf2205f7f9735ecec0cff083ed3c56bdb">twin_capability_t</a>&lt; typename Bindings::interface_type &gt; &gt; &amp;request)</td></tr>
 <tr class="memdesc:ga522b9e233cd64714cc4e96aca0626150"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chooses the best bound implementation for a request, at run time (or at compile time).  <br /></td></tr>
+<tr class="memitem:ga1e00c402859f5a7276d7ae76b1b9fb4a" id="r_ga1e00c402859f5a7276d7ae76b1b9fb4a"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="classsnicholls_1_1uint256.html">uint256</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1e00c402859f5a7276d7ae76b1b9fb4a">snicholls::isqrt</a> (const <a class="el" href="classsnicholls_1_1uint256.html">uint256</a> &amp;n) noexcept</td></tr>
+<tr class="memdesc:ga1e00c402859f5a7276d7ae76b1b9fb4a"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">floor(sqrt(n))</span>, exactly: the largest <span class="tt">r</span> with <span class="tt">r * r &lt;= n</span>. Uniswap v2's <span class="tt">Math.sqrt</span>, and the square root of a Q192 price ratio that gives v3's <span class="tt">sqrtPriceX96</span>.  <br /></td></tr>
 <tr class="memitem:ga2b3a361d268f95f0ea152b7357e3690e" id="r_ga2b3a361d268f95f0ea152b7357e3690e"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2b3a361d268f95f0ea152b7357e3690e">snicholls::hash_value</a> (const <a class="el" href="structsnicholls_1_1uuid.html">uuid</a> &amp;u) noexcept</td></tr>
 <tr class="memdesc:ga2b3a361d268f95f0ea152b7357e3690e"><td class="mdescLeft">&#160;</td><td class="mdescRight">A well-mixed std::size_t of all 128 bits (what std::hash&lt;<a class="el" href="structsnicholls_1_1uuid.html" title="An RFC 9562 UUID: exactly 16 bytes in network (big-endian) order, nothing else.">snicholls::uuid</a>&gt; returns).  <br /></td></tr>
 <tr class="memitem:ga4c2846482c463807305d78848e93fc0a" id="r_ga4c2846482c463807305d78848e93fc0a"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1uuid.html">uuid</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4c2846482c463807305d78848e93fc0a">snicholls::make_uuid_v4</a> (const std::array&lt; std::uint8_t, 16 &gt; &amp;random) noexcept</td></tr>
@@ -9850,7 +9858,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;45</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;46</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -42925,6 +42933,42 @@ template&lt;typename T, typename I&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>52 or 53. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="week__date_8hpp_source.html#l00094">94</a> of file <a class="el" href="week__date_8hpp_source.html">week_date.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga1e00c402859f5a7276d7ae76b1b9fb4a" name="ga1e00c402859f5a7276d7ae76b1b9fb4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1e00c402859f5a7276d7ae76b1b9fb4a">&#9670;&#160;</a></span>isqrt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsnicholls_1_1uint256.html">uint256</a> snicholls::isqrt </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classsnicholls_1_1uint256.html">uint256</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">floor(sqrt(n))</span>, exactly: the largest <span class="tt">r</span> with <span class="tt">r * r &lt;= n</span>. Uniswap v2's <span class="tt">Math.sqrt</span>, and the square root of a Q192 price ratio that gives v3's <span class="tt">sqrtPriceX96</span>. </p>
+<p>Newton's iteration on integers from a power of two at or above the root: it decreases to the floor and stops, in about log2(bits) steps after the first few. Each step is one <span class="tt"><a class="el" href="classsnicholls_1_1uint256.html" title="A 256-bit unsigned integer: four 64-bit limbs, little-endian, constexpr throughout.">uint256</a></span> division, the 64-bit fast path when <span class="tt">n</span> fits in 64 bits. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>The value. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The integer square root; 0 for 0, 2^128 - 1 for <span class="tt"><a class="el" href="classsnicholls_1_1uint256.html#a8926a881ece99543fcee98f6e7e0896f" title="2^256 - 1.">uint256::max()</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="uint256_8hpp_source.html#l01105">1105</a> of file <a class="el" href="uint256_8hpp_source.html">uint256.hpp</a>.</p>
 
 </div>
 </div>

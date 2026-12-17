@@ -766,6 +766,7 @@ var hierarchy =
     [ "snicholls::signal::hamming", "structsnicholls_1_1signal_1_1hamming.html", null ],
     [ "snicholls::meta::tree_shape&lt; tree_schema&lt; child_of&lt; Kinds, Parents &gt;... &gt; &gt;::hangs_from&lt; Kind &gt;", "structsnicholls_1_1meta_1_1tree__shape_3_01tree__schema_3_01child__of_3_01Kinds_00_01Parents_01_1063a9b7405427a51f1d72ae14cddd9c.html", null ],
     [ "snicholls::signal::hann", "structsnicholls_1_1signal_1_1hann.html", null ],
+    [ "std::hash&lt; snicholls::int256 &gt;", "structstd_1_1hash_3_01snicholls_1_1int256_01_4.html", null ],
     [ "std::hash&lt; snicholls::result&lt; V, E &gt; &gt;", "structstd_1_1hash_3_01snicholls_1_1result_3_01V_00_01E_01_4_01_4.html", null ],
     [ "std::hash&lt; snicholls::traced&lt; E &gt; &gt;", "structstd_1_1hash_3_01snicholls_1_1traced_3_01E_01_4_01_4.html", null ],
     [ "std::hash&lt; snicholls::uint256 &gt;", "structstd_1_1hash_3_01snicholls_1_1uint256_01_4.html", null ],
@@ -904,6 +905,7 @@ var hierarchy =
     [ "snicholls::fsm::trade_event::instruct", "structsnicholls_1_1fsm_1_1trade__event_1_1instruct.html", null ],
     [ "snicholls::finance::instruments::instrument_rules", "structsnicholls_1_1finance_1_1instruments_1_1instrument__rules.html", null ],
     [ "snicholls::finance::instruments::instruments_of&lt; Rows &gt;", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html", null ],
+    [ "snicholls::int256", "classsnicholls_1_1int256.html", null ],
     [ "std::integral_constant", null, [
       [ "snicholls::member_count< S >", "structsnicholls_1_1member__count.html", null ],
       [ "snicholls::permutation_count< N, R >", "structsnicholls_1_1permutation__count.html", null ]

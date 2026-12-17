@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.45.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.46.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -95,11 +95,7 @@ $(function(){initNavTree('mul__div_8hpp.html','',''); });
 
 <p><span class="tt">snicholls::detail::mul_div</span>: the exact quotient and remainder of a 256 x 256-bit product by a 256-bit divisor.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;<a class="el" href="wide__mul_8hpp_source.html">snicholls/core/detail/wide_mul.hpp</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="uint256_8hpp_source.html">snicholls/core/uint256.hpp</a>&gt;</code><br />
-<code>#include &lt;array&gt;</code><br />
-<code>#include &lt;cstddef&gt;</code><br />
-<code>#include &lt;cstdint&gt;</code><br />
+<div class="textblock"><code>#include &lt;<a class="el" href="uint256_8hpp_source.html">snicholls/core/uint256.hpp</a>&gt;</code><br />
 <code>#include &lt;optional&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
 </div>
@@ -112,7 +108,7 @@ Namespaces</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><span class="tt">snicholls::detail::mul_div</span>: the exact quotient and remainder of a 256 x 256-bit product by a 256-bit divisor. </p>
-<p>The product is formed in 512 bits and divided with Knuth's algorithm D on 32-bit digits, so nothing is lost before the caller rounds: money conversion multiplies an amount by a rate's numerator and divides by its denominator. When both factors fit in 64 bits the product is one 128-bit multiply and the division is <span class="tt">uint256</span>'s, which is one hardware division when the product and the divisor fit in 64 bits; the results are bit-identical to the general path. constexpr and allocation-free. Internal: <span class="tt"><a class="el" href="rate_8hpp.html" title="snicholls::rate and snicholls::convert: exact conversion between assets, with a named rounding mode a...">money/rate.hpp</a></span> is the public face. </p>
+<p>Since 0.46.0 a forward to <span class="tt">uint256::mul_divmod</span>, the public form, which holds the one 512-bit product and Knuth division in core. Kept for <span class="tt"><a class="el" href="rate_8hpp.html" title="snicholls::rate and snicholls::convert: exact conversion between assets, with a named rounding mode a...">money/rate.hpp</a></span> and for code written against it before 0.46.0; new code calls <span class="tt">uint256::mul_div</span>, <span class="tt">mul_div_rounding_up</span> or <span class="tt">mul_divmod</span>. Internal. </p>
 
 <p class="definition">Definition in file <a class="el" href="mul__div_8hpp_source.html">mul_div.hpp</a>.</p>
 </div></div><!-- contents -->

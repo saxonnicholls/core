@@ -50,7 +50,7 @@ var searchData=
   ['bit_5fwidth_47',['bit_width',['../classsnicholls_1_1uint256.html#abcf4c70c88852c4cf2924d82b9e9052e',1,'snicholls::uint256']]],
   ['bitlinear_48',['bitlinear',['../bitnet_8hpp.html#ae0c99f880265a37f266124bdca5949bc',1,'snicholls::ml']]],
   ['bitlinear_5fnormed_49',['bitlinear_normed',['../bitnet_8hpp.html#afa30ce80c7427daa2691753e59227935',1,'snicholls::ml']]],
-  ['bits_50',['bits',['../classsnicholls_1_1containers_1_1bloom__filter.html#afe1125e8706ac61f4d923b5c309ecaee',1,'snicholls::containers::bloom_filter']]],
+  ['bits_50',['bits',['../classsnicholls_1_1containers_1_1bloom__filter.html#afe1125e8706ac61f4d923b5c309ecaee',1,'snicholls::containers::bloom_filter::bits()'],['../classsnicholls_1_1int256.html#a7d69e2debfc86e2ddc7bf9ed51ce8908',1,'snicholls::int256::bits()']]],
   ['bits_5fper_5fbyte_51',['bits_per_byte',['../softmax_8hpp.html#afa60c43c6f89af30a3e27a7c8b0285a7',1,'snicholls::ml']]],
   ['black76_52',['black76',['../group__core.html#ga1a4492c0ec295f24f43c535e3d159e13',1,'snicholls::finance']]],
   ['black76_5fdigital_53',['black76_digital',['../group__core.html#ga54ff2cc10a7b473911106d42538ecd92',1,'snicholls::finance']]],
