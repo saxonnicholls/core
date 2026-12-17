@@ -329,6 +329,15 @@ namespace snicholls {
 
             /// \brief A singular iterator.
             constexpr iterator() = default;
+            /// \brief The first cell of `*v`, or its end. The view's `begin` and `end` call this; it is public because
+            /// MSVC refuses the view's friendship here in constant evaluation.
+            /// \param v The view, which must outlive the iterator.
+            /// \param at_end Whether to stand at the end rather than the first cell.
+            constexpr iterator(const basic_outer_product_view* v, bool at_end)
+                : view_(v), its_(std::apply([](const auto&... r) { return iterators(std::ranges::begin(r)...); }, v->views_)),
+                  flat_(at_end ? v->size() : 0)
+            {
+            }
 
             /// \brief The current cell.
             /// \return The cell `Make` makes of the elements.
@@ -368,11 +377,6 @@ namespace snicholls {
         private:
             friend class basic_outer_product_view;
             using iterators = std::tuple<std::ranges::iterator_t<const Views>...>;
-            constexpr iterator(const basic_outer_product_view* v, std::size_t f)
-                : view_(v), its_(std::apply([](const auto&... r) { return iterators(std::ranges::begin(r)...); }, v->views_)),
-                  flat_(f)
-            {
-            }
             // The odometer: advance axis A; when it wraps, rewind it and carry into A - 1. Axis 0 never wraps: it
             // runs to its end, which is the product's end.
             template <std::size_t A>
@@ -448,15 +452,10 @@ namespace snicholls {
 
         /// \brief The first cell.
         /// \return The iterator.
-        [[nodiscard]] constexpr iterator begin() const { return iterator(this, 0); }
+        [[nodiscard]] constexpr iterator begin() const { return iterator(this, false); }
         /// \brief One past the last cell.
         /// \return The iterator.
-        [[nodiscard]] constexpr iterator end() const
-        {
-            iterator e(this, 0);
-            e.flat_ = size();
-            return e;
-        }
+        [[nodiscard]] constexpr iterator end() const { return iterator(this, true); }
 
         /// \brief The cells where `pred` holds, lazily: the sparse product. `pred(a, b, ...)` with the elements when
         /// it takes them, otherwise `pred(cell)`.

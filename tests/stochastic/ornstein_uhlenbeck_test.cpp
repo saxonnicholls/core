@@ -75,7 +75,8 @@ TEST(StochasticOrnsteinUhlenbeck, StationaryLawAndHalfLife)
     EXPECT_EQ(p.stationary_mean(), -1.5);
     EXPECT_DOUBLE_EQ(p.stationary_variance(), 0.16 / 1.6);
     EXPECT_DOUBLE_EQ(p.half_life(), std::log(2.0) / 0.8);
-    EXPECT_TRUE(std::isinf(ou{0.0, 0.0, 1.0}.stationary_variance()));
+    volatile double no_reversion = 0.0;   // at run time: MSVC's C4723 sees a constant 1/0
+    EXPECT_TRUE(std::isinf(ou{no_reversion, 0.0, 1.0}.stationary_variance()));
 }
 
 TEST(StochasticOrnsteinUhlenbeck, TransitionIsTheMeanAndVarianceAsAnAffineStep)

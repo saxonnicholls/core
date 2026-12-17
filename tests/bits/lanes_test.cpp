@@ -61,7 +61,7 @@ template <unsigned L, typename T>
 void against_reference(snicholls::stats::wyrand& g)
 {
     constexpr unsigned lanes = bits::width_v<T> / L;
-    constexpr u64 values = L >= 8 ? 256 : (u64{1} << L);
+    constexpr u64 values = L >= 8 ? 256 : (u64{1} << (L >= 8 ? 0 : L));   // MSVC C4293 sees the untaken shift
     for (unsigned at = 0; at < lanes; ++at)
         for (u64 v = 0; v < values; ++v)
             for (int rep = 0; rep < 4; ++rep) {

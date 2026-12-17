@@ -7,6 +7,11 @@ A version is released when its tag is on a commit where every blocking CI leg is
 
 ### Fixed
 
+- **The MSVC build compiles again.** `outer_product`'s `end()` is evaluated at compile time in its tests, and MSVC
+  refused the view's friendship with its iterator there; the iterator's constructor from a view (`begin` or `end`)
+  is now public. Two tests tripped MSVC warnings treated as errors: a shift in the untaken arm of a conditional in
+  `bits/lanes_test.cpp` (C4293), and a constant `1 / 0` in the Ornstein-Uhlenbeck test's infinite stationary
+  variance at `κ = 0` (C4723), now computed at run time.
 - **`math::normal_quantile` is the same bits on every platform, and twice as fast.** It called `<cmath>`'s `log`,
   `sqrt`, `exp` and `erfc` at run time, so `stats::normal_inverse_cdf`, documented as giving the same draws from a
   seed everywhere, did not: its last bits followed the standard library, and a run-time draw could differ from a
