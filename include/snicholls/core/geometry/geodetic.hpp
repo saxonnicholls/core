@@ -14,12 +14,18 @@
 ///
 /// - `lla_to_ecef(lla)` and `ecef_to_lla(ecef)`: geodetic `(latitude, longitude, height)`, radians and metres, to
 ///   and from Earth-centred, Earth-fixed `(x, y, z)` metres.
-/// - `enu_rotation(lat, lon)`: the rotation from ECEF into East-North-Up at a point.
+/// - `lla_to_ecef_jacobian(lla)`: `∂(x, y, z) / ∂(latitude, longitude, height)`, closed form through the meridian
+///   and prime-vertical radii of curvature `M` and `N`; `ecef_to_lla_jacobian(lla)`, its inverse, at the same point.
+///   They carry a covariance between the frames to first order with `linalg::sandwich(J, P)`.
+/// - `enu_rotation(lat, lon)`: the rotation from ECEF into East-North-Up at a point. Being linear, the map from ECEF
+///   to ENU has this rotation as its Jacobian everywhere; there is no separate `ecef_to_enu_jacobian`.
 /// - `local_frame<T>`: an ENU frame anchored at an origin, with its rotation and the origin's ECEF position
 ///   computed once at construction (`constexpr`), then `to_enu(lla)`, `to_lla(enu)`, `ecef_to_enu`, `enu_to_ecef`,
 ///   and `to_ned` / `from_ned` for North-East-Down.
 ///
 /// \snippet geometry/geodetic_demo.cpp geodetic
+///
+/// \snippet geometry/geodetic_demo.cpp jacobians
 ///
 /// **Relationships.** `linalg/fixed.hpp`, `math/constexpr_math.hpp`, `geometry/angle.hpp` (`radians`). The world
 /// frame of multi-sensor fusion, anchored at a session origin. Group: \ref core.
@@ -38,13 +44,16 @@
 ///
 /// **Performance.** Not benchmarked: a handful of trigonometric calls each.
 ///
-/// **Tests and demos.** `tests/geometry/geodetic_test.cpp`, `demos/geometry/geodetic_demo.cpp`.
+/// **Tests and demos.** `tests/geometry/geodetic_test.cpp` (the Jacobians against central differences and against
+/// each other), `demos/geometry/geodetic_demo.cpp`.
 ///
 /// **Dependencies.** `linalg/fixed.hpp`, `math/constexpr_math.hpp`.
 ///
-/// **Known issues.** Heights are above the ellipsoid, not mean sea level: a geoid model is outside core.
+/// **Known issues.** Heights are above the ellipsoid, not mean sea level: a geoid model is outside core. At a pole
+/// longitude is undefined: `ecef_to_lla_jacobian`'s longitude row grows as `1 / cos φ` near one and is zero where
+/// `cos φ` is exactly zero, as the polar and spherical Jacobians are on their singular axes.
 ///
-/// **Status.** Experimental, new in 0.19.0.
+/// **Status.** Experimental, new in 0.19.0; the Jacobians in 0.48.0.
 
 #ifndef snicholls_core_geometry_geodetic_hpp
 #define snicholls_core_geometry_geodetic_hpp
@@ -115,6 +124,48 @@ namespace snicholls::geometry {
         const T h = p * c + z * s - e.a * static_cast<T>(math::sqrt(T(1) - e2 * s * s));
         const T lon = p == T(0) ? T(0) : static_cast<T>(math::atan2(y, x));
         return {{lat, lon, h}};
+    }
+
+    /// \brief The Jacobian of `lla_to_ecef`: `∂(x, y, z) / ∂(latitude, longitude, height)`.
+    ///
+    /// Columns: `-(M + h) (sin φ cos λ, sin φ sin λ, -cos φ)`, `(N + h) cos φ (-sin λ, cos λ, 0)` and
+    /// `(cos φ cos λ, cos φ sin λ, sin φ)`, where `N = a / W` and `M = a (1 - e²) / W³` are the prime-vertical and
+    /// meridian radii of curvature, `W = √(1 - e² sin² φ)`.
+    /// \ingroup core
+    /// \tparam T The number type.
+    /// \param lla `(latitude, longitude, height)`: radians, radians, metres.
+    /// \param e The ellipsoid.
+    /// \return The 3 x 3 Jacobian: metres per radian in the first two columns, metres per metre in the third.
+    template <linalg::scalar T>
+    [[nodiscard]] constexpr linalg::fixed_matrix<T, 3, 3> lla_to_ecef_jacobian(const linalg::fixed_vector<T, 3>& lla, const ellipsoid<T>& e = wgs84<T>) noexcept(linalg::detail::nothrow_scalar<T>)
+    {
+        const T sl = static_cast<T>(math::sin(lla[0])), cl = static_cast<T>(math::cos(lla[0]));
+        const T so = static_cast<T>(math::sin(lla[1])), co = static_cast<T>(math::cos(lla[1]));
+        const T w2 = T(1) - e.e2() * sl * sl, w = static_cast<T>(math::sqrt(w2));
+        const T nh = e.a / w + lla[2], mh = e.a * (T(1) - e.e2()) / (w2 * w) + lla[2];
+        return {{-mh * sl * co, -nh * cl * so, cl * co, -mh * sl * so, nh * cl * co, cl * so, mh * cl, T(0), sl}};
+    }
+
+    /// \brief The Jacobian of `ecef_to_lla` at a geodetic point: `∂(latitude, longitude, height) / ∂(x, y, z)`, the
+    /// inverse of `lla_to_ecef_jacobian` there.
+    ///
+    /// Rows: `(-sin φ cos λ, -sin φ sin λ, cos φ) / (M + h)`, `(-sin λ, cos λ, 0) / ((N + h) cos φ)` and
+    /// `(cos φ cos λ, cos φ sin λ, sin φ)`: the north, east and up unit vectors scaled. It takes the geodetic point, not
+    /// the ECEF one, so that no iteration is repeated: pass `ecef_to_lla(ecef)`.
+    /// \ingroup core
+    /// \tparam T The number type.
+    /// \param lla `(latitude, longitude, height)`: radians, radians, metres.
+    /// \param e The ellipsoid.
+    /// \return The 3 x 3 Jacobian; the longitude row is zero where `cos φ` is exactly zero.
+    template <linalg::scalar T>
+    [[nodiscard]] constexpr linalg::fixed_matrix<T, 3, 3> ecef_to_lla_jacobian(const linalg::fixed_vector<T, 3>& lla, const ellipsoid<T>& e = wgs84<T>) noexcept(linalg::detail::nothrow_scalar<T>)
+    {
+        const T sl = static_cast<T>(math::sin(lla[0])), cl = static_cast<T>(math::cos(lla[0]));
+        const T so = static_cast<T>(math::sin(lla[1])), co = static_cast<T>(math::cos(lla[1]));
+        const T w2 = T(1) - e.e2() * sl * sl, w = static_cast<T>(math::sqrt(w2));
+        const T nh = e.a / w + lla[2], mh = e.a * (T(1) - e.e2()) / (w2 * w) + lla[2];
+        const T east = cl == T(0) ? T(0) : T(1) / (nh * cl);
+        return {{-sl * co / mh, -sl * so / mh, cl / mh, -so * east, co * east, T(0), cl * co, cl * so, sl}};
     }
 
     /// \brief The rotation from ECEF into East-North-Up at a latitude and longitude.

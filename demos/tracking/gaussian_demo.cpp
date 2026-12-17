@@ -91,5 +91,19 @@ int main()
     ok &= check(flat.semi_minor == 0 && tr::confidence_ellipse(m2{{1, 0, 0, 1}}).angle == 0, "indefinite ellipse clamps its minor axis; a circle has angle 0");
 
     std::printf(ok ? "gaussian demo: ok\n" : "gaussian demo: FAILED\n");
+    // A radar's range-bearing measurement converted for a Cartesian filter
+    std::printf("  debiased conversion\n");
+    //! [debiased]
+    // 20 km out at 30 degrees, range noise 15 m, a 2 degree beam (0.035 rad)
+    const auto z = tr::debiased_polar_to_cart(20000.0, std::numbers::pi / 6, 15.0, 0.035);
+    // z.mean is the unbiased position; z.covariance goes into the Kalman update as R
+    //! [debiased]
+    const double lambda = std::exp(-0.035 * 0.035 / 2);
+    std::printf("  mean (%.1f, %.1f) m; sd %.1f m, %.1f m\n", z.mean[0], z.mean[1], std::sqrt(z.covariance(0, 0)), std::sqrt(z.covariance(1, 1)));
+    ok &= check(std::abs(la::norm(z.mean) - 20000.0 / lambda) < 1e-6, "the mean is pushed out by 1 / λ (about 12 m here)");
+    ok &= check(z.covariance(0, 1) == z.covariance(1, 0) && z.covariance(0, 0) > 0 && z.covariance(1, 1) > 0, "a symmetric covariance");
+    const auto no_beam = tr::debiased_polar_to_cart(20000.0, 0.0, 15.0, 0.0);
+    ok &= check(no_beam.mean == v2{{20000.0, 0.0}} && std::abs(no_beam.covariance(0, 0) - 225.0) < 1e-6, "no beam width: the plain conversion");
+
     return ok ? 0 : 1;
 }

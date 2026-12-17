@@ -3,6 +3,26 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.48.0 - 2026-12-18
+
+The rest of phase 2 of the compile-time Jacobians plan: the geodetic Jacobians, the debiased polar conversion and the
+modified-polar state.
+
+### Added
+
+- **`geometry::lla_to_ecef_jacobian` and `ecef_to_lla_jacobian`**, closed form through the meridian and
+  prime-vertical radii of curvature; the second is the first's inverse at the same geodetic point, so a covariance
+  moves between geodetic and Earth-centred frames by `linalg::sandwich`. ECEF to ENU is linear, so `enu_rotation` is
+  its Jacobian, now documented as such. Checked against central differences from the surface to geostationary height.
+- **`tracking::debiased_polar_to_cart(range, bearing, σ_range, σ_bearing)`**: a range-bearing measurement as an
+  unbiased Cartesian Gaussian, the converted measurement of Mo, Song, Zhou, Sun and Bar-Shalom (1998), for a filter
+  that runs in Cartesian on a polar sensor. The plain conversion falls short by `e^(-σ_b² / 2)` (11 m at 1 km
+  with a 0.15 rad beam); the tests check over 400,000 draws that this one has no bias and that its covariance is the
+  error given the measurement. Without bearing noise it is the first-order `polar_to_cart_covariance`.
+- **The modified-polar state of bearings-only tracking** (Aidala and Hammel, 1983): `geometry::cart_to_modified_polar`
+  takes `(x, vx, y, vy)` to `(β, β̇, ṙ / r, 1 / r)`, `modified_polar_to_cart` takes it back, and their Jacobians are
+  generated from the formulae by `math::jacobian` in one dual pass, also at compile time.
+
 ## 0.47.1 - 2026-12-17
 
 ### Fixed

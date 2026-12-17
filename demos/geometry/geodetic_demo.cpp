@@ -83,5 +83,22 @@ int main()
     ok &= check(la::norm(on_ball.to_enu(v3{{0.0, pi / 2, 0.0}}) - v3{{1000.0, 0.0, -1000.0}}) < 1e-9, "a quarter turn east on the sphere");
 
     std::printf(ok ? "geometry geodetic demo: ok\n" : "geometry geodetic demo: FAILED\n");
+    // The Jacobians: one metre of GNSS noise east and north, three up, carried into latitude, longitude and height
+    std::printf("  Jacobians\n");
+    //! [jacobians]
+    const v3 at{{-33.8915 * deg, 151.2767 * deg, 2.0}};
+    const auto to_ecef = geo::lla_to_ecef_jacobian(at);       // metres per radian, metres per metre
+    const auto to_lla = geo::ecef_to_lla_jacobian(at);        // its inverse at the same point
+    const la::fixed_matrix<double, 3, 3> enu_cov{{1, 0, 0, 0, 1, 0, 0, 0, 9}};
+    const auto rot = geo::enu_rotation(at[0], at[1]);         // ECEF to ENU is linear: this is its Jacobian
+    const auto lla_cov = la::sandwich(to_lla * la::transpose(rot), enu_cov);
+    //! [jacobians]
+    const double sd_lat_m = std::sqrt(lla_cov(0, 0)) * 6.3e6, sd_h = std::sqrt(lla_cov(2, 2));
+    std::printf("  latitude sd %.3g rad (about %.2f m), height sd %.3f m\n", std::sqrt(lla_cov(0, 0)), sd_lat_m, sd_h);
+    ok &= check(la::norm(to_lla * to_ecef - la::fixed_matrix<double, 3, 3>::identity()) < 1e-8, "ecef_to_lla_jacobian inverts lla_to_ecef_jacobian");
+    ok &= check(std::abs(sd_lat_m - 1.0) < 0.02 && std::abs(sd_h - 3.0) < 1e-9, "one metre north is 1 / (M + h) radians; up stays 3 m");
+    const auto north = geo::lla_to_ecef(v3{{at[0] + 1e-7, at[1], at[2]}}) - geo::lla_to_ecef(v3{{at[0] - 1e-7, at[1], at[2]}});
+    ok &= check(std::abs(north[2] / 2e-7 - to_ecef(2, 0)) < 1e-4 * std::abs(to_ecef(2, 0)), "a column against central differences");
+
     return ok ? 0 : 1;
 }

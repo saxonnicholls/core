@@ -115,5 +115,22 @@ int main()
     ok &= check(geo::cart_to_polar_jacobian(0.0, 0.0) == la::fixed_matrix<double, 2, 2>{} && geo::cart_to_sphere_jacobian(0.0, 0.0, 1.0)(1, 0) == 0, "zero at the origin and on the axis");
 
     std::printf(ok ? "geometry coordinates demo: ok\n" : "geometry coordinates demo: FAILED\n");
+    // The modified-polar state of bearings-only tracking
+    std::printf("  modified polar\n");
+    //! [modified_polar]
+    // A target 5 km out at bearing atan2(4, 3), closing at 10 m/s and crossing at 20 m/s, relative to the observer
+    const la::fixed_vector<double, 4> rel{{3000.0, -10 * 0.6 - 20 * 0.8, 4000.0, -10 * 0.8 + 20 * 0.6}};   // (x, vx, y, vy)
+    const auto mp = geo::cart_to_modified_polar(rel);           // (bearing, bearing rate, range rate / range, 1 / range)
+    const auto back_mp = geo::modified_polar_to_cart(mp);
+    const auto j_mp = geo::cart_to_modified_polar_jacobian(rel);  // generated: one dual pass
+    const auto cov_mp = la::sandwich(j_mp, la::fixed_matrix<double, 4, 4>::identity());   // a unit covariance carried over
+    //! [modified_polar]
+    std::printf("  bearing %.4f rad, rate %.4g rad/s, ṙ/r %.4g /s, 1/r %.4g /m\n", mp[0], mp[1], mp[2], mp[3]);
+    ok &= check(std::abs(mp[1] - 20.0 / 5000) < 1e-15 && std::abs(mp[2] + 10.0 / 5000) < 1e-15 && mp[3] == 1.0 / 5000, "crossing over range, closing over range, 1 / range");
+    ok &= check(la::norm(back_mp - rel) < 1e-9, "modified_polar_to_cart inverts it");
+    ok &= check(near(j_mp * geo::modified_polar_to_cart_jacobian(mp), la::fixed_matrix<double, 4, 4>::identity(), 1e-9), "the two Jacobians are inverses");
+    ok &= check(cov_mp(3, 3) > 0 && cov_mp(3, 3) < 1e-14, "1 / range barely moves for a metre of position");
+    ok &= check(geo::cart_to_modified_polar(la::fixed_vector<double, 4>{{0, 1, 0, 1}}) == la::fixed_vector<double, 4>{}, "the origin is zero");
+
     return ok ? 0 : 1;
 }

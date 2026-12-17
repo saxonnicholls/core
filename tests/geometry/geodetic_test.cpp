@@ -224,4 +224,65 @@ TEST(GeometryGeodeticFloat, RoundTripInFloat)
     EXPECT_NEAR(back[2], lla[2], 2.0f);   // float has 24 bits for six million metres
 }
 
+
+// The Jacobians
+static_assert(noexcept(geo::lla_to_ecef_jacobian(std::declval<const v3&>())) && noexcept(geo::ecef_to_lla_jacobian(std::declval<const v3&>())));
+// on the equator at the prime meridian: ∂/∂φ is (M + h) up the z axis, ∂/∂λ is a along y, ∂/∂h along x
+static_assert(geo::lla_to_ecef_jacobian(v3{{0, 0, 0}})(1, 1) == 6378137.0 && geo::lla_to_ecef_jacobian(v3{{0, 0, 0}})(0, 2) == 1.0);
+
+double max_abs_diff(const m33& a, const m33& b)
+{
+    double m = 0;
+    for (std::size_t i = 0; i < 9; ++i) m = std::fmax(m, std::fabs(a.elements[i] - b.elements[i]));
+    return m;
+}
+
+TEST(GeometryGeodeticJacobian, LlaToEcefIsItsCentralDifferences)
+{
+    for (const v3 lla : {v3{{0, 0, 0}}, v3{{51.5 * deg, -0.12 * deg, 45}}, v3{{-33.9 * deg, 151.2 * deg, 2000}}, v3{{89 * deg, 10 * deg, 35786e3}}}) {
+        const m33 j = geo::lla_to_ecef_jacobian(lla);
+        const double steps[3] = {1e-7, 1e-7, 1.0};
+        for (std::size_t c = 0; c < 3; ++c) {
+            v3 up = lla, down = lla;
+            up[c] += steps[c];
+            down[c] -= steps[c];
+            const v3 d = (geo::lla_to_ecef(up) - geo::lla_to_ecef(down)) * (1 / (2 * steps[c]));
+            const double scale = std::fmax(1.0, la::norm(d));
+            for (std::size_t r = 0; r < 3; ++r) EXPECT_NEAR(j(r, c), d[r], 1e-7 * scale) << "row " << r << " column " << c;
+        }
+    }
+}
+
+TEST(GeometryGeodeticJacobian, EcefToLlaIsTheInverseAndItsCentralDifferences)
+{
+    for (const v3 lla : {v3{{0, 0, 0}}, v3{{51.5 * deg, -0.12 * deg, 45}}, v3{{-33.9 * deg, 151.2 * deg, 2000}}, v3{{60 * deg, -150 * deg, -400}}}) {
+        const m33 j = geo::ecef_to_lla_jacobian(lla);
+        // the height row times the latitude column cancels terms of (M + h), about 6.4e6 metres per radian
+        EXPECT_LE(max_abs_diff(j * geo::lla_to_ecef_jacobian(lla), m33::identity()), 1e-15 * 6.4e6);
+        const v3 ecef = geo::lla_to_ecef(lla);
+        for (std::size_t c = 0; c < 3; ++c) {
+            v3 up = ecef, down = ecef;
+            up[c] += 1e-2;
+            down[c] -= 1e-2;
+            const v3 d = (geo::ecef_to_lla(up) - geo::ecef_to_lla(down)) * (1 / 2e-2);
+            EXPECT_NEAR(j(0, c), d[0], 1e-12);   // radians per metre: about 1.6e-7
+            EXPECT_NEAR(j(1, c), d[1], 1e-12);
+            EXPECT_NEAR(j(2, c), d[2], 1e-6);    // metres per metre; the height rounds to about 1e-9 m
+        }
+    }
+}
+
+TEST(GeometryGeodeticJacobian, CarriesACovarianceToFirstOrder)
+{
+    // one metre of horizontal noise at 45 degrees north: about 1 / (M + h) radians of latitude, 1 / ((N + h) cos φ) of longitude
+    const v3 lla{{45 * deg, 7 * deg, 100}};
+    const m33 enu_cov{{1, 0, 0, 0, 1, 0, 0, 0, 4}};
+    const m33 r = geo::enu_rotation(lla[0], lla[1]);
+    const m33 ecef_cov = la::sandwich(la::transpose(r), enu_cov);   // ENU back to ECEF: the rotation's transpose
+    const m33 lla_cov = la::sandwich(geo::ecef_to_lla_jacobian(lla), ecef_cov);
+    EXPECT_NEAR(std::sqrt(lla_cov(0, 0)) * 6367e3, 1.0, 2e-3);
+    EXPECT_NEAR(std::sqrt(lla_cov(1, 1)) * 6388.9e3 * std::cos(lla[0]), 1.0, 2e-3);
+    EXPECT_NEAR(lla_cov(2, 2), 4.0, 1e-9);
+}
+
 } // namespace

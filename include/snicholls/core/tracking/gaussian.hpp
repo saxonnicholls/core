@@ -14,6 +14,12 @@
 /// that on fixed-size values:
 ///
 /// - `gaussian<T, N>`: `mean` and `covariance`, an aggregate, trivially copyable.
+/// - `debiased_polar_to_cart(range, bearing, σ_range, σ_bearing)`: a range-bearing measurement as a Cartesian
+///   Gaussian, for a filter that runs in Cartesian on a polar sensor (converted measurements). The plain conversion
+///   `r (cos b, sin b)` is biased toward the sensor by the factor `λ = e^(-σ_b² / 2)`, which matters at long range
+///   and wide beams; this is the unbiased conversion of Mo, Song, Zhou, Sun and Bar-Shalom (1998): the mean divided
+///   by `λ`, and its exact covariance given the measurement. At `σ_b = 0` it is the first-order
+///   `geometry::polar_to_cart_covariance`.
 /// - `squared_mahalanobis(r, S)`: `rᵀ S⁻¹ r` by Cholesky; `whitened_squared_norm(r, L)` when `L = cholesky(S)` is in
 ///   hand; `mahalanobis` is its root.
 /// - `log_likelihood(r, S)`: `log N(r; 0, S)`, the association score of PDA and of GNN's likelihood costs.
@@ -28,6 +34,8 @@
 ///
 /// \snippet tracking/gaussian_demo.cpp gaussian
 ///
+/// \snippet tracking/gaussian_demo.cpp debiased
+///
 /// **Relationships.** `linalg/fixed.hpp` (Cholesky), `math/constexpr_math.hpp` (`chi_square_quantile`),
 /// `geometry/angle.hpp` (residuals). Stone Soup's `measures` module (`Euclidean`, `EuclideanWeighted`,
 /// `SquaredMahalanobis`, `Mahalanobis`, `SquaredGaussianHellinger`, `GaussianHellinger`, `KLDivergence`). Group:
@@ -41,13 +49,14 @@
 ///
 /// **Performance.** Not benchmarked on its own: `tracking/kalman.hpp`'s benchmark covers the same Cholesky.
 ///
-/// **Tests and demos.** `tests/tracking/gaussian_test.cpp`, `demos/tracking/gaussian_demo.cpp`.
+/// **Tests and demos.** `tests/tracking/gaussian_test.cpp` (the debiased conversion against Monte Carlo: no bias, and
+/// its covariance), `demos/tracking/gaussian_demo.cpp`.
 ///
 /// **Dependencies.** `<numbers>`, `linalg/fixed.hpp`, `math/constexpr_math.hpp`, `metric/minkowski.hpp`, `result.hpp`.
 ///
 /// **Known issues.** None known.
 ///
-/// **Status.** Experimental, new in 0.19.0.
+/// **Status.** Experimental, new in 0.19.0; `debiased_polar_to_cart` in 0.48.0.
 
 #ifndef snicholls_core_tracking_gaussian_hpp
 #define snicholls_core_tracking_gaussian_hpp
@@ -76,6 +85,29 @@ namespace snicholls::tracking {
         /// \brief Element-wise equality. \return Whether means and covariances are equal.
         friend constexpr bool operator==(const gaussian&, const gaussian&) = default;
     };
+
+    /// \brief A range-bearing measurement converted to Cartesian without bias: mean and covariance.
+    ///
+    /// With `λ = e^(-σ_b² / 2)`, `λ' = λ⁴`, `k = (λ⁻² - 2) r²` and `m = (r² + σ_r²) / 2`: the mean is
+    /// `r (cos b, sin b) / λ`, and the covariance `k cos² b + m (1 + λ' cos 2b)`, `k sin² b + m (1 - λ' cos 2b)`,
+    /// off the diagonal `k sin b cos b + m λ' sin 2b` (Mo et al., IEEE Trans. AES 34(3), 1998). The noise is Gaussian and
+    /// independent in range and bearing; the bearing is `atan2(y, x)`, as in `geometry::cart_to_polar`.
+    /// \ingroup core
+    /// \tparam T The number type.
+    /// \param range The measured range. \param bearing The measured bearing, radians.
+    /// \param sigma_range The range noise's standard deviation. \param sigma_bearing The bearing noise's, radians.
+    /// \return The Cartesian position `(x, y)` and its covariance.
+    template <linalg::scalar T>
+    [[nodiscard]] constexpr gaussian<T, 2> debiased_polar_to_cart(T range, T bearing, T sigma_range, T sigma_bearing) noexcept(linalg::detail::nothrow_scalar<T>)
+    {
+        const T vb = sigma_bearing * sigma_bearing;
+        const T l = static_cast<T>(math::exp(-vb / T(2))), l4 = static_cast<T>(math::exp(T(-2) * vb));
+        const T c = static_cast<T>(math::cos(bearing)), s = static_cast<T>(math::sin(bearing));
+        const T c2 = c * c - s * s, s2 = T(2) * s * c;
+        const T r2 = range * range, k = (T(1) / (l * l) - T(2)) * r2, m = (r2 + sigma_range * sigma_range) / T(2);
+        const T xy = k * c * s + m * l4 * s2;
+        return {{{range * c / l, range * s / l}}, {{k * c * c + m * (T(1) + l4 * c2), xy, xy, k * s * s + m * (T(1) - l4 * c2)}}};
+    }
 
     /// \brief `|L⁻¹ r|²`, the squared Mahalanobis norm of `r` when `L` is the Cholesky factor of its covariance.
     /// \tparam T The number type. \tparam N The dimension. \param r The residual.

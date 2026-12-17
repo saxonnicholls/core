@@ -339,4 +339,51 @@ TEST(GeometryCoordinatesDual, ConversionsInDualKeepTheDoubleValues)
     EXPECT_EQ(o[1].v, 0.0);
 }
 
+
+// The modified-polar state
+using v4 = la::fixed_vector<double, 4>;
+using m44 = la::fixed_matrix<double, 4, 4>;
+static_assert(noexcept(geo::cart_to_modified_polar(v4{})) && noexcept(geo::modified_polar_to_cart(v4{{0, 0, 0, 1}})));
+static_assert(geo::cart_to_modified_polar(v4{{3, 0, 4, 0}})[3] == 0.2 && geo::cart_to_modified_polar(v4{{3, 0, 4, 0}})[1] == 0);
+static_assert(geo::cart_to_modified_polar(v4{{0, 1, 0, 1}}) == v4{});
+static_assert(geo::modified_polar_to_cart(v4{{0, 0, 0, 0.5}}) == v4{{2, 0, 0, 0}});
+// at compile time, the generated Jacobian (one dual pass)
+static_assert(geo::cart_to_modified_polar_jacobian(v4{{2, 0, 0, 0}})(3, 0) == -0.25);   // ∂(1/r)/∂x = -x / r³
+
+TEST(GeometryCoordinatesModifiedPolar, IsBearingRateAndRelativeRangeRate)
+{
+    // a target 5 out at atan2(4, 3), closing radially at 1 and crossing at 2
+    const double ux = 0.6, uy = 0.8;
+    const v4 s{{3, -1 * ux - 2 * uy, 4, -1 * uy + 2 * ux}};
+    const v4 m = geo::cart_to_modified_polar(s);
+    EXPECT_DOUBLE_EQ(m[0], std::atan2(4.0, 3.0));
+    EXPECT_NEAR(m[1], 2.0 / 5, 1e-15);    // tangential speed over range
+    EXPECT_NEAR(m[2], -1.0 / 5, 1e-15);   // range rate over range
+    EXPECT_DOUBLE_EQ(m[3], 1.0 / 5);
+}
+
+TEST(GeometryCoordinatesModifiedPolar, RoundTripsAndItsJacobiansAreInversesAndDifferences)
+{
+    snicholls::stats::wyrand g(48);
+    const auto u = [&g](double lo, double hi) { return lo + (hi - lo) * static_cast<double>(g() >> 11) * 0x1p-53; };
+    for (int i = 0; i < 200; ++i) {
+        const v4 s{{u(-5e3, 5e3), u(-30, 30), u(-5e3, 5e3), u(-30, 30)}};
+        const v4 m = geo::cart_to_modified_polar(s);
+        EXPECT_LE(la::norm(geo::modified_polar_to_cart(m) - s), 1e-9 * (1 + la::norm(s)));
+        const m44 j = geo::cart_to_modified_polar_jacobian(s), k = geo::modified_polar_to_cart_jacobian(m);
+        const m44 jk = j * k;
+        for (std::size_t r = 0; r < 4; ++r)
+            for (std::size_t c = 0; c < 4; ++c) EXPECT_NEAR(jk(r, c), r == c ? 1.0 : 0.0, 1e-9);
+        const auto f = [](const auto& v) { return geo::cart_to_modified_polar(v); };
+        const m44 fd = sm::jacobian_fd(f, s, 1e-4);
+        for (std::size_t e = 0; e < 16; ++e) EXPECT_NEAR(j.elements[e], fd.elements[e], 1e-7 * (1 + std::fabs(j.elements[e])));
+    }
+}
+
+TEST(GeometryCoordinatesModifiedPolar, IsZeroAtTheOrigin)
+{
+    EXPECT_EQ(geo::cart_to_modified_polar(v4{{0, 3, 0, 4}}), v4{});
+    EXPECT_EQ(geo::cart_to_modified_polar_jacobian(v4{{0, 3, 0, 4}}), m44{});
+}
+
 } // namespace

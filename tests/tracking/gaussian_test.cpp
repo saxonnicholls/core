@@ -13,10 +13,13 @@
 #include <snicholls/core/tracking/gaussian.hpp>
 
 #include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/stats/normal.hpp>
+#include <snicholls/core/stats/random.hpp>
 
 #include <gtest/gtest.h>
 
 #include <cmath>
+#include <cstddef>
 #include <numbers>
 #include <type_traits>
 #include <utility>
@@ -269,6 +272,51 @@ TEST(TrackingGaussianType, EqualityAndFloat)
     const la::fixed_vector<float, 2> rf{{1, 2}};
     const la::fixed_matrix<float, 2, 2> sf{{4, 1, 1, 3}};
     EXPECT_NEAR(*tr::squared_mahalanobis(rf, sf), 15.0f / 11.0f, 1e-6f);
+}
+
+
+// The debiased conversion
+static_assert(noexcept(tr::debiased_polar_to_cart(1.0, 2.0, 3.0, 4.0)));
+static_assert(tr::debiased_polar_to_cart(2.0, 0.0, 0.5, 0.0).mean == v2{{2, 0}});   // no bearing noise: no bias
+
+TEST(TrackingDebiasedPolar, WithoutBearingNoiseIsTheFirstOrderConversion)
+{
+    const auto g = tr::debiased_polar_to_cart(1000.0, 0.7, 5.0, 0.0);
+    const m2 j{{std::cos(0.7), -1000 * std::sin(0.7), std::sin(0.7), 1000 * std::cos(0.7)}};
+    const m2 first_order = la::sandwich(j, m2{{25, 0, 0, 0}});
+    for (std::size_t e = 0; e < 4; ++e) EXPECT_NEAR(g.covariance.elements[e], first_order.elements[e], 1e-9);
+    EXPECT_NEAR(g.mean[0], 1000 * std::cos(0.7), 1e-12);
+}
+
+TEST(TrackingDebiasedPolar, IsUnbiasedAndItsCovarianceIsTheErrorGivenTheMeasurement)
+{
+    // a wide beam at long range, where the plain conversion falls short: λ = e^(-0.15² / 2) ≈ 0.9888, 11 m at 1 km
+    const double r = 1000, b = 0.4, sr = 10, sb = 0.15;
+    snicholls::stats::wyrand gen(20261218);
+    const snicholls::stats::normal_inverse_cdf normal{};
+    constexpr int n = 400000;
+    v2 sum{}, plain{};
+    double sxx = 0, syy = 0, sxy = 0;
+    const auto at = tr::debiased_polar_to_cart(r, b, sr, sb);
+    for (int i = 0; i < n; ++i) {
+        const double wr = sr * normal(gen), wb = sb * normal(gen);
+        // unbiased: measured around the truth (r, b)
+        const auto m = tr::debiased_polar_to_cart(r + wr, b + wb, sr, sb);
+        sum = sum + m.mean;
+        plain = plain + v2{{(r + wr) * std::cos(b + wb), (r + wr) * std::sin(b + wb)}};
+        // covariance: the truth around the measurement (r, b), the error of the converted mean
+        const double ex = at.mean[0] - (r - wr) * std::cos(b - wb), ey = at.mean[1] - (r - wr) * std::sin(b - wb);
+        sxx += ex * ex;
+        syy += ey * ey;
+        sxy += ex * ey;
+    }
+    const v2 truth{{r * std::cos(b), r * std::sin(b)}};
+    const v2 bias = sum * (1.0 / n) - truth;
+    EXPECT_LT(la::norm(bias), 1.0);   // the standard error is about 150 / √n ≈ 0.24 per axis
+    EXPECT_GT(la::norm(plain * (1.0 / n) - truth), 10.0);   // the plain conversion is about 11 m short
+    EXPECT_NEAR(sxx / n, at.covariance(0, 0), 0.01 * at.covariance(0, 0));
+    EXPECT_NEAR(syy / n, at.covariance(1, 1), 0.01 * at.covariance(1, 1));
+    EXPECT_NEAR(sxy / n, at.covariance(0, 1), 0.01 * std::sqrt(at.covariance(0, 0) * at.covariance(1, 1)));
 }
 
 } // namespace

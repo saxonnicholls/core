@@ -28,6 +28,13 @@
 ///   `cart_to_sphere_jacobian`, `sphere_to_cart_jacobian`; and the first-order covariance transforms `J P Jᵀ` through
 ///   `linalg::sandwich`: `polar_to_cart_covariance`, `cart_to_polar_covariance`, `sphere_to_cart_covariance`,
 ///   `cart_to_sphere_covariance` (Gaussians and debiased conversions are tracking's).
+/// - The modified-polar state of bearings-only tracking (Aidala and Hammel, 1983): `cart_to_modified_polar(s)` takes
+///   a relative Cartesian state `(x, vx, y, vy)`, Stone Soup's order, to `(β, β̇, ṙ / r, 1 / r)`, and
+///   `modified_polar_to_cart(m)` takes it back. In these coordinates the bearing and its rate are observable from
+///   bearings alone and the unobservable range sits in one component, so the filter does not diverge before the
+///   observer manoeuvres. Their Jacobians, `cart_to_modified_polar_jacobian` and `modified_polar_to_cart_jacobian`,
+///   are generated from the formulae by `math::jacobian` (one dual pass), so a filter can run in either frame and
+///   convert, the covariance by `linalg::sandwich(J, P)`.
 ///
 /// At the origin, range is 0 and the angles are 0 (not NaN), and so are the Jacobians' rows. Every function is a
 /// template on the number, through `math::op`, so `math::jacobian` of a conversion in `math::dual` gives the same
@@ -37,6 +44,8 @@
 ///
 /// \snippet geometry/coordinates_demo.cpp jacobians
 ///
+/// \snippet geometry/coordinates_demo.cpp modified_polar
+///
 /// **Relationships.** `linalg/fixed.hpp` (`sandwich`), `math/scalar.hpp`, `math/autodiff.hpp` (which checks the
 /// Jacobians); `geometry/angle.hpp` for wrapping;
 /// `tracking/measurement.hpp` builds its sensor models on these. Group: \ref core.
@@ -44,7 +53,8 @@
 /// **Guarantees.** `constexpr`, `noexcept` for the standard floating-point types, no allocation. The rotations are
 /// orthogonal with determinant 1 to rounding.
 ///
-/// **Errors.** None. A point exactly at the origin has zero angles; `az_el_range_to_cart` takes the square root of
+/// **Errors.** None. A point exactly at the origin has zero angles (and a zero modified-polar state, whose `1 / r`
+/// would be infinite; `modified_polar_to_cart` needs `1 / r > 0`); `az_el_range_to_cart` takes the square root of
 /// `max(0, 1 - sin² az - sin² el)`, so an impossible pair of angles maps onto the face's edge rather than to NaN.
 ///
 /// **Performance.** Not benchmarked: a square root and one or two trigonometric functions each; a Jacobian costs about
@@ -53,19 +63,22 @@
 /// **Tests and demos.** `tests/geometry/coordinates_test.cpp` (the Jacobians three ways: closed form, dual, central
 /// differences), `demos/geometry/coordinates_demo.cpp`.
 ///
-/// **Dependencies.** `linalg/fixed.hpp`, `math/constexpr_math.hpp`, `math/scalar.hpp`.
+/// **Dependencies.** `linalg/fixed.hpp`, `math/autodiff.hpp` (for the modified-polar Jacobians), `math/constexpr_math.hpp`,
+/// `math/scalar.hpp`.
 ///
 /// **Known issues.** The polar and spherical angles are not differentiable at the origin and the bearing not on the
 /// z axis; there the closed-form Jacobians are zero by convention (as `tracking/measurement.hpp`'s), while a dual
 /// gives whatever the chain rule gives (NaN or infinity at the origin). `cart_to_az_el_range` has no Jacobian yet:
 /// take it from `math::jacobian`.
 ///
-/// **Status.** Experimental, new in 0.19.0; generic over `math::scalar`, with Jacobians and covariance transforms, in 0.29.0.
+/// **Status.** Experimental, new in 0.19.0; generic over `math::scalar`, with Jacobians and covariance transforms, in
+/// 0.29.0; the modified-polar state in 0.48.0.
 
 #ifndef snicholls_core_geometry_coordinates_hpp
 #define snicholls_core_geometry_coordinates_hpp
 
 #include <snicholls/core/linalg/fixed.hpp>
+#include <snicholls/core/math/autodiff.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
 #include <snicholls/core/math/scalar.hpp>
 
@@ -263,6 +276,58 @@ namespace snicholls::geometry {
     [[nodiscard]] constexpr linalg::fixed_matrix<T, 3, 3> cart_to_sphere_covariance(T x, T y, T z, const linalg::fixed_matrix<T, 3, 3>& p) noexcept(linalg::detail::nothrow_scalar<T>)
     {
         return linalg::sandwich(cart_to_sphere_jacobian(x, y, z), p);
+    }
+
+    /// \brief The modified-polar state `(β, β̇, ṙ / r, 1 / r)` of a relative Cartesian state `(x, vx, y, vy)`.
+    ///
+    /// `β = atan2(y, x)`, `β̇ = (x vy - y vx) / r²`, `ṙ / r = (x vx + y vy) / r²`, `r = √(x² + y²)`.
+    /// \ingroup core
+    /// \tparam T The number type.
+    /// \param s `(x, vx, y, vy)`: the target's position and velocity relative to the observer.
+    /// \return `(bearing, bearing rate, range rate / range, 1 / range)`; zero at the origin.
+    template <linalg::scalar T>
+    [[nodiscard]] constexpr linalg::fixed_vector<T, 4> cart_to_modified_polar(const linalg::fixed_vector<T, 4>& s) noexcept(linalg::detail::nothrow_scalar<T>)
+    {
+        const T x = s[0], vx = s[1], y = s[2], vy = s[3];
+        const T r2 = x * x + y * y;
+        if (detail::coordinates::is_zero(r2))
+            return {};
+        return {{static_cast<T>(math::op::atan2(y, x)), (x * vy - y * vx) / r2, (x * vx + y * vy) / r2, T(1) / static_cast<T>(math::op::sqrt(r2))}};
+    }
+
+    /// \brief The relative Cartesian state `(x, vx, y, vy)` of a modified-polar state `(β, β̇, ṙ / r, 1 / r)`.
+    ///
+    /// `r = 1 / m₃`, `(x, y) = r (cos β, sin β)`, `(vx, vy) = r (m₂ cos β - β̇ sin β, m₂ sin β + β̇ cos β)`.
+    /// \ingroup core
+    /// \tparam T The number type.
+    /// \param m `(bearing, bearing rate, range rate / range, 1 / range)`, with `1 / range > 0`.
+    /// \return `(x, vx, y, vy)`.
+    template <linalg::scalar T>
+    [[nodiscard]] constexpr linalg::fixed_vector<T, 4> modified_polar_to_cart(const linalg::fixed_vector<T, 4>& m) noexcept(linalg::detail::nothrow_scalar<T>)
+    {
+        const T c = static_cast<T>(math::op::cos(m[0])), s = static_cast<T>(math::op::sin(m[0]));
+        const T r = T(1) / m[3];
+        return {{r * c, r * (m[2] * c - m[1] * s), r * s, r * (m[2] * s + m[1] * c)}};
+    }
+
+    /// \brief The Jacobian of `cart_to_modified_polar`, generated from its formula in one dual pass.
+    /// \ingroup core
+    /// \tparam T The number type. \param s `(x, vx, y, vy)`.
+    /// \return `∂(β, β̇, ṙ / r, 1 / r) / ∂(x, vx, y, vy)`; zero at the origin.
+    template <linalg::scalar T>
+    [[nodiscard]] constexpr linalg::fixed_matrix<T, 4, 4> cart_to_modified_polar_jacobian(const linalg::fixed_vector<T, 4>& s) noexcept(linalg::detail::nothrow_scalar<T>)
+    {
+        return math::jacobian([](const auto& v) { return cart_to_modified_polar(v); }, s);
+    }
+
+    /// \brief The Jacobian of `modified_polar_to_cart`, generated from its formula in one dual pass.
+    /// \ingroup core
+    /// \tparam T The number type. \param m `(β, β̇, ṙ / r, 1 / r)`, with `1 / r > 0`.
+    /// \return `∂(x, vx, y, vy) / ∂(β, β̇, ṙ / r, 1 / r)`, the inverse of `cart_to_modified_polar_jacobian` there.
+    template <linalg::scalar T>
+    [[nodiscard]] constexpr linalg::fixed_matrix<T, 4, 4> modified_polar_to_cart_jacobian(const linalg::fixed_vector<T, 4>& m) noexcept(linalg::detail::nothrow_scalar<T>)
+    {
+        return math::jacobian([](const auto& v) { return modified_polar_to_cart(v); }, m);
     }
 
     /// \brief The rotation by `theta` about the x axis. \tparam T The number type.
