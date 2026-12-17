@@ -1,5 +1,12 @@
 var NAVTREEINDEX48 =
 {
+"structsnicholls_1_1utc__error.html":[8,0,1629],
+"structsnicholls_1_1utc__error.html#a3d3c83893132ba10c0e0b3236838e135":[8,0,1629,0],
+"structsnicholls_1_1utc__error.html#aede587d3a4b352c4c672d9b981029b15":[8,0,1629,1],
+"structsnicholls_1_1uuid.html":[8,0,1686],
+"structsnicholls_1_1uuid.html#a023ee577e35a0a6e99feaa66280dc22c":[8,0,1686,6],
+"structsnicholls_1_1uuid.html#a0a3108dde67bf2d060ed7fa2ab66f8d3":[8,0,1686,3],
+"structsnicholls_1_1uuid.html#a0b0c66fc9c99d60012990b6229034b4f":[8,0,1686,4],
 "structsnicholls_1_1uuid.html#a179480d67bbeb9dbcbbe58226990655f":[8,0,1686,7],
 "structsnicholls_1_1uuid.html#a2fee467216b51f953d583a877259b60f":[8,0,1686,10],
 "structsnicholls_1_1uuid.html#a50c13749f4a3e2f94025c021641f28d4":[8,0,1686,9],
@@ -242,12 +249,5 @@ var NAVTREEINDEX48 =
 "week__date_8hpp.html":[8,0,473],
 "wide__mul_8hpp.html":[8,0,90],
 "window_8hpp.html":[8,0,431],
-"wordpiece_8hpp.html":[8,0,394],
-"wyhash_8hpp.html":[8,0,170],
-"year__fraction_8hpp.html":[8,0,112],
-"zip_8hpp.html":[8,0,496],
-"":[9,0,0,2],
-"":[9,0,0,3],
-"":[9,0,0,3,0],
-"":[9,0,0,4]
+"wordpiece_8hpp.html":[8,0,394]
 };

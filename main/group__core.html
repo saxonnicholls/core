@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.47.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.48.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -3551,9 +3551,9 @@ Macros</h2></td></tr>
 <tr class="memdesc:gaa1583aa0ec8823339a420408e653e40a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Portable <span class="tt">?</span> as a statement, discarding the value: returns the error of <span class="tt">expr</span> if there is one.  <br /></td></tr>
 <tr class="memitem:ga4402bc98a6b5059cc7188522bf2c869a" id="r_ga4402bc98a6b5059cc7188522bf2c869a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4402bc98a6b5059cc7188522bf2c869a">SNICHOLLS_CORE_VERSION_MAJOR</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga4402bc98a6b5059cc7188522bf2c869a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Major version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;47</td></tr>
+<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;48</td></tr>
 <tr class="memdesc:gadf931df5254614d71dc7949035714742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minor version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga1c04de6f815f1793a0d304d63ec0ea57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patch version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:ga1e7069d6d9a404d68423cd8a030af191" id="r_ga1e7069d6d9a404d68423cd8a030af191"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1e7069d6d9a404d68423cd8a030af191">SNICHOLLS_CORE_VERSION_CHECK</a>(major,  minor,  patch)</td></tr>
 <tr class="memdesc:ga1e7069d6d9a404d68423cd8a030af191"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode a version as one integer the preprocessor can compare.  <br /></td></tr>
@@ -6854,6 +6854,18 @@ requires std::is_arithmetic_v&lt;T&gt;</td></tr>
 <tr class="memitem:ga373c7536675e25959b13fc69445e34cc" id="r_ga373c7536675e25959b13fc69445e34cc"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
 <tr class="memitem:ga373c7536675e25959b13fc69445e34cc template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga373c7536675e25959b13fc69445e34cc">snicholls::geometry::cart_to_sphere_covariance</a> (T x, T y, T z, const <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt; &amp;p) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
 <tr class="memdesc:ga373c7536675e25959b13fc69445e34cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Cartesian covariance carried into spherical coordinates to first order: <span class="tt">J P Jᵀ</span> with J of <span class="tt"><a class="el" href="#ga0169c5b5ad654900f7ad78e07400f156" title="(range, bearing, elevation) of a point.">cart_to_sphere</a></span>.  <br /></td></tr>
+<tr class="memitem:gaf22f06c27a98e0b28b214d37dac5783f" id="r_gaf22f06c27a98e0b28b214d37dac5783f"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:gaf22f06c27a98e0b28b214d37dac5783f template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf22f06c27a98e0b28b214d37dac5783f">snicholls::geometry::cart_to_modified_polar</a> (const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt; &amp;s) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:gaf22f06c27a98e0b28b214d37dac5783f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The modified-polar state <span class="tt">(β, β̇, ṙ / r, 1 / r)</span> of a relative Cartesian state <span class="tt">(x, vx, y, vy)</span>.  <br /></td></tr>
+<tr class="memitem:ga3c1b02e1470a1d0088a6b0f9ce2440f3" id="r_ga3c1b02e1470a1d0088a6b0f9ce2440f3"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga3c1b02e1470a1d0088a6b0f9ce2440f3 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga3c1b02e1470a1d0088a6b0f9ce2440f3">snicholls::geometry::modified_polar_to_cart</a> (const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt; &amp;m) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga3c1b02e1470a1d0088a6b0f9ce2440f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The relative Cartesian state <span class="tt">(x, vx, y, vy)</span> of a modified-polar state <span class="tt">(β, β̇, ṙ / r, 1 / r)</span>.  <br /></td></tr>
+<tr class="memitem:gacd12e7cbce7410c62ce6f3cf6e4c395f" id="r_gacd12e7cbce7410c62ce6f3cf6e4c395f"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:gacd12e7cbce7410c62ce6f3cf6e4c395f template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 4, 4 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gacd12e7cbce7410c62ce6f3cf6e4c395f">snicholls::geometry::cart_to_modified_polar_jacobian</a> (const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt; &amp;s) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:gacd12e7cbce7410c62ce6f3cf6e4c395f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Jacobian of <span class="tt"><a class="el" href="#gaf22f06c27a98e0b28b214d37dac5783f" title="The modified-polar state (β, β̇, ṙ / r, 1 / r) of a relative Cartesian state (x, vx,...">cart_to_modified_polar</a></span>, generated from its formula in one dual pass.  <br /></td></tr>
+<tr class="memitem:ga9a81f3fdc00d462774003f5e6db57d2a" id="r_ga9a81f3fdc00d462774003f5e6db57d2a"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:ga9a81f3fdc00d462774003f5e6db57d2a template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 4, 4 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga9a81f3fdc00d462774003f5e6db57d2a">snicholls::geometry::modified_polar_to_cart_jacobian</a> (const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt; &amp;m) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga9a81f3fdc00d462774003f5e6db57d2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Jacobian of <span class="tt"><a class="el" href="#ga3c1b02e1470a1d0088a6b0f9ce2440f3" title="The relative Cartesian state (x, vx, y, vy) of a modified-polar state (β, β̇, ṙ / r,...">modified_polar_to_cart</a></span>, generated from its formula in one dual pass.  <br /></td></tr>
 <tr class="memitem:gaf443093916348b4c4b0c5ff373626771" id="r_gaf443093916348b4c4b0c5ff373626771"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
 <tr class="memitem:gaf443093916348b4c4b0c5ff373626771 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf443093916348b4c4b0c5ff373626771">snicholls::geometry::rotation_x</a> (T theta) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
 <tr class="memdesc:gaf443093916348b4c4b0c5ff373626771"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rotation by <span class="tt">theta</span> about the x axis.  <br /></td></tr>
@@ -6878,6 +6890,12 @@ requires std::is_arithmetic_v&lt;T&gt;</td></tr>
 <tr class="memitem:gaec816192e5f31d6cbce7022be920b975" id="r_gaec816192e5f31d6cbce7022be920b975"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
 <tr class="memitem:gaec816192e5f31d6cbce7022be920b975 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaec816192e5f31d6cbce7022be920b975">snicholls::geometry::ecef_to_lla</a> (const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; &amp;ecef, const <a class="el" href="structsnicholls_1_1geometry_1_1ellipsoid.html">ellipsoid</a>&lt; T &gt; &amp;e=<a class="el" href="#ga5e490f4278dadbc6c60ff10f6a3afb7e">wgs84</a>&lt; T &gt;) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
 <tr class="memdesc:gaec816192e5f31d6cbce7022be920b975"><td class="mdescLeft">&#160;</td><td class="mdescRight">The geodetic point of an ECEF position.  <br /></td></tr>
+<tr class="memitem:gafb72609c2b27b9ac589c7080e3822ee9" id="r_gafb72609c2b27b9ac589c7080e3822ee9"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:gafb72609c2b27b9ac589c7080e3822ee9 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gafb72609c2b27b9ac589c7080e3822ee9">snicholls::geometry::lla_to_ecef_jacobian</a> (const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; &amp;lla, const <a class="el" href="structsnicholls_1_1geometry_1_1ellipsoid.html">ellipsoid</a>&lt; T &gt; &amp;e=<a class="el" href="#ga5e490f4278dadbc6c60ff10f6a3afb7e">wgs84</a>&lt; T &gt;) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:gafb72609c2b27b9ac589c7080e3822ee9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Jacobian of <span class="tt"><a class="el" href="#gaa7b42d39f25423b87f38ce6e9a9e9f81" title="ECEF (x, y, z) of a geodetic point.">lla_to_ecef</a></span>: <span class="tt">∂(x, y, z) / ∂(latitude, longitude, height)</span>.  <br /></td></tr>
+<tr class="memitem:gaa56adcd95bd4dca6eaedcf89516bf28e" id="r_gaa56adcd95bd4dca6eaedcf89516bf28e"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:gaa56adcd95bd4dca6eaedcf89516bf28e template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa56adcd95bd4dca6eaedcf89516bf28e">snicholls::geometry::ecef_to_lla_jacobian</a> (const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; &amp;lla, const <a class="el" href="structsnicholls_1_1geometry_1_1ellipsoid.html">ellipsoid</a>&lt; T &gt; &amp;e=<a class="el" href="#ga5e490f4278dadbc6c60ff10f6a3afb7e">wgs84</a>&lt; T &gt;) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:gaa56adcd95bd4dca6eaedcf89516bf28e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Jacobian of <span class="tt"><a class="el" href="#gaec816192e5f31d6cbce7022be920b975" title="The geodetic point of an ECEF position.">ecef_to_lla</a></span> at a geodetic point: <span class="tt">∂(latitude, longitude, height) / ∂(x, y, z)</span>, the inverse of <span class="tt"><a class="el" href="#gafb72609c2b27b9ac589c7080e3822ee9" title="The Jacobian of lla_to_ecef: ∂(x, y, z) / ∂(latitude, longitude, height).">lla_to_ecef_jacobian</a></span> there.  <br /></td></tr>
 <tr class="memitem:ga25df870e58924d33e0f4b03fd2fdd3d7" id="r_ga25df870e58924d33e0f4b03fd2fdd3d7"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
 <tr class="memitem:ga25df870e58924d33e0f4b03fd2fdd3d7 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga25df870e58924d33e0f4b03fd2fdd3d7">snicholls::geometry::enu_rotation</a> (T lat, T lon) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
 <tr class="memdesc:ga25df870e58924d33e0f4b03fd2fdd3d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rotation from ECEF into East-North-Up at a latitude and longitude.  <br /></td></tr>
@@ -8824,6 +8842,9 @@ template&lt;class E&gt; </td></tr>
 <tr class="memitem:gaa0d6ab01d1985efe17ffaeaabd46f77a" id="r_gaa0d6ab01d1985efe17ffaeaabd46f77a"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T, std::size_t N&gt; </td></tr>
 <tr class="memitem:gaa0d6ab01d1985efe17ffaeaabd46f77a template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa0d6ab01d1985efe17ffaeaabd46f77a">snicholls::tracking::fast_ci_weights</a> (std::span&lt; const <a class="el" href="structsnicholls_1_1tracking_1_1gaussian.html">gaussian</a>&lt; T, N &gt; &gt; estimates, std::span&lt; T &gt; weights, std::span&lt; const T &gt; lo={}, std::span&lt; const T &gt; hi={}) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
 <tr class="memdesc:gaa0d6ab01d1985efe17ffaeaabd46f77a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The fast covariance-intersection weights for n estimates, <span class="tt">ωᵢ ∝ 1 / tr Pᵢ</span>, clamped to <span class="tt">[lo, hi]</span> and renormalised.  <br /></td></tr>
+<tr class="memitem:gad17d0fdd704fa35fbf717b6ab0314f58" id="r_gad17d0fdd704fa35fbf717b6ab0314f58"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:gad17d0fdd704fa35fbf717b6ab0314f58 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1tracking_1_1gaussian.html">gaussian</a>&lt; T, 2 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad17d0fdd704fa35fbf717b6ab0314f58">snicholls::tracking::debiased_polar_to_cart</a> (T range, T <a class="el" href="structsnicholls_1_1tracking_1_1bearing.html">bearing</a>, T sigma_range, T sigma_bearing) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:gad17d0fdd704fa35fbf717b6ab0314f58"><td class="mdescLeft">&#160;</td><td class="mdescRight">A range-bearing measurement converted to Cartesian without bias: mean and covariance.  <br /></td></tr>
 <tr class="memitem:ga75eaf8c9c9ca276fb057e04bebb8113c" id="r_ga75eaf8c9c9ca276fb057e04bebb8113c"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T, std::size_t N&gt; </td></tr>
 <tr class="memitem:ga75eaf8c9c9ca276fb057e04bebb8113c template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga75eaf8c9c9ca276fb057e04bebb8113c">snicholls::tracking::whitened_squared_norm</a> (const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &amp;r, const <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, N, N &gt; &amp;l) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
 <tr class="memdesc:ga75eaf8c9c9ca276fb057e04bebb8113c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">|L⁻¹ r|²</span>, the squared Mahalanobis norm of <span class="tt">r</span> when <span class="tt">L</span> is the Cholesky factor of its covariance.  <br /></td></tr>
@@ -9926,7 +9947,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;47</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;48</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -9944,7 +9965,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_PATCH&#160;&#160;&#160;1</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_PATCH&#160;&#160;&#160;0</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -21597,7 +21618,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The point, <span class="tt">z ≥ 0</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00154">154</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00167">167</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -24593,7 +24614,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The two angles. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00132">132</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00145">145</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -24648,7 +24669,96 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">(asin(x / r), asin(y / r), r)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00142">142</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00155">155</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gaf22f06c27a98e0b28b214d37dac5783f" name="gaf22f06c27a98e0b28b214d37dac5783f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf22f06c27a98e0b28b214d37dac5783f">&#9670;&#160;</a></span>cart_to_modified_polar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt; snicholls::geometry::cart_to_modified_polar </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The modified-polar state <span class="tt">(β, β̇, ṙ / r, 1 / r)</span> of a relative Cartesian state <span class="tt">(x, vx, y, vy)</span>. </p>
+<p><span class="tt">β = atan2(y, x)</span>, <span class="tt">β̇ = (x vy - y vx) / r²</span>, <span class="tt">ṙ / r = (x vx + y vy) / r²</span>, <span class="tt">r = √(x² + y²)</span>.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The number type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td><span class="tt">(x, vx, y, vy)</span>: the target's position and velocity relative to the observer. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">(bearing, bearing <a class="el" href="classsnicholls_1_1rate.html" title="The price of one whole unit of from in whole units of to, as an exact ratio.">rate</a>, range <a class="el" href="classsnicholls_1_1rate.html" title="The price of one whole unit of from in whole units of to, as an exact ratio.">rate</a> / range, 1 / range)</span>; zero at the origin. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00289">289</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gacd12e7cbce7410c62ce6f3cf6e4c395f" name="gacd12e7cbce7410c62ce6f3cf6e4c395f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacd12e7cbce7410c62ce6f3cf6e4c395f">&#9670;&#160;</a></span>cart_to_modified_polar_jacobian()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 4, 4 &gt; snicholls::geometry::cart_to_modified_polar_jacobian </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The Jacobian of <span class="tt"><a class="el" href="#gaf22f06c27a98e0b28b214d37dac5783f" title="The modified-polar state (β, β̇, ṙ / r, 1 / r) of a relative Cartesian state (x, vx,...">cart_to_modified_polar</a></span>, generated from its formula in one dual pass. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The number type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td><span class="tt">(x, vx, y, vy)</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">∂(β, β̇, ṙ / r, 1 / r) / ∂(x, vx, y, vy)</span>; zero at the origin. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00318">318</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -24697,7 +24807,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">(√(x² + y²), atan2(y, x))</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00089">89</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00102">102</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -24752,7 +24862,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The covariance of (range, bearing). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00242">242</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00255">255</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -24801,7 +24911,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The 2 x 2 Jacobian, rows (range, bearing). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00166">166</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00179">179</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -24856,7 +24966,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">(r, atan2(y, x), asin(z / r))</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00109">109</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00122">122</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -24917,7 +25027,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The covariance of (range, bearing, elevation). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00263">263</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00276">276</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -24973,7 +25083,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The 3 x 3 Jacobian. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00194">194</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00207">207</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -27144,7 +27254,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The ellipse; a negative eigenvalue (indefinite input) counts as zero. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00232">232</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00264">264</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
 
 </div>
 </div>
@@ -28460,6 +28570,68 @@ template&lt;std::size_t N, class F&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>the result. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="civil_8hpp_source.html#l00108">108</a> of file <a class="el" href="civil_8hpp_source.html">civil.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gad17d0fdd704fa35fbf717b6ab0314f58" name="gad17d0fdd704fa35fbf717b6ab0314f58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad17d0fdd704fa35fbf717b6ab0314f58">&#9670;&#160;</a></span>debiased_polar_to_cart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1tracking_1_1gaussian.html">gaussian</a>&lt; T, 2 &gt; snicholls::tracking::debiased_polar_to_cart </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>range</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>bearing</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>sigma_range</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>sigma_bearing</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A range-bearing measurement converted to Cartesian without bias: mean and covariance. </p>
+<p>With <span class="tt">λ = e^(-σ_b² / 2)</span>, <span class="tt">λ' = λ⁴</span>, <span class="tt">k = (λ⁻² - 2) r²</span> and <span class="tt">m = (r² + σ_r²) / 2</span>: the mean is <span class="tt">r (cos b, sin b) / λ</span>, and the covariance <span class="tt">k cos² b + m (1 + λ' cos 2b)</span>, <span class="tt">k sin² b + m (1 - λ' cos 2b)</span>, off the diagonal <span class="tt">k sin b cos b + m λ' sin 2b</span> (Mo et al., IEEE Trans. AES 34(3), 1998). The noise is Gaussian and independent in range and bearing; the bearing is <span class="tt">atan2(y, x)</span>, as in <span class="tt"><a class="el" href="#ga5d748f83a22ec9580a9ea747770c704c" title="(range, bearing) of a point in the plane.">geometry::cart_to_polar</a></span>.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The number type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">range</td><td>The measured range.</td></tr>
+    <tr><td class="paramname">bearing</td><td>The measured bearing, radians. </td></tr>
+    <tr><td class="paramname">sigma_range</td><td>The range noise's standard deviation.</td></tr>
+    <tr><td class="paramname">sigma_bearing</td><td>The bearing noise's, radians. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The Cartesian position <span class="tt">(x, y)</span> and its covariance. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00101">101</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
 
 </div>
 </div>
@@ -30130,7 +30302,57 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">(latitude, longitude, height)</span>: radians, radians, metres. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="geodetic_8hpp_source.html#l00098">98</a> of file <a class="el" href="geodetic_8hpp_source.html">geodetic.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="geodetic_8hpp_source.html#l00107">107</a> of file <a class="el" href="geodetic_8hpp_source.html">geodetic.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gaa56adcd95bd4dca6eaedcf89516bf28e" name="gaa56adcd95bd4dca6eaedcf89516bf28e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa56adcd95bd4dca6eaedcf89516bf28e">&#9670;&#160;</a></span>ecef_to_lla_jacobian()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt; snicholls::geometry::ecef_to_lla_jacobian </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lla</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1ellipsoid.html">ellipsoid</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#ga5e490f4278dadbc6c60ff10f6a3afb7e">wgs84</a>&lt;T&gt;</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The Jacobian of <span class="tt"><a class="el" href="#gaec816192e5f31d6cbce7022be920b975" title="The geodetic point of an ECEF position.">ecef_to_lla</a></span> at a geodetic point: <span class="tt">∂(latitude, longitude, height) / ∂(x, y, z)</span>, the inverse of <span class="tt"><a class="el" href="#gafb72609c2b27b9ac589c7080e3822ee9" title="The Jacobian of lla_to_ecef: ∂(x, y, z) / ∂(latitude, longitude, height).">lla_to_ecef_jacobian</a></span> there. </p>
+<p>Rows: <span class="tt">(-sin φ cos λ, -sin φ sin λ, cos φ) / (M + h)</span>, <span class="tt">(-sin λ, cos λ, 0) / ((N + h) cos φ)</span> and <span class="tt">(cos φ cos λ, cos φ sin λ, sin φ)</span>: the north, east and up unit vectors scaled. It takes the geodetic point, not the ECEF one, so that no iteration is repeated: pass <span class="tt">ecef_to_lla(ecef)</span>.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The number type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lla</td><td><span class="tt">(latitude, longitude, height)</span>: radians, radians, metres. </td></tr>
+    <tr><td class="paramname">e</td><td>The ellipsoid. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The 3 x 3 Jacobian; the longitude row is zero where <span class="tt">cos φ</span> is exactly zero. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="geodetic_8hpp_source.html#l00161">161</a> of file <a class="el" href="geodetic_8hpp_source.html">geodetic.hpp</a>.</p>
 
 </div>
 </div>
@@ -30624,7 +30846,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The rows are east, north and up, in ECEF. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="geodetic_8hpp_source.html#l00127">127</a> of file <a class="el" href="geodetic_8hpp_source.html">geodetic.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="geodetic_8hpp_source.html#l00178">178</a> of file <a class="el" href="geodetic_8hpp_source.html">geodetic.hpp</a>.</p>
 
 </div>
 </div>
@@ -31244,7 +31466,7 @@ template&lt;linalg::scalar T, std::size_t N&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">|a - b|</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00134">134</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00166">166</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
 
 </div>
 </div>
@@ -31300,7 +31522,7 @@ template&lt;linalg::scalar T, std::size_t N&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The distance. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00143">143</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00175">175</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
 
 </div>
 </div>
@@ -35817,7 +36039,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The threshold. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00202">202</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00234">234</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
 
 </div>
 </div>
@@ -37252,7 +37474,7 @@ template&lt;linalg::scalar T, std::size_t N&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The distance, or <span class="tt"><a class="el" href="#gga5022bc05054efff84b4729afa44d90a0a06b1e69e5f998b50580bad7ca8723964" title="Cholesky met a diagonal at or below the tolerance: the matrix is not (numerically) positive definite.">linalg::error::not_positive_definite</a></span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00172">172</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00204">204</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
 
 </div>
 </div>
@@ -38807,7 +39029,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">distance2 &lt;= threshold</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00211">211</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00243">243</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
 
 </div>
 </div>
@@ -44245,7 +44467,7 @@ template&lt;linalg::scalar T, std::size_t N&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The divergence, or <span class="tt"><a class="el" href="#gga5022bc05054efff84b4729afa44d90a0a06b1e69e5f998b50580bad7ca8723964" title="Cholesky met a diagonal at or below the tolerance: the matrix is not (numerically) positive definite.">linalg::error::not_positive_definite</a></span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00185">185</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00217">217</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
 
 </div>
 </div>
@@ -47589,7 +47811,57 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">(x, y, z)</span>, metres. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="geodetic_8hpp_source.html#l00083">83</a> of file <a class="el" href="geodetic_8hpp_source.html">geodetic.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="geodetic_8hpp_source.html#l00092">92</a> of file <a class="el" href="geodetic_8hpp_source.html">geodetic.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gafb72609c2b27b9ac589c7080e3822ee9" name="gafb72609c2b27b9ac589c7080e3822ee9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafb72609c2b27b9ac589c7080e3822ee9">&#9670;&#160;</a></span>lla_to_ecef_jacobian()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 3, 3 &gt; snicholls::geometry::lla_to_ecef_jacobian </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lla</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1geometry_1_1ellipsoid.html">ellipsoid</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#ga5e490f4278dadbc6c60ff10f6a3afb7e">wgs84</a>&lt;T&gt;</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The Jacobian of <span class="tt"><a class="el" href="#gaa7b42d39f25423b87f38ce6e9a9e9f81" title="ECEF (x, y, z) of a geodetic point.">lla_to_ecef</a></span>: <span class="tt">∂(x, y, z) / ∂(latitude, longitude, height)</span>. </p>
+<p>Columns: <span class="tt">-(M + h) (sin φ cos λ, sin φ sin λ, -cos φ)</span>, <span class="tt">(N + h) cos φ (-sin λ, cos λ, 0)</span> and <span class="tt">(cos φ cos λ, cos φ sin λ, sin φ)</span>, where <span class="tt">N = a / W</span> and <span class="tt">M = a (1 - e²) / W³</span> are the prime-vertical and meridian radii of curvature, <span class="tt">W = √(1 - e² sin² φ)</span>.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The number type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lla</td><td><span class="tt">(latitude, longitude, height)</span>: radians, radians, metres. </td></tr>
+    <tr><td class="paramname">e</td><td>The ellipsoid. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The 3 x 3 Jacobian: metres per radian in the first two columns, metres per metre in the third. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="geodetic_8hpp_source.html#l00140">140</a> of file <a class="el" href="geodetic_8hpp_source.html">geodetic.hpp</a>.</p>
 
 </div>
 </div>
@@ -47808,7 +48080,7 @@ template&lt;linalg::scalar T, std::size_t M&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The log-density, or <span class="tt"><a class="el" href="#gga5022bc05054efff84b4729afa44d90a0a06b1e69e5f998b50580bad7ca8723964" title="Cholesky met a diagonal at or below the tolerance: the matrix is not (numerically) positive definite.">linalg::error::not_positive_definite</a></span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00121">121</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00153">153</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
 
 </div>
 </div>
@@ -48801,7 +49073,7 @@ template&lt;linalg::scalar T, std::size_t N&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The distance, or <span class="tt"><a class="el" href="#gga5022bc05054efff84b4729afa44d90a0a06b1e69e5f998b50580bad7ca8723964" title="Cholesky met a diagonal at or below the tolerance: the matrix is not (numerically) positive definite.">linalg::error::not_positive_definite</a></span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00108">108</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00140">140</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
 
 </div>
 </div>
@@ -51126,6 +51398,95 @@ template&lt;flow_sequence Flows, typename T = flow_value_t&lt;Flows&gt;&gt; </di
 <dl class="section return"><dt>Returns</dt><dd>The relative price fall per unit rise in yield. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="bond_8hpp_source.html#l00213">213</a> of file <a class="el" href="bond_8hpp_source.html">bond.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga3c1b02e1470a1d0088a6b0f9ce2440f3" name="ga3c1b02e1470a1d0088a6b0f9ce2440f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3c1b02e1470a1d0088a6b0f9ce2440f3">&#9670;&#160;</a></span>modified_polar_to_cart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt; snicholls::geometry::modified_polar_to_cart </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The relative Cartesian state <span class="tt">(x, vx, y, vy)</span> of a modified-polar state <span class="tt">(β, β̇, ṙ / r, 1 / r)</span>. </p>
+<p><span class="tt">r = 1 / m₃</span>, <span class="tt">(x, y) = r (cos β, sin β)</span>, <span class="tt">(vx, vy) = r (m₂ cos β - β̇ sin β, m₂ sin β + β̇ cos β)</span>.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The number type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">m</td><td><span class="tt">(bearing, bearing <a class="el" href="classsnicholls_1_1rate.html" title="The price of one whole unit of from in whole units of to, as an exact ratio.">rate</a>, range <a class="el" href="classsnicholls_1_1rate.html" title="The price of one whole unit of from in whole units of to, as an exact ratio.">rate</a> / range, 1 / range)</span>, with <span class="tt">1 / range &gt; 0</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">(x, vx, y, vy)</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00306">306</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga9a81f3fdc00d462774003f5e6db57d2a" name="ga9a81f3fdc00d462774003f5e6db57d2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9a81f3fdc00d462774003f5e6db57d2a">&#9670;&#160;</a></span>modified_polar_to_cart_jacobian()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, 4, 4 &gt; snicholls::geometry::modified_polar_to_cart_jacobian </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The Jacobian of <span class="tt"><a class="el" href="#ga3c1b02e1470a1d0088a6b0f9ce2440f3" title="The relative Cartesian state (x, vx, y, vy) of a modified-polar state (β, β̇, ṙ / r,...">modified_polar_to_cart</a></span>, generated from its formula in one dual pass. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The number type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">m</td><td><span class="tt">(β, β̇, ṙ / r, 1 / r)</span>, with <span class="tt">1 / r &gt; 0</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">∂(x, vx, y, vy) / ∂(β, β̇, ṙ / r, 1 / r)</span>, the inverse of <span class="tt"><a class="el" href="#gacd12e7cbce7410c62ce6f3cf6e4c395f" title="The Jacobian of cart_to_modified_polar, generated from its formula in one dual pass.">cart_to_modified_polar_jacobian</a></span> there. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00328">328</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -58409,7 +58770,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The point. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00099">99</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00112">112</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -58464,7 +58825,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The covariance of (x, y), by <span class="tt"><a class="el" href="#gac81d1d2bf46c355c1599d35b70c3cf79" title="A P Aᵀ, the covariance of A x for x of covariance P.">linalg::sandwich</a></span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00232">232</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00245">245</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -58513,7 +58874,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The 2 x 2 Jacobian, columns (range, bearing). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00180">180</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00193">193</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -64187,7 +64548,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">[[c, -s], [s, c]]</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00302">302</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00367">367</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -64231,7 +64592,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">[[1, 0, 0], [0, c, -s], [0, s, c]]</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00272">272</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00337">337</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -64275,7 +64636,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">[[c, 0, s], [0, 1, 0], [-s, 0, c]]</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00282">282</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00347">347</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -64319,7 +64680,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">[[c, -s, 0], [s, c, 0], [0, 0, 1]]</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00292">292</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00357">357</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -67131,7 +67492,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The rotation. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00334">334</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00399">399</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -67186,7 +67547,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The rotation. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00318">318</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00383">383</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -69014,7 +69375,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The point. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00122">122</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00135">135</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -69075,7 +69436,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The covariance of (x, y, z). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00253">253</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00266">266</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -69130,7 +69491,7 @@ template&lt;linalg::scalar T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">[[cb ce, -r sb ce, -r cb se], [sb ce, r cb ce, -r sb se], [se, 0, r ce]]</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00220">220</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coordinates_8hpp_source.html#l00233">233</a> of file <a class="el" href="coordinates_8hpp_source.html">coordinates.hpp</a>.</p>
 
 </div>
 </div>
@@ -70196,7 +70557,7 @@ template&lt;linalg::scalar T, std::size_t N&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The distance², or <span class="tt"><a class="el" href="#gga5022bc05054efff84b4729afa44d90a0a06b1e69e5f998b50580bad7ca8723964" title="Cholesky met a diagonal at or below the tolerance: the matrix is not (numerically) positive definite.">linalg::error::not_positive_definite</a></span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00154">154</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00186">186</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
 
 </div>
 </div>
@@ -70246,7 +70607,7 @@ template&lt;linalg::scalar T, std::size_t N&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The distance², or <span class="tt"><a class="el" href="#gga5022bc05054efff84b4729afa44d90a0a06b1e69e5f998b50580bad7ca8723964" title="Cholesky met a diagonal at or below the tolerance: the matrix is not (numerically) positive definite.">linalg::error::not_positive_definite</a></span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00095">95</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00127">127</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
 
 </div>
 </div>
@@ -79410,7 +79771,7 @@ template&lt;linalg::scalar T, std::size_t N&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">rᵀ S⁻¹ r</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00085">85</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gaussian_8hpp_source.html#l00117">117</a> of file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
 
 </div>
 </div>
@@ -89956,7 +90317,7 @@ template&lt;linalg::scalar T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="geodetic_8hpp_source.html#l00074">74</a> of file <a class="el" href="geodetic_8hpp_source.html">geodetic.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="geodetic_8hpp_source.html#l00083">83</a> of file <a class="el" href="geodetic_8hpp_source.html">geodetic.hpp</a>.</p>
 
 </div>
 </div>

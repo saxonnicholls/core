@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.47.1</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.48.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -118,6 +118,9 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:gad17d0fdd704fa35fbf717b6ab0314f58" id="r_gad17d0fdd704fa35fbf717b6ab0314f58"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T&gt; </td></tr>
+<tr class="memitem:gad17d0fdd704fa35fbf717b6ab0314f58 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1tracking_1_1gaussian.html">gaussian</a>&lt; T, 2 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#gad17d0fdd704fa35fbf717b6ab0314f58">snicholls::tracking::debiased_polar_to_cart</a> (T range, T <a class="el" href="structsnicholls_1_1tracking_1_1bearing.html">bearing</a>, T sigma_range, T sigma_bearing) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:gad17d0fdd704fa35fbf717b6ab0314f58"><td class="mdescLeft">&#160;</td><td class="mdescRight">A range-bearing measurement converted to Cartesian without bias: mean and covariance.  <br /></td></tr>
 <tr class="memitem:ga75eaf8c9c9ca276fb057e04bebb8113c" id="r_ga75eaf8c9c9ca276fb057e04bebb8113c"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T, std::size_t N&gt; </td></tr>
 <tr class="memitem:ga75eaf8c9c9ca276fb057e04bebb8113c template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga75eaf8c9c9ca276fb057e04bebb8113c">snicholls::tracking::whitened_squared_norm</a> (const <a class="el" href="group__core.html#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &amp;r, const <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; T, N, N &gt; &amp;l) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
 <tr class="memdesc:ga75eaf8c9c9ca276fb057e04bebb8113c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">|L⁻¹ r|²</span>, the squared Mahalanobis norm of <span class="tt">r</span> when <span class="tt">L</span> is the Cholesky factor of its covariance.  <br /></td></tr>
@@ -160,6 +163,7 @@ Functions</h2></td></tr>
 <p><b>Overview.</b> A Gaussian state is a mean and a covariance. Estimation keeps asking how far a measurement is from a prediction, in units of the prediction's uncertainty, and how alike two estimates are. These functions answer that on fixed-size values:</p>
 <ul>
 <li><span class="tt">gaussian&lt;T, N&gt;</span>: <span class="tt">mean</span> and <span class="tt">covariance</span>, an aggregate, trivially copyable.</li>
+<li><span class="tt">debiased_polar_to_cart(range, bearing, σ_range, σ_bearing)</span>: a range-bearing measurement as a Cartesian Gaussian, for a filter that runs in Cartesian on a polar sensor (converted measurements). The plain conversion <span class="tt">r (cos b, sin b)</span> is biased toward the sensor by the factor <span class="tt">λ = e^(-σ_b² / 2)</span>, which matters at long range and wide beams; this is the unbiased conversion of Mo, Song, Zhou, Sun and Bar-Shalom (1998): the mean divided by <span class="tt">λ</span>, and its exact covariance given the measurement. At <span class="tt">σ_b = 0</span> it is the first-order <span class="tt">geometry::polar_to_cart_covariance</span>.</li>
 <li><span class="tt">squared_mahalanobis(r, S)</span>: <span class="tt">rᵀ S⁻¹ r</span> by Cholesky; <span class="tt">whitened_squared_norm(r, L)</span> when <span class="tt">L = cholesky(S)</span> is in hand; <span class="tt">mahalanobis</span> is its root.</li>
 <li><span class="tt">log_likelihood(r, S)</span>: <span class="tt">log N(r; 0, S)</span>, the association score of PDA and of GNN's likelihood costs.</li>
 <li><span class="tt">euclidean</span>, <span class="tt">euclidean_weighted</span>: <span class="tt">metric::euclidean</span> and <span class="tt">metric::weighted&lt;2&gt;</span> on <span class="tt">fixed_vector</span>s (the <span class="tt">metric/</span> area has every other distance, on any point type).</li>
@@ -183,14 +187,17 @@ Functions</h2></td></tr>
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">double</span> score = *tr::log_likelihood(near_z - predicted.mean, predicted.covariance);</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> plume = tr::confidence_ellipse(predicted.covariance, std::sqrt(tr::gate_threshold(0.95, 2)));</div>
 <div class="line">    std::printf(<span class="stringliteral">&quot;  log-likelihood %.4f; 95%% ellipse %.3f x %.3f m at %.1f deg\n&quot;</span>, score, plume.semi_major, plume.semi_minor, plume.angle * 180 / std::numbers::pi);</div>
+</div><!-- fragment --><div class="fragment"><div class="line">    <span class="comment">// 20 km out at 30 degrees, range noise 15 m, a 2 degree beam (0.035 rad)</span></div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> z = tr::debiased_polar_to_cart(20000.0, std::numbers::pi / 6, 15.0, 0.035);</div>
+<div class="line">    <span class="comment">// z.mean is the unbiased position; z.covariance goes into the Kalman update as R</span></div>
 </div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="fixed_8hpp.html" title="snicholls::linalg::fixed_matrix&lt;T, R, C&gt;: a matrix whose size is part of its type,...">linalg/fixed.hpp</a></span> (Cholesky), <span class="tt"><a class="el" href="constexpr__math_8hpp.html" title="snicholls::math: exp, log, log10, expm1, log1p, sqrt, pow, the trigonometric and hyperbolic functions...">math/constexpr_math.hpp</a></span> (<span class="tt">chi_square_quantile</span>), <span class="tt"><a class="el" href="angle_8hpp.html" title="snicholls::geometry::wrap_pi, wrap_elevation, angle_kind and angle-aware residuals and means: arithme...">geometry/angle.hpp</a></span> (residuals). Stone Soup's <span class="tt">measures</span> module (<span class="tt">Euclidean</span>, <span class="tt">EuclideanWeighted</span>, <span class="tt">SquaredMahalanobis</span>, <span class="tt">Mahalanobis</span>, <span class="tt">SquaredGaussianHellinger</span>, <span class="tt">GaussianHellinger</span>, <span class="tt">KLDivergence</span>). Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Guarantees.</b> <span class="tt">constexpr</span>, <span class="tt">noexcept</span> for the standard floating-point types, no allocation. <span class="tt">gaussian&lt;double, N&gt;</span> has the size of its <span class="tt">N + N²</span> doubles and is trivially copyable.</p>
 <p><b>Errors.</b> The functions that factorise a covariance return <span class="tt">linalg::error::not_positive_definite</span> when it is not (numerically) positive definite.</p>
 <p><b>Performance.</b> Not benchmarked on its own: <span class="tt"><a class="el" href="kalman_8hpp.html" title="snicholls::tracking::predict, update, predict_measurement and friends: the Kalman and extended Kalman...">tracking/kalman.hpp</a></span>'s benchmark covers the same Cholesky.</p>
-<p><b>Tests and demos.</b> <span class="tt">tests/tracking/gaussian_test.cpp</span>, <span class="tt">demos/tracking/gaussian_demo.cpp</span>.</p>
+<p><b>Tests and demos.</b> <span class="tt">tests/tracking/gaussian_test.cpp</span> (the debiased conversion against Monte Carlo: no bias, and its covariance), <span class="tt">demos/tracking/gaussian_demo.cpp</span>.</p>
 <p><b>Dependencies.</b> <span class="tt">&lt;numbers&gt;</span>, <span class="tt"><a class="el" href="fixed_8hpp.html" title="snicholls::linalg::fixed_matrix&lt;T, R, C&gt;: a matrix whose size is part of its type,...">linalg/fixed.hpp</a></span>, <span class="tt"><a class="el" href="constexpr__math_8hpp.html" title="snicholls::math: exp, log, log10, expm1, log1p, sqrt, pow, the trigonometric and hyperbolic functions...">math/constexpr_math.hpp</a></span>, <span class="tt"><a class="el" href="minkowski_8hpp.html" title="snicholls::metric::euclidean, manhattan, chebyshev, minkowski&lt;P&gt;, squared_euclidean and weighted_mink...">metric/minkowski.hpp</a></span>, <span class="tt"><a class="el" href="result_8hpp.html" title="snicholls::result&lt;V, E&gt;: Rust&#39;s Result, zero overhead, rethrowable, with SNICHOLLS_TRY as ?...">result.hpp</a></span>.</p>
 <p><b>Known issues.</b> None known.</p>
-<p><b>Status.</b> Experimental, new in 0.19.0. </p>
+<p><b>Status.</b> Experimental, new in 0.19.0; <span class="tt">debiased_polar_to_cart</span> in 0.48.0. </p>
 
 <p class="definition">Definition in file <a class="el" href="gaussian_8hpp_source.html">gaussian.hpp</a>.</p>
 </div></div><!-- contents -->

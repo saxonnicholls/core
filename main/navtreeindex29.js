@@ -1,5 +1,12 @@
 var NAVTREEINDEX29 =
 {
+"structsnicholls_1_1colour__text.html#ad67b827e9175e2b36e4013c9d2a42f27":[8,0,712,3],
+"structsnicholls_1_1colour__text.html#afd16569836497eb1bd6ca1b7eb1ce250":[8,0,712,4],
+"structsnicholls_1_1combinatorics_1_1assignment.html":[8,0,713],
+"structsnicholls_1_1combinatorics_1_1assignment.html#aafbce8c3847d8e928524002ce0f52e30":[8,0,713,1],
+"structsnicholls_1_1combinatorics_1_1assignment.html#ae2ad60d70fe78a6c6af4ec0e1313f55f":[8,0,713,0],
+"structsnicholls_1_1constexpr__map.html":[8,0,803],
+"structsnicholls_1_1constexpr__map.html#a0922e3571cef1e909d943f90693e88a5":[8,0,803,3],
 "structsnicholls_1_1constexpr__map.html#a210000167fc5c9caa6a7318279235c4c":[8,0,803,2],
 "structsnicholls_1_1constexpr__map.html#a32b28059db2ecfd8ff043ba566b03e1e":[8,0,803,11],
 "structsnicholls_1_1constexpr__map.html#a3314a6a7b63c8f41da0410e0db51f1f2":[8,0,803,8],
@@ -242,12 +249,5 @@ var NAVTREEINDEX29 =
 "structsnicholls_1_1country_1_1MM.html":[11,0,0,4,145],
 "structsnicholls_1_1country_1_1MN.html":[11,0,0,4,146],
 "structsnicholls_1_1country_1_1MO.html":[11,0,0,4,147],
-"structsnicholls_1_1country_1_1MP.html":[11,0,0,4,148],
-"structsnicholls_1_1country_1_1MQ.html":[11,0,0,4,149],
-"structsnicholls_1_1country_1_1MR.html":[11,0,0,4,150],
-"structsnicholls_1_1country_1_1MS.html":[11,0,0,4,151],
-"structsnicholls_1_1country_1_1MT.html":[11,0,0,4,152],
-"structsnicholls_1_1country_1_1MU.html":[11,0,0,4,153],
-"structsnicholls_1_1country_1_1MV.html":[11,0,0,4,154],
-"structsnicholls_1_1country_1_1MW.html":[11,0,0,4,155]
+"structsnicholls_1_1country_1_1MP.html":[11,0,0,4,148]
 };

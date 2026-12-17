@@ -1,5 +1,12 @@
 var NAVTREEINDEX44 =
 {
+"structsnicholls_1_1public__key.html#a3ac2c2380101d71a476450c8fa910a22":[8,0,793,4],
+"structsnicholls_1_1public__key.html#a49d545f7714a5ab53497708419bbd02b":[8,0,793,2],
+"structsnicholls_1_1public__key.html#adf16fa8afb07aa8cd2ea522496bc2e92":[8,0,793,3],
+"structsnicholls_1_1public__key.html#aebaa02bb947e29977d0fd20b4a7bb12b":[8,0,793,0],
+"structsnicholls_1_1quote__request.html":[8,0,761],
+"structsnicholls_1_1quote__request.html#a654dc0d7028352d645b5cbff6de1dd03":[8,0,761,1],
+"structsnicholls_1_1quote__request.html#ac56f767563283f6654fac2356a93c090":[8,0,761,3],
 "structsnicholls_1_1quote__request.html#ac97961f5ec298e3e87530883d022558c":[8,0,761,0],
 "structsnicholls_1_1quote__request.html#acb767eea39a58ffc9c8b91e444c1bb06":[8,0,761,2],
 "structsnicholls_1_1raw__value__codec.html":[8,0,1182],
@@ -242,12 +249,5 @@ var NAVTREEINDEX44 =
 "structsnicholls_1_1signal_1_1mel__filterbank__options.html#a0ff3d3e5a1c297d4cfaa2ee8e39af8b7":[8,0,1538,2],
 "structsnicholls_1_1signal_1_1mel__filterbank__options.html#a4c805d516ea9b525204f79b84c440974":[8,0,1538,5],
 "structsnicholls_1_1signal_1_1mel__filterbank__options.html#a7ec617c31f352e69c86e48803ce5bfad":[8,0,1538,7],
-"structsnicholls_1_1signal_1_1mel__filterbank__options.html#a9eec35b254280bbb6489a8680a23679f":[8,0,1538,6],
-"structsnicholls_1_1signal_1_1mel__filterbank__options.html#aaa64949363d86abbda63a89dfd62cbbf":[8,0,1538,3],
-"structsnicholls_1_1signal_1_1mel__filterbank__options.html#aac45b6dd46b807451f733e898e9d9839":[8,0,1538,0],
-"structsnicholls_1_1signal_1_1rectangular.html":[8,0,1543],
-"structsnicholls_1_1signal_1_1rectangular.html#ad7c0da14e39d1aed3e62a5e17344f434":[8,0,1543,0],
-"structsnicholls_1_1signal_1_1resample__ratio.html":[8,0,1540],
-"structsnicholls_1_1signal_1_1resample__ratio.html#a4e6981fa5fb3f93a5ae97f355adea31b":[8,0,1540,0],
-"structsnicholls_1_1signal_1_1resample__ratio.html#a5ff42f0b5ee98d257aa325c18e978ac4":[8,0,1540,2]
+"structsnicholls_1_1signal_1_1mel__filterbank__options.html#a9eec35b254280bbb6489a8680a23679f":[8,0,1538,6]
 };

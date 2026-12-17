@@ -1,5 +1,12 @@
 var NAVTREEINDEX47 =
 {
+"structsnicholls_1_1tracking_1_1bearing__range.html#a85aa678350a305e8a9851746c5360560":[8,0,1654,0],
+"structsnicholls_1_1tracking_1_1bearing__range.html#aa7d1d2fed783f5513dc1d1d0ee39da32":[8,0,1654,5],
+"structsnicholls_1_1tracking_1_1bearing__range__rate.html":[8,0,1657],
+"structsnicholls_1_1tracking_1_1bearing__range__rate.html#a099f43a8026e44328ac166b10bd61342":[8,0,1657,5],
+"structsnicholls_1_1tracking_1_1bearing__range__rate.html#a263172c0e10a62e826561c09be2befa1":[8,0,1657,7],
+"structsnicholls_1_1tracking_1_1bearing__range__rate.html#a6bd131dfdd2d71c98feed7d6439d504f":[8,0,1657,3],
+"structsnicholls_1_1tracking_1_1bearing__range__rate.html#a7f72365bc882370af38a244c87a2fad5":[8,0,1657,8],
 "structsnicholls_1_1tracking_1_1bearing__range__rate.html#a98b8f89b73661927d84311a6a090adb9":[8,0,1657,0],
 "structsnicholls_1_1tracking_1_1bearing__range__rate.html#a9d997c25191cacca9a7b343f14565896":[8,0,1657,4],
 "structsnicholls_1_1tracking_1_1bearing__range__rate.html#aa30eeca8af36c380d9a8ae7a8813e5b8":[8,0,1657,1],
@@ -242,12 +249,5 @@ var NAVTREEINDEX47 =
 "structsnicholls_1_1twin__selection__traits.html":[8,0,1682],
 "structsnicholls_1_1twin__selection__traits_3_01json__value__adapter_3_01J_01_4_01_4.html":[8,0,1072],
 "structsnicholls_1_1units.html":[8,0,853],
-"structsnicholls_1_1units.html#abbc889e60f8d74ddf87eb825f623d89f":[8,0,853,0],
-"structsnicholls_1_1utc__error.html":[8,0,1629],
-"structsnicholls_1_1utc__error.html#a3d3c83893132ba10c0e0b3236838e135":[8,0,1629,0],
-"structsnicholls_1_1utc__error.html#aede587d3a4b352c4c672d9b981029b15":[8,0,1629,1],
-"structsnicholls_1_1uuid.html":[8,0,1686],
-"structsnicholls_1_1uuid.html#a023ee577e35a0a6e99feaa66280dc22c":[8,0,1686,6],
-"structsnicholls_1_1uuid.html#a0a3108dde67bf2d060ed7fa2ab66f8d3":[8,0,1686,3],
-"structsnicholls_1_1uuid.html#a0b0c66fc9c99d60012990b6229034b4f":[8,0,1686,4]
+"structsnicholls_1_1units.html#abbc889e60f8d74ddf87eb825f623d89f":[8,0,853,0]
 };

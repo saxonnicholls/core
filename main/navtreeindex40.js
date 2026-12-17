@@ -1,5 +1,12 @@
 var NAVTREEINDEX40 =
 {
+"structsnicholls_1_1ml_1_1latent__attention__gradients.html#a69b3e80ca873149540dc37028661f7b0":[8,0,1316,6],
+"structsnicholls_1_1ml_1_1latent__attention__gradients.html#a6b580c2e04ca899ae20a674e1819fee2":[8,0,1316,7],
+"structsnicholls_1_1ml_1_1latent__attention__gradients.html#a9093ab15c99074913a4a1a3923554d51":[8,0,1316,14],
+"structsnicholls_1_1ml_1_1latent__attention__gradients.html#a943c65167adddef72466c2b8e2edf2fb":[8,0,1316,10],
+"structsnicholls_1_1ml_1_1latent__attention__gradients.html#aa3328dbce404ae3e4aeb46e3820eb1b3":[8,0,1316,11],
+"structsnicholls_1_1ml_1_1latent__attention__gradients.html#ab0ed4e40875e6fb38d7200c91f6029d4":[8,0,1316,5],
+"structsnicholls_1_1ml_1_1latent__attention__gradients.html#ab8baaf5187b9ba9de404f7e919b5140e":[8,0,1316,15],
 "structsnicholls_1_1ml_1_1latent__attention__gradients.html#acf5d6e4855f0a5444445fc6bad7761c6":[8,0,1316,1],
 "structsnicholls_1_1ml_1_1latent__attention__gradients.html#afb0422c20eeec6383f78eb0b067b45e0":[8,0,1316,3],
 "structsnicholls_1_1ml_1_1latent__attention__gradients.html#afd6cf9318ca2067016c07a9fdae041a4":[8,0,1316,4],
@@ -242,12 +249,5 @@ var NAVTREEINDEX40 =
 "structsnicholls_1_1ml_1_1mtp__weights.html#a6db2e72c97f71f00b2c9a56504122ab1":[8,0,1352,1],
 "structsnicholls_1_1ml_1_1mtp__weights.html#ae231fa7b7ca8b608b0d92c8ecf70ec9f":[8,0,1352,0],
 "structsnicholls_1_1ml_1_1mtp__weights.html#af56cce91e30fc7434f90ba622fd67835":[8,0,1352,2],
-"structsnicholls_1_1ml_1_1muon__config.html":[8,0,1355],
-"structsnicholls_1_1ml_1_1muon__config.html#a258a85906f8041071c1d25d12ecb8aba":[8,0,1355,1],
-"structsnicholls_1_1ml_1_1muon__config.html#a66ce03932b2109a9c2581afc9bf8439c":[8,0,1355,0],
-"structsnicholls_1_1ml_1_1muon__config.html#ad346e2c9d790092746f7470be4f260c7":[8,0,1355,2],
-"structsnicholls_1_1ml_1_1muon__newton__schulz.html":[8,0,1360],
-"structsnicholls_1_1ml_1_1newline__pattern.html":[8,0,1379],
-"structsnicholls_1_1ml_1_1newline__pattern.html#abc1331e3a00d3bac6440bcda94db2455":[8,0,1379,0],
-"structsnicholls_1_1ml_1_1nf4__weights.html":[8,0,1356]
+"structsnicholls_1_1ml_1_1muon__config.html":[8,0,1355]
 };

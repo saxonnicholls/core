@@ -1,5 +1,12 @@
 var NAVTREEINDEX46 =
 {
+"structsnicholls_1_1stats_1_1pivot__domain.html":[8,0,1586],
+"structsnicholls_1_1stats_1_1ransac__result.html":[8,0,1591],
+"structsnicholls_1_1stats_1_1ransac__result.html#a431f66b5bd6aefb38e6583fc89885e56":[8,0,1591,1],
+"structsnicholls_1_1stats_1_1ransac__result.html#a9c80e16114eb63ab931ae67b94baeafb":[8,0,1591,0],
+"structsnicholls_1_1stats_1_1ransac__result.html#adf0f5314363861cefd670171ce8a64fb":[8,0,1591,2],
+"structsnicholls_1_1stats_1_1sum.html":[8,0,1562],
+"structsnicholls_1_1stats_1_1sum.html#a4096a8f65335aadc15057e0ad416f658":[8,0,1562,1],
 "structsnicholls_1_1stats_1_1sum.html#a97d91513cbf8a8617b4fcc7f8e7de7d2":[8,0,1562,0],
 "structsnicholls_1_1stats_1_1sum.html#a9d75f203dd90761bb95ed5a6bd270813":[8,0,1562,3],
 "structsnicholls_1_1stats_1_1sum.html#abf421ca8cd8a1c52c71e4cb6c5fb698f":[8,0,1562,2],
@@ -242,12 +249,5 @@ var NAVTREEINDEX46 =
 "structsnicholls_1_1tracking_1_1bearing__range.html#a373e9554d5cc214aeb4e2111bc4cf027":[8,0,1654,2],
 "structsnicholls_1_1tracking_1_1bearing__range.html#a5df9063dd87f6f309d67706950845187":[8,0,1654,1],
 "structsnicholls_1_1tracking_1_1bearing__range.html#a656e84e0646f6d52713251bacb442eb8":[8,0,1654,8],
-"structsnicholls_1_1tracking_1_1bearing__range.html#a729016d732c49038b7f0a1bf83a330b5":[8,0,1654,3],
-"structsnicholls_1_1tracking_1_1bearing__range.html#a85aa678350a305e8a9851746c5360560":[8,0,1654,0],
-"structsnicholls_1_1tracking_1_1bearing__range.html#aa7d1d2fed783f5513dc1d1d0ee39da32":[8,0,1654,5],
-"structsnicholls_1_1tracking_1_1bearing__range__rate.html":[8,0,1657],
-"structsnicholls_1_1tracking_1_1bearing__range__rate.html#a099f43a8026e44328ac166b10bd61342":[8,0,1657,5],
-"structsnicholls_1_1tracking_1_1bearing__range__rate.html#a263172c0e10a62e826561c09be2befa1":[8,0,1657,7],
-"structsnicholls_1_1tracking_1_1bearing__range__rate.html#a6bd131dfdd2d71c98feed7d6439d504f":[8,0,1657,3],
-"structsnicholls_1_1tracking_1_1bearing__range__rate.html#a7f72365bc882370af38a244c87a2fad5":[8,0,1657,8]
+"structsnicholls_1_1tracking_1_1bearing__range.html#a729016d732c49038b7f0a1bf83a330b5":[8,0,1654,3]
 };

@@ -1,5 +1,12 @@
 var NAVTREEINDEX34 =
 {
+"structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1fx__pair.html":[9,0,0,3,0,0,7],
+"structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1fx__pair.html":[11,0,0,7,0,0,7],
+"structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1index.html":[9,0,0,3,0,0,3],
+"structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1index.html":[11,0,0,7,0,0,3],
+"structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1option.html":[9,0,0,3,0,0,10],
+"structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1option.html":[11,0,0,7,0,0,10],
+"structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1perpetual.html":[9,0,0,3,0,0,16],
 "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1perpetual.html":[11,0,0,7,0,0,16],
 "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1rate.html":[9,0,0,3,0,0,5],
 "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1rate.html":[11,0,0,7,0,0,5],
@@ -242,12 +249,5 @@ var NAVTREEINDEX34 =
 "structsnicholls_1_1fsm_1_1lifecycle__event_1_1confirm.html":[11,0,0,8,0,1],
 "structsnicholls_1_1fsm_1_1lifecycle__event_1_1expire.html":[9,0,0,4,0,5],
 "structsnicholls_1_1fsm_1_1lifecycle__event_1_1expire.html":[11,0,0,8,0,5],
-"structsnicholls_1_1fsm_1_1lifecycle__event_1_1fail.html":[9,0,0,4,0,3],
-"structsnicholls_1_1fsm_1_1lifecycle__event_1_1fail.html":[11,0,0,8,0,3],
-"structsnicholls_1_1fsm_1_1lifecycle__event_1_1reverse.html":[9,0,0,4,0,6],
-"structsnicholls_1_1fsm_1_1lifecycle__event_1_1reverse.html":[11,0,0,8,0,6],
-"structsnicholls_1_1fsm_1_1lifecycle__event_1_1settle.html":[9,0,0,4,0,2],
-"structsnicholls_1_1fsm_1_1lifecycle__event_1_1settle.html":[11,0,0,8,0,2],
-"structsnicholls_1_1fsm_1_1lifecycle__event_1_1submit.html":[9,0,0,4,0,0],
-"structsnicholls_1_1fsm_1_1lifecycle__event_1_1submit.html":[11,0,0,8,0,0]
+"structsnicholls_1_1fsm_1_1lifecycle__event_1_1fail.html":[9,0,0,4,0,3]
 };
