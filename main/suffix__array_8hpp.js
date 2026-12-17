@@ -4,7 +4,8 @@ var suffix__array_8hpp =
       [ "short_output", "suffix__array_8hpp.html#gga434e987d0805c78ccdbb555c8b01f24ead0fbeca65bb1a36c6f669ecb06801ae6", null ],
       [ "short_work", "suffix__array_8hpp.html#gga434e987d0805c78ccdbb555c8b01f24ead83a8a992bb65ed00933032608e640d1", null ],
       [ "text_too_long", "suffix__array_8hpp.html#gga434e987d0805c78ccdbb555c8b01f24eaaff948359ebe2ca6c578061ca6eb2b0b", null ],
-      [ "symbol_out_of_range", "suffix__array_8hpp.html#gga434e987d0805c78ccdbb555c8b01f24ea09f14bfae4f94178fc9096bee11661f5", null ]
+      [ "symbol_out_of_range", "suffix__array_8hpp.html#gga434e987d0805c78ccdbb555c8b01f24ea09f14bfae4f94178fc9096bee11661f5", null ],
+      [ "short_scratch", "suffix__array_8hpp.html#gga434e987d0805c78ccdbb555c8b01f24ea60b7ddf09d74541a6cf5c70365be894e", null ]
     ] ],
     [ "snicholls::sequence::bucket_heads", "group__core.html#ga6d97750378d3486ef6efcd47e1fa6b33", null ],
     [ "snicholls::sequence::bucket_tails", "group__core.html#ga55ca2b1975fe444d958ecba1c101dba4", null ],

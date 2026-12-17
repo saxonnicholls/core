@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.40.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.45.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -906,6 +906,8 @@ Files</h2></td></tr>
 <tr class="memdesc:prox_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">snicholls::optim</span>: proximal operators <span class="tt">prox_{λf}(v) = argmin_x λ f(x) + ½‖x − v‖²</span> in place, Moreau envelopes, and the prox of a conjugate by Moreau's identity. <br /></td></tr>
 <tr class="memitem:scaling_2Ehpp" id="r_scaling_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="scaling_8hpp.html">scaling.hpp</a></td></tr>
 <tr class="memdesc:scaling_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga510264695bdc5030b092822c7caafdd3" title="Modified Ruiz equilibration of a QP&#39;s data, as OSQP does it: P̄ = c D P D, Ā = E A D,...">snicholls::optim::ruiz_equilibrate</a></span>: modified Ruiz equilibration of a quadratic program's data, as OSQP does it, and of a single matrix, as SCS does it, with the scaling and unscaling of solutions, all <span class="tt">constexpr</span>, in place. <br /></td></tr>
+<tr class="memitem:outer_5Fproduct_2Ehpp" id="r_outer_5Fproduct_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="outer__product_8hpp.html">outer_product.hpp</a></td></tr>
+<tr class="memdesc:outer__product_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">snicholls::outer_product(a, b, ...)</span>: every combination of run-time ranges as a lazy view, filtered by a test, and totalled along any axes with the caller's exact arithmetic. <br /></td></tr>
 <tr class="memitem:overloaded_2Ehpp" id="r_overloaded_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="overloaded_8hpp.html">overloaded.hpp</a></td></tr>
 <tr class="memdesc:overloaded_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1overloaded.html" title="An overload set built from several callables: overloaded{[](int) {...}, [](double) {....">snicholls::overloaded</a></span> and <span class="tt"><a class="el" href="structsnicholls_1_1first__match.html" title="An ordered set of callables: a call goes to the first one, in the order written, that accepts the arg...">snicholls::first_match</a></span>: several callables as one, resolved at compile time. <br /></td></tr>
 <tr class="memitem:peer_5Faddress_2Ehpp" id="r_peer_5Faddress_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="peer__address_8hpp.html">peer_address.hpp</a></td></tr>
@@ -928,6 +930,8 @@ Files</h2></td></tr>
 <tr class="memdesc:secret_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Secrets: values that must never be printed or logged. <br /></td></tr>
 <tr class="memitem:lcp_2Ehpp" id="r_lcp_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="lcp_8hpp.html">lcp.hpp</a></td></tr>
 <tr class="memdesc:lcp_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga119589033a4bd0d80264553075d9b6f5" title="The LCP array by Kasai&#39;s algorithm: lcp[i] for the suffixes at sa[i - 1] and sa[i],...">snicholls::sequence::kasai</a></span>, <span class="tt">plcp_phi</span> and <span class="tt">lcp_of</span>: the longest common prefix of neighbouring suffixes in a suffix array, in linear time. <br /></td></tr>
+<tr class="memitem:parallel_5Fsuffix_5Farray_2Ehpp" id="r_parallel_5Fsuffix_5Farray_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="parallel__suffix__array_8hpp.html">parallel_suffix_array.hpp</a></td></tr>
+<tr class="memdesc:parallel__suffix__array_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga471df94818798628255d06514bbce236" title="The suffix array of text by SA-IS, with the passes over the text run in blocks by run.">snicholls::sequence::sa_is_parallel</a></span>: SA-IS with its passes run as blocks on the caller's threads, placing as well as gathering. <br /></td></tr>
 <tr class="memitem:suffix_5Farray_2Ehpp" id="r_suffix_5Farray_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="suffix__array_8hpp.html">suffix_array.hpp</a></td></tr>
 <tr class="memdesc:suffix__array_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gaec939d00d3e81a846c3936ac2102d9dd" title="The suffix array of text by SA-IS, into sa[0, n).">snicholls::sequence::sa_is</a></span>: the suffix array of a text in linear time by induced sorting, into the caller's storage, with the induce scans as per-block pieces a parallel driver schedules. <br /></td></tr>
 <tr class="memitem:symbols_2Ehpp" id="r_symbols_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="symbols_8hpp.html">symbols.hpp</a></td></tr>
@@ -1374,6 +1378,10 @@ Concepts</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A row whose elements can be written. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aoptim_3A_3Adifferentiable_5Fobjective" id="r_snicholls_3A_3Aoptim_3A_3Adifferentiable_5Fobjective"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1optim_1_1differentiable__objective.html">snicholls::optim::differentiable_objective</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An objective of <span class="tt">N</span> variables without a gradient: <span class="tt">f(x)</span> for <span class="tt">x</span> an <span class="tt">std::array&lt;math::dual&lt;T, N&gt;, N&gt;</span> (indexed as <span class="tt">x[i]</span>). <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Aouter_5Fproduct_5Frange" id="r_snicholls_3A_3Aouter_5Fproduct_5Frange"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1outer__product__range.html">snicholls::outer_product_range</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A range <span class="tt">outer_product</span> accepts: any range that can be walked more than once, also as <span class="tt">const</span>. <span class="tt">std::vector</span>, <span class="tt">std::array</span>, <span class="tt">std::deque</span>, <span class="tt">std::list</span>, <span class="tt">std::forward_list</span>, <span class="tt">std::set</span>, <span class="tt">std::map</span>, a C array, <span class="tt">std::span</span>, <span class="tt">std::string_view</span>, <span class="tt">std::views::iota</span>, in any mix of element types. <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Amember_5Fgrouping" id="r_snicholls_3A_3Amember_5Fgrouping"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1member__grouping.html">snicholls::member_grouping</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A grouping <span class="tt">group_totals</span> accepts: <span class="tt">group_count()</span> and <span class="tt">group_of(member)</span>. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aplain_5Faggregate" id="r_snicholls_3A_3Aplain_5Faggregate"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1plain__aggregate.html">snicholls::plain_aggregate</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A plain aggregate struct this library can bind: class type, aggregate, not a union (any cv/ref). <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aconstructible_5Ffrom_5Fbytes" id="r_snicholls_3A_3Aconstructible_5Ffrom_5Fbytes"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1constructible__from__bytes.html">snicholls::constructible_from_bytes</a></td></tr>
@@ -1384,6 +1392,8 @@ Concepts</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Anything with <span class="tt">std::tuple_size</span>: <span class="tt">std::tuple</span>, <span class="tt">std::pair</span>, <span class="tt">std::array</span>. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aplain_5Fstruct" id="r_snicholls_3A_3Aplain_5Fstruct"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1plain__struct.html">snicholls::plain_struct</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A plain aggregate struct (<span class="tt"><a class="el" href="conceptsnicholls_1_1plain__aggregate.html" title="A plain aggregate struct this library can bind: class type, aggregate, not a union (any cv/ref).">snicholls::plain_aggregate</a></span>). <br /></td></tr>
+<tr class="memitem:snicholls_3A_3Asequence_3A_3Ablock_5Frunner" id="r_snicholls_3A_3Asequence_3A_3Ablock_5Frunner"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1sequence_1_1block__runner.html">snicholls::sequence::block_runner</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A runner: <span class="tt">run(count, f)</span> calls <span class="tt">f(i)</span> for every <span class="tt">i</span> below <span class="tt">count</span>, in any order or at once, and returns when all have returned. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Asequence_3A_3Asymbol" id="r_snicholls_3A_3Asequence_3A_3Asymbol"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1sequence_1_1symbol.html">snicholls::sequence::symbol</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A type that can be a symbol: an integer other than <span class="tt">bool</span>. <br /></td></tr>
 <tr class="memitem:snicholls_3A_3Asequence_3A_3Asymbol_5Frange" id="r_snicholls_3A_3Asequence_3A_3Asymbol_5Frange"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1sequence_1_1symbol__range.html">snicholls::sequence::symbol_range</a></td></tr>
@@ -3072,6 +3082,14 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The outcome of <span class="tt"><a class="el" href="#ga2ac0d2e96d5517e6c3b65fa542a38d14" title="Line search for the strong Wolfe conditions, φ(α) ≤ φ(0) + c₁ α φ&#39;(0) and |φ&#39;(α)| ≤ c₂ |φ&#39;(0)|,...">strong_wolfe</a></span>.  <a href="structsnicholls_1_1optim_1_1wolfe__result.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aoptim_3A_3Aruiz_5Foptions_3C_20T_20_3E" id="r_snicholls_3A_3Aoptim_3A_3Aruiz_5Foptions_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1optim_1_1ruiz__options.html">snicholls::optim::ruiz_options&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The settings of Ruiz equilibration other than the iteration count.  <a href="structsnicholls_1_1optim_1_1ruiz__options.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Amarginal_5Ftable_3C_20T_2C_20Rank_20_3E" id="r_snicholls_3A_3Amarginal_5Ftable_3C_20T_2C_20Rank_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1marginal__table.html">snicholls::marginal_table&lt; T, Rank &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The table <span class="tt"><a class="el" href="#ga37415fe187b1e588fa4ce95551a5f970" title="Fold value(a, b, ...) (or value(cell)) of every cell into a table over the axes Keep....">marginal</a></span> and <span class="tt"><a class="el" href="#ga52bec254e24ad60e63b064e6914abaa7" title="Subtotals: a table&#39;s axis axis of members becomes an axis of their groups, each group cell starting a...">group_totals</a></span> return: one cell per combination of the kept axes, row-major.  <a href="classsnicholls_1_1marginal__table.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Abasic_5Fouter_5Fproduct_5Fview_3C_20Make_2C_20Views_20_3E" id="r_snicholls_3A_3Abasic_5Fouter_5Fproduct_5Fview_3C_20Make_2C_20Views_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1basic__outer__product__view.html">snicholls::basic_outer_product_view&lt; Make, Views &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The view the <span class="tt"><a class="el" href="#ga5cc59fd9c4dce0324ac29a50d130535a" title="Every combination of ranges, lazily: cell (a, b, ...) is a std::tuple of references,...">outer_product</a></span> functions return: every combination of its views, the first varying slowest, each made into a cell by <span class="tt">Make</span>.  <a href="classsnicholls_1_1basic__outer__product__view.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Afiltered_5Fproduct_3C_20Cells_2C_20Pred_20_3E" id="r_snicholls_3A_3Afiltered_5Fproduct_3C_20Cells_2C_20Pred_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1filtered__product.html">snicholls::filtered_product&lt; Cells, Pred &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The view <span class="tt"><a class="el" href="classsnicholls_1_1basic__outer__product__view.html#aa23e1e7f0fc71259fc3925927c7d9769" title="The cells where pred holds, lazily: the sparse product. pred(a, b, ...) with the elements when it tak...">basic_outer_product_view::where</a></span> returns: the cells of a product where a test holds.  <a href="classsnicholls_1_1filtered__product.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Agrouped_5Faxis_3C_20T_20_3E" id="r_snicholls_3A_3Agrouped_5Faxis_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1grouped__axis.html">snicholls::grouped_axis&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An axis of named groups of members (stables {USDC, USDT}, gold {XAUT}): flattened to its members for <span class="tt"><a class="el" href="#ga5cc59fd9c4dce0324ac29a50d130535a" title="Every combination of ranges, lazily: cell (a, b, ...) is a std::tuple of references,...">outer_product</a></span>, its groups for <span class="tt"><a class="el" href="#ga52bec254e24ad60e63b064e6914abaa7" title="Subtotals: a table&#39;s axis axis of members becomes an axis of their groups, each group cell starting a...">group_totals</a></span>.  <a href="classsnicholls_1_1grouped__axis.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Aoverloaded_3C_20Fs_20_3E" id="r_snicholls_3A_3Aoverloaded_3C_20Fs_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1overloaded.html">snicholls::overloaded&lt; Fs &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An overload set built from several callables: <span class="tt"><a class="el" href="structsnicholls_1_1overloaded.html" title="An overload set built from several callables: overloaded{[](int) {...}, [](double) {....">overloaded</a>{[](int) {...}, [](double) {...}}</span>.  <a href="structsnicholls_1_1overloaded.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Apeer_5Faddress" id="r_snicholls_3A_3Apeer_5Faddress"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1peer__address.html">snicholls::peer_address</a></td></tr>
@@ -3116,6 +3134,10 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">std::hash</span> of a <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">snicholls::result</a>&lt;V, E&gt;</span>: enabled when both <span class="tt">std::hash&lt;V&gt;</span> and <span class="tt">std::hash&lt;E&gt;</span> are.  <a href="structstd_1_1hash_3_01snicholls_1_1result_3_01V_00_01E_01_4_01_4.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Asecret_3C_20T_20_3E" id="r_snicholls_3A_3Asecret_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1secret.html">snicholls::secret&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Secrets: values that must never be printed or logged.  <a href="classsnicholls_1_1secret.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Asequence_3A_3Aparallel_5Flayout" id="r_snicholls_3A_3Asequence_3A_3Aparallel_5Flayout"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1sequence_1_1parallel__layout.html">snicholls::sequence::parallel_layout</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">How <span class="tt"><a class="el" href="#ga471df94818798628255d06514bbce236" title="The suffix array of text by SA-IS, with the passes over the text run in blocks by run.">sa_is_parallel</a></span> splits a round: <span class="tt"><a class="el" href="structsnicholls_1_1sequence_1_1parallel__layout.html#af26cff1687938a9cba1000dfbb3768b0" title="Blocks a round: about the number of threads.">blocks</a></span> blocks of <span class="tt"><a class="el" href="structsnicholls_1_1sequence_1_1parallel__layout.html#a83186a0db4cfa04c28d7d6251e9a7de6" title="Entries a block.">block</a></span> entries.  <a href="structsnicholls_1_1sequence_1_1parallel__layout.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Asequence_3A_3Asequential_5Frunner" id="r_snicholls_3A_3Asequence_3A_3Asequential_5Frunner"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1sequence_1_1sequential__runner.html">snicholls::sequence::sequential_runner</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The one-thread runner: <span class="tt">f(0)</span>, <span class="tt">f(1)</span>, ... in order.  <a href="structsnicholls_1_1sequence_1_1sequential__runner.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Asequence_3A_3Ainduced_3C_20Index_20_3E" id="r_snicholls_3A_3Asequence_3A_3Ainduced_3C_20Index_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1sequence_1_1induced.html">snicholls::sequence::induced&lt; Index &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One entry of an induce cache: the suffix an entry induces and its bucket.  <a href="structsnicholls_1_1sequence_1_1induced.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Asignal_3A_3Acomplex_3C_20T_20_3E" id="r_snicholls_3A_3Asignal_3A_3Acomplex_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1signal_1_1complex.html">snicholls::signal::complex&lt; T &gt;</a></td></tr>
@@ -3376,6 +3398,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The elevation, bearing and range of a target in space, <span class="tt">(θ, φ, ρ)</span> (Stone Soup's <span class="tt">CartesianToElevationBearingRange</span>).  <a href="structsnicholls_1_1tracking_1_1elevation__bearing__range.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Atracking_3A_3Abearing_5Frange_5Frate_3C_20T_2C_20N_2C_20Map_2C_20VelMap_20_3E" id="r_snicholls_3A_3Atracking_3A_3Abearing_5Frange_5Frate_3C_20T_2C_20N_2C_20Map_2C_20VelMap_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1tracking_1_1bearing__range__rate.html">snicholls::tracking::bearing_range_rate&lt; T, N, Map, VelMap &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bearing, range and range rate, <span class="tt">(φ, ρ, ρ̇)</span>, in the plane or in space (Stone Soup's <span class="tt">CartesianToBearingRangeRate2D</span> and <span class="tt">CartesianToBearingRangeRate</span>).  <a href="structsnicholls_1_1tracking_1_1bearing__range__rate.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atracking_3A_3Aelevation_5Fbearing_5Frange_5Frate_3C_20T_2C_20N_2C_20Map_2C_20VelMap_20_3E" id="r_snicholls_3A_3Atracking_3A_3Aelevation_5Fbearing_5Frange_5Frate_3C_20T_2C_20N_2C_20Map_2C_20VelMap_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1tracking_1_1elevation__bearing__range__rate.html">snicholls::tracking::elevation_bearing_range_rate&lt; T, N, Map, VelMap &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elevation, bearing, range and range rate of a target in space, <span class="tt">(θ, φ, ρ, ρ̇)</span> (Stone Soup's <span class="tt">CartesianToElevationBearingRangeRate</span>).  <a href="structsnicholls_1_1tracking_1_1elevation__bearing__range__rate.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Atracking_3A_3Aweighted_5Fgaussian_3C_20T_2C_20N_20_3E" id="r_snicholls_3A_3Atracking_3A_3Aweighted_5Fgaussian_3C_20T_2C_20N_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1tracking_1_1weighted__gaussian.html">snicholls::tracking::weighted_gaussian&lt; T, N &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A mixture component: a weight and a Gaussian.  <a href="structsnicholls_1_1tracking_1_1weighted__gaussian.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Atracking_3A_3Amixture_5Freduction_3C_20T_20_3E" id="r_snicholls_3A_3Atracking_3A_3Amixture_5Freduction_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1tracking_1_1mixture__reduction.html">snicholls::tracking::mixture_reduction&lt; T &gt;</a></td></tr>
@@ -3497,7 +3521,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:gaa1583aa0ec8823339a420408e653e40a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Portable <span class="tt">?</span> as a statement, discarding the value: returns the error of <span class="tt">expr</span> if there is one.  <br /></td></tr>
 <tr class="memitem:ga4402bc98a6b5059cc7188522bf2c869a" id="r_ga4402bc98a6b5059cc7188522bf2c869a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4402bc98a6b5059cc7188522bf2c869a">SNICHOLLS_CORE_VERSION_MAJOR</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga4402bc98a6b5059cc7188522bf2c869a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Major version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;40</td></tr>
+<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;45</td></tr>
 <tr class="memdesc:gadf931df5254614d71dc7949035714742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minor version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga1c04de6f815f1793a0d304d63ec0ea57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patch version of snicholls-core.  <br /></td></tr>
@@ -3830,6 +3854,9 @@ Typedefs</h2></td></tr>
 <tr class="memitem:gab64702f991c1102c4f17d2651d2035dd" id="r_gab64702f991c1102c4f17d2651d2035dd"><td class="memTemplParams" colspan="2">template&lt;row R&gt; </td></tr>
 <tr class="memitem:gab64702f991c1102c4f17d2651d2035dd template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab64702f991c1102c4f17d2651d2035dd">snicholls::ml::row_value_t</a> = std::ranges::range_value_t&lt;R&gt;</td></tr>
 <tr class="memdesc:gab64702f991c1102c4f17d2651d2035dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number type of a row.  <br /></td></tr>
+<tr class="memitem:ga218b9b56566a268807d4f210b5c69754" id="r_ga218b9b56566a268807d4f210b5c69754"><td class="memTemplParams" colspan="2">template&lt;std::ranges::view... Views&gt; </td></tr>
+<tr class="memitem:ga218b9b56566a268807d4f210b5c69754 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga218b9b56566a268807d4f210b5c69754">snicholls::outer_product_view</a> = <a class="el" href="classsnicholls_1_1basic__outer__product__view.html">basic_outer_product_view</a>&lt;detail::outer::elements, Views...&gt;</td></tr>
+<tr class="memdesc:ga218b9b56566a268807d4f210b5c69754"><td class="mdescLeft">&#160;</td><td class="mdescRight">The view <span class="tt"><a class="el" href="#ga5cc59fd9c4dce0324ac29a50d130535a" title="Every combination of ranges, lazily: cell (a, b, ...) is a std::tuple of references,...">outer_product</a></span> returns: cells are tuples of references.  <br /></td></tr>
 <tr class="memitem:ga63fe831cd270b85a05620907798405b7" id="r_ga63fe831cd270b85a05620907798405b7"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga63fe831cd270b85a05620907798405b7">snicholls::peer_address_string</a> = <a class="el" href="structsnicholls_1_1inplace__string.html">inplace_string</a>&lt;58&gt;</td></tr>
 <tr class="memdesc:ga63fe831cd270b85a05620907798405b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The text of a <span class="tt"><a class="el" href="classsnicholls_1_1peer__address.html" title="One end of a message transport: an IPv4 or IPv6 address with its port, or an in-memory peer.">peer_address</a></span>, in place: at most 58 characters, no allocation.  <br /></td></tr>
 <tr class="memitem:ga6d4904d03735012430f69815baed610c" id="r_ga6d4904d03735012430f69815baed610c"><td class="memTemplParams" colspan="2">template&lt;typename S&gt; </td></tr>
@@ -4865,10 +4892,14 @@ Enumerations</h2></td></tr>
 <br />
  }</td></tr>
 <tr class="memdesc:ga75b1c852a5f0d917ca5f891fcee8de27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Why a text is not an E.164 number (the error of parse_phone_number).  <a href="#ga75b1c852a5f0d917ca5f891fcee8de27">More...</a><br /></td></tr>
-<tr class="memitem:ga434e987d0805c78ccdbb555c8b01f24e" id="r_ga434e987d0805c78ccdbb555c8b01f24e"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga434e987d0805c78ccdbb555c8b01f24e">snicholls::sequence::suffix_array_error</a> : std::uint8_t { <a class="el" href="#gga434e987d0805c78ccdbb555c8b01f24ead0fbeca65bb1a36c6f669ecb06801ae6">suffix_array_error::short_output</a> = 1
+<tr class="memitem:ga434e987d0805c78ccdbb555c8b01f24e" id="r_ga434e987d0805c78ccdbb555c8b01f24e"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga434e987d0805c78ccdbb555c8b01f24e">snicholls::sequence::suffix_array_error</a> : std::uint8_t { <br />
+&#160;&#160;<a class="el" href="#gga434e987d0805c78ccdbb555c8b01f24ead0fbeca65bb1a36c6f669ecb06801ae6">suffix_array_error::short_output</a> = 1
 , <a class="el" href="#gga434e987d0805c78ccdbb555c8b01f24ead83a8a992bb65ed00933032608e640d1">suffix_array_error::short_work</a> = 2
 , <a class="el" href="#gga434e987d0805c78ccdbb555c8b01f24eaaff948359ebe2ca6c578061ca6eb2b0b">suffix_array_error::text_too_long</a> = 3
 , <a class="el" href="#gga434e987d0805c78ccdbb555c8b01f24ea09f14bfae4f94178fc9096bee11661f5">suffix_array_error::symbol_out_of_range</a> = 4
+, <br />
+&#160;&#160;<a class="el" href="#gga434e987d0805c78ccdbb555c8b01f24ea60b7ddf09d74541a6cf5c70365be894e">suffix_array_error::short_scratch</a> = 5
+<br />
  }</td></tr>
 <tr class="memdesc:ga434e987d0805c78ccdbb555c8b01f24e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Why a suffix array could not be built.  <a href="#ga434e987d0805c78ccdbb555c8b01f24e">More...</a><br /></td></tr>
 <tr class="memitem:ga45fd4185752724f72d05367df5e61921" id="r_ga45fd4185752724f72d05367df5e61921"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga45fd4185752724f72d05367df5e61921">snicholls::signal::convolve_mode</a> { <a class="el" href="#gga45fd4185752724f72d05367df5e61921ae9dc924f238fa6cc29465942875fe8f0">snicholls::signal::convolve_mode::full</a>
@@ -8063,6 +8094,30 @@ requires (N != std::dynamic_extent &amp;&amp; differentiable_objective&lt;F, T, 
 <tr class="memitem:gadcf75ea70089d9f3746e2700e1e359f2" id="r_gadcf75ea70089d9f3746e2700e1e359f2"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T, typename I&gt; </td></tr>
 <tr class="memitem:gadcf75ea70089d9f3746e2700e1e359f2 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadcf75ea70089d9f3746e2700e1e359f2">snicholls::optim::unscale_data</a> (const <a class="el" href="structsnicholls_1_1sparse_1_1csc__view.html">sparse::csc_view</a>&lt; T, I &gt; &amp;p, const <a class="el" href="structsnicholls_1_1sparse_1_1csc__view.html">sparse::csc_view</a>&lt; T, I &gt; &amp;a, std::type_identity_t&lt; std::span&lt; T &gt; &gt; q, std::type_identity_t&lt; std::span&lt; const T &gt; &gt; d, std::type_identity_t&lt; std::span&lt; const T &gt; &gt; e, std::type_identity_t&lt; T &gt; c) noexcept</td></tr>
 <tr class="memdesc:gadcf75ea70089d9f3746e2700e1e359f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restores the original data in place: <span class="tt">P = D⁻¹ P̄ D⁻¹ / c</span>, <span class="tt">A = E⁻¹ Ā D⁻¹</span>, <span class="tt">q = D⁻¹ q̄ / c</span>.  <br /></td></tr>
+<tr class="memitem:ga5cc59fd9c4dce0324ac29a50d130535a" id="r_ga5cc59fd9c4dce0324ac29a50d130535a"><td class="memTemplParams" colspan="2">template&lt;outer_product_range... Ranges&gt; <br />
+requires (sizeof...(Ranges) &gt; 0)</td></tr>
+<tr class="memitem:ga5cc59fd9c4dce0324ac29a50d130535a template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5cc59fd9c4dce0324ac29a50d130535a">snicholls::outer_product</a> (Ranges &amp;&amp;... ranges)</td></tr>
+<tr class="memdesc:ga5cc59fd9c4dce0324ac29a50d130535a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every combination of <span class="tt">ranges</span>, lazily: cell <span class="tt">(a, b, ...)</span> is a <span class="tt">std::tuple</span> of references, the first range varying slowest.  <br /></td></tr>
+<tr class="memitem:ga5445251abe40ebcb9d597caa4cc583d5" id="r_ga5445251abe40ebcb9d597caa4cc583d5"><td class="memTemplParams" colspan="2">template&lt;typename F, outer_product_range... Ranges&gt; <br />
+requires (sizeof...(Ranges) &gt; 0 &amp;&amp; std::is_invocable_v&lt;const F&amp;, std::ranges::range_reference_t&lt;const std::views::all_t&lt;Ranges&gt;&gt;...&gt;)</td></tr>
+<tr class="memitem:ga5445251abe40ebcb9d597caa4cc583d5 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5445251abe40ebcb9d597caa4cc583d5">snicholls::outer_product_with</a> (F f, Ranges &amp;&amp;... ranges)</td></tr>
+<tr class="memdesc:ga5445251abe40ebcb9d597caa4cc583d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every combination of <span class="tt">ranges</span>, each cell <span class="tt">f(a, b, ...)</span>: any type <span class="tt">f</span> returns. The run-time <span class="tt"><a class="el" href="#ga58761749ab429459262b015d97b747f2" title="The outer product with each combination applied to F: product_with_t by its other name.">meta::outer_with_t</a></span>.  <br /></td></tr>
+<tr class="memitem:gabfc1f02483cc6c230433b7a5e087f501" id="r_gabfc1f02483cc6c230433b7a5e087f501"><td class="memTemplParams" colspan="2">template&lt;typename T, outer_product_range... Ranges&gt; <br />
+requires (sizeof...(Ranges) &gt; 0)</td></tr>
+<tr class="memitem:gabfc1f02483cc6c230433b7a5e087f501 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gabfc1f02483cc6c230433b7a5e087f501">snicholls::outer_product_as</a> (Ranges &amp;&amp;... ranges)</td></tr>
+<tr class="memdesc:gabfc1f02483cc6c230433b7a5e087f501"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every combination of <span class="tt">ranges</span>, each cell a <span class="tt">T{a, b, ...}</span>: a struct, <span class="tt">std::pair</span>, a type of the caller's.  <br /></td></tr>
+<tr class="memitem:ga37415fe187b1e588fa4ce95551a5f970" id="r_ga37415fe187b1e588fa4ce95551a5f970"><td class="memTemplParams" colspan="2">template&lt;std::size_t... Keep, typename Cells, typename ValueFn, typename V, typename Op&gt; </td></tr>
+<tr class="memitem:ga37415fe187b1e588fa4ce95551a5f970 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga37415fe187b1e588fa4ce95551a5f970">snicholls::marginal</a> (const Cells &amp;cells, ValueFn value, V init, Op op)</td></tr>
+<tr class="memdesc:ga37415fe187b1e588fa4ce95551a5f970"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fold <span class="tt">value(a, b, ...)</span> (or <span class="tt">value(cell)</span>) of every cell into a table over the axes <span class="tt">Keep...</span>, each cell starting at <span class="tt">init</span>.  <br /></td></tr>
+<tr class="memitem:ga2da8aa0f0e7b9aad2b3d994219d72367" id="r_ga2da8aa0f0e7b9aad2b3d994219d72367"><td class="memTemplParams" colspan="2">template&lt;std::size_t... Keep, typename Cells, typename ValueFn, typename Op&gt; </td></tr>
+<tr class="memitem:ga2da8aa0f0e7b9aad2b3d994219d72367 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2da8aa0f0e7b9aad2b3d994219d72367">snicholls::marginal</a> (const Cells &amp;cells, ValueFn value, Op op)</td></tr>
+<tr class="memdesc:ga2da8aa0f0e7b9aad2b3d994219d72367"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fold <span class="tt">value(a, b, ...)</span> (or <span class="tt">value(cell)</span>) of every cell into a table over the axes <span class="tt">Keep...</span>, each cell seeded by its first value: empty where no cell falls, so "nothing" is not confused with zero, and no zero is needed.  <br /></td></tr>
+<tr class="memitem:ga52bec254e24ad60e63b064e6914abaa7" id="r_ga52bec254e24ad60e63b064e6914abaa7"><td class="memTemplParams" colspan="2">template&lt;typename V, std::size_t Rank, member_grouping Groups, typename Op&gt; </td></tr>
+<tr class="memitem:ga52bec254e24ad60e63b064e6914abaa7 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga52bec254e24ad60e63b064e6914abaa7">snicholls::group_totals</a> (const <a class="el" href="classsnicholls_1_1marginal__table.html">marginal_table</a>&lt; V, Rank &gt; &amp;<a class="el" href="#gadacbbd109ac7b2d79067e3016fb50ef7">table</a>, std::size_t axis, const Groups &amp;groups, V init, Op op)</td></tr>
+<tr class="memdesc:ga52bec254e24ad60e63b064e6914abaa7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtotals: a table's axis <span class="tt">axis</span> of members becomes an axis of their groups, each group cell starting at <span class="tt">init</span> and folding its members' cells with <span class="tt">op</span>.  <br /></td></tr>
+<tr class="memitem:gab6f13afded7e0b6ee6e10a6754fe1fd6" id="r_gab6f13afded7e0b6ee6e10a6754fe1fd6"><td class="memTemplParams" colspan="2">template&lt;typename V, std::size_t Rank, member_grouping Groups, typename Op&gt; </td></tr>
+<tr class="memitem:gab6f13afded7e0b6ee6e10a6754fe1fd6 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab6f13afded7e0b6ee6e10a6754fe1fd6">snicholls::group_totals</a> (const <a class="el" href="classsnicholls_1_1marginal__table.html">marginal_table</a>&lt; std::optional&lt; V &gt;, Rank &gt; &amp;<a class="el" href="#gadacbbd109ac7b2d79067e3016fb50ef7">table</a>, std::size_t axis, const Groups &amp;groups, Op op)</td></tr>
+<tr class="memdesc:gab6f13afded7e0b6ee6e10a6754fe1fd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtotals of a seeded table: empty member cells are skipped, and a group with no value stays empty.  <br /></td></tr>
 <tr class="memitem:gaec7023037ddeb9ffc0460ce73fc8850d" id="r_gaec7023037ddeb9ffc0460ce73fc8850d"><td class="memItemLeft" align="right" valign="top">constexpr std::optional&lt; <a class="el" href="classsnicholls_1_1peer__address.html">peer_address</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaec7023037ddeb9ffc0460ce73fc8850d">snicholls::parse_peer_address</a> (std::string_view text) noexcept</td></tr>
 <tr class="memdesc:gaec7023037ddeb9ffc0460ce73fc8850d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads an address from text: <span class="tt">a.b.c.d:port</span>, <span class="tt">[ipv6]:port</span>, <span class="tt">[ipv6scope]:port</span> or <span class="tt">local:id</span>.  <br /></td></tr>
 <tr class="memitem:gad85264bf15f519214f0e9a35b6960f5d" id="r_gad85264bf15f519214f0e9a35b6960f5d"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad85264bf15f519214f0e9a35b6960f5d">snicholls::hash_value</a> (const <a class="el" href="classsnicholls_1_1peer__address.html">peer_address</a> &amp;a) noexcept</td></tr>
@@ -8153,6 +8208,11 @@ requires plain_struct&lt;S&gt; &amp;&amp; tuple_like&lt;Tup&gt;</td></tr>
 <tr class="memitem:gafd1328ac7963021df9d2d621ede87afd" id="r_gafd1328ac7963021df9d2d621ede87afd"><td class="memTemplParams" colspan="2">template&lt;bits::word Index&gt; </td></tr>
 <tr class="memitem:gafd1328ac7963021df9d2d621ede87afd template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gafd1328ac7963021df9d2d621ede87afd">snicholls::sequence::lcp_from_plcp</a> (std::type_identity_t&lt; std::span&lt; const Index &gt; &gt; sa, std::type_identity_t&lt; std::span&lt; const Index &gt; &gt; plcp, std::span&lt; Index &gt; lcp) noexcept</td></tr>
 <tr class="memdesc:gafd1328ac7963021df9d2d621ede87afd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The LCP array from the permuted LCP: <span class="tt">lcp[i] = plcp[sa[i]]</span>.  <br /></td></tr>
+<tr class="memitem:ga2afe900c0dfeb3965fca25c0b2f586bf" id="r_ga2afe900c0dfeb3965fca25c0b2f586bf"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2afe900c0dfeb3965fca25c0b2f586bf">snicholls::sequence::parallel_scratch_size</a> (std::size_t sigma, <a class="el" href="structsnicholls_1_1sequence_1_1parallel__layout.html">parallel_layout</a> layout) noexcept</td></tr>
+<tr class="memdesc:ga2afe900c0dfeb3965fca25c0b2f586bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">scratch</span> entries <span class="tt"><a class="el" href="#ga471df94818798628255d06514bbce236" title="The suffix array of text by SA-IS, with the passes over the text run in blocks by run.">sa_is_parallel</a></span> needs: <span class="tt">2 * blocks * block + blocks * sigma + blocks</span>, with <span class="tt">blocks</span> and <span class="tt">block</span> at least 1, as <span class="tt"><a class="el" href="#ga471df94818798628255d06514bbce236" title="The suffix array of text by SA-IS, with the passes over the text run in blocks by run.">sa_is_parallel</a></span> takes them.  <br /></td></tr>
+<tr class="memitem:ga471df94818798628255d06514bbce236" id="r_ga471df94818798628255d06514bbce236"><td class="memTemplParams" colspan="2">template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Index, block_runner Run&gt; </td></tr>
+<tr class="memitem:ga471df94818798628255d06514bbce236 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; void, <a class="el" href="#ga434e987d0805c78ccdbb555c8b01f24e">suffix_array_error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga471df94818798628255d06514bbce236">snicholls::sequence::sa_is_parallel</a> (const T &amp;text, std::size_t sigma, std::span&lt; Index &gt; sa, std::span&lt; Index &gt; work, std::span&lt; Index &gt; scratch, <a class="el" href="structsnicholls_1_1sequence_1_1parallel__layout.html">parallel_layout</a> layout, Run &amp;&amp;run) noexcept</td></tr>
+<tr class="memdesc:ga471df94818798628255d06514bbce236"><td class="mdescLeft">&#160;</td><td class="mdescRight">The suffix array of <span class="tt">text</span> by SA-IS, with the passes over the text run in blocks by <span class="tt">run</span>.  <br /></td></tr>
 <tr class="memitem:ga944c0c34aeab01fdc77c816f88122e8a" id="r_ga944c0c34aeab01fdc77c816f88122e8a"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga944c0c34aeab01fdc77c816f88122e8a">snicholls::sequence::sa_is_work_size</a> (std::size_t n, std::size_t sigma) noexcept</td></tr>
 <tr class="memdesc:ga944c0c34aeab01fdc77c816f88122e8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">work</span> entries to give <span class="tt"><a class="el" href="#gaec939d00d3e81a846c3936ac2102d9dd" title="The suffix array of text by SA-IS, into sa[0, n).">sa_is</a></span> for a text of <span class="tt">n</span> symbols below <span class="tt">sigma</span>: <span class="tt">max(sigma, min(n / 2, sigma + n / 64 + 1024))</span>, a few percent of <span class="tt">sa</span> on a large text.  <br /></td></tr>
 <tr class="memitem:gae707e78b1d0088539eecf07f52f428ee" id="r_gae707e78b1d0088539eecf07f52f428ee"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae707e78b1d0088539eecf07f52f428ee">snicholls::sequence::sa_is_work_bound</a> (std::size_t n, std::size_t sigma) noexcept</td></tr>
@@ -9790,7 +9850,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;40</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;45</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -11644,6 +11704,32 @@ template&lt;typename... Lists&gt; </div>
 <p>The outer product: every combination, first list varying slowest. <span class="tt"><a class="el" href="#gacf2752d6b536ec4c80abe750fce93b2f" title="Every combination, first list varying slowest: &lt;a,b&gt; x &lt;x,y&gt; -&gt; &lt;&lt;a,x&gt;,&lt;a,y&gt;,&lt;b,x&gt;,...">cartesian_product_t</a></span> by its other name. </p>
 
 <p class="definition">Definition at line <a class="el" href="type__list_8hpp_source.html#l00825">825</a> of file <a class="el" href="type__list_8hpp_source.html">type_list.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga218b9b56566a268807d4f210b5c69754" name="ga218b9b56566a268807d4f210b5c69754"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga218b9b56566a268807d4f210b5c69754">&#9670;&#160;</a></span>outer_product_view</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::ranges::view... Views&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ga218b9b56566a268807d4f210b5c69754">snicholls::outer_product_view</a> = <a class="el" href="classsnicholls_1_1basic__outer__product__view.html">basic_outer_product_view</a>&lt;detail::outer::elements, Views...&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The view <span class="tt"><a class="el" href="#ga5cc59fd9c4dce0324ac29a50d130535a" title="Every combination of ranges, lazily: cell (a, b, ...) is a std::tuple of references,...">outer_product</a></span> returns: cells are tuples of references. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Views</td><td>The views. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="outer__product_8hpp_source.html#l00481">481</a> of file <a class="el" href="outer__product_8hpp_source.html">outer_product.hpp</a>.</p>
 
 </div>
 </div>
@@ -18074,9 +18160,11 @@ template&lt;template&lt; typename... &gt; class F, typename L1, typename L2&gt; 
 </td></tr>
 <tr><td class="fieldname"><a id="gga434e987d0805c78ccdbb555c8b01f24ea09f14bfae4f94178fc9096bee11661f5" name="gga434e987d0805c78ccdbb555c8b01f24ea09f14bfae4f94178fc9096bee11661f5"></a>symbol_out_of_range&#160;</td><td class="fielddoc"><p>A symbol is not below the alphabet. </p>
 </td></tr>
+<tr><td class="fieldname"><a id="gga434e987d0805c78ccdbb555c8b01f24ea60b7ddf09d74541a6cf5c70365be894e" name="gga434e987d0805c78ccdbb555c8b01f24ea60b7ddf09d74541a6cf5c70365be894e"></a>short_scratch&#160;</td><td class="fielddoc"><p><span class="tt"><a class="el" href="#ga471df94818798628255d06514bbce236" title="The suffix array of text by SA-IS, with the passes over the text run in blocks by run.">sa_is_parallel</a></span>'s scratch is smaller than <span class="tt"><a class="el" href="#ga2afe900c0dfeb3965fca25c0b2f586bf" title="The scratch entries sa_is_parallel needs: 2 * blocks * block + blocks * sigma + blocks,...">parallel_scratch_size</a></span>. </p>
+</td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00108">108</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00109">109</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -23750,7 +23838,7 @@ template&lt;symbol_sequence T, bits::word Index&gt; </div>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>every symbol below it. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00549">549</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00663">663</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -23793,7 +23881,7 @@ template&lt;symbol_sequence T, bits::word Index&gt; </div>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>every symbol below it. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00560">560</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00674">674</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -35603,7 +35691,7 @@ template&lt;symbol_sequence T, bits::word Index&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00629">629</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00744">744</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -35662,7 +35750,7 @@ template&lt;symbol_sequence T, bits::word Index&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00667">667</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00782">782</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -36244,6 +36332,134 @@ template&lt;linalg::scalar T&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The angle. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="camera_8hpp_source.html#l00147">147</a> of file <a class="el" href="camera_8hpp_source.html">camera.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gab6f13afded7e0b6ee6e10a6754fe1fd6" name="gab6f13afded7e0b6ee6e10a6754fe1fd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab6f13afded7e0b6ee6e10a6754fe1fd6">&#9670;&#160;</a></span>group_totals() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename V, std::size_t Rank, member_grouping Groups, typename Op&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::group_totals </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classsnicholls_1_1marginal__table.html">marginal_table</a>&lt; std::optional&lt; V &gt;, Rank &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>table</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>axis</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Groups &amp;</td>          <td class="paramname"><span class="paramname"><em>groups</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Op</td>          <td class="paramname"><span class="paramname"><em>op</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Subtotals of a seeded table: empty member cells are skipped, and a group with no value stays empty. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">table</td><td>A seeded <span class="tt"><a class="el" href="#ga37415fe187b1e588fa4ce95551a5f970" title="Fold value(a, b, ...) (or value(cell)) of every cell into a table over the axes Keep....">marginal</a></span> table whose axis <span class="tt">axis</span> indexes the grouping's members. </td></tr>
+    <tr><td class="paramname">axis</td><td>The axis, <span class="tt">&lt; Rank</span>. </td></tr>
+    <tr><td class="paramname">groups</td><td>The grouping: <span class="tt">group_count()</span> and <span class="tt">group_of(member)</span>, such as <span class="tt"><a class="el" href="classsnicholls_1_1grouped__axis.html" title="An axis of named groups of members (stables {USDC, USDT}, gold {XAUT}): flattened to its members for ...">grouped_axis</a></span>. </td></tr>
+    <tr><td class="paramname">op</td><td><span class="tt">op(acc, cell)</span>, or returning <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;V, E&gt;</span> to fail. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The table of groups; <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;<a class="el" href="#gadacbbd109ac7b2d79067e3016fb50ef7" title="Table[f[i], {i, 0, N - 1}]: {f(0), ..., f(N - 1)}, each called with a std::size_t.">table</a>, E&gt;</span> when <span class="tt">op</span> returns <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;V, E&gt;</span>. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc,and</td><td>what <span class="tt">op</span> throws. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="outer__product_8hpp_source.html#l00887">887</a> of file <a class="el" href="outer__product_8hpp_source.html">outer_product.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga52bec254e24ad60e63b064e6914abaa7" name="ga52bec254e24ad60e63b064e6914abaa7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga52bec254e24ad60e63b064e6914abaa7">&#9670;&#160;</a></span>group_totals() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename V, std::size_t Rank, member_grouping Groups, typename Op&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::group_totals </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classsnicholls_1_1marginal__table.html">marginal_table</a>&lt; V, Rank &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>table</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>axis</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Groups &amp;</td>          <td class="paramname"><span class="paramname"><em>groups</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">V</td>          <td class="paramname"><span class="paramname"><em>init</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Op</td>          <td class="paramname"><span class="paramname"><em>op</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Subtotals: a table's axis <span class="tt">axis</span> of members becomes an axis of their groups, each group cell starting at <span class="tt">init</span> and folding its members' cells with <span class="tt">op</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">table</td><td>A <span class="tt"><a class="el" href="#ga37415fe187b1e588fa4ce95551a5f970" title="Fold value(a, b, ...) (or value(cell)) of every cell into a table over the axes Keep....">marginal</a></span> table whose axis <span class="tt">axis</span> indexes the grouping's members. </td></tr>
+    <tr><td class="paramname">axis</td><td>The axis, <span class="tt">&lt; Rank</span>. </td></tr>
+    <tr><td class="paramname">groups</td><td>The grouping: <span class="tt">group_count()</span> and <span class="tt">group_of(member)</span>, such as <span class="tt"><a class="el" href="classsnicholls_1_1grouped__axis.html" title="An axis of named groups of members (stables {USDC, USDT}, gold {XAUT}): flattened to its members for ...">grouped_axis</a></span>. </td></tr>
+    <tr><td class="paramname">init</td><td>Every group cell's start. </td></tr>
+    <tr><td class="paramname">op</td><td><span class="tt">op(acc, cell)</span>, or returning <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;V, E&gt;</span> to fail. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The table of groups; <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;<a class="el" href="#gadacbbd109ac7b2d79067e3016fb50ef7" title="Table[f[i], {i, 0, N - 1}]: {f(0), ..., f(N - 1)}, each called with a std::size_t.">table</a>, E&gt;</span> when <span class="tt">op</span> returns <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;V, E&gt;</span>. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc,and</td><td>what <span class="tt">op</span> throws. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="outer__product_8hpp_source.html#l00869">869</a> of file <a class="el" href="outer__product_8hpp_source.html">outer_product.hpp</a>.</p>
 
 </div>
 </div>
@@ -39022,7 +39238,7 @@ template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Ind
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00602">602</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00717">717</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -39087,7 +39303,7 @@ template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Ind
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00616">616</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00731">731</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -39135,7 +39351,7 @@ template&lt;symbol_sequence T, bits::word Index&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00588">588</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00703">703</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -49519,6 +49735,134 @@ template&lt;class T&gt; </div>
 
 </div>
 </div>
+<a id="ga2da8aa0f0e7b9aad2b3d994219d72367" name="ga2da8aa0f0e7b9aad2b3d994219d72367"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2da8aa0f0e7b9aad2b3d994219d72367">&#9670;&#160;</a></span>marginal() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::size_t... Keep, typename Cells, typename ValueFn, typename Op&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::marginal </td>
+          <td>(</td>
+          <td class="paramtype">const Cells &amp;</td>          <td class="paramname"><span class="paramname"><em>cells</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ValueFn</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Op</td>          <td class="paramname"><span class="paramname"><em>op</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fold <span class="tt">value(a, b, ...)</span> (or <span class="tt">value(cell)</span>) of every cell into a table over the axes <span class="tt">Keep...</span>, each cell seeded by its first value: empty where no cell falls, so "nothing" is not confused with zero, and no zero is needed. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Keep</td><td>The axes kept, strictly increasing; none for the grand total. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cells</td><td>An <span class="tt"><a class="el" href="#ga5cc59fd9c4dce0324ac29a50d130535a" title="Every combination of ranges, lazily: cell (a, b, ...) is a std::tuple of references,...">outer_product</a></span> or its <span class="tt">where</span>. </td></tr>
+    <tr><td class="paramname">value</td><td>The cell's value: of its elements spread, or of the cell. </td></tr>
+    <tr><td class="paramname">op</td><td><span class="tt">op(acc, value)</span>, returning the new accumulator, or <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;V, E&gt;</span> to fail. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A table of <span class="tt">std::optional&lt;V&gt;</span>; <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;<a class="el" href="#gadacbbd109ac7b2d79067e3016fb50ef7" title="Table[f[i], {i, 0, N - 1}]: {f(0), ..., f(N - 1)}, each called with a std::size_t.">table</a>, E&gt;</span> when <span class="tt">op</span> returns <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;V, E&gt;</span>. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc,and</td><td>what <span class="tt">value</span> and <span class="tt">op</span> throw. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="outer__product_8hpp_source.html#l00846">846</a> of file <a class="el" href="outer__product_8hpp_source.html">outer_product.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga37415fe187b1e588fa4ce95551a5f970" name="ga37415fe187b1e588fa4ce95551a5f970"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga37415fe187b1e588fa4ce95551a5f970">&#9670;&#160;</a></span>marginal() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::size_t... Keep, typename Cells, typename ValueFn, typename V, typename Op&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::marginal </td>
+          <td>(</td>
+          <td class="paramtype">const Cells &amp;</td>          <td class="paramname"><span class="paramname"><em>cells</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ValueFn</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">V</td>          <td class="paramname"><span class="paramname"><em>init</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Op</td>          <td class="paramname"><span class="paramname"><em>op</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fold <span class="tt">value(a, b, ...)</span> (or <span class="tt">value(cell)</span>) of every cell into a table over the axes <span class="tt">Keep...</span>, each cell starting at <span class="tt">init</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Keep</td><td>The axes kept, strictly increasing; none for the grand total. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cells</td><td>An <span class="tt"><a class="el" href="#ga5cc59fd9c4dce0324ac29a50d130535a" title="Every combination of ranges, lazily: cell (a, b, ...) is a std::tuple of references,...">outer_product</a></span> or its <span class="tt">where</span>. </td></tr>
+    <tr><td class="paramname">value</td><td>The cell's value: of its elements spread, or of the cell. </td></tr>
+    <tr><td class="paramname">init</td><td>Every table cell's start (the zero of the sum). </td></tr>
+    <tr><td class="paramname">op</td><td><span class="tt">op(acc, value)</span>, returning the new accumulator, or <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;V, E&gt;</span> to fail. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The table; <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;<a class="el" href="#gadacbbd109ac7b2d79067e3016fb50ef7" title="Table[f[i], {i, 0, N - 1}]: {f(0), ..., f(N - 1)}, each called with a std::size_t.">table</a>, E&gt;</span> when <span class="tt">op</span> returns <span class="tt"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html" title="Rust&#39;s Result&lt;V, E&gt;: either a success value V or an error E, with zero runtime overhead.">result</a>&lt;V, E&gt;</span>, the first error ending the fold. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc,and</td><td>what <span class="tt">value</span> and <span class="tt">op</span> throw. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="outer__product_8hpp_source.html#l00826">826</a> of file <a class="el" href="outer__product_8hpp_source.html">outer_product.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gaabe162f33234ea25f9782389b825cbcf" name="gaabe162f33234ea25f9782389b825cbcf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaabe162f33234ea25f9782389b825cbcf">&#9670;&#160;</a></span>mark_if()</h2>
 
@@ -51331,7 +51675,7 @@ template&lt;symbol_sequence T, bits::word Index&gt; </div>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>at least the text's length. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00751">751</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00853">853</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -54666,6 +55010,148 @@ requires (sizeof...(Lists) &gt; 0 &amp;&amp; (detail::threadable&lt;Lists&gt; &a
 
 </div>
 </div>
+<a id="ga5cc59fd9c4dce0324ac29a50d130535a" name="ga5cc59fd9c4dce0324ac29a50d130535a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5cc59fd9c4dce0324ac29a50d130535a">&#9670;&#160;</a></span>outer_product()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;outer_product_range... Ranges&gt; <br />
+requires (sizeof...(Ranges) &gt; 0)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::outer_product </td>
+          <td>(</td>
+          <td class="paramtype">Ranges &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>ranges</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Every combination of <span class="tt">ranges</span>, lazily: cell <span class="tt">(a, b, ...)</span> is a <span class="tt">std::tuple</span> of references, the first range varying slowest. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Ranges</td><td>Ranges walkable more than once; an lvalue is referred to, an rvalue moved in. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ranges</td><td>The axes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The view. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="outer__product_8hpp_source.html#l00586">586</a> of file <a class="el" href="outer__product_8hpp_source.html">outer_product.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gabfc1f02483cc6c230433b7a5e087f501" name="gabfc1f02483cc6c230433b7a5e087f501"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabfc1f02483cc6c230433b7a5e087f501">&#9670;&#160;</a></span>outer_product_as()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, outer_product_range... Ranges&gt; <br />
+requires (sizeof...(Ranges) &gt; 0)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::outer_product_as </td>
+          <td>(</td>
+          <td class="paramtype">Ranges &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>ranges</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Every combination of <span class="tt">ranges</span>, each cell a <span class="tt">T{a, b, ...}</span>: a struct, <span class="tt">std::pair</span>, a type of the caller's. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The cell type, brace-initialised from one element of each range (no narrowing). </td></tr>
+    <tr><td class="paramname">Ranges</td><td>Ranges walkable more than once. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ranges</td><td>The axes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The view. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="outer__product_8hpp_source.html#l00617">617</a> of file <a class="el" href="outer__product_8hpp_source.html">outer_product.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga5445251abe40ebcb9d597caa4cc583d5" name="ga5445251abe40ebcb9d597caa4cc583d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5445251abe40ebcb9d597caa4cc583d5">&#9670;&#160;</a></span>outer_product_with()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F, outer_product_range... Ranges&gt; <br />
+requires (sizeof...(Ranges) &gt; 0 &amp;&amp; std::is_invocable_v&lt;const F&amp;, std::ranges::range_reference_t&lt;const std::views::all_t&lt;Ranges&gt;&gt;...&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::outer_product_with </td>
+          <td>(</td>
+          <td class="paramtype">F</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Ranges &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>ranges</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Every combination of <span class="tt">ranges</span>, each cell <span class="tt">f(a, b, ...)</span>: any type <span class="tt">f</span> returns. The run-time <span class="tt"><a class="el" href="#ga58761749ab429459262b015d97b747f2" title="The outer product with each combination applied to F: product_with_t by its other name.">meta::outer_with_t</a></span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">F</td><td>Called with one element of each range. </td></tr>
+    <tr><td class="paramname">Ranges</td><td>Ranges walkable more than once. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">f</td><td>The cell maker. </td></tr>
+    <tr><td class="paramname">ranges</td><td>The axes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The view. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="outer__product_8hpp_source.html#l00602">602</a> of file <a class="el" href="outer__product_8hpp_source.html">outer_product.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gaeda81433945c5f240f0cbead72aac0d5" name="gaeda81433945c5f240f0cbead72aac0d5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaeda81433945c5f240f0cbead72aac0d5">&#9670;&#160;</a></span>owen() <span class="overload">[1/2]</span></h2>
 
@@ -54927,6 +55413,47 @@ template&lt;std::size_t N1, typename F, typename G&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The linearised map of the pair. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="chain__rule_8hpp_source.html#l00274">274</a> of file <a class="el" href="chain__rule_8hpp_source.html">chain_rule.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga2afe900c0dfeb3965fca25c0b2f586bf" name="ga2afe900c0dfeb3965fca25c0b2f586bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2afe900c0dfeb3965fca25c0b2f586bf">&#9670;&#160;</a></span>parallel_scratch_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t snicholls::sequence::parallel_scratch_size </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>sigma</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structsnicholls_1_1sequence_1_1parallel__layout.html">parallel_layout</a></td>          <td class="paramname"><span class="paramname"><em>layout</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The <span class="tt">scratch</span> entries <span class="tt"><a class="el" href="#ga471df94818798628255d06514bbce236" title="The suffix array of text by SA-IS, with the passes over the text run in blocks by run.">sa_is_parallel</a></span> needs: <span class="tt">2 * blocks * block + blocks * sigma + blocks</span>, with <span class="tt">blocks</span> and <span class="tt">block</span> at least 1, as <span class="tt"><a class="el" href="#ga471df94818798628255d06514bbce236" title="The suffix array of text by SA-IS, with the passes over the text run in blocks by run.">sa_is_parallel</a></span> takes them. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sigma</td><td>The text's alphabet. </td></tr>
+    <tr><td class="paramname">layout</td><td>The layout. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The entries. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="parallel__suffix__array_8hpp_source.html#l00102">102</a> of file <a class="el" href="parallel__suffix__array_8hpp_source.html">parallel_suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -56615,7 +57142,7 @@ template&lt;symbol_sequence T, bits::word Index&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00645">645</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00760">760</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -56680,7 +57207,7 @@ template&lt;symbol_sequence T, bits::word Index&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00684">684</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00799">799</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -64341,7 +64868,7 @@ template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Ind
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Nothing, or the error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00713">713</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00828">828</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -64391,7 +64918,86 @@ requires (<a class="el" href="#gac378adc832f95a657fe4dadce886e286">default_alpha
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Nothing, or the error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00740">740</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00842">842</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga471df94818798628255d06514bbce236" name="ga471df94818798628255d06514bbce236"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga471df94818798628255d06514bbce236">&#9670;&#160;</a></span>sa_is_parallel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Index, block_runner Run&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; void, <a class="el" href="#ga434e987d0805c78ccdbb555c8b01f24e">suffix_array_error</a> &gt; snicholls::sequence::sa_is_parallel </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>sigma</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>sa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>work</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; Index &gt;</td>          <td class="paramname"><span class="paramname"><em>scratch</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structsnicholls_1_1sequence_1_1parallel__layout.html">parallel_layout</a></td>          <td class="paramname"><span class="paramname"><em>layout</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Run &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>run</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The suffix array of <span class="tt">text</span> by SA-IS, with the passes over the text run in blocks by <span class="tt">run</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">PrefetchDistance</td><td>How far ahead the scans prefetch, in entries. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text: a string or a range of symbols. </td></tr>
+    <tr><td class="paramname">sigma</td><td>Its alphabet: every symbol is below it. </td></tr>
+    <tr><td class="paramname">sa</td><td>Receives the suffix array, as for <span class="tt"><a class="el" href="#gaec939d00d3e81a846c3936ac2102d9dd" title="The suffix array of text by SA-IS, into sa[0, n).">sa_is</a></span>. </td></tr>
+    <tr><td class="paramname">work</td><td>The bucket counters, as for <span class="tt"><a class="el" href="#gaec939d00d3e81a846c3936ac2102d9dd" title="The suffix array of text by SA-IS, into sa[0, n).">sa_is</a></span>. </td></tr>
+    <tr><td class="paramname">scratch</td><td>At least <span class="tt">parallel_scratch_size(sigma, layout)</span> entries. </td></tr>
+    <tr><td class="paramname">layout</td><td>Blocks a round and entries a block; both at least 1. </td></tr>
+    <tr><td class="paramname">run</td><td>The runner: <span class="tt">run(count, f)</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Nothing, or the error. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="parallel__suffix__array_8hpp_source.html#l00789">789</a> of file <a class="el" href="parallel__suffix__array_8hpp_source.html">parallel_suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -64432,7 +65038,7 @@ requires (<a class="el" href="#gac378adc832f95a657fe4dadce886e286">default_alpha
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">max(sigma, n / 2)</span>, or 0 for an empty text. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00145">145</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00147">147</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -64473,7 +65079,7 @@ requires (<a class="el" href="#gac378adc832f95a657fe4dadce886e286">default_alpha
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The entries, or 0 for an empty text. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00135">135</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00137">137</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -67316,7 +67922,7 @@ template&lt;std::size_t PrefetchDistance = 64, symbol_sequence T, bits::word Ind
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The number of LMS suffixes, or the error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00577">577</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00691">691</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -81446,7 +82052,7 @@ template&lt;bits::word Index&gt; </div>
 
 <p>The value of an empty suffix-array entry while it is built: every bit set. </p>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00118">118</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00120">120</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>
@@ -84724,7 +85330,7 @@ template&lt;bits::word Index&gt; </div>
 
 <p>The longest text an <span class="tt">Index</span> can sort: the top bit is the mark, and the all-ones value means empty. </p>
 
-<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00123">123</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suffix__array_8hpp_source.html#l00125">125</a> of file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>
 
 </div>
 </div>

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.40.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.45.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -124,10 +124,14 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:ga434e987d0805c78ccdbb555c8b01f24e" id="r_ga434e987d0805c78ccdbb555c8b01f24e"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga434e987d0805c78ccdbb555c8b01f24e">snicholls::sequence::suffix_array_error</a> : std::uint8_t { <a class="el" href="group__core.html#gga434e987d0805c78ccdbb555c8b01f24ead0fbeca65bb1a36c6f669ecb06801ae6">suffix_array_error::short_output</a> = 1
+<tr class="memitem:ga434e987d0805c78ccdbb555c8b01f24e" id="r_ga434e987d0805c78ccdbb555c8b01f24e"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga434e987d0805c78ccdbb555c8b01f24e">snicholls::sequence::suffix_array_error</a> : std::uint8_t { <br />
+&#160;&#160;<a class="el" href="group__core.html#gga434e987d0805c78ccdbb555c8b01f24ead0fbeca65bb1a36c6f669ecb06801ae6">suffix_array_error::short_output</a> = 1
 , <a class="el" href="group__core.html#gga434e987d0805c78ccdbb555c8b01f24ead83a8a992bb65ed00933032608e640d1">suffix_array_error::short_work</a> = 2
 , <a class="el" href="group__core.html#gga434e987d0805c78ccdbb555c8b01f24eaaff948359ebe2ca6c578061ca6eb2b0b">suffix_array_error::text_too_long</a> = 3
 , <a class="el" href="group__core.html#gga434e987d0805c78ccdbb555c8b01f24ea09f14bfae4f94178fc9096bee11661f5">suffix_array_error::symbol_out_of_range</a> = 4
+, <br />
+&#160;&#160;<a class="el" href="group__core.html#gga434e987d0805c78ccdbb555c8b01f24ea60b7ddf09d74541a6cf5c70365be894e">suffix_array_error::short_scratch</a> = 5
+<br />
  }</td></tr>
 <tr class="memdesc:ga434e987d0805c78ccdbb555c8b01f24e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Why a suffix array could not be built.  <a href="group__core.html#ga434e987d0805c78ccdbb555c8b01f24e">More...</a><br /></td></tr>
 </table><table class="memberdecls">
@@ -216,7 +220,7 @@ Variables</h2></td></tr>
 <p><b>Performance.</b> Xeon W-3245 (macOS, Apple Clang, Release, 32-bit index, 2026-12-17), 4 MB texts: random DNA 11 MB/s, random bytes 10, English-like words 16, DNA with mutated repeats 15. That is about divsufsort's speed and a third of libsais's single-threaded 31 to 55 MB/s on the same machine (ts-moveables' baseline). The gap is the libsais work listed under Known issues. In core it is benchmarked against the naive sort only (<span class="tt">benchmarks/sequence/suffix_array_benchmark.cpp</span>); ts-moveables benchmarks it against libsais and divsufsort.</p>
 <p><b>Tests and demos.</b> <span class="tt">tests/sequence/suffix_array_test.cpp</span>, <span class="tt">demos/sequence/suffix_array_demo.cpp</span>.</p>
 <p><b>Dependencies.</b> <span class="tt">&lt;algorithm&gt;</span>, <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;concepts&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;cstdint&gt;</span>, <span class="tt">&lt;limits&gt;</span>, <span class="tt">&lt;memory&gt;</span>, <span class="tt">&lt;ranges&gt;</span>, <span class="tt">&lt;span&gt;</span>, <span class="tt"><a class="el" href="marks_8hpp.html" title="A flag kept in the top bit of an index: bits::mark_v, is_marked, with_mark, without_mark,...">bits/marks.hpp</a></span>, <span class="tt"><a class="el" href="prefetch_8hpp.html" title="A hint to fetch memory before it is used: bits::prefetch_read and prefetch_write.">bits/prefetch.hpp</a></span>, <span class="tt"><a class="el" href="result_8hpp.html" title="snicholls::result&lt;V, E&gt;: Rust&#39;s Result, zero overhead, rethrowable, with SNICHOLLS_TRY as ?...">result.hpp</a></span>, <span class="tt"><a class="el" href="symbols_8hpp.html" title="snicholls::sequence::symbol_sequence and symbols: any text, token ids or mapped data as a sequence of...">sequence/symbols.hpp</a></span>.</p>
-<p><b>Known issues.</b> Written from the papers (Nong, Zhang and Chan 2009; Xie, Nong, Lao and Xu 2020) and an analysis of libsais's design, not from its code. Not yet here: names assigned inside the induce, unique-name compaction, the BWT written during the final induce, and the per-block form of step 2.</p>
+<p><b>Known issues.</b> Written from the papers (Nong, Zhang and Chan 2009; Xie, Nong, Lao and Xu 2020) and an analysis of libsais's design, not from its code. Not yet here: names assigned inside the induce, unique-name compaction and the BWT written during the final induce. Step 2 in parallel is <span class="tt">sa_is_parallel</span> (<span class="tt"><a class="el" href="parallel__suffix__array_8hpp.html" title="snicholls::sequence::sa_is_parallel: SA-IS with its passes run as blocks on the caller&#39;s threads,...">sequence/parallel_suffix_array.hpp</a></span>).</p>
 <p><b>Status.</b> Experimental, new in 0.40.0. </p>
 
 <p class="definition">Definition in file <a class="el" href="suffix__array_8hpp_source.html">suffix_array.hpp</a>.</p>

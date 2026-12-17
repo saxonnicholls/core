@@ -87,6 +87,7 @@ var concepts =
         [ "stage_spec", "conceptsnicholls_1_1pipeline_1_1stage__spec.html", null ]
       ] ],
       [ "sequence", null, [
+        [ "block_runner", "conceptsnicholls_1_1sequence_1_1block__runner.html", null ],
         [ "symbol", "conceptsnicholls_1_1sequence_1_1symbol.html", null ],
         [ "symbol_range", "conceptsnicholls_1_1sequence_1_1symbol__range.html", null ],
         [ "symbol_sequence", "conceptsnicholls_1_1sequence_1_1symbol__sequence.html", null ]
@@ -200,6 +201,8 @@ var concepts =
       [ "reservable", "conceptsnicholls_1_1reservable.html", null ],
       [ "has_static_name", "conceptsnicholls_1_1has__static__name.html", null ],
       [ "reflectable_enum", "conceptsnicholls_1_1reflectable__enum.html", null ],
+      [ "outer_product_range", "conceptsnicholls_1_1outer__product__range.html", null ],
+      [ "member_grouping", "conceptsnicholls_1_1member__grouping.html", null ],
       [ "plain_aggregate", "conceptsnicholls_1_1plain__aggregate.html", null ],
       [ "byte_viewable", "conceptsnicholls_1_1byte__viewable.html", null ],
       [ "constructible_from_bytes", "conceptsnicholls_1_1constructible__from__bytes.html", null ],

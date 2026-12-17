@@ -18,7 +18,7 @@ var searchData=
   ['weighted_15',['weighted',['../group__core.html#gac17e0437fcabde744a091db1bee41c68',1,'snicholls::metric']]],
   ['weighted_5fmean_16',['weighted_mean',['../group__core.html#ga82bbc65f05edfe5cd1b24a8a083b81cb',1,'snicholls::geometry']]],
   ['when_17',['when',['../structsnicholls_1_1wf_1_1tier__t.html#aecab37a10311c11bdcf56090feb0dded',1,'snicholls::wf::tier_t']]],
-  ['where_18',['where',['../classsnicholls_1_1traced.html#a7cbc0a61f997ae5a88cb5f20198a16ee',1,'snicholls::traced']]],
+  ['where_18',['where',['../classsnicholls_1_1basic__outer__product__view.html#aa23e1e7f0fc71259fc3925927c7d9769',1,'snicholls::basic_outer_product_view::where()'],['../classsnicholls_1_1traced.html#a7cbc0a61f997ae5a88cb5f20198a16ee',1,'snicholls::traced::where()']]],
   ['whisper_5fcompression_19',['whisper_compression',['../namespacesnicholls_1_1signal.html#a4aa9c8a1ca1eb2f8c59956812be7c140',1,'snicholls::signal']]],
   ['whisper_5fframes_20',['whisper_frames',['../namespacesnicholls_1_1signal.html#a2d2e1e6265a07040dcafe9f45b36a1eb',1,'snicholls::signal']]],
   ['whisper_5flog_5fmel_21',['whisper_log_mel',['../namespacesnicholls_1_1signal.html#a462aa82e5aa918da559c947f836a2862',1,'snicholls::signal']]],

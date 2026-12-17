@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.40.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.45.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -777,6 +777,14 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The result of <span class="tt"><a class="el" href="#ab3710c9f12caf6bce6fe2c0162af794d" title="amount in r.to(), rounded by mode.">convert</a></span>.  <a href="structsnicholls_1_1conversion.html#details">More...</a><br /></td></tr>
 <tr class="memitem:priced_5Frate" id="r_priced_5Frate"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1priced__rate.html">priced_rate</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The result of <span class="tt"><a class="el" href="#a5400db0ab21860c28855b124b5a9fee0" title="A rate priced to places decimal places by mode: a fund&#39;s NAV per unit to four places,...">convert_rate</a></span>.  <a href="structsnicholls_1_1priced__rate.html#details">More...</a><br /></td></tr>
+<tr class="memitem:marginal_5Ftable" id="r_marginal_5Ftable"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1marginal__table.html">marginal_table</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The table <span class="tt"><a class="el" href="group__core.html#ga37415fe187b1e588fa4ce95551a5f970" title="Fold value(a, b, ...) (or value(cell)) of every cell into a table over the axes Keep....">marginal</a></span> and <span class="tt"><a class="el" href="group__core.html#ga52bec254e24ad60e63b064e6914abaa7" title="Subtotals: a table&#39;s axis axis of members becomes an axis of their groups, each group cell starting a...">group_totals</a></span> return: one cell per combination of the kept axes, row-major.  <a href="classsnicholls_1_1marginal__table.html#details">More...</a><br /></td></tr>
+<tr class="memitem:filtered_5Fproduct" id="r_filtered_5Fproduct"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1filtered__product.html">filtered_product</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The view <span class="tt"><a class="el" href="classsnicholls_1_1basic__outer__product__view.html#aa23e1e7f0fc71259fc3925927c7d9769" title="The cells where pred holds, lazily: the sparse product. pred(a, b, ...) with the elements when it tak...">basic_outer_product_view::where</a></span> returns: the cells of a product where a test holds.  <a href="classsnicholls_1_1filtered__product.html#details">More...</a><br /></td></tr>
+<tr class="memitem:basic_5Fouter_5Fproduct_5Fview" id="r_basic_5Fouter_5Fproduct_5Fview"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1basic__outer__product__view.html">basic_outer_product_view</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The view the <span class="tt"><a class="el" href="group__core.html#ga5cc59fd9c4dce0324ac29a50d130535a" title="Every combination of ranges, lazily: cell (a, b, ...) is a std::tuple of references,...">outer_product</a></span> functions return: every combination of its views, the first varying slowest, each made into a cell by <span class="tt">Make</span>.  <a href="classsnicholls_1_1basic__outer__product__view.html#details">More...</a><br /></td></tr>
+<tr class="memitem:grouped_5Faxis" id="r_grouped_5Faxis"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1grouped__axis.html">grouped_axis</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An axis of named groups of members (stables {USDC, USDT}, gold {XAUT}): flattened to its members for <span class="tt"><a class="el" href="group__core.html#ga5cc59fd9c4dce0324ac29a50d130535a" title="Every combination of ranges, lazily: cell (a, b, ...) is a std::tuple of references,...">outer_product</a></span>, its groups for <span class="tt"><a class="el" href="group__core.html#ga52bec254e24ad60e63b064e6914abaa7" title="Subtotals: a table&#39;s axis axis of members becomes an axis of their groups, each group cell starting a...">group_totals</a></span>.  <a href="classsnicholls_1_1grouped__axis.html#details">More...</a><br /></td></tr>
 <tr class="memitem:overloaded" id="r_overloaded"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1overloaded.html">overloaded</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An overload set built from several callables: <span class="tt"><a class="el" href="structsnicholls_1_1overloaded.html" title="An overload set built from several callables: overloaded{[](int) {...}, [](double) {....">overloaded</a>{[](int) {...}, [](double) {...}}</span>.  <a href="structsnicholls_1_1overloaded.html#details">More...</a><br /></td></tr>
 <tr class="memitem:peer_5Faddress" id="r_peer_5Faddress"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1peer__address.html">peer_address</a></td></tr>
@@ -1089,6 +1097,10 @@ Concepts</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A type with a static <span class="tt">name()</span> usable as a <span class="tt">std::string_view</span>. <br /></td></tr>
 <tr class="memitem:reflectable_5Fenum" id="r_reflectable_5Fenum"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1reflectable__enum.html">reflectable_enum</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An enumeration whose values can be reflected: scoped, or unscoped with a fixed underlying type. <br /></td></tr>
+<tr class="memitem:outer_5Fproduct_5Frange" id="r_outer_5Fproduct_5Frange"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1outer__product__range.html">outer_product_range</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A range <span class="tt">outer_product</span> accepts: any range that can be walked more than once, also as <span class="tt">const</span>. <span class="tt">std::vector</span>, <span class="tt">std::array</span>, <span class="tt">std::deque</span>, <span class="tt">std::list</span>, <span class="tt">std::forward_list</span>, <span class="tt">std::set</span>, <span class="tt">std::map</span>, a C array, <span class="tt">std::span</span>, <span class="tt">std::string_view</span>, <span class="tt">std::views::iota</span>, in any mix of element types. <br /></td></tr>
+<tr class="memitem:member_5Fgrouping" id="r_member_5Fgrouping"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1member__grouping.html">member_grouping</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A grouping <span class="tt">group_totals</span> accepts: <span class="tt">group_count()</span> and <span class="tt">group_of(member)</span>. <br /></td></tr>
 <tr class="memitem:plain_5Faggregate" id="r_plain_5Faggregate"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1plain__aggregate.html">plain_aggregate</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A plain aggregate struct this library can bind: class type, aggregate, not a union (any cv/ref). <br /></td></tr>
 <tr class="memitem:byte_5Fviewable" id="r_byte_5Fviewable"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptsnicholls_1_1byte__viewable.html">byte_viewable</a></td></tr>
@@ -1248,6 +1260,9 @@ Typedefs</h2></td></tr>
 <tr class="memdesc:ga5fd844dc744d3da574656896ab56376b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The ordering <span class="tt"><a class="el" href="group__core.html#ga87cff9973bf702fb7ee4c1cfc17f3aff" title="Synth-three-way for a type with a usable &lt;=&gt;: its own result.">synth_three_way</a></span> gives for <span class="tt">T</span>.  <br /></td></tr>
 <tr class="memitem:a861ef74b40459424502819c893330427" id="r_a861ef74b40459424502819c893330427"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a861ef74b40459424502819c893330427">iso4217_entry</a> = detail::iso4217_row</td></tr>
 <tr class="memdesc:a861ef74b40459424502819c893330427"><td class="mdescLeft">&#160;</td><td class="mdescRight">One ISO 4217 code: <span class="tt">code</span>, <span class="tt">name</span>, <span class="tt">numeric</span>, <span class="tt"><a class="el" href="structsnicholls_1_1scale.html" title="A number divided by factor before it is formatted, then suffix: scale{1e6, &quot;m&quot;} prints 1250000 as 1....">scale</a></span> (-1 where ISO gives none), <span class="tt">withdrawn</span> (the date SIX gives, such as "2025-03" or "1989 to 1990", for a historic code; empty for a current one), <span class="tt">countries</span> (alpha-2, sorted), <span class="tt">symbol</span> (CLDR's root-locale symbol, or the code), <span class="tt">cash_scale</span> (-1 where CLDR gives no cash rule) and <span class="tt">cash_rounding</span>.  <br /></td></tr>
+<tr class="memitem:ga218b9b56566a268807d4f210b5c69754" id="r_ga218b9b56566a268807d4f210b5c69754"><td class="memTemplParams" colspan="2">template&lt;std::ranges::view... Views&gt; </td></tr>
+<tr class="memitem:ga218b9b56566a268807d4f210b5c69754 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga218b9b56566a268807d4f210b5c69754">outer_product_view</a> = <a class="el" href="classsnicholls_1_1basic__outer__product__view.html">basic_outer_product_view</a>&lt;detail::outer::elements, Views...&gt;</td></tr>
+<tr class="memdesc:ga218b9b56566a268807d4f210b5c69754"><td class="mdescLeft">&#160;</td><td class="mdescRight">The view <span class="tt"><a class="el" href="group__core.html#ga5cc59fd9c4dce0324ac29a50d130535a" title="Every combination of ranges, lazily: cell (a, b, ...) is a std::tuple of references,...">outer_product</a></span> returns: cells are tuples of references.  <br /></td></tr>
 <tr class="memitem:ga63fe831cd270b85a05620907798405b7" id="r_ga63fe831cd270b85a05620907798405b7"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga63fe831cd270b85a05620907798405b7">peer_address_string</a> = <a class="el" href="structsnicholls_1_1inplace__string.html">inplace_string</a>&lt;58&gt;</td></tr>
 <tr class="memdesc:ga63fe831cd270b85a05620907798405b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The text of a <span class="tt"><a class="el" href="classsnicholls_1_1peer__address.html" title="One end of a message transport: an IPv4 or IPv6 address with its port, or an in-memory peer.">peer_address</a></span>, in place: at most 58 characters, no allocation.  <br /></td></tr>
 <tr class="memitem:a07bb5af6399aade0bed5cfe49480bc4c" id="r_a07bb5af6399aade0bed5cfe49480bc4c"><td class="memTemplParams" colspan="2">template&lt;string_like S&gt; </td></tr>
@@ -2836,6 +2851,34 @@ requires std::is_enum_v&lt;decltype(V)&gt;</td></tr>
 <tr class="memitem:a18e782f2c266ac9f03959a613d6279a4" id="r_a18e782f2c266ac9f03959a613d6279a4"><td class="memTemplParams" colspan="2">template&lt;asset_like To, asset_like From&gt; </td></tr>
 <tr class="memitem:a18e782f2c266ac9f03959a613d6279a4 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; std::pair&lt; <a class="el" href="classsnicholls_1_1money__of.html">money_of</a>&lt; To &gt;, <a class="el" href="structsnicholls_1_1residual.html">residual</a> &gt;, <a class="el" href="#a951e3bc71422bd60fd2d31c0350dafe2">money_errc</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18e782f2c266ac9f03959a613d6279a4">convert_to</a> (const <a class="el" href="classsnicholls_1_1money__of.html">money_of</a>&lt; From &gt; &amp;amount, const <a class="el" href="classsnicholls_1_1rate.html">rate</a> &amp;r, <a class="el" href="#a910d3f54886f387dee39fc21ad61a1fc">rounding</a> mode) noexcept</td></tr>
 <tr class="memdesc:a18e782f2c266ac9f03959a613d6279a4"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">amount</span> in <span class="tt">To</span>, rounded by <span class="tt">mode</span>: the typed form.  <br /></td></tr>
+<tr class="memitem:ga5cc59fd9c4dce0324ac29a50d130535a" id="r_ga5cc59fd9c4dce0324ac29a50d130535a"><td class="memTemplParams" colspan="2">template&lt;outer_product_range... Ranges&gt; <br />
+requires (sizeof...(Ranges) &gt; 0)</td></tr>
+<tr class="memitem:ga5cc59fd9c4dce0324ac29a50d130535a template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga5cc59fd9c4dce0324ac29a50d130535a">outer_product</a> (Ranges &amp;&amp;... ranges)</td></tr>
+<tr class="memdesc:ga5cc59fd9c4dce0324ac29a50d130535a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every combination of <span class="tt">ranges</span>, lazily: cell <span class="tt">(a, b, ...)</span> is a <span class="tt">std::tuple</span> of references, the first range varying slowest.  <br /></td></tr>
+<tr class="memitem:ga5445251abe40ebcb9d597caa4cc583d5" id="r_ga5445251abe40ebcb9d597caa4cc583d5"><td class="memTemplParams" colspan="2">template&lt;typename F, outer_product_range... Ranges&gt; <br />
+requires (sizeof...(Ranges) &gt; 0 &amp;&amp; std::is_invocable_v&lt;const F&amp;, std::ranges::range_reference_t&lt;const std::views::all_t&lt;Ranges&gt;&gt;...&gt;)</td></tr>
+<tr class="memitem:ga5445251abe40ebcb9d597caa4cc583d5 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga5445251abe40ebcb9d597caa4cc583d5">outer_product_with</a> (F f, Ranges &amp;&amp;... ranges)</td></tr>
+<tr class="memdesc:ga5445251abe40ebcb9d597caa4cc583d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every combination of <span class="tt">ranges</span>, each cell <span class="tt">f(a, b, ...)</span>: any type <span class="tt">f</span> returns. The run-time <span class="tt"><a class="el" href="group__core.html#ga58761749ab429459262b015d97b747f2" title="The outer product with each combination applied to F: product_with_t by its other name.">meta::outer_with_t</a></span>.  <br /></td></tr>
+<tr class="memitem:gabfc1f02483cc6c230433b7a5e087f501" id="r_gabfc1f02483cc6c230433b7a5e087f501"><td class="memTemplParams" colspan="2">template&lt;typename T, outer_product_range... Ranges&gt; <br />
+requires (sizeof...(Ranges) &gt; 0)</td></tr>
+<tr class="memitem:gabfc1f02483cc6c230433b7a5e087f501 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#gabfc1f02483cc6c230433b7a5e087f501">outer_product_as</a> (Ranges &amp;&amp;... ranges)</td></tr>
+<tr class="memdesc:gabfc1f02483cc6c230433b7a5e087f501"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every combination of <span class="tt">ranges</span>, each cell a <span class="tt">T{a, b, ...}</span>: a struct, <span class="tt">std::pair</span>, a type of the caller's.  <br /></td></tr>
+<tr class="memitem:gabfc1f02483cc6c230433b7a5e087f501" id="r_gabfc1f02483cc6c230433b7a5e087f501"><td class="memTemplParams" colspan="2">template&lt;template&lt; typename... &gt; class C, outer_product_range... Ranges&gt; <br />
+requires (sizeof...(Ranges) &gt; 0)</td></tr>
+<tr class="memitem:gabfc1f02483cc6c230433b7a5e087f501 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gabfc1f02483cc6c230433b7a5e087f501">outer_product_as</a> (Ranges &amp;&amp;... ranges)</td></tr>
+<tr class="memdesc:gabfc1f02483cc6c230433b7a5e087f501"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every combination of <span class="tt">ranges</span>, each cell a <span class="tt">C&lt;value types...&gt;{a, b, ...}</span>: <span class="tt">std::tuple</span>, <span class="tt">std::pair</span>, <span class="tt">std::variant</span>'s cousins, a <span class="tt">container&lt;Ts...&gt;</span> of the caller's. The elements are copied in.  <br /></td></tr>
+<tr class="memitem:ga37415fe187b1e588fa4ce95551a5f970" id="r_ga37415fe187b1e588fa4ce95551a5f970"><td class="memTemplParams" colspan="2">template&lt;std::size_t... Keep, typename Cells, typename ValueFn, typename V, typename Op&gt; </td></tr>
+<tr class="memitem:ga37415fe187b1e588fa4ce95551a5f970 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga37415fe187b1e588fa4ce95551a5f970">marginal</a> (const Cells &amp;cells, ValueFn value, V init, Op op)</td></tr>
+<tr class="memdesc:ga37415fe187b1e588fa4ce95551a5f970"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fold <span class="tt">value(a, b, ...)</span> (or <span class="tt">value(cell)</span>) of every cell into a table over the axes <span class="tt">Keep...</span>, each cell starting at <span class="tt">init</span>.  <br /></td></tr>
+<tr class="memitem:ga2da8aa0f0e7b9aad2b3d994219d72367" id="r_ga2da8aa0f0e7b9aad2b3d994219d72367"><td class="memTemplParams" colspan="2">template&lt;std::size_t... Keep, typename Cells, typename ValueFn, typename Op&gt; </td></tr>
+<tr class="memitem:ga2da8aa0f0e7b9aad2b3d994219d72367 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga2da8aa0f0e7b9aad2b3d994219d72367">marginal</a> (const Cells &amp;cells, ValueFn value, Op op)</td></tr>
+<tr class="memdesc:ga2da8aa0f0e7b9aad2b3d994219d72367"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fold <span class="tt">value(a, b, ...)</span> (or <span class="tt">value(cell)</span>) of every cell into a table over the axes <span class="tt">Keep...</span>, each cell seeded by its first value: empty where no cell falls, so "nothing" is not confused with zero, and no zero is needed.  <br /></td></tr>
+<tr class="memitem:ga52bec254e24ad60e63b064e6914abaa7" id="r_ga52bec254e24ad60e63b064e6914abaa7"><td class="memTemplParams" colspan="2">template&lt;typename V, std::size_t Rank, member_grouping Groups, typename Op&gt; </td></tr>
+<tr class="memitem:ga52bec254e24ad60e63b064e6914abaa7 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#ga52bec254e24ad60e63b064e6914abaa7">group_totals</a> (const <a class="el" href="classsnicholls_1_1marginal__table.html">marginal_table</a>&lt; V, Rank &gt; &amp;<a class="el" href="group__core.html#gadacbbd109ac7b2d79067e3016fb50ef7">table</a>, std::size_t axis, const Groups &amp;groups, V init, Op op)</td></tr>
+<tr class="memdesc:ga52bec254e24ad60e63b064e6914abaa7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtotals: a table's axis <span class="tt">axis</span> of members becomes an axis of their groups, each group cell starting at <span class="tt">init</span> and folding its members' cells with <span class="tt">op</span>.  <br /></td></tr>
+<tr class="memitem:gab6f13afded7e0b6ee6e10a6754fe1fd6" id="r_gab6f13afded7e0b6ee6e10a6754fe1fd6"><td class="memTemplParams" colspan="2">template&lt;typename V, std::size_t Rank, member_grouping Groups, typename Op&gt; </td></tr>
+<tr class="memitem:gab6f13afded7e0b6ee6e10a6754fe1fd6 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__core.html#gab6f13afded7e0b6ee6e10a6754fe1fd6">group_totals</a> (const <a class="el" href="classsnicholls_1_1marginal__table.html">marginal_table</a>&lt; std::optional&lt; V &gt;, Rank &gt; &amp;<a class="el" href="group__core.html#gadacbbd109ac7b2d79067e3016fb50ef7">table</a>, std::size_t axis, const Groups &amp;groups, Op op)</td></tr>
+<tr class="memdesc:gab6f13afded7e0b6ee6e10a6754fe1fd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtotals of a seeded table: empty member cells are skipped, and a group with no value stays empty.  <br /></td></tr>
 <tr class="memitem:a1934e4cfb6d92785547ece03ec4674ee" id="r_a1934e4cfb6d92785547ece03ec4674ee"><td class="memTemplParams" colspan="2">template&lt;typename... Fs&gt; </td></tr>
 <tr class="memitem:a1934e4cfb6d92785547ece03ec4674ee template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1934e4cfb6d92785547ece03ec4674ee">overloaded</a> (Fs...) -&gt; overloaded&lt; detail::set_element_t&lt; Fs &gt;... &gt;</td></tr>
 <tr class="memdesc:a1934e4cfb6d92785547ece03ec4674ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deduction guide: <span class="tt"><a class="el" href="structsnicholls_1_1overloaded.html" title="An overload set built from several callables: overloaded{[](int) {...}, [](double) {....">overloaded</a>{f, g}</span> deduces <span class="tt"><a class="el" href="structsnicholls_1_1overloaded.html" title="An overload set built from several callables: overloaded{[](int) {...}, [](double) {....">overloaded</a>&lt;F, G&gt;</span>, wrapping function pointers.  <br /></td></tr>
@@ -6505,6 +6548,52 @@ requires (!std::is_same_v&lt;D1, D2&gt;)</div>
 <dl class="section return"><dt>Returns</dt><dd>the result. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="utc_8hpp_source.html#l00493">493</a> of file <a class="el" href="utc_8hpp_source.html">utc.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gabfc1f02483cc6c230433b7a5e087f501" name="gabfc1f02483cc6c230433b7a5e087f501"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabfc1f02483cc6c230433b7a5e087f501">&#9670;&#160;</a></span>outer_product_as()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;template&lt; typename... &gt; class C, outer_product_range... Ranges&gt; <br />
+requires (sizeof...(Ranges) &gt; 0)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto snicholls::outer_product_as </td>
+          <td>(</td>
+          <td class="paramtype">Ranges &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>ranges</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Every combination of <span class="tt">ranges</span>, each cell a <span class="tt">C&lt;value types...&gt;{a, b, ...}</span>: <span class="tt">std::tuple</span>, <span class="tt">std::pair</span>, <span class="tt">std::variant</span>'s cousins, a <span class="tt">container&lt;Ts...&gt;</span> of the caller's. The elements are copied in. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">C</td><td>The cell template, given the ranges' value types. </td></tr>
+    <tr><td class="paramname">Ranges</td><td>Ranges walkable more than once. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ranges</td><td>The axes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The view. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="outer__product_8hpp_source.html#l00632">632</a> of file <a class="el" href="outer__product_8hpp_source.html">outer_product.hpp</a>.</p>
 
 </div>
 </div>

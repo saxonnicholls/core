@@ -1268,6 +1268,8 @@ var annotated_dup =
         [ "result", "classsnicholls_1_1result__terminates_1_1result.html", "classsnicholls_1_1result__terminates_1_1result" ]
       ] ],
       [ "sequence", null, [
+        [ "parallel_layout", "structsnicholls_1_1sequence_1_1parallel__layout.html", "structsnicholls_1_1sequence_1_1parallel__layout" ],
+        [ "sequential_runner", "structsnicholls_1_1sequence_1_1sequential__runner.html", "structsnicholls_1_1sequence_1_1sequential__runner" ],
         [ "induced", "structsnicholls_1_1sequence_1_1induced.html", "structsnicholls_1_1sequence_1_1induced" ]
       ] ],
       [ "signal", "namespacesnicholls_1_1signal.html", [
@@ -1386,6 +1388,7 @@ var annotated_dup =
         [ "elevation_bearing", "structsnicholls_1_1tracking_1_1elevation__bearing.html", "structsnicholls_1_1tracking_1_1elevation__bearing" ],
         [ "elevation_bearing_range", "structsnicholls_1_1tracking_1_1elevation__bearing__range.html", "structsnicholls_1_1tracking_1_1elevation__bearing__range" ],
         [ "bearing_range_rate", "structsnicholls_1_1tracking_1_1bearing__range__rate.html", "structsnicholls_1_1tracking_1_1bearing__range__rate" ],
+        [ "elevation_bearing_range_rate", "structsnicholls_1_1tracking_1_1elevation__bearing__range__rate.html", "structsnicholls_1_1tracking_1_1elevation__bearing__range__rate" ],
         [ "weighted_gaussian", "structsnicholls_1_1tracking_1_1weighted__gaussian.html", "structsnicholls_1_1tracking_1_1weighted__gaussian" ],
         [ "mixture_reduction", "structsnicholls_1_1tracking_1_1mixture__reduction.html", "structsnicholls_1_1tracking_1_1mixture__reduction" ],
         [ "constant_nth_derivative", "structsnicholls_1_1tracking_1_1constant__nth__derivative.html", "structsnicholls_1_1tracking_1_1constant__nth__derivative" ],
@@ -1752,6 +1755,10 @@ var annotated_dup =
       [ "residual", "structsnicholls_1_1residual.html", "structsnicholls_1_1residual" ],
       [ "conversion", "structsnicholls_1_1conversion.html", "structsnicholls_1_1conversion" ],
       [ "priced_rate", "structsnicholls_1_1priced__rate.html", "structsnicholls_1_1priced__rate" ],
+      [ "marginal_table", "classsnicholls_1_1marginal__table.html", "classsnicholls_1_1marginal__table" ],
+      [ "filtered_product", "classsnicholls_1_1filtered__product.html", "classsnicholls_1_1filtered__product" ],
+      [ "basic_outer_product_view", "classsnicholls_1_1basic__outer__product__view.html", "classsnicholls_1_1basic__outer__product__view" ],
+      [ "grouped_axis", "classsnicholls_1_1grouped__axis.html", "classsnicholls_1_1grouped__axis" ],
       [ "overloaded", "structsnicholls_1_1overloaded.html", null ],
       [ "peer_address", "classsnicholls_1_1peer__address.html", "classsnicholls_1_1peer__address" ],
       [ "phone_number_text", "structsnicholls_1_1phone__number__text.html", "structsnicholls_1_1phone__number__text" ],
