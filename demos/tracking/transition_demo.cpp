@@ -6,8 +6,8 @@
 //
 //  Demo for <snicholls/core/tracking/transition.hpp>: a 2-D constant-velocity target composed from two 1-D models,
 //  the noise each motion model adds over a step (random walk, constant velocity and acceleration, Ornstein-Uhlenbeck,
-//  Singer and its approximation), a known turn and a turn whose rate is part of the state, with their Jacobians.
-//  Exits non-zero if a result is not what it documents.
+//  Singer and its approximation), a known turn and a turn whose rate is part of the state, with their Jacobians, and a
+//  level that reverts to its mean (mean_reverting, stochastic::ornstein_uhlenbeck as a model). Exits non-zero if a result is not what it documents.
 //
 
 #include <snicholls/core/tracking/transition.hpp>
@@ -131,6 +131,16 @@ int main()
     const auto jauto = snicholls::math::jacobian([&](const auto& s) { return turning.f(s, 20.0); }, banking);
     ok &= check(la::norm(jauto - jt) < 1e-12 && mixed.f(la::fixed_vector<double, 6>{{1, 2, 3, 4, 0.1, 6}}, 1.0) == mixed.apply({{1, 2, 3, 4, 0.1, 6}}, 1.0),
                 "math::jacobian of f is the hand-written Jacobian; combined has f");
+
+    // A level reverting to 12 at 3 a day (a basis in basis points): affine, so the extended predict is exact
+    const tr::mean_reverting<double> basis{3.0, 12.0, 8.0};
+    const auto b1 = basis.apply({{30.0}}, 1.0 / 24);
+    std::printf("  mean_reverting: 30 -> %.4f an hour on, Jacobian %.6f, noise %.6f\n", b1[0], basis.jacobian({{30.0}}, 1.0 / 24)(0, 0),
+                basis.covariance(1.0 / 24)(0, 0));
+    ok &= check(std::abs(b1[0] - basis.process().mean(30.0, 1.0 / 24)) < 1e-12 && basis.f(la::fixed_vector<double, 1>{{30.0}}, 1.0 / 24) == b1 &&
+                    basis.jacobian({{0.0}}, 1.0 / 24)(0, 0) == basis.process().transition(1.0 / 24).f &&
+                    basis.covariance(-1.0 / 24) == basis.covariance(1.0 / 24) && !tr::linear_transition<tr::mean_reverting<double>>,
+                "mean_reverting is the Ornstein-Uhlenbeck transition, affine, with |dt| noise");
 
     std::printf(ok ? "transition demo: ok\n" : "transition demo: FAILED\n");
     return ok ? 0 : 1;

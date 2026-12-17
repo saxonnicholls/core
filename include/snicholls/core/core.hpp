@@ -472,6 +472,7 @@
 #include <snicholls/core/stats/accumulators.hpp>
 #include <snicholls/core/stats/bootstrap.hpp>
 #include <snicholls/core/stats/covariance.hpp>
+#include <snicholls/core/stats/gamma.hpp>
 #include <snicholls/core/stats/kmeans.hpp>
 #include <snicholls/core/stats/low_discrepancy.hpp>
 #include <snicholls/core/stats/multivariate_normal.hpp>
@@ -482,7 +483,9 @@
 #include <snicholls/core/stats/ransac.hpp>
 #include <snicholls/core/stats/resample.hpp>
 #include <snicholls/core/stats/uniform_int.hpp>
+#include <snicholls/core/stochastic/jacobi.hpp>
 #include <snicholls/core/stochastic/martingale.hpp>
+#include <snicholls/core/stochastic/ornstein_uhlenbeck.hpp>
 #include <snicholls/core/stochastic/snell.hpp>
 #include <snicholls/core/strings/ascii.hpp>
 #include <snicholls/core/strings/case.hpp>
@@ -512,6 +515,8 @@
 #include <snicholls/core/tracking/kalman.hpp>
 #include <snicholls/core/tracking/measurement.hpp>
 #include <snicholls/core/tracking/mixture.hpp>
+#include <snicholls/core/tracking/particle.hpp>
+#include <snicholls/core/tracking/poisson_gamma.hpp>
 #include <snicholls/core/tracking/transition.hpp>
 #include <snicholls/core/tracking/unscented.hpp>
 #include <snicholls/core/twin/twin_bindings.hpp>

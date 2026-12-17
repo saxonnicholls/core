@@ -3,6 +3,45 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.47.0 - 2026-12-17
+
+Stochastic-process and filtering primitives for a controller that acts on filtered state: a mean-reverting level
+(a basis, the logarithm of an intensity), a bounded state (a fraction sold, a basis in a band), an arrival rate seen
+only through counts (a Cox process), and the particle filter that carries any of them. Additive: nothing that existed
+in 0.46.0 changes its interface.
+
+### Added
+
+- **`stats/gamma.hpp`: `stats::gamma(g, shape, scale)`, `stats::exponential(g, rate)` and `stats::beta(g, a, b)`.**
+  Marsaglia and Tsang's method with the shape-below-one boost; the normals by `normal_inverse_cdf` and every
+  operation after them core's own IEEE arithmetic, so a seed gives the same draws on every platform. `beta` works in
+  logarithms below shape 1, so two Gamma draws that underflow still give a Beta draw. Pinned draws agree with an
+  independent Python implementation (SciPy's `ndtri`) to 1e-13; frequencies below SciPy's quantiles. Benchmarked at
+  parity with the same draws written by hand.
+- **`stochastic/ornstein_uhlenbeck.hpp`: `stochastic::ornstein_uhlenbeck<T>{κ, θ, σ}`**, the scalar mean-reverting
+  process: the exact conditional `mean(x, dt)` and `variance(dt)` (by `expm1`, so small steps and `κ → 0` keep their
+  digits), the stationary law, `half_life()`, an exact sampling `step(x, dt, z)`, and `transition(dt)`, the step as
+  a linear-Gaussian `{f, offset, q}`. Checked against the moment equations integrated with mpmath.
+- **`tracking::mean_reverting<T>{κ, θ, σ}`** in `tracking/transition.hpp`: that process as a one-state
+  `transition_model`. The step is affine, so `tracking::predict` takes the extended filter's overload, which is exact
+  here; it composes with `combined`. Not Stone Soup's `OrnsteinUhlenbeck` (a decaying velocity), which keeps its name.
+- **`stochastic/jacobi.hpp`: `stochastic::jacobi<T>{κ, θ, σ, a, b}`**, dX = κ(θ - X)dt + σ sqrt((X - a)(b - X)) dW:
+  the exact conditional mean and variance in closed form (a polynomial diffusion's moment equations), the
+  stationary Beta law (`stationary_beta()`), the Feller-type `boundaries()`, `beta_step` (a scaled Beta draw with the
+  exact conditional mean and variance: inside `[a, b]`, exact at stationarity, biased only in the higher moments)
+  and the clipped `euler_step`. Checked against the moment equations integrated with mpmath.
+- **`tracking/poisson_gamma.hpp`: West and Harrison's dynamic Poisson-gamma filter.** `gamma_intensity<T>{α, β}`
+  with `mean()` and `variance()`, `intensity_predict` (discount ω: the mean kept, the variance divided by ω),
+  `intensity_update` (k events over an exposure, conjugate), and the negative-binomial predictive
+  `intensity_predictive` / `intensity_log_predictive`, checked against SciPy's `nbinom`.
+- **`tracking/particle.hpp`: the bootstrap particle filter's steps**, ported from Stone Soup's `ParticlePredictor`,
+  `ParticleUpdater`, `ParticleState` and `ESSResampler` onto the caller's spans: `particle_predict` (each particle
+  through the model plus `N(0, Q)` noise; `particle_predict_factored` with the factor in hand), `particle_update` (a
+  sensor's Gaussian likelihood with wrapped residuals, or any log-likelihood: a Poisson count), returning the log
+  marginal likelihood, `particle_estimate` (Stone Soup's weighted mean and `ddof = 0` covariance),
+  `particle_effective_sample_size` and `particle_resample` (systematic, weights reset). The update, the evidence and
+  the estimate agree with Stone Soup 1.9.1 to 1e-14, including a bearing residual that wraps.
+
 ## 0.46.0 - 2026-12-17
 
 Exact on-chain arithmetic for an AMM: a quote that matches Uniswap's to the last base unit needs `a * b / d` with a

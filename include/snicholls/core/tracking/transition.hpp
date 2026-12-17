@@ -30,6 +30,7 @@
 /// | `random_walk`, `constant_velocity`, `constant_acceleration` | N = 0, 1, 2 | |
 /// | `nth_derivative_decay<T, N>{q, k}` | the N-th derivative decays at rate `k` | integrated by Gauss-Legendre |
 /// | `ornstein_uhlenbeck` (N = 1), `singer` (N = 2) | | |
+/// | `mean_reverting<T>{κ, θ, σ}` | a level reverting to `θ` (`stochastic::ornstein_uhlenbeck`), affine | exact |
 /// | `singer_approximate<T>{q, k}` | Singer's matrix, constant acceleration's noise | closed form |
 /// | `known_turn_rate<T>{q₁, q₂, ω}` | `(x, ẋ, y, ẏ)` turning at a known rate | per axis, as constant velocity |
 /// | `constant_turn<T>{q_x, q_y, q_ω}` | `(x, ẋ, y, ẏ, ω)`, nonlinear | analytic Jacobian |
@@ -63,12 +64,12 @@
 /// **Tests and demos.** `tests/tracking/transition_test.cpp`, `demos/tracking/transition_demo.cpp`.
 ///
 /// **Dependencies.** `<array>`, `<concepts>`, `<cstddef>`, `<tuple>`, `<type_traits>`, `<utility>`, `linalg/fixed.hpp`, `math/constexpr_math.hpp`,
-/// `math/scalar.hpp`.
+/// `math/scalar.hpp`, `stochastic/ornstein_uhlenbeck.hpp`.
 ///
 /// **Known issues.** Stone Soup integrates `nth_derivative_decay`'s noise with QUADPACK; the two agree to about 1e-12
 /// relative.
 ///
-/// **Status.** Experimental, new in 0.19.0; the generic `f` in 0.29.0.
+/// **Status.** Experimental, new in 0.19.0; the generic `f` in 0.29.0; `mean_reverting` in 0.47.0.
 
 #ifndef snicholls_core_tracking_transition_hpp
 #define snicholls_core_tracking_transition_hpp
@@ -76,6 +77,7 @@
 #include <snicholls/core/linalg/fixed.hpp>
 #include <snicholls/core/math/constexpr_math.hpp>
 #include <snicholls/core/math/scalar.hpp>
+#include <snicholls/core/stochastic/ornstein_uhlenbeck.hpp>
 
 #include <array>
 #include <concepts>
@@ -353,6 +355,58 @@ namespace snicholls::tracking {
     /// \ingroup core
     template <linalg::scalar T>
     using singer = nth_derivative_decay<T, 2>;
+
+    /// \brief A level reverting to `θ`, `dX = κ(θ - X)dt + σ dW` (`stochastic::ornstein_uhlenbeck` as a one-state
+    /// model): a basis, a spread, the logarithm of an intensity. Not Stone Soup's `OrnsteinUhlenbeck`, whose velocity
+    /// decays to zero; Stone Soup has no mean-reverting level.
+    /// \ingroup core
+    /// \tparam T The number type.
+    ///
+    /// The step is affine, `x' = e^(-κ dt) x + θ (1 - e^(-κ dt))`, so it is not a `linear_transition` (whose
+    /// `apply` is `F x`); `predict(prior, model, dt)` takes the extended filter's overload, which is exact here: the
+    /// Jacobian is `e^(-κ dt)` everywhere and `covariance(dt)` is the exact transition variance.
+    template <linalg::scalar T>
+    struct mean_reverting {
+        using value_type = T;                  ///< The number type.
+        static constexpr std::size_t dim = 1;  ///< The state dimension.
+        T kappa{};                             ///< κ, the rate of mean reversion; at least zero.
+        T theta{};                             ///< θ, the long-run mean.
+        T sigma{};                             ///< σ, the volatility; at least zero.
+
+        /// \brief The process. \return `stochastic::ornstein_uhlenbeck<T>{κ, θ, σ}`.
+        [[nodiscard]] constexpr stochastic::ornstein_uhlenbeck<T> process() const noexcept(linalg::detail::nothrow_scalar<T>) { return {kappa, theta, sigma}; }
+        /// \brief The conditional mean. \param x The state. \param dt The step, at least zero. \return `θ + (x - θ) e^(-κ dt)`.
+        [[nodiscard]] constexpr linalg::fixed_vector<T, 1> apply(const linalg::fixed_vector<T, 1>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<T>)
+        {
+            return f(x, dt);
+        }
+        /// \brief `f(x, dt)` generic in the number, which `apply` calls with T: a state of duals gives the Jacobian.
+        /// \tparam U The state's number type. \param x The state. \param dt The step. \return The conditional mean.
+        template <linalg::scalar U>
+        [[nodiscard]] constexpr linalg::fixed_vector<U, 1> f(const linalg::fixed_vector<U, 1>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<U>)
+        {
+            const auto s = process().transition(dt);
+            linalg::fixed_vector<U, 1> y{};
+            y[0] = U(s.f) * x[0] + U(s.offset);
+            return y;
+        }
+        /// \brief `e^(-κ dt)`. \param x The state (unused: the step is affine). \param dt The step. \return The Jacobian.
+        [[nodiscard]] constexpr linalg::fixed_matrix<T, 1, 1> jacobian(const linalg::fixed_vector<T, 1>& x, T dt) const noexcept(linalg::detail::nothrow_scalar<T>)
+        {
+            static_cast<void>(x);
+            linalg::fixed_matrix<T, 1, 1> j{};
+            j(0, 0) = process().transition(dt).f;
+            return j;
+        }
+        /// \brief The exact transition variance, over `|dt|` as for every model here. \param dt The step.
+        /// \return `σ² (1 - e^(-2κ |dt|)) / (2κ)`.
+        [[nodiscard]] constexpr linalg::fixed_matrix<T, 1, 1> covariance(T dt) const noexcept(linalg::detail::nothrow_scalar<T>)
+        {
+            linalg::fixed_matrix<T, 1, 1> q{};
+            q(0, 0) = process().variance(detail::transition::abs(dt));
+            return q;
+        }
+    };
 
     /// \brief Singer's transition with constant acceleration's process noise (Stone Soup's `SingerApproximate`).
     /// \ingroup core

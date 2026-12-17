@@ -43,6 +43,8 @@ static_assert(tr::linear_transition<sa> && tr::linear_transition<ktr> && tr::lin
 static_assert(tr::transition_model<ct> && !tr::linear_transition<ct>);
 static_assert(tr::linear_transition<tr::combined<cv, cv>> && tr::linear_transition<tr::combined<cv, ca, rw>>);
 static_assert(tr::transition_model<tr::combined<ct, rw>> && !tr::linear_transition<tr::combined<ct, rw>>);
+static_assert(tr::transition_model<tr::mean_reverting<double>> && !tr::linear_transition<tr::mean_reverting<double>> && tr::mean_reverting<double>::dim == 1);
+static_assert(std::is_aggregate_v<tr::mean_reverting<double>> && std::is_trivially_copyable_v<tr::mean_reverting<double>>);
 
 // A type with apply alone is not a model
 struct apply_only {
@@ -407,6 +409,28 @@ TEST(TrackingTransitionNoise, EveryModelsNoiseIsSymmetricPositiveSemiDefinite)
     check(ktr{1, 2, 0.1}.covariance(2));
     check(ct{1, 2, 0.1}.covariance(2));
     check(tr::combine(cv{1}, sg{1, 0.5}).covariance(2));
+    check(tr::mean_reverting<double>{0.5, 1, 2}.covariance(2));
+    check(tr::mean_reverting<double>{0.5, 1, 2}.covariance(-2));
+}
+
+TEST(TrackingTransitionMeanReverting, IsTheOrnsteinUhlenbeckTransitionAndPredictsExactly)
+{
+    const tr::mean_reverting<double> m{2.0, 1.0, 0.3};
+    // The moments integrated independently (mpmath's ODE solver), as in stochastic/ornstein_uhlenbeck_test.cpp
+    EXPECT_NEAR(m.apply(la::fixed_vector<double, 1>{{0.0}}, 0.5)[0], 0.6321205588285576784, 1e-15);
+    EXPECT_NEAR(m.covariance(0.5)(0, 0), 0.019454956127176212992, 1e-17);
+    EXPECT_EQ(m.covariance(-0.5), m.covariance(0.5));
+    EXPECT_DOUBLE_EQ(m.jacobian(la::fixed_vector<double, 1>{{5.0}}, 0.5)(0, 0), std::exp(-1.0));
+    // predict takes the extended filter's overload, exact for the affine step: the prior's variance shrinks by e^(-2κ dt)
+    const tr::gaussian<double, 1> prior{la::fixed_vector<double, 1>{{0.0}}, la::fixed_matrix<double, 1, 1>{{0.1}}};
+    const auto p = tr::predict(prior, m, 0.5);
+    EXPECT_NEAR(p.mean[0], 0.6321205588285576784, 1e-15);
+    EXPECT_NEAR(p.covariance(0, 0), 0.1 * std::exp(-2.0) + 0.019454956127176212992, 1e-16);
+    // A combination with a constant-velocity block
+    const auto both = tr::combine(m, cv{1});
+    EXPECT_EQ(both.dim, 3u);
+    EXPECT_NEAR(both.apply(la::fixed_vector<double, 3>{{0, 1, 2}}, 0.5)[0], 0.6321205588285576784, 1e-15);
+    EXPECT_EQ(both.f(la::fixed_vector<double, 3>{{0, 1, 2}}, 0.5), both.apply(la::fixed_vector<double, 3>{{0, 1, 2}}, 0.5));
 }
 
 } // namespace

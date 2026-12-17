@@ -475,6 +475,7 @@ add_executable(snicholls_core_tests
     stats/accumulators_test.cpp
     stats/bootstrap_test.cpp
     stats/covariance_test.cpp
+    stats/gamma_test.cpp
     stats/kmeans_test.cpp
     stats/low_discrepancy_test.cpp
     stats/multivariate_normal_test.cpp
@@ -485,7 +486,9 @@ add_executable(snicholls_core_tests
     stats/ransac_test.cpp
     stats/resample_test.cpp
     stats/uniform_int_test.cpp
+    stochastic/jacobi_test.cpp
     stochastic/martingale_test.cpp
+    stochastic/ornstein_uhlenbeck_test.cpp
     stochastic/snell_test.cpp
     strings/ascii_test.cpp
     strings/case_test.cpp
@@ -515,6 +518,8 @@ add_executable(snicholls_core_tests
     tracking/kalman_test.cpp
     tracking/measurement_test.cpp
     tracking/mixture_test.cpp
+    tracking/particle_test.cpp
+    tracking/poisson_gamma_test.cpp
     tracking/transition_test.cpp
     tracking/unscented_test.cpp
     twin/twin_bindings_test.cpp

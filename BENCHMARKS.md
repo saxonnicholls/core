@@ -13,13 +13,13 @@ and commit the result. The "relative" column is each row's time over the fastest
 
 | | |
 | --- | --- |
-| date | 2026-12-13 |
+| date | 2026-12-17 |
 | machine | Intel(R) Xeon(R) W-3245 CPU @ 3.20GHz, 32 CPUs |
 | OS | Darwin 25.6.0 |
 | compiler | AppleClang 17.0.0.17000309 |
 | build | Release, `build-bench` |
 | min time per benchmark | 0.5 s |
-| this run | only `reverse_benchmark`, `paths_benchmark`, `swar_benchmark`, `fast_arithmetic_benchmark`; other sections are from earlier runs |
+| this run | only `gamma_benchmark`, `particle_benchmark`; other sections are from earlier runs |
 
 ## accumulators_benchmark
 
@@ -273,6 +273,17 @@ and commit the result. The "relative" column is each row's time over the fastest
 | --- | ---: | ---: | ---: |
 | `flat_id_map` | 111.26 us | 1.00x | 36.95 M/s |
 | `std_unordered_map` | 643.04 us | 5.78x | 6.43 M/s |
+
+## gamma_benchmark
+
+`benchmarks/stats/gamma_benchmark.cpp`
+
+| benchmark | time | relative | throughput |
+| --- | ---: | ---: | ---: |
+| `BM_GammaShape2_5_Core` | 100.64 ms | 1.00x | 10.44 M/s |
+| `BM_GammaShape2_5_HandWritten` | 116.09 ms | 1.15x | 9.05 M/s |
+| `BM_GammaShape0_4_Core` | 264.00 ms | 2.62x | 3.99 M/s |
+| `BM_GammaShape0_4_HandWritten` | 269.17 ms | 2.67x | 3.90 M/s |
 
 ## gla_benchmark
 
@@ -831,6 +842,15 @@ and commit the result. The "relative" column is each row's time over the fastest
 | `BM_CountByte_HandWritten` | 13.52 us | 3.64x | 4.85 GB/s |
 | `BM_FindByte_Core` | 8.24 us | 2.22x | 7.95 GB/s |
 | `BM_FindByte_HandWritten` | 24.08 us | 6.48x | 2.72 GB/s |
+
+## tracking_particle_benchmark
+
+`benchmarks/tracking/particle_benchmark.cpp`
+
+| benchmark | time | relative | throughput |
+| --- | ---: | ---: | ---: |
+| `BM_ParticlePredictUpdate_Core` | 1.07 ms | 1.00x | 3.82 M/s |
+| `BM_ParticlePredictUpdate_HandWritten` | 1.09 ms | 1.01x | 3.77 M/s |
 
 ## transformer_block_benchmark
 
