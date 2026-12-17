@@ -69,7 +69,7 @@
 /// **Known issues.** Written from the papers and from first principles, not from libsais's code. The in-order
 /// placing at levels with wide alphabets is Amdahl's next target.
 ///
-/// **Status.** Experimental, new in 0.41.0; every pass in blocks from 0.42.0.
+/// **Status.** Experimental, new in 0.45.0.
 
 #ifndef snicholls_core_sequence_parallel_suffix_array_hpp
 #define snicholls_core_sequence_parallel_suffix_array_hpp

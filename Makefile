@@ -24,7 +24,7 @@ BUILD    ?= build
 CONFIG   ?= Release
 CMAKE_FLAGS ?=
 
-.PHONY: all test test-werror asan docs check single-include ubuntu demos showcase benchmarks clean
+.PHONY: all test test-werror test-changed asan docs check single-include ubuntu ubuntu-changed demos showcase benchmarks clean
 
 all: test
 
@@ -60,6 +60,14 @@ docs:
 
 ubuntu:
 	scripts/test_ubuntu.sh
+
+# The incremental gate: only what changed since the last green CI on main, and what it reaches (everything when
+# CMake, scripts or fixtures changed). CI and the release gate still run everything.
+ubuntu-changed:
+	scripts/test_ubuntu.sh --changed
+
+test-changed:
+	scripts/test_changed.sh
 
 benchmarks:
 	cmake -B build-bench -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=$(CXX) -DSNICHOLLS_CORE_BUILD_BENCHMARKS=ON -DSNICHOLLS_CORE_BUILD_TESTS=OFF

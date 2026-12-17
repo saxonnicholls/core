@@ -78,7 +78,7 @@
 /// per combination of the axes before it. The product view has no reverse iteration. `Keep...` are compile-time axis
 /// numbers, strictly increasing.
 ///
-/// **Status.** Experimental; new in 0.44.0.
+/// **Status.** Experimental; new in 0.45.0.
 
 #ifndef snicholls_core_outer_product_hpp
 #define snicholls_core_outer_product_hpp

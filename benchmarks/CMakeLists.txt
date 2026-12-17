@@ -14,8 +14,14 @@ set(SNICHOLLS_CORE_OPENSSL_ROOT "" CACHE PATH
     "The family's pinned OpenSSL build (openssl-4.1.0, built by a library above core) to compare the hash benchmarks with; never the system's")
 
 function(snicholls_core_add_benchmark name source)
+    snicholls_core_selected("benchmarks/${source}" _selected)
+    if(NOT _selected)
+        return()
+    endif()
     add_executable(snicholls_core_${name} ${source})
     target_link_libraries(snicholls_core_${name} PRIVATE snicholls::core benchmark::benchmark)
+    # Some read the committed fixtures (tokenizers, byte maps); every one is told where they are
+    target_compile_definitions(snicholls_core_${name} PRIVATE SNICHOLLS_CORE_FIXTURE_DIR="${PROJECT_SOURCE_DIR}/tests/fixtures")
     target_compile_definitions(snicholls_core_${name} PRIVATE NDEBUG)
     snicholls_core_test_options(snicholls_core_${name})
     add_test(NAME benchmark.${name} COMMAND snicholls_core_${name} --benchmark_min_time=0.01s)
@@ -99,7 +105,9 @@ snicholls_core_add_benchmark(token_verifier_reference_benchmark interfaces/token
 snicholls_core_add_benchmark(attributes_benchmark meta/attributes_benchmark.cpp)
 snicholls_core_add_benchmark(linalg_batched_benchmark linalg/batched_benchmark.cpp)
 # 10^6 systems take minutes; the smoke run solves 4096 (the benchmark reads this variable)
-set_tests_properties(benchmark.linalg_batched_benchmark PROPERTIES ENVIRONMENT SNICHOLLS_CORE_BENCHMARK_SMOKE=1)
+if(TEST benchmark.linalg_batched_benchmark)
+    set_tests_properties(benchmark.linalg_batched_benchmark PROPERTIES ENVIRONMENT SNICHOLLS_CORE_BENCHMARK_SMOKE=1)
+endif()
 snicholls_core_add_benchmark(linalg_fixed_benchmark linalg/fixed_benchmark.cpp)
 snicholls_core_add_benchmark(linalg_inner_product_benchmark linalg/inner_product_benchmark.cpp)
 snicholls_core_add_benchmark(linalg_krylov_benchmark linalg/krylov_benchmark.cpp)
@@ -176,12 +184,3 @@ endif()
 snicholls_core_add_benchmark(tracking_generated_benchmark tracking/generated_benchmark.cpp)
 snicholls_core_add_benchmark(tracking_kalman_benchmark tracking/kalman_benchmark.cpp)
 snicholls_core_add_benchmark(twin_bindings_benchmark twin/twin_bindings_benchmark.cpp)
-
-# The BPE benchmark reads the committed tokenizer fixture
-target_compile_definitions(snicholls_core_bpe_benchmark PRIVATE SNICHOLLS_CORE_FIXTURE_DIR="${PROJECT_SOURCE_DIR}/tests/fixtures")
-target_compile_definitions(snicholls_core_byte_map_benchmark PRIVATE SNICHOLLS_CORE_FIXTURE_DIR="${PROJECT_SOURCE_DIR}/tests/fixtures")
-# The tokenizer benchmarks read the committed tokenizer fixtures (tests/fixtures/ml/tokenizers/)
-foreach(_tokenizer_benchmark unicode token_trie pretokenize bpe_merges unigram)
-    target_compile_definitions(snicholls_core_${_tokenizer_benchmark}_benchmark PRIVATE
-        SNICHOLLS_CORE_FIXTURE_DIR="${PROJECT_SOURCE_DIR}/tests/fixtures")
-endforeach()

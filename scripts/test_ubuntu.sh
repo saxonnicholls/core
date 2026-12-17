@@ -12,6 +12,10 @@
 #
 #      scripts/test_ubuntu.sh            every configuration below
 #      scripts/test_ubuntu.sh --quick    GCC 13 Release and GCC 15 Release only
+#      scripts/test_ubuntu.sh --changed  every configuration, building only what changed since the last green CI
+#                                        (scripts/changed_since_green.py; everything when CMake, scripts or
+#                                        fixtures changed). --changed=<rev> measures from <rev> instead.
+#      scripts/test_ubuntu.sh --only='<a;b>'  every configuration, building only the paths given (SNICHOLLS_CORE_ONLY)
 #      scripts/test_ubuntu.sh -j 4       at most 4 compiles (and 4 tests) at once, on a shared machine
 #
 #  Configurations, each a fresh CMake build of everything with warnings as
@@ -37,9 +41,14 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 QUICK=0
 JOBS=""
+CHANGED=""
+ONLY_GIVEN=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --quick) QUICK=1 ;;
+        --changed) CHANGED=green ;;
+        --changed=*) CHANGED="${1#--changed=}" ;;
+        --only=*) ONLY_GIVEN="${1#--only=}" ;;
         -j) shift; JOBS="${1:-}" ;;
         -j*) JOBS="${1#-j}" ;;
         -h|--help) sed -n '2,35p' "$0" | sed 's/^#\s\{0,1\}//'; exit 0 ;;
@@ -72,6 +81,20 @@ image() {   # image <docker/ directory> <repository>: builds if needed, prints t
     fi
     echo "$tag"
 }
+# The incremental gate: the paths to build, or nothing for everything
+ONLY="$ONLY_GIVEN"
+if [ -n "$CHANGED" ]; then
+    if [ "$CHANGED" = green ]; then
+        ONLY="$(python3 "$ROOT/scripts/changed_since_green.py" --explain)"
+    else
+        ONLY="$(python3 "$ROOT/scripts/changed_since_green.py" --explain --base "$CHANGED")"
+    fi
+    if [ "$ONLY" = ALL ]; then
+        ONLY=""
+        echo "test_ubuntu: --changed reaches everything: the full suite runs"
+    fi
+fi
+
 IMAGE="$(image ubuntu snicholls-core-ubuntu)"
 IMAGE_GCC15="$(image ubuntu-26.04 snicholls-core-ubuntu-gcc15)"
 
@@ -79,7 +102,7 @@ IMAGE_GCC15="$(image ubuntu-26.04 snicholls-core-ubuntu-gcc15)"
 LIST="$(mktemp)"
 OUT="$(mktemp)"
 trap 'rm -f "$LIST" "$OUT"; snicholls_gate_release' EXIT
-snicholls_gate_acquire "snicholls-core: test_ubuntu.sh$([ "$QUICK" = 1 ] && echo ' --quick')"
+snicholls_gate_acquire "snicholls-core: test_ubuntu.sh$([ "$QUICK" = 1 ] && echo ' --quick')$([ -n "$ONLY" ] && echo ' --changed')"
 ( cd "$ROOT" && git ls-files && git submodule foreach --quiet --recursive \
     'git ls-files | sed "s|^|$sm_path/|"' ) > "$LIST"
 
@@ -96,7 +119,7 @@ run() {   # run <label> <cmake args...>
     local dir="/work/build-${label// /-}"
     local log="$dir.log"
     printf '  %-28s ' "$label"
-    if cmake -S . -B "$dir" -G Ninja -DSNICHOLLS_CORE_WERROR=ON "$@" >"$log" 2>&1 &&
+    if cmake -S . -B "$dir" -G Ninja -DSNICHOLLS_CORE_WERROR=ON -DSNICHOLLS_CORE_ONLY="$ONLY" "$@" >"$log" 2>&1 &&
        cmake --build "$dir" >>"$log" 2>&1 &&
        ctest --test-dir "$dir" --output-on-failure >>"$log" 2>&1; then
         echo "ok   $(grep -E '^[0-9]+% tests passed' "$log" | tail -1)"
@@ -142,7 +165,7 @@ IN_CONTAINER
 in_image() {   # in_image <image> <set>: runs in_container there, its report shown and kept in OUT
     in_container | docker run --rm -i \
         -v "$ROOT:/src:ro" -v "$LIST:/filelist:ro" \
-        -e QUICK="$QUICK" -e SET="$2" \
+        -e QUICK="$QUICK" -e SET="$2" -e ONLY="$ONLY" \
         -e CMAKE_BUILD_PARALLEL_LEVEL="$JOBS" -e CTEST_PARALLEL_LEVEL="$JOBS" \
         --memory "$(snicholls_gate_memory)" --memory-swap "$(snicholls_gate_memory)" \
         "$1" bash -s | tee -a "$OUT" || echo "  $2 image                  FAILED" | tee -a "$OUT"

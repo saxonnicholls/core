@@ -61,7 +61,7 @@
 /// pitch is ignored in the plane).
 ///
 /// **Status.** Experimental, new in 0.19.0; the generic `h` in 0.29.0; `mapping` and `velocity_mapping` in 0.35.0;
-/// `elevation_bearing_range_rate` in 0.43.0.
+/// `elevation_bearing_range_rate` in 0.45.0.
 
 #ifndef snicholls_core_tracking_measurement_hpp
 #define snicholls_core_tracking_measurement_hpp

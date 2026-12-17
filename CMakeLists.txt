@@ -25,7 +25,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(snicholls_core
-    VERSION 0.44.0
+    VERSION 0.45.0
     DESCRIPTION "snicholls-core - vocabulary types and compile-time reflection shared by the snicholls libraries"
     LANGUAGES CXX)
 
@@ -104,6 +104,17 @@ option(SNICHOLLS_CORE_BUILD_BENCHMARKS "Build the snicholls-core benchmarks (Goo
 option(SNICHOLLS_CORE_BUILD_DOCS "Build the Doxygen documentation; warnings are errors" OFF)
 option(SNICHOLLS_CORE_WERROR "Treat warnings as errors in everything this project compiles (CI turns this on)" OFF)
 option(SNICHOLLS_CORE_VCPKG_CHECK "check.vcpkg: vcpkg installs core from this tree and a consumer builds on it (fetches vcpkg once per machine)" ${SNICHOLLS_CORE_TOP_LEVEL})
+# The incremental gate (scripts/changed_since_green.py, make test-changed / ubuntu-changed): a list of repository
+# paths, and only those tests, demos, benchmarks, compile-fail cases and header checks are built. Empty builds all.
+set(SNICHOLLS_CORE_ONLY "" CACHE STRING "Build only these test, demo, benchmark and header paths (the incremental gate); empty for all")
+# snicholls_core_selected(<repository path> <out var>): TRUE when SNICHOLLS_CORE_ONLY is empty or lists the path.
+function(snicholls_core_selected path out)
+    if(SNICHOLLS_CORE_ONLY STREQUAL "" OR "${path}" IN_LIST SNICHOLLS_CORE_ONLY)
+        set(${out} TRUE PARENT_SCOPE)
+    else()
+        set(${out} FALSE PARENT_SCOPE)
+    endif()
+endfunction()
 option(SNICHOLLS_CORE_NETWORK_TESTS "Run the CTests that need the network (external.*); otherwise they are skipped" OFF)
 set(SNICHOLLS_CORE_SANITIZE "" CACHE STRING "Sanitizers for the tests and demos, e.g. address,undefined")
 
@@ -171,11 +182,19 @@ if(SNICHOLLS_CORE_BUILD_TESTS)
         CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/include/snicholls/*.hpp)
     set(_header_check_sources)
     foreach(_header IN LISTS _core_headers)
+        snicholls_core_selected("include/${_header}" _selected)
+        if(NOT _selected)
+            continue()
+        endif()
         string(MAKE_C_IDENTIFIER "${_header}" _id)
         set(HEADER "${_header}")
         configure_file(cmake/header_check.cpp.in ${CMAKE_CURRENT_BINARY_DIR}/header_check/${_id}.cpp @ONLY)
         list(APPEND _header_check_sources ${CMAKE_CURRENT_BINARY_DIR}/header_check/${_id}.cpp)
     endforeach()
+    if(NOT _header_check_sources)   # the incremental gate selected no header
+        file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/header_check/none.cpp "// no header selected\n")
+        list(APPEND _header_check_sources ${CMAKE_CURRENT_BINARY_DIR}/header_check/none.cpp)
+    endif()
     add_library(snicholls_core_header_check OBJECT ${_header_check_sources})
     target_link_libraries(snicholls_core_header_check PRIVATE snicholls::core)
     snicholls_core_compile_options(snicholls_core_header_check)

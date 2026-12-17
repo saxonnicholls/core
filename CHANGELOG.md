@@ -3,11 +3,30 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
-## 0.44.0 - 2026-12-17
+## 0.45.0 - 2026-12-17
 
-Additive only: one new header, no change to any existing one.
+One release for the work prepared as 0.41.0 to 0.44.0, none of which was tagged: `sa_is_parallel`, every pass
+of it in blocks, `tracking::elevation_bearing_range_rate`, and `outer_product`. The incremental gate comes with it.
+Additive: nothing that existed in 0.40.0 changes its interface.
 
 ### Added
+
+- **`sequence/parallel_suffix_array.hpp`: `sa_is_parallel`**, the same suffix array as `sa_is`, with level 0's
+  bucket counts and all four induce scans run as rounds of blocks by a runner the caller supplies (`run(count, f)`;
+  core starts no thread). A round gathers, counts per block, turns the counts into each block's offsets in each
+  bucket, and places, every step a block or a slice of the alphabet each. A round that induces into itself commits
+  up to the first such position and the next round starts there; when that is less than a block, a block is
+  scanned in order and the rounds shrink. `parallel_layout`, `parallel_scratch_size`, `block_runner`,
+  `sequential_runner`. Tested equal to `sa_is` for every layout, with blocks run in order, backwards and
+  interleaved.
+- `suffix_array_error::short_scratch`.
+
+- **`tracking::elevation_bearing_range_rate<T, N, Map, VelMap>`**, Stone Soup's
+  `CartesianToElevationBearingRangeRate`: `(θ, φ, ρ, ρ̇)` of a target in space from a translated, rotated, moving
+  sensor. The angles and range are `elevation_bearing_range`'s; the rate is the relative velocity along the line of
+  sight from the unrotated relative position, as Stone Soup computes it. Analytic Jacobian (equal to central
+  differences and to the generated one), zero at the sensor's own position, and `inverse`, which puts the whole rate
+  along the line of sight as Stone Soup's `inverse_function` does.
 
 - **`outer_product.hpp`**, the run-time counterpart of `meta::outer_product_t`, for reports whose axes are data
   (EigenGold's balances, asset × holder × chain).
@@ -28,20 +47,11 @@ Additive only: one new header, no change to any existing one.
   - `grouped_axis<T>` (named groups of members, flattened for the product) and `group_totals` (an axis of members
     becomes an axis of group subtotals).
 
-## 0.43.0 - 2026-12-17
-
-### Added
-
-- **`tracking::elevation_bearing_range_rate<T, N, Map, VelMap>`**, Stone Soup's
-  `CartesianToElevationBearingRangeRate`: `(θ, φ, ρ, ρ̇)` of a target in space from a translated, rotated, moving
-  sensor. The angles and range are `elevation_bearing_range`'s; the rate is the relative velocity along the line of
-  sight from the unrotated relative position, as Stone Soup computes it. Analytic Jacobian (equal to central
-  differences and to the generated one), zero at the sensor's own position, and `inverse`, which puts the whole rate
-  along the line of sight as Stone Soup's `inverse_function` does.
-
-## 0.42.0 - 2026-12-17
-
-Every pass of `sa_is_parallel` runs in blocks.
+- **The incremental gate.** `scripts/changed_since_green.py` lists what changed since the last green CI on main
+  (or a given base) and every header, test, demo, benchmark and compile-fail case it reaches through the includes;
+  `ALL` when the change reaches beyond them (CMake, scripts, fixtures), except a release's version line and a file's
+  registration. `-DSNICHOLLS_CORE_ONLY=<list>` builds only those; `make test-changed` and `make ubuntu-changed`
+  (`scripts/test_ubuntu.sh --changed`, every configuration) run them. The full gates are unchanged.
 
 ### Changed
 
@@ -54,31 +64,13 @@ Every pass of `sa_is_parallel` runs in blocks.
 
 ### Performance
 
-- On one thread `sa_is_parallel` costs about 1.4 times `sa_is` (64 MB of random DNA), and 82 to 88% of its time at
-  256 MB is in passes the runner runs in parallel, up from 49% (Xeon W-3245, a machine under load: load average 14
-  to 120; ratios within one run). The rest is mostly the in-order placing at the levels below.
-
-## 0.41.0 - 2026-12-17
-
-SA-IS with its passes over the full text placed in parallel, not only gathered.
-
-### Added
-
-- **`sequence/parallel_suffix_array.hpp`: `sa_is_parallel`**, the same suffix array as `sa_is`, with level 0's
-  bucket counts and all four induce scans run as rounds of blocks by a runner the caller supplies (`run(count, f)`;
-  core starts no thread). A round gathers, counts per block, turns the counts into each block's offsets in each
-  bucket, and places, every step a block or a slice of the alphabet each. A round that induces into itself commits
-  up to the first such position and the next round starts there; when that is less than a block, a block is
-  scanned in order and the rounds shrink. `parallel_layout`, `parallel_scratch_size`, `block_runner`,
-  `sequential_runner`. Tested equal to `sa_is` for every layout, with blocks run in order, backwards and
-  interleaved.
-- `suffix_array_error::short_scratch`.
-
-### Performance
-
 - On one thread, 49% of `sa_is_parallel`'s time on 256 MB of random DNA is in the passes that now run in parallel
   (Xeon W-3245, load average 16 to 50): the speed-up is capped at about 1.9x until the other level-0 passes (LMS
   placement, compaction, lengths, naming) and the levels below run in parallel too. Those are next.
+
+- On one thread `sa_is_parallel` costs about 1.4 times `sa_is` (64 MB of random DNA), and 82 to 88% of its time at
+  256 MB is in passes the runner runs in parallel, up from 49% (Xeon W-3245, a machine under load: load average 14
+  to 120; ratios within one run). The rest is mostly the in-order placing at the levels below.
 
 ## 0.40.0 - 2026-12-17
 

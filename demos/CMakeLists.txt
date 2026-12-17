@@ -4,6 +4,10 @@
 # scripts/check_mirror.py fails CI if a public header has no demo or the demo
 # is not listed below.
 function(snicholls_core_add_demo name source)
+    snicholls_core_selected("demos/${source}" _selected)
+    if(NOT _selected)
+        return()
+    endif()
     add_executable(snicholls_core_${name} ${source})
     target_link_libraries(snicholls_core_${name} PRIVATE snicholls::core)
     snicholls_core_test_options(snicholls_core_${name})

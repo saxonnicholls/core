@@ -338,6 +338,8 @@ banner, then `/// \file`, `\brief` and `\ingroup`. `snicholls::detail` is exclud
     make docs            # Doxygen, warnings are errors
     make check           # scripts/check_version.py and scripts/check_mirror.py
     make ubuntu          # the full suite on Ubuntu in Docker: GCC 13, GCC 15 and Clang, Release and Debug, sanitizers
+    make test-changed    # incremental: only what changed since the last green CI, and what it reaches (Mac)
+    make ubuntu-changed  # incremental, every Ubuntu configuration (scripts/test_ubuntu.sh --changed)
     make demos           # build and run every demo with its output shown (scripts/run_demos.sh --all, or <name>...)
     make showcase        # build and run the showcases (showcase/), output shown
     make benchmarks      # every benchmark in Release; rewrites BENCHMARKS.md, which is never edited by hand
@@ -345,6 +347,12 @@ banner, then `/// \file`, `\brief` and `\ingroup`. `snicholls::detail` is exclud
 CI records throughput on every leg: `scripts/benchmarks_md.py --output -` writes each platform's tables into its job
 summary, and the raw Google Benchmark JSON is kept as an artifact. Those numbers come from shared runners: a record,
 never a gate. BENCHMARKS.md and the headers' **Performance** sections quote quiet-machine runs.
+
+**Incremental while iterating, full before a release.** `scripts/changed_since_green.py` selects the headers changed
+since the last green CI on main and every header, test, demo, benchmark and compile-fail case that includes one,
+directly or not; `-DSNICHOLLS_CORE_ONLY` builds only those. A change to CMake, scripts or fixtures selects everything
+(a release's version line and a test's registration do not). Iterate with `make test-changed` and `make ubuntu-changed`;
+CI runs everything.
 
 **The local gate is macOS plus Ubuntu-in-Docker**, matching CI's two Unix families: run `make test-werror` on the Mac
 and `make ubuntu` before pushing. Ubuntu is a supported target and must be testable without waiting for CI, from any
