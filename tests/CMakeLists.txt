@@ -21,6 +21,7 @@ add_executable(snicholls_core_tests
     fixed_string_test.cpp
     function_ref_test.cpp
     http_header_test.cpp
+    int256_test.cpp
     invoke_with_test.cpp
     iterate_test.cpp
     outer_product_test.cpp

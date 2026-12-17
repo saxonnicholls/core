@@ -3,6 +3,45 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.46.0 - 2026-12-17
+
+Exact on-chain arithmetic for an AMM: a quote that matches Uniswap's to the last base unit needs `a * b / d` with a
+512-bit product, the integer square root, signed 256-bit amounts, and the rest of Uniswap's integer libraries
+(`UnsafeMath`, `BitMath`, `SafeCast`). Additive: nothing that existed in 0.45.0
+changes its interface.
+
+### Added
+
+- **`uint256::mul_div` and `uint256::mul_div_rounding_up`**, Uniswap's `FullMath.mulDiv` and `mulDivRoundingUp`:
+  `a * b / d` with the product kept to 512 bits and divided exactly, rounded down or up; `std::nullopt` where
+  `FullMath` reverts (a zero denominator, a quotient past 2^256 - 1, including one that overflows only when rounded
+  up). `uint256::mul_divmod` returns the quotient and the remainder. Tested against Python's integers, `FullMath`'s
+  own cases first, in constant evaluation and at run time.
+- **The rest of Uniswap's integer libraries on `uint256`**: `div_rounding_up` (`UnsafeMath.divRoundingUp`),
+  `countl_zero` / `countr_zero` / `popcount` (`BitMath`'s most and least significant bit, a tick bitmap's search
+  within a word), `fits_bits` (`SafeCast.toUint160`, `toUint128`), `checked_pow`; and the EVM word as bytes,
+  `to_be_bytes` / `from_be_bytes` (32 big-endian bytes; a shorter value left-padded).
+- **`snicholls::isqrt(uint256)`**: the exact integer square root, Uniswap v2's `Math.sqrt` and the root of a Q192
+  ratio that gives v3's `sqrtPriceX96`.
+- **`uint256::to_double`** (round to nearest, ties to even, as Python's `float(n)`) and **`uint256::from_double`**
+  (truncating toward zero; `std::nullopt` for NaN, a negative value or one at or past 2^256): the bridge to a model
+  or a Monte Carlo, never to a quote.
+- **`int256.hpp`: `snicholls::int256`**, Solidity's `int256`: two's complement over `uint256`, 32 bytes, constexpr.
+  Wrapping `+ - *` and unary `-` as on the EVM; `/` and `%` truncating toward zero (`SDIV`, `SMOD`; `min() / -1`
+  wraps); arithmetic `>>` (`SAR`); `checked_add`, `checked_sub`, `checked_mul`, `checked_div`, `checked_mod`;
+  `from_bits` / `bits()`, `from_uint256`, `to_uint256`, `magnitude()` (exact for `min()`), `to_int64`,
+  `fits_bits` (`SafeCast.toInt128` and the narrower signed types, so an int128 is an `int256` that fits 128 bits),
+  `to_double` / `from_double`, decimal text, `print`, `std::hash`. Benchmarked against the same operations written
+  by hand on `uint256`.
+
+### Changed
+
+- `uint256`'s Knuth division is one function template over the dividend's width
+  (`detail::u256::knuth_divide`), shared by `divmod` and `mul_div`; its results are unchanged.
+- `detail::mul_div` (behind `money/rate.hpp`) forwards to `uint256::mul_divmod`: one 512-bit product and one Knuth
+  division in core instead of two. Same results; code that included it keeps compiling, and new code uses the public
+  form.
+
 ## 0.45.0 - 2026-12-17
 
 One release for the work prepared as 0.41.0 to 0.44.0, none of which was tagged: `sa_is_parallel`, every pass

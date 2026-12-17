@@ -31,6 +31,7 @@ endfunction()
 
 snicholls_core_add_benchmark(acout_benchmark acout_benchmark.cpp)
 snicholls_core_add_benchmark(algorithm_benchmark algorithm_benchmark.cpp)
+snicholls_core_add_benchmark(int256_benchmark int256_benchmark.cpp)
 snicholls_core_add_benchmark(invoke_with_benchmark invoke_with_benchmark.cpp)
 snicholls_core_add_benchmark(outer_product_benchmark outer_product_benchmark.cpp)
 snicholls_core_add_benchmark(phone_number_benchmark phone_number_benchmark.cpp)

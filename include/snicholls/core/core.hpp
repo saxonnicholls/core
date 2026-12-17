@@ -47,6 +47,7 @@
 #include <snicholls/core/fixed_string.hpp>
 #include <snicholls/core/function_ref.hpp>
 #include <snicholls/core/http_header.hpp>
+#include <snicholls/core/int256.hpp>
 #include <snicholls/core/invoke_with.hpp>
 #include <snicholls/core/iterate.hpp>
 #include <snicholls/core/outer_product.hpp>

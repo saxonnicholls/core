@@ -10,7 +10,8 @@
 //  width. Division runs alone: its hand-written equivalent is the same Knuth
 //  algorithm. The 64-bit fast path (divmod and checked_mul on operands that fit
 //  in 64 bits) runs against the same division and 128-bit product written on
-//  std::uint64_t. main() runs a fairness check first and refuses to benchmark if the
+//  std::uint64_t. mul_div on 64-bit operands runs against unsigned __int128; on wide operands, with isqrt and
+//  to_double, alone. main() runs a fairness check first and refuses to benchmark if the
 //  two sides disagree on any pair (CLAUDE.md "Zero overhead").
 //
 
@@ -23,6 +24,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
+#include <optional>
 #include <vector>
 
 namespace {
@@ -201,6 +203,59 @@ void BM_Uint256_CheckedMul64_HandWritten(benchmark::State& state)
 }
 BENCHMARK(BM_Uint256_CheckedMul64_HandWritten);
 
+// mul_div: the full 512-bit product divided exactly. Alone on the wide pairs (its hand-written equivalent is the same
+// product and the same Knuth division); on 64-bit operands against unsigned __int128 where the compiler has it.
+void BM_Uint256_MulDiv_Core(benchmark::State& state)
+{
+    for (auto _ : state)
+        for (std::size_t i = 0; i < pairs.size(); ++i)
+            benchmark::DoNotOptimize(uint256::mul_div(pairs[i].a, pairs[i].b, pairs[(i + 1) % pairs.size()].a | 1));
+    state.SetItemsProcessed(state.iterations() * static_cast<std::int64_t>(pairs.size()));
+}
+BENCHMARK(BM_Uint256_MulDiv_Core);
+
+void BM_Uint256_MulDiv64_Core(benchmark::State& state)
+{
+    for (auto _ : state)
+        for (const auto& p : narrow)
+            benchmark::DoNotOptimize(uint256::mul_div(p.a, p.b, p.b + 7));
+    state.SetItemsProcessed(state.iterations() * static_cast<std::int64_t>(narrow.size()));
+}
+BENCHMARK(BM_Uint256_MulDiv64_Core);
+
+#if defined(__SIZEOF_INT128__)
+__extension__ using u128 = unsigned __int128;
+u128 mul_div_by_hand(std::uint64_t a, std::uint64_t b, std::uint64_t d) noexcept { return static_cast<u128>(a) * b / d; }
+
+void BM_Uint256_MulDiv64_HandWritten(benchmark::State& state)
+{
+    for (auto _ : state)
+        for (const auto& p : narrow)
+            benchmark::DoNotOptimize(mul_div_by_hand(p.a.low64(), p.b.low64(), p.b.low64() + 7));
+    state.SetItemsProcessed(state.iterations() * static_cast<std::int64_t>(narrow.size()));
+}
+BENCHMARK(BM_Uint256_MulDiv64_HandWritten);
+#endif
+
+// isqrt and to_double alone: no standard equivalent at 256 bits
+void BM_Uint256_Isqrt_Core(benchmark::State& state)
+{
+    for (auto _ : state)
+        for (const auto& p : pairs)
+            benchmark::DoNotOptimize(snicholls::isqrt(p.a));
+    state.SetItemsProcessed(state.iterations() * static_cast<std::int64_t>(pairs.size()));
+}
+BENCHMARK(BM_Uint256_Isqrt_Core);
+
+void BM_Uint256_ToDouble_Core(benchmark::State& state)
+{
+    for (auto _ : state)
+        for (const auto& p : pairs)
+            benchmark::DoNotOptimize(p.a.to_double());
+    state.SetItemsProcessed(state.iterations() * static_cast<std::int64_t>(pairs.size()));
+}
+BENCHMARK(BM_Uint256_ToDouble_Core);
+
 bool fair()
 {
     for (const auto& p : narrow) {
@@ -222,6 +277,25 @@ bool fair()
         if (q * p.b + r != p.a || !(r < p.b))
             return false;
     }
+    for (std::size_t i = 0; i < pairs.size(); ++i) {   // mul_div: the remainder below d, and divmod's answer when a * b fits
+        const uint256 d = pairs[(i + 1) % pairs.size()].a | 1;
+        const auto qr = uint256::mul_divmod(pairs[i].a, pairs[i].b, d);
+        if (qr && !(qr->second < d))
+            return false;
+        const auto ab = uint256::checked_mul(pairs[i].a, pairs[i].b);
+        if (ab && qr != ab->divmod(d))
+            return false;
+        const uint256 s = snicholls::isqrt(pairs[i].a);
+        if (!(s * s <= pairs[i].a))
+            return false;
+    }
+#if defined(__SIZEOF_INT128__)
+    for (const auto& p : narrow) {
+        const u128 hand = mul_div_by_hand(p.a.low64(), p.b.low64(), p.b.low64() + 7);
+        if (uint256::mul_div(p.a, p.b, p.b + 7) != uint256::from_limbs(static_cast<std::uint64_t>(hand), static_cast<std::uint64_t>(hand >> 64)))
+            return false;
+    }
+#endif
     return true;
 }
 
