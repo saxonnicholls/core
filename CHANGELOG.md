@@ -3,6 +3,31 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.44.0 - 2026-12-17
+
+Additive only: one new header, no change to any existing one.
+
+### Added
+
+- **`outer_product.hpp`**, the run-time counterpart of `meta::outer_product_t`, for reports whose axes are data
+  (EigenGold's balances, asset × holder × chain).
+  - `outer_product(r...)`: every combination of any number of ranges as a lazy view, the first range varying slowest.
+    An axis is any container or view walkable twice, in any mix: `std::vector<std::string>` ×
+    `std::array<std::string_view, 4>` × `std::list` × `std::set` × `std::map`, a C array, `std::views::iota`. It has
+    `size()`, `extents()`, `flat_index` / `multi_index`, iterators that carry their `index()` and `flat()`, and
+    `p[flat]` / `p.at({...})` when every axis is random-access.
+  - The cell is the caller's: a tuple of references (`outer_product`), `T{a, b, ...}` (`outer_product_as<T>`, a
+    struct or `std::pair<...>`), `C<value types...>{a, b, ...}` (`outer_product_as<C>`: `std::tuple`, `std::pair`, a
+    `container<Ts...>` of the caller's), or any type `f(a, b, ...)` returns (`outer_product_with`, the run-time
+    `meta::outer_with_t`). Tests and value functions take the elements spread or the cell.
+  - `p.where(pred)`: the sparse product, a lazy filter. The dense product is never stored.
+  - `marginal<Keep...>(cells, value, init, op)`: totals along any axes into a `marginal_table`. The value type and the
+    fold are the caller's (exact money, never `double` by default). A fold returning `result<V, E>` stops at the first
+    error and the call returns `result<table, E>`. Without `init`, cells are seeded by their first value and hold
+    `std::optional`, so a sum of amounts whose zero needs a scale needs no zero.
+  - `grouped_axis<T>` (named groups of members, flattened for the product) and `group_totals` (an axis of members
+    becomes an axis of group subtotals).
+
 ## 0.43.0 - 2026-12-17
 
 ### Added

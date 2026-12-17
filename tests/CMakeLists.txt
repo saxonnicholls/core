@@ -23,6 +23,7 @@ add_executable(snicholls_core_tests
     http_header_test.cpp
     invoke_with_test.cpp
     iterate_test.cpp
+    outer_product_test.cpp
     overloaded_test.cpp
     peer_address_test.cpp
     phone_number_test.cpp

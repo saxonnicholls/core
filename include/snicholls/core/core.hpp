@@ -49,6 +49,7 @@
 #include <snicholls/core/http_header.hpp>
 #include <snicholls/core/invoke_with.hpp>
 #include <snicholls/core/iterate.hpp>
+#include <snicholls/core/outer_product.hpp>
 #include <snicholls/core/overloaded.hpp>
 #include <snicholls/core/peer_address.hpp>
 #include <snicholls/core/phone_number.hpp>
