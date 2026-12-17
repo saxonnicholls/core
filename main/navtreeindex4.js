@@ -1,5 +1,6 @@
 var NAVTREEINDEX4 =
 {
+"classsnicholls_1_1game_1_1interventional__game.html":[8,0,1015],
 "classsnicholls_1_1game_1_1interventional__game.html#a26539e1d8e845a37601451340a2c3e6b":[8,0,1015,2],
 "classsnicholls_1_1game_1_1interventional__game.html#a26d08cf3a9515ffa3d78fed66bbeb508":[8,0,1015,0],
 "classsnicholls_1_1game_1_1interventional__game.html#a6500ce06a9b7f6d8e672499a9820e9a5":[8,0,1015,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "classsnicholls_1_1key__store__interface.html#ac56eb9fe88641e8d576b5161c148a820":[8,0,1073,0],
 "classsnicholls_1_1key__store__interface.html#ad2bc68630e0d5ab1da2385a9b9e2ad34":[8,0,1073,2],
 "classsnicholls_1_1key__store__interface.html#aff01fbbf80fd9fb12bf82a863e52953e":[8,0,1073,4],
-"classsnicholls_1_1key__store__ref.html":[8,0,1075],
-"classsnicholls_1_1key__store__ref.html#a1c7c95ddc29d67f684fbadf88be3fbe6":[8,0,1075,3]
+"classsnicholls_1_1key__store__ref.html":[8,0,1075]
 };

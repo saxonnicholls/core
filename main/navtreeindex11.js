@@ -1,5 +1,6 @@
 var NAVTREEINDEX11 =
 {
+"classsnicholls_1_1wallet__verifier__ref.html#a853a4b5769d242f1d78c268f72991567":[8,0,1185,0],
 "classsnicholls_1_1wf_1_1any__tier.html":[8,0,1707],
 "classsnicholls_1_1wf_1_1any__tier.html#a5f5846b11da678bc9f313c9a1481f720":[8,0,1707,1],
 "classsnicholls_1_1wf_1_1any__tier.html#abdb5491eac8295fbe39d4f988d18d25d":[8,0,1707,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX11 =
 "conceptsnicholls_1_1strings_1_1lasting__text.html":[8,0,662],
 "conceptsnicholls_1_1synth__three__way__comparable.html":[8,0,607],
 "conceptsnicholls_1_1time__zone.html":[8,0,555],
-"conceptsnicholls_1_1token__like.html":[9,0,0,468],
-"conceptsnicholls_1_1token__like.html":[10,0,60]
+"conceptsnicholls_1_1token__like.html":[9,0,0,468]
 };

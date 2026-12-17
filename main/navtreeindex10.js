@@ -1,5 +1,6 @@
 var NAVTREEINDEX10 =
 {
+"classsnicholls_1_1transport__receiver.html#a2cbe0845a33f460450627822d765d130":[8,0,1105,7],
 "classsnicholls_1_1transport__receiver.html#a318830c021dcfc00676e95305a0f1406":[8,0,1105,5],
 "classsnicholls_1_1transport__receiver.html#a3677e496a8052becd71b1b8f4e312c89":[8,0,1105,11],
 "classsnicholls_1_1transport__receiver.html#a3a7da01fc65c1b09c3bc4f63da287ca1":[8,0,1105,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX10 =
 "classsnicholls_1_1wallet__verifier__interface.html#a8e84c50545a33640ab0e64b1fa46518c":[8,0,1183,0],
 "classsnicholls_1_1wallet__verifier__interface.html#aff0c2fc1792fbeb74896726c32866612":[8,0,1183,2],
 "classsnicholls_1_1wallet__verifier__ref.html":[8,0,1185],
-"classsnicholls_1_1wallet__verifier__ref.html#a17753fce655524b63231067c5e02a71d":[8,0,1185,1],
-"classsnicholls_1_1wallet__verifier__ref.html#a853a4b5769d242f1d78c268f72991567":[8,0,1185,0]
+"classsnicholls_1_1wallet__verifier__ref.html#a17753fce655524b63231067c5e02a71d":[8,0,1185,1]
 };

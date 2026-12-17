@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"classsnicholls_1_1containers_1_1byte__map.html#acc64b58444091935504ca34e10bd9361":[8,0,822,1],
 "classsnicholls_1_1containers_1_1byte__map__view.html":[8,0,821],
 "classsnicholls_1_1containers_1_1byte__map__view.html#a8bca35678838094608a3029239c5c1ab":[8,0,821,3],
 "classsnicholls_1_1containers_1_1byte__map__view.html#ad08d2b3986c62c64bc85fc9f09eb9182":[8,0,821,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "classsnicholls_1_1containers_1_1offset__ptr.html#a43ebe9a9305a08d909c60c6743e4c154":[8,0,842,15],
 "classsnicholls_1_1containers_1_1offset__ptr.html#a4d253c76a804882805d3dc2aefaffd5f":[8,0,842,6],
 "classsnicholls_1_1containers_1_1offset__ptr.html#a62cc7d366523772d69a83c11b9a020a0":[8,0,842,7],
-"classsnicholls_1_1containers_1_1offset__ptr.html#a6a7df227dea9723b0c25afd07612f852":[8,0,842,12],
-"classsnicholls_1_1containers_1_1offset__ptr.html#a6f873f64e495f01daabb1b8037a7ff52":[8,0,842,13]
+"classsnicholls_1_1containers_1_1offset__ptr.html#a6a7df227dea9723b0c25afd07612f852":[8,0,842,12]
 };

@@ -1,5 +1,6 @@
 var NAVTREEINDEX35 =
 {
+"structsnicholls_1_1fsm_1_1logger.html":[8,0,961],
 "structsnicholls_1_1fsm_1_1logger.html#a4c9074d58d2a5ed2f7ea515b98ab6da5":[8,0,961,0],
 "structsnicholls_1_1fsm_1_1named__event.html":[8,0,959],
 "structsnicholls_1_1fsm_1_1queue__capacity.html":[8,0,965],
@@ -248,6 +249,5 @@ var NAVTREEINDEX35 =
 "structsnicholls_1_1is__traced.html":[8,0,1514],
 "structsnicholls_1_1is__traced_3_01traced_3_01X_01_4_01_4.html":[8,0,1515],
 "structsnicholls_1_1iso__week__date.html":[8,0,1635],
-"structsnicholls_1_1iso__week__date.html#a195983750140da156c2d18e29f2db4f0":[8,0,1635,1],
-"structsnicholls_1_1iso__week__date.html#a1e6303fa36994755d22c6ca056126e80":[8,0,1635,2]
+"structsnicholls_1_1iso__week__date.html#a195983750140da156c2d18e29f2db4f0":[8,0,1635,1]
 };

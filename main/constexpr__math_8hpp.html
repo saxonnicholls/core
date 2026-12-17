@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.47.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.47.1</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -234,7 +234,7 @@ requires math_number&lt;T&gt;</td></tr>
 <tr class="memdesc:a6cf6f039730c1d0a98a30a4a0573b6a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The standard normal distribution function, <span class="tt">P(Z &lt;= x)</span>, accurate in both tails.  <br /></td></tr>
 <tr class="memitem:aec59385c97f09be32d2b7d82f2f93208" id="r_aec59385c97f09be32d2b7d82f2f93208"><td class="memTemplParams" colspan="2">template&lt;math_argument X&gt; </td></tr>
 <tr class="memitem:aec59385c97f09be32d2b7d82f2f93208 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="group__core.html#gaee5ee36a464f42353d5a712baf4ba54b">real_t</a>&lt; X &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec59385c97f09be32d2b7d82f2f93208">snicholls::math::normal_quantile</a> (X p)</td></tr>
-<tr class="memdesc:aec59385c97f09be32d2b7d82f2f93208"><td class="mdescLeft">&#160;</td><td class="mdescRight">The standard normal quantile, the inverse of <span class="tt"><a class="el" href="#a6cf6f039730c1d0a98a30a4a0573b6a2" title="The standard normal distribution function, P(Z &lt;= x), accurate in both tails.">normal_cdf</a></span>: Acklam's approximation, then one Halley step.  <br /></td></tr>
+<tr class="memdesc:aec59385c97f09be32d2b7d82f2f93208"><td class="mdescLeft">&#160;</td><td class="mdescRight">The standard normal quantile, the inverse of <span class="tt"><a class="el" href="#a6cf6f039730c1d0a98a30a4a0573b6a2" title="The standard normal distribution function, P(Z &lt;= x), accurate in both tails.">normal_cdf</a></span>: Wichura's AS241, about 1e-16 relative (one Halley step more for a type wider than <span class="tt">double</span>).  <br /></td></tr>
 <tr class="memitem:abed64050b40925f52fd7613e84d8edfb" id="r_abed64050b40925f52fd7613e84d8edfb"><td class="memTemplParams" colspan="2">template&lt;math_argument X&gt; </td></tr>
 <tr class="memitem:abed64050b40925f52fd7613e84d8edfb template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="group__core.html#gaee5ee36a464f42353d5a712baf4ba54b">real_t</a>&lt; X &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abed64050b40925f52fd7613e84d8edfb">snicholls::math::lgamma</a> (X x)</td></tr>
 <tr class="memdesc:abed64050b40925f52fd7613e84d8edfb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The logarithm of the gamma function, by Lanczos' approximation (g = 7, 9 terms): about 15 digits.  <br /></td></tr>
@@ -293,7 +293,7 @@ Variables</h2></td></tr>
 <div class="fragment"><div class="line">    <span class="comment">// lodash&#39;s inRange: the half-open band, its bounds in either order.</span></div>
 <div class="line">    <span class="keyword">static_assert</span>(math::in_range(1.0849, 1.0840, 1.0850) &amp;&amp; math::in_range(1.0849, 1.0850, 1.0840));</div>
 <div class="line">    <span class="keyword">static_assert</span>(!math::in_range(1.0850, 1.0840, 1.0850));   <span class="comment">// the upper bound is excluded</span></div>
-</div><!-- fragment --><p><b>Status.</b> New in 0.5.0; <span class="tt">in_range</span> new in 0.29.0. </p>
+</div><!-- fragment --><p><b>Status.</b> New in 0.5.0; <span class="tt">in_range</span> new in 0.29.0; <span class="tt">normal_quantile</span> by AS241 on core's own kernels at run time in 0.47.1. </p>
 
 <p class="definition">Definition in file <a class="el" href="constexpr__math_8hpp_source.html">constexpr_math.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -613,7 +613,7 @@ template&lt;math_argument X, math_argument K&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">P(X &lt;= x)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="constexpr__math_8hpp_source.html#l01193">1193</a> of file <a class="el" href="constexpr__math_8hpp_source.html">constexpr_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="constexpr__math_8hpp_source.html#l01224">1224</a> of file <a class="el" href="constexpr__math_8hpp_source.html">constexpr_math.hpp</a>.</p>
 
 </div>
 </div>
@@ -669,7 +669,7 @@ template&lt;math_argument P, math_argument K&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The quantile: 0 at <span class="tt">p = 0</span>, infinity at <span class="tt">p = 1</span>, NaN outside the domain. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="constexpr__math_8hpp_source.html#l01245">1245</a> of file <a class="el" href="constexpr__math_8hpp_source.html">constexpr_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="constexpr__math_8hpp_source.html#l01276">1276</a> of file <a class="el" href="constexpr__math_8hpp_source.html">constexpr_math.hpp</a>.</p>
 
 </div>
 </div>
@@ -1071,7 +1071,7 @@ template&lt;math_argument A, math_argument X&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">P(a, x)</span>, in [0, 1]. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="constexpr__math_8hpp_source.html#l01171">1171</a> of file <a class="el" href="constexpr__math_8hpp_source.html">constexpr_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="constexpr__math_8hpp_source.html#l01202">1202</a> of file <a class="el" href="constexpr__math_8hpp_source.html">constexpr_math.hpp</a>.</p>
 
 </div>
 </div>
@@ -1351,7 +1351,7 @@ template&lt;math_argument X&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">log |Gamma(x)|</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="constexpr__math_8hpp_source.html#l01120">1120</a> of file <a class="el" href="constexpr__math_8hpp_source.html">constexpr_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="constexpr__math_8hpp_source.html#l01151">1151</a> of file <a class="el" href="constexpr__math_8hpp_source.html">constexpr_math.hpp</a>.</p>
 
 </div>
 </div>
@@ -1656,8 +1656,8 @@ template&lt;math_argument X&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>The standard normal quantile, the inverse of <span class="tt">normal_cdf</span>: Acklam's approximation, then one Halley step. </p>
-<p>0 and 1 give -inf and +inf; anything outside [0, 1] is NaN. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
+<p>The standard normal quantile, the inverse of <span class="tt">normal_cdf</span>: Wichura's AS241, about 1e-16 relative (one Halley step more for a type wider than <span class="tt">double</span>). </p>
+<p>0 and 1 give -inf and +inf; anything outside [0, 1] is NaN. Unlike <span class="tt">exp</span>, <span class="tt">log</span> and the other kernels, which call <span class="tt">&lt;cmath&gt;</span> at run time, it runs on core's own kernels at run time too (since 0.47.1): the same bits on every platform and in constant evaluation, so normal draws from a seed reproduce everywhere (given IEEE double and no floating-point contraction, which core's builds turn off with <span class="tt">-ffp-contract=off</span>). </p><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">X</td><td>An integer or a <span class="tt">math_number</span>. </td></tr>
   </table>
@@ -1671,7 +1671,7 @@ template&lt;math_argument X&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The result. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="constexpr__math_8hpp_source.html#l01086">1086</a> of file <a class="el" href="constexpr__math_8hpp_source.html">constexpr_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="constexpr__math_8hpp_source.html#l01117">1117</a> of file <a class="el" href="constexpr__math_8hpp_source.html">constexpr_math.hpp</a>.</p>
 
 </div>
 </div>

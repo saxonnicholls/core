@@ -1,5 +1,6 @@
 var NAVTREEINDEX29 =
 {
+"structsnicholls_1_1constexpr__map.html#a210000167fc5c9caa6a7318279235c4c":[8,0,803,2],
 "structsnicholls_1_1constexpr__map.html#a32b28059db2ecfd8ff043ba566b03e1e":[8,0,803,11],
 "structsnicholls_1_1constexpr__map.html#a3314a6a7b63c8f41da0410e0db51f1f2":[8,0,803,8],
 "structsnicholls_1_1constexpr__map.html#a3f3a2ae647c9c36ce2e9fff41cdf1eec":[8,0,803,10],
@@ -248,6 +249,5 @@ var NAVTREEINDEX29 =
 "structsnicholls_1_1country_1_1MT.html":[11,0,0,4,152],
 "structsnicholls_1_1country_1_1MU.html":[11,0,0,4,153],
 "structsnicholls_1_1country_1_1MV.html":[11,0,0,4,154],
-"structsnicholls_1_1country_1_1MW.html":[11,0,0,4,155],
-"structsnicholls_1_1country_1_1MX.html":[11,0,0,4,156]
+"structsnicholls_1_1country_1_1MW.html":[11,0,0,4,155]
 };

@@ -1,5 +1,6 @@
 var NAVTREEINDEX34 =
 {
+"structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1perpetual.html":[11,0,0,7,0,0,16],
 "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1rate.html":[9,0,0,3,0,0,5],
 "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1rate.html":[11,0,0,7,0,0,5],
 "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1swap.html":[9,0,0,3,0,0,13],
@@ -248,6 +249,5 @@ var NAVTREEINDEX34 =
 "structsnicholls_1_1fsm_1_1lifecycle__event_1_1settle.html":[9,0,0,4,0,2],
 "structsnicholls_1_1fsm_1_1lifecycle__event_1_1settle.html":[11,0,0,8,0,2],
 "structsnicholls_1_1fsm_1_1lifecycle__event_1_1submit.html":[9,0,0,4,0,0],
-"structsnicholls_1_1fsm_1_1lifecycle__event_1_1submit.html":[11,0,0,8,0,0],
-"structsnicholls_1_1fsm_1_1logger.html":[8,0,961]
+"structsnicholls_1_1fsm_1_1lifecycle__event_1_1submit.html":[11,0,0,8,0,0]
 };

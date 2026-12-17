@@ -1,5 +1,6 @@
 var NAVTREEINDEX38 =
 {
+"structsnicholls_1_1ml_1_1attention__gradients.html#aea8b615a434d39b658be5ec14e12f2ff":[8,0,1272,3],
 "structsnicholls_1_1ml_1_1attention__weights.html":[8,0,1270],
 "structsnicholls_1_1ml_1_1attention__weights.html#a28a5c090dcf44a4f24f84282d9b55d06":[8,0,1270,7],
 "structsnicholls_1_1ml_1_1attention__weights.html#a449aad25cc74e8af81498909dbd88dee":[8,0,1270,6],
@@ -248,6 +249,5 @@ var NAVTREEINDEX38 =
 "structsnicholls_1_1ml_1_1composed__block__activations.html#a957e865fced343113446e0dfeac1197a":[8,0,1283,2],
 "structsnicholls_1_1ml_1_1composed__block__activations.html#ab11a893b43cf71a8e40a06ca7b3748c3":[8,0,1283,3],
 "structsnicholls_1_1ml_1_1composed__block__gradients.html":[8,0,1284],
-"structsnicholls_1_1ml_1_1composed__block__gradients.html#a00cca91626b410b15ebe7fd7f3ad14ad":[8,0,1284,3],
-"structsnicholls_1_1ml_1_1composed__block__gradients.html#a0293bbca4963c50dd49ab24f19c805d8":[8,0,1284,6]
+"structsnicholls_1_1ml_1_1composed__block__gradients.html#a00cca91626b410b15ebe7fd7f3ad14ad":[8,0,1284,3]
 };

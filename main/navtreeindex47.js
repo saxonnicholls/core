@@ -1,5 +1,6 @@
 var NAVTREEINDEX47 =
 {
+"structsnicholls_1_1tracking_1_1bearing__range__rate.html#a98b8f89b73661927d84311a6a090adb9":[8,0,1657,0],
 "structsnicholls_1_1tracking_1_1bearing__range__rate.html#a9d997c25191cacca9a7b343f14565896":[8,0,1657,4],
 "structsnicholls_1_1tracking_1_1bearing__range__rate.html#aa30eeca8af36c380d9a8ae7a8813e5b8":[8,0,1657,1],
 "structsnicholls_1_1tracking_1_1bearing__range__rate.html#ac802955c1bef37f7b56f84ffd71ed25e":[8,0,1657,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX47 =
 "structsnicholls_1_1uuid.html":[8,0,1686],
 "structsnicholls_1_1uuid.html#a023ee577e35a0a6e99feaa66280dc22c":[8,0,1686,6],
 "structsnicholls_1_1uuid.html#a0a3108dde67bf2d060ed7fa2ab66f8d3":[8,0,1686,3],
-"structsnicholls_1_1uuid.html#a0b0c66fc9c99d60012990b6229034b4f":[8,0,1686,4],
-"structsnicholls_1_1uuid.html#a179480d67bbeb9dbcbbe58226990655f":[8,0,1686,7]
+"structsnicholls_1_1uuid.html#a0b0c66fc9c99d60012990b6229034b4f":[8,0,1686,4]
 };

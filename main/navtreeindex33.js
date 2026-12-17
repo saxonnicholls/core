@@ -1,5 +1,6 @@
 var NAVTREEINDEX33 =
 {
+"structsnicholls_1_1dst__rule.html#ab2a0686dce1313ba4fae5da0c0f3f224":[8,0,1169,3],
 "structsnicholls_1_1dst__rule.html#abcf8cbe9f079d75e6407f12bf1bae893":[8,0,1169,1],
 "structsnicholls_1_1enum__range.html":[8,0,1229],
 "structsnicholls_1_1err__in__place__t.html":[8,0,1510],
@@ -248,6 +249,5 @@ var NAVTREEINDEX33 =
 "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1index.html":[11,0,0,7,0,0,3],
 "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1option.html":[9,0,0,3,0,0,10],
 "structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1option.html":[11,0,0,7,0,0,10],
-"structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1perpetual.html":[9,0,0,3,0,0,16],
-"structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1perpetual.html":[11,0,0,7,0,0,16]
+"structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1perpetual.html":[9,0,0,3,0,0,16]
 };

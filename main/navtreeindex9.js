@@ -1,5 +1,6 @@
 var NAVTREEINDEX9 =
 {
+"classsnicholls_1_1sql__connection__adapter.html#adf956a3ab53ae5686b2318144c0a99eb":[8,0,1153,3],
 "classsnicholls_1_1sql__connection__adapter.html#ae24b9d0fb9c9b5951d17966704be6c77":[8,0,1153,4],
 "classsnicholls_1_1sql__connection__adapter.html#afa73d7c3f118660ba668251f46584b5c":[8,0,1153,11],
 "classsnicholls_1_1sql__connection__interface.html":[8,0,1152],
@@ -248,6 +249,5 @@ var NAVTREEINDEX9 =
 "classsnicholls_1_1transport__receiver.html#a070ec516fae0902b81237f3bb85a4c36":[8,0,1105,6],
 "classsnicholls_1_1transport__receiver.html#a0ab53041816e87c4891379f85fb64d38":[8,0,1105,12],
 "classsnicholls_1_1transport__receiver.html#a0dc814be8c036cb538fb06debc11cabb":[8,0,1105,3],
-"classsnicholls_1_1transport__receiver.html#a1d53244b29fff9a09034d58adb5d6272":[8,0,1105,13],
-"classsnicholls_1_1transport__receiver.html#a2cbe0845a33f460450627822d765d130":[8,0,1105,7]
+"classsnicholls_1_1transport__receiver.html#a1d53244b29fff9a09034d58adb5d6272":[8,0,1105,13]
 };

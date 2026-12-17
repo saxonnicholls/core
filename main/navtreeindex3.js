@@ -1,5 +1,6 @@
 var NAVTREEINDEX3 =
 {
+"classsnicholls_1_1containers_1_1offset__ptr.html#a6f873f64e495f01daabb1b8037a7ff52":[8,0,842,13],
 "classsnicholls_1_1containers_1_1offset__ptr.html#a6ff9fb7b78e7b295aed8a10868c1aeda":[8,0,842,1],
 "classsnicholls_1_1containers_1_1offset__ptr.html#a840422810170d074938a29aabf9df709":[8,0,842,14],
 "classsnicholls_1_1containers_1_1offset__ptr.html#a8948d3fad0ce5814f4473028c426040e":[8,0,842,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX3 =
 "classsnicholls_1_1game_1_1change__game.html":[8,0,1001],
 "classsnicholls_1_1game_1_1change__game.html#ac17a4c815051598eab1244b1999a692d":[8,0,1001,0],
 "classsnicholls_1_1game_1_1change__game.html#adeaae9161942615c249860c51c3e1e5f":[8,0,1001,1],
-"classsnicholls_1_1game_1_1change__game.html#ae61b2e8f5963b53d7ec2800319819004":[8,0,1001,2],
-"classsnicholls_1_1game_1_1interventional__game.html":[8,0,1015]
+"classsnicholls_1_1game_1_1change__game.html#ae61b2e8f5963b53d7ec2800319819004":[8,0,1001,2]
 };
