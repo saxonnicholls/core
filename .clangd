@@ -1,0 +1,16 @@
+# Header-only files have no translation unit of their own: give them the project's standard.
+CompileFlags:
+  Add: [-std=c++20]
+---
+# Agent worktrees (.claude/worktrees/*) are full copies of the repository: never background-index them.
+# Files opened there still get diagnostics.
+If:
+  PathMatch: .*/\.claude/worktrees/.*
+Index:
+  Background: Skip
+---
+# Build directories (build, build-werror, build-docs, ...) hold generated and copied sources: not indexed either.
+If:
+  PathMatch: (.*/)?build[^/]*/.*
+Index:
+  Background: Skip
