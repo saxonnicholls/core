@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.46.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.47.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -178,8 +178,8 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// Absmean: ternary codes and one scale for the matrix</span></div>
 <div class="line">    std::array&lt;std::int8_t, rows * cols&gt; t{};</div>
-<div class="line">    <span class="keyword">const</span> <span class="keywordtype">float</span> gamma = ml::absmean_quantize(w, t);</div>
-<div class="line">    <span class="keyword">const</span> ml::bitlinear_weights <a class="code hl_enumvalue" href="transformer__config_8hpp.html#a21b0dad5dc8807f3ffc438bf4402a444af56b53e412e87751f665cb9f9061e50b">layer</a>{t, rows, cols, gamma};</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">float</span> <a class="code hl_function" href="group__core.html#ga9962a1f31d3c9413aaff3783340cf236">gamma</a> = ml::absmean_quantize(w, t);</div>
+<div class="line">    <span class="keyword">const</span> ml::bitlinear_weights <a class="code hl_enumvalue" href="transformer__config_8hpp.html#a21b0dad5dc8807f3ffc438bf4402a444af56b53e412e87751f665cb9f9061e50b">layer</a>{t, rows, cols, <a class="code hl_function" href="group__core.html#ga9962a1f31d3c9413aaff3783340cf236">gamma</a>};</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// BitLinear: int8 activations per token, an integer sum per output, one multiplication by the scales</span></div>
 <div class="line">    std::array&lt;float, rows&gt; y{};</div>

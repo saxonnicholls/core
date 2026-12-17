@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.46.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.47.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -192,7 +192,7 @@ requires std::same_as&lt;<a class="el" href="group__core.html#gab64702f991c1102c
 <div class="line">    ml::rms_norm_backward(g, v, scale, r, dv, dscale);</div>
 </div><!-- fragment --><div class="fragment"><div class="line">    <span class="comment">// A feature map of 4 channels x 3 positions through GroupNorm with 2 groups (a vision encoder), and its backward pass</span></div>
 <div class="line">    <span class="keyword">const</span> std::array&lt;float, 12&gt; <a class="code hl_variable" href="group__core.html#gad5f2fa4ce0d4e2db0c67e4ef5c712acf">fmap</a>{1, 2, 3, 2, 3, 4, 10, 20, 30, 20, 30, 40};</div>
-<div class="line">    <span class="keyword">const</span> std::array&lt;float, 4&gt; gamma{1.0f, 1.0f, 2.0f, 2.0f}, beta{0.0f, 0.0f, 0.5f, 0.5f};</div>
+<div class="line">    <span class="keyword">const</span> std::array&lt;float, 4&gt; <a class="code hl_function" href="group__core.html#ga9962a1f31d3c9413aaff3783340cf236">gamma</a>{1.0f, 1.0f, 2.0f, 2.0f}, <a class="code hl_function" href="group__core.html#gac308109ec20506a0a6938a66de6b56a9">beta</a>{0.0f, 0.0f, 0.5f, 0.5f};</div>
 <div class="line">    std::array&lt;float, 12&gt; normed{}, dfmap{};</div>
 <div class="line">    ml::group_norm(fmap, 4, 2, gamma, beta, normed);</div>
 <div class="line">    std::array&lt;float, 12&gt; dnormed{};</div>

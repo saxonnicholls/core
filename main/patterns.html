@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.46.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.47.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -524,7 +524,7 @@ Machines, functionally</h2>
 Presentation is an attribute of the type</h1>
 <p><b>Problem.</b> Colour, labels, number formats and tooltips written at each call site drift apart, and P&amp;L coloured by hand is eventually coloured wrong.</p>
 <p><b>Pieces.</b> A type or enumeration declares a <span class="tt">constexpr</span> function <span class="tt">attributes</span> in its own namespace returning <span class="tt">attrs(...)</span> (<span class="tt"><a class="el" href="attributes_8hpp.html" title="attribute_set, attrs and attributes_of: compile-time attributes declared beside a type,...">meta/attributes.hpp</a></span>): <span class="tt">colour</span>, <span class="tt">sign_colours</span>, <span class="tt">label</span>, <span class="tt">number_format</span> (checked by the compiler), <span class="tt">tooltip</span>. <span class="tt">acout</span>, <span class="tt">print_to</span>, containers and <span class="tt">stats::pivot</span> read them, and <span class="tt">write_enum_json</span> exports them for a user interface, so each is written once.</p>
-<div class="fragment"><div class="line"><span class="keyword">enum class</span> greek : std::uint8_t { delta, gamma, vega, vanna, volga, theta, rho };</div>
+<div class="fragment"><div class="line"><span class="keyword">enum class</span> greek : std::uint8_t { delta, <a class="code hl_function" href="group__core.html#ga9962a1f31d3c9413aaff3783340cf236">gamma</a>, vega, vanna, volga, theta, rho };</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">struct </span>column_width {   <span class="comment">// an attribute of the caller&#39;s own: any literal type</span></div>
 <div class="line">    <span class="keywordtype">int</span> characters;</div>

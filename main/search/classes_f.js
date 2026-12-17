@@ -21,9 +21,10 @@ var searchData=
   ['option_18',['option',['../structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1option.html',1,'snicholls::finance::instruments::kinds']]],
   ['options_19',['options',['../structsnicholls_1_1debouncer_1_1options.html',1,'snicholls::debouncer']]],
   ['order_20',['order',['../structsnicholls_1_1order.html',1,'snicholls']]],
-  ['orpo_21',['orpo',['../structsnicholls_1_1ml_1_1orpo.html',1,'snicholls::ml']]],
-  ['overdue_5fbucket_22',['overdue_bucket',['../structsnicholls_1_1finance_1_1overdue__bucket.html',1,'snicholls::finance']]],
-  ['overdue_5fpolicy_23',['overdue_policy',['../structsnicholls_1_1finance_1_1overdue__policy.html',1,'snicholls::finance']]],
-  ['overloaded_24',['overloaded',['../structsnicholls_1_1overloaded.html',1,'snicholls']]],
-  ['owned_5fdelivery_25',['owned_delivery',['../structsnicholls_1_1owned__delivery.html',1,'snicholls']]]
+  ['ornstein_5fuhlenbeck_21',['ornstein_uhlenbeck',['../structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html',1,'snicholls::stochastic']]],
+  ['orpo_22',['orpo',['../structsnicholls_1_1ml_1_1orpo.html',1,'snicholls::ml']]],
+  ['overdue_5fbucket_23',['overdue_bucket',['../structsnicholls_1_1finance_1_1overdue__bucket.html',1,'snicholls::finance']]],
+  ['overdue_5fpolicy_24',['overdue_policy',['../structsnicholls_1_1finance_1_1overdue__policy.html',1,'snicholls::finance']]],
+  ['overloaded_25',['overloaded',['../structsnicholls_1_1overloaded.html',1,'snicholls']]],
+  ['owned_5fdelivery_26',['owned_delivery',['../structsnicholls_1_1owned__delivery.html',1,'snicholls']]]
 ];

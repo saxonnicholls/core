@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.46.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.47.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -219,7 +219,7 @@ $(function(){initNavTree('delta__rule_8hpp_source.html','',''); });
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>                <span class="keyword">const</span> std::size_t grp = h / (H / G);</div>
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>                <span class="keyword">const</span> <span class="keyword">auto</span> q = in.q.subspan((row * G + grp) * N, N), k = in.k.subspan((row * G + grp) * N, N);</div>
 <div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>                <span class="keyword">const</span> <span class="keyword">auto</span> v = in.v.subspan((row * H + h) * P, P);</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                <span class="keyword">const</span> T beta = in.beta[row * H + h];</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                <span class="keyword">const</span> T <a class="code hl_function" href="group__core.html#gac308109ec20506a0a6938a66de6b56a9">beta</a> = in.beta[row * H + h];</div>
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>                <span class="keyword">const</span> <span class="keyword">auto</span> s = <a class="code hl_variable" href="group__core.html#gae75e00b6fc9a2e79e7741ae131fe4178">state</a>.subspan(h * N * P, N * P);</div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>                std::array&lt;T, P&gt; delta{};</div>
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>                <span class="keywordflow">for</span> (std::size_t n = 0; n &lt; N; ++n) {</div>
@@ -231,7 +231,7 @@ $(function(){initNavTree('delta__rule_8hpp_source.html','',''); });
 <div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>                    <span class="keywordflow">for</span> (std::size_t p = 0; p &lt; P; ++p)</div>
 <div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>                        delta[p] += s[n * P + p] * k[n];</div>
 <div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>                <span class="keywordflow">for</span> (std::size_t p = 0; p &lt; P; ++p)</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>                    delta[p] = (v[p] - delta[p]) * beta;</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>                    delta[p] = (v[p] - delta[p]) * <a class="code hl_function" href="group__core.html#gac308109ec20506a0a6938a66de6b56a9">beta</a>;</div>
 <div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>                <span class="keywordflow">for</span> (std::size_t n = 0; n &lt; N; ++n)</div>
 <div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>                    <span class="keywordflow">for</span> (std::size_t p = 0; p &lt; P; ++p)</div>
 <div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>                        s[n * P + p] += k[n] * delta[p];</div>
@@ -257,7 +257,7 @@ $(function(){initNavTree('delta__rule_8hpp_source.html','',''); });
 <div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>                <span class="keyword">const</span> <span class="keyword">auto</span> q = in.q.subspan((row * G + grp) * N, N), k = in.k.subspan((row * G + grp) * N, N);</div>
 <div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>                <span class="keyword">const</span> <span class="keyword">auto</span> v = in.v.subspan((row * H + h) * P, P);</div>
 <div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>                <span class="keyword">const</span> <span class="keyword">auto</span> d = dout.subspan((row * H + h) * P, P);</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>                <span class="keyword">const</span> T beta = in.beta[row * H + h];</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>                <span class="keyword">const</span> T <a class="code hl_function" href="group__core.html#gac308109ec20506a0a6938a66de6b56a9">beta</a> = in.beta[row * H + h];</div>
 <div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>                <span class="keyword">const</span> <span class="keyword">auto</span> s0 = prev.subspan(h * N * P, N * P);</div>
 <div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>                <span class="keyword">const</span> <span class="keyword">auto</span> ds = dstate.subspan(h * N * P, N * P);</div>
 <div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>                <span class="keyword">const</span> <span class="keyword">auto</span> sd = work.first(N * P);   <span class="comment">// the decayed state</span></div>
@@ -271,7 +271,7 @@ $(function(){initNavTree('delta__rule_8hpp_source.html','',''); });
 <div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>                    }</div>
 <div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>                }</div>
 <div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>                <span class="keywordflow">for</span> (std::size_t p = 0; p &lt; P; ++p)</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>                    delta[p] = (v[p] - u[p]) * beta;</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>                    delta[p] = (v[p] - u[p]) * <a class="code hl_function" href="group__core.html#gac308109ec20506a0a6938a66de6b56a9">beta</a>;</div>
 <div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>                <span class="keywordflow">for</span> (std::size_t n = 0; n &lt; N; ++n) {   <span class="comment">// o = scale · Sᵀ q with S = sd + k δᵀ</span></div>
 <div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>                    T dqn = T(0), dkn = T(0);</div>
 <div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>                    <span class="keywordflow">for</span> (std::size_t p = 0; p &lt; P; ++p) {</div>
@@ -287,7 +287,7 @@ $(function(){initNavTree('delta__rule_8hpp_source.html','',''); });
 <div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>                <span class="keywordflow">for</span> (std::size_t p = 0; p &lt; P; ++p) {</div>
 <div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>                    dbeta += ddelta[p] * (v[p] - u[p]);</div>
 <div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>                    g.v[(row * H + h) * P + p] = ddelta[p] * beta;</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>                    du[p] = -ddelta[p] * beta;</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>                    du[p] = -ddelta[p] * <a class="code hl_function" href="group__core.html#gac308109ec20506a0a6938a66de6b56a9">beta</a>;</div>
 <div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>                }</div>
 <div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>                g.beta[row * H + h] = dbeta;</div>
 <div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>                T dg = T(0);</div>
@@ -489,6 +489,7 @@ $(function(){initNavTree('delta__rule_8hpp_source.html','',''); });
 <div class="ttc" id="adelta__rule_8hpp_html_ad981ae679378dcbbf643454e57dacb57"><div class="ttname"><a href="delta__rule_8hpp.html#ad981ae679378dcbbf643454e57dacb57">snicholls::ml::delta_rule_chunk_work</a></div><div class="ttdeci">constexpr std::size_t delta_rule_chunk_work(const transformer_config &amp;c) noexcept</div><div class="ttdoc">The working space of delta_rule_forward_chunked: a chunk&#39;s cumulative gates, its triangular matrix,...</div><div class="ttdef"><b>Definition</b> <a href="#l00120">delta_rule.hpp:120</a></div></div>
 <div class="ttc" id="agroup__core_html_ga3743c1a8727bbd17eae3d3977b0fb889"><div class="ttname"><a href="group__core.html#ga3743c1a8727bbd17eae3d3977b0fb889">snicholls::linalg::triangular_solve</a></div><div class="ttdeci">constexpr result&lt; void, error &gt; triangular_solve(const B &amp;b, const md_span&lt; ET, 2, LT &gt; &amp;t, const md_span&lt; T, RB, LB &gt; &amp;rhs, triangle which, diagonal diag=diagonal::explicit_diagonal)</div><div class="ttdoc">Solve T X = B in place for a triangular T.</div><div class="ttdef"><b>Definition</b> <a href="backend_8hpp_source.html#l00375">backend.hpp:375</a></div></div>
 <div class="ttc" id="agroup__core_html_gabf4bd97f5161c5ad18e5b83759d0ad9b"><div class="ttname"><a href="group__core.html#gabf4bd97f5161c5ad18e5b83759d0ad9b">snicholls::fsm::H</a></div><div class="ttdeci">constexpr history_t H</div><div class="ttdoc">The history marker, written as sml writes it: state&lt;idle&gt;(H).</div><div class="ttdef"><b>Definition</b> <a href="state__machine_8hpp_source.html#l00223">state_machine.hpp:223</a></div></div>
+<div class="ttc" id="agroup__core_html_gac308109ec20506a0a6938a66de6b56a9"><div class="ttname"><a href="group__core.html#gac308109ec20506a0a6938a66de6b56a9">snicholls::stats::beta</a></div><div class="ttdeci">constexpr double beta(G &amp;g, double a, double b) noexcept(noexcept(g()))</div><div class="ttdoc">A Beta(a, b) draw: X / (X + Y) for Gamma draws X and Y, in logarithms when a shape is below 1.</div><div class="ttdef"><b>Definition</b> <a href="gamma_8hpp_source.html#l00158">gamma.hpp:158</a></div></div>
 <div class="ttc" id="agroup__core_html_gad57508b817350326f8dc379ffb98e74a"><div class="ttname"><a href="group__core.html#gad57508b817350326f8dc379ffb98e74a">snicholls::linalg::matrix_view</a></div><div class="ttdeci">md_span&lt; T, 2, L &gt; matrix_view</div><div class="ttdoc">A matrix: a rank-2 view, strided by default (every layout converts to it).</div><div class="ttdef"><b>Definition</b> <a href="linalg_2types_8hpp_source.html#l00079">types.hpp:79</a></div></div>
 <div class="ttc" id="agroup__core_html_gae75e00b6fc9a2e79e7741ae131fe4178"><div class="ttname"><a href="group__core.html#gae75e00b6fc9a2e79e7741ae131fe4178">snicholls::fsm::state</a></div><div class="ttdeci">constexpr state_t&lt; S &gt; state</div><div class="ttdoc">state&lt;T&gt;: the state whose identity is the type T (sml&#39;s state&lt;idle&gt;, or a composite state&lt;sub&gt;).</div><div class="ttdef"><b>Definition</b> <a href="state__machine_8hpp_source.html#l00623">state_machine.hpp:623</a></div></div>
 <div class="ttc" id="agroup__core_html_gga04587c556fd6ca8c8d13ca465bf59921a81e073b428b50247daba38531dcf412a"><div class="ttname"><a href="group__core.html#gga04587c556fd6ca8c8d13ca465bf59921a81e073b428b50247daba38531dcf412a">snicholls::linalg::triangle::lower</a></div><div class="ttdeci">@ lower</div><div class="ttdoc">On and below the diagonal.</div><div class="ttdef"><b>Definition</b> <a href="linalg_2types_8hpp_source.html#l00175">types.hpp:175</a></div></div>

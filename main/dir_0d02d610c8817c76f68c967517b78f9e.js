@@ -3,6 +3,7 @@ var dir_0d02d610c8817c76f68c967517b78f9e =
     [ "accumulators.hpp", "accumulators_8hpp.html", null ],
     [ "bootstrap.hpp", "bootstrap_8hpp.html", "bootstrap_8hpp" ],
     [ "covariance.hpp", "covariance_8hpp.html", "covariance_8hpp" ],
+    [ "gamma.hpp", "gamma_8hpp.html", "gamma_8hpp" ],
     [ "kmeans.hpp", "kmeans_8hpp.html", "kmeans_8hpp" ],
     [ "low_discrepancy.hpp", "low__discrepancy_8hpp.html", "low__discrepancy_8hpp" ],
     [ "multivariate_normal.hpp", "multivariate__normal_8hpp.html", "multivariate__normal_8hpp" ],

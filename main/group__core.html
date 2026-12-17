@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.46.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.47.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -976,6 +976,8 @@ Files</h2></td></tr>
 <tr class="memdesc:bootstrap_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bootstrap, fast: resampling by indices, by multinomial or Poisson counts, balanced, or in blocks for time series. <br /></td></tr>
 <tr class="memitem:covariance_2Ehpp" id="r_covariance_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="covariance_8hpp.html">covariance.hpp</a></td></tr>
 <tr class="memdesc:covariance_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Covariance matrices from a history of returns: the sample estimate and Ledoit and Wolf's shrinkage. <br /></td></tr>
+<tr class="memitem:gamma_2Ehpp" id="r_gamma_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="gamma_8hpp.html">gamma.hpp</a></td></tr>
+<tr class="memdesc:gamma_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga9962a1f31d3c9413aaff3783340cf236" title="A Gamma(shape, scale) draw: Marsaglia and Tsang&#39;s method, boosted below shape 1.">snicholls::stats::gamma</a></span>, <span class="tt">exponential</span> and <span class="tt">beta</span>: Gamma(shape, scale), exponential and Beta draws from a full-range generator, reproducible from a seed. <br /></td></tr>
 <tr class="memitem:kmeans_2Ehpp" id="r_kmeans_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="kmeans_8hpp.html">kmeans.hpp</a></td></tr>
 <tr class="memdesc:kmeans_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gad70ef22ba80b651b061f1e0e245f07f9" title="k-means from restarts starts of k distinct points each (SciPy&#39;s kmeans with an integer k).">snicholls::stats::kmeans</a></span>, <span class="tt">lloyd</span> and <span class="tt">assign</span>: k-means clustering as SciPy's <span class="tt">scipy.cluster.vq.kmeans</span> does it. <br /></td></tr>
 <tr class="memitem:low_5Fdiscrepancy_2Ehpp" id="r_low_5Fdiscrepancy_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="low__discrepancy_8hpp.html">low_discrepancy.hpp</a></td></tr>
@@ -996,8 +998,12 @@ Files</h2></td></tr>
 <tr class="memdesc:stats_2resample_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gabdc91d0eeaac091ea3395d17a89fd42c" title="Systematic resampling: one uniform U, draws at (i + U) / M.">snicholls::stats::systematic_resample</a></span>, <span class="tt">stratified_resample</span>, <span class="tt">multinomial_resample</span>, <span class="tt">residual_resample</span>, <span class="tt">effective_sample_size</span> and log-weight normalisation: the resampling step of particle filters. <br /></td></tr>
 <tr class="memitem:uniform_5Fint_2Ehpp" id="r_uniform_5Fint_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="uniform__int_8hpp.html">uniform_int.hpp</a></td></tr>
 <tr class="memdesc:uniform__int_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">uniform_int&lt;T, D&gt;</span>: a drop-in <span class="tt">std::uniform_int_distribution</span> whose draws are named, not left to the standard library: core's own, or libstdc++'s or libc++'s reproduced to the bit on every platform. <br /></td></tr>
+<tr class="memitem:jacobi_2Ehpp" id="r_jacobi_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="jacobi_8hpp.html">jacobi.hpp</a></td></tr>
+<tr class="memdesc:jacobi_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1stochastic_1_1jacobi.html" title="The Jacobi diffusion dX = κ(θ - X)dt + σ sqrt((X - a)(b - X)) dW on [a, b].">snicholls::stochastic::jacobi</a></span>: the Jacobi diffusion dX = κ(θ - X)dt + σ sqrt((X - a)(b - X)) dW on [a, b], its exact conditional mean and variance, its stationary Beta law, the boundary condition, and two simulation steps that never leave [a, b]. <br /></td></tr>
 <tr class="memitem:martingale_2Ehpp" id="r_martingale_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="martingale_8hpp.html">martingale.hpp</a></td></tr>
 <tr class="memdesc:martingale_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Martingale tools: the Doob decomposition, the martingale transform, quadratic variation, Markov chains, and tests of the martingale hypothesis. <br /></td></tr>
+<tr class="memitem:ornstein_5Fuhlenbeck_2Ehpp" id="r_ornstein_5Fuhlenbeck_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ornstein__uhlenbeck_8hpp.html">ornstein_uhlenbeck.hpp</a></td></tr>
+<tr class="memdesc:ornstein__uhlenbeck_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html" title="The Ornstein-Uhlenbeck process dX = κ(θ - X)dt + σ dW: a level reverting to θ at rate κ.">snicholls::stochastic::ornstein_uhlenbeck</a></span>: the scalar mean-reverting process dX = κ(θ - X)dt + σ dW, its exact transition over any step, its stationary law and an exact sampling step. <br /></td></tr>
 <tr class="memitem:snell_2Ehpp" id="r_snell_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="snell_8hpp.html">snell.hpp</a></td></tr>
 <tr class="memdesc:snell_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Snell envelope: the value of stopping optimally on a finite Markov chain, its stopping region, and its Doob-Meyer compensator. <br /></td></tr>
 <tr class="memitem:ascii_2Ehpp" id="r_ascii_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ascii_8hpp.html">ascii.hpp</a></td></tr>
@@ -1062,6 +1068,10 @@ Files</h2></td></tr>
 <tr class="memdesc:measurement_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1tracking_1_1linear__gaussian.html" title="The mapped state components plus Gaussian noise: z = H x + v (Stone Soup&#39;s LinearGaussian).">snicholls::tracking::linear_gaussian</a></span>, <span class="tt">bearing_range</span>, <span class="tt">elevation_bearing_range</span> and the other sensor models: what a sensor measures of a state, its Jacobian, its noise, and which components are angles. <br /></td></tr>
 <tr class="memitem:mixture_2Ehpp" id="r_mixture_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mixture_8hpp.html">mixture.hpp</a></td></tr>
 <tr class="memdesc:mixture_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga72079f32aa5a6152ab17997367d35027" title="The single Gaussian with the mixture&#39;s mean and covariance.">snicholls::tracking::reduce_to_single</a></span>, <span class="tt">merge_pair</span>, <span class="tt">runnalls_cost</span> and <span class="tt">reduce_mixture</span>: Gaussian mixtures kept small enough to carry forward. <br /></td></tr>
+<tr class="memitem:particle_2Ehpp" id="r_particle_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="particle_8hpp.html">particle.hpp</a></td></tr>
+<tr class="memdesc:particle_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ga63d08f76aa27e0a21290c0e1c53a8362" title="Moves every particle by the model and adds process noise drawn from N(0, Q(dt)) (Stone Soup&#39;s Particl...">snicholls::tracking::particle_predict</a></span>, <span class="tt">particle_update</span>, <span class="tt">particle_estimate</span> and <span class="tt">particle_resample</span>: the bootstrap particle filter's steps over the caller's particles and log weights. <br /></td></tr>
+<tr class="memitem:poisson_5Fgamma_2Ehpp" id="r_poisson_5Fgamma_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="poisson__gamma_8hpp.html">poisson_gamma.hpp</a></td></tr>
+<tr class="memdesc:poisson__gamma_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structsnicholls_1_1tracking_1_1gamma__intensity.html" title="A Gamma(shape α, rate β) belief about an intensity λ.">snicholls::tracking::gamma_intensity</a></span> with <span class="tt">intensity_predict</span>, <span class="tt">intensity_update</span> and the negative-binomial predictive: West and Harrison's dynamic Poisson-gamma filter for an arrival rate seen only through counts. <br /></td></tr>
 <tr class="memitem:transition_2Ehpp" id="r_transition_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transition_8hpp.html">transition.hpp</a></td></tr>
 <tr class="memdesc:transition_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#gaa95da3c5f535f93495427bad77597605" title="Constant velocity (white-noise acceleration): (x, ẋ).">snicholls::tracking::constant_velocity</a></span>, <span class="tt">singer</span>, <span class="tt">constant_turn</span>, <span class="tt">combined</span> and the other motion models: how a state moves over a time step, and how uncertain the move is. <br /></td></tr>
 <tr class="memitem:unscented_2Ehpp" id="r_unscented_2Ehpp"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="unscented_8hpp.html">unscented.hpp</a></td></tr>
@@ -3284,12 +3294,22 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The best model found.  <a href="structsnicholls_1_1stats_1_1ransac__result.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Astats_3A_3Auniform_5Fint_3C_20T_2C_20D_20_3E" id="r_snicholls_3A_3Astats_3A_3Auniform_5Fint_3C_20T_2C_20D_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1stats_1_1uniform__int.html">snicholls::stats::uniform_int&lt; T, D &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A uniform integer in <span class="tt">[<a class="el" href="classsnicholls_1_1stats_1_1uniform__int.html#afac14b8f3f3ddb447225ff837f20f8eb" title="The smallest value.">a</a>, <a class="el" href="classsnicholls_1_1stats_1_1uniform__int.html#a2fd5c3336a49e342375771c40fb7f0cf" title="The largest value.">b</a>]</span>, drawn by the algorithm <span class="tt">D</span> names: a drop-in for <span class="tt">std::uniform_int_distribution&lt;T&gt;</span> whose output does not depend on the standard library.  <a href="classsnicholls_1_1stats_1_1uniform__int.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Astochastic_3A_3Abeta_5Fshapes_3C_20T_20_3E" id="r_snicholls_3A_3Astochastic_3A_3Abeta_5Fshapes_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1stochastic_1_1beta__shapes.html">snicholls::stochastic::beta_shapes&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The two shapes of a Beta law.  <a href="structsnicholls_1_1stochastic_1_1beta__shapes.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Astochastic_3A_3Ajacobi_5Fboundaries" id="r_snicholls_3A_3Astochastic_3A_3Ajacobi_5Fboundaries"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1stochastic_1_1jacobi__boundaries.html">snicholls::stochastic::jacobi_boundaries</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether each end of a Jacobi diffusion's interval is unattainable from inside (the Feller-type condition).  <a href="structsnicholls_1_1stochastic_1_1jacobi__boundaries.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Astochastic_3A_3Ajacobi_3C_20T_20_3E" id="r_snicholls_3A_3Astochastic_3A_3Ajacobi_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1stochastic_1_1jacobi.html">snicholls::stochastic::jacobi&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Jacobi diffusion dX = κ(θ - X)dt + σ sqrt((X - a)(b - X)) dW on <span class="tt">[a, b]</span>.  <a href="structsnicholls_1_1stochastic_1_1jacobi.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Astochastic_3A_3Adoob_5Fparts" id="r_snicholls_3A_3Astochastic_3A_3Adoob_5Fparts"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1stochastic_1_1doob__parts.html">snicholls::stochastic::doob_parts</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A path split as <span class="tt">X_t = X_0 + M_t + A_t</span>: the martingale part and the predictable compensator, both 0 at time 0.  <a href="structsnicholls_1_1stochastic_1_1doob__parts.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Astochastic_3A_3Amarkov_5Fchain" id="r_snicholls_3A_3Astochastic_3A_3Amarkov_5Fchain"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classsnicholls_1_1stochastic_1_1markov__chain.html">snicholls::stochastic::markov_chain</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A time-homogeneous Markov chain on states <span class="tt">0 .. n-1</span>: <span class="tt">p(i, j)</span> is the probability of moving from <span class="tt">i</span> to <span class="tt">j</span>.  <a href="classsnicholls_1_1stochastic_1_1markov__chain.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Astochastic_3A_3Atest_5Fresult" id="r_snicholls_3A_3Astochastic_3A_3Atest_5Fresult"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1stochastic_1_1test__result.html">snicholls::stochastic::test_result</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A test statistic and its p-value.  <a href="structsnicholls_1_1stochastic_1_1test__result.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Astochastic_3A_3Alinear_5Fgaussian_5Fstep_3C_20T_20_3E" id="r_snicholls_3A_3Astochastic_3A_3Alinear_5Fgaussian_5Fstep_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1stochastic_1_1linear__gaussian__step.html">snicholls::stochastic::linear_gaussian_step&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One step of a scalar linear-Gaussian model: <span class="tt">x' = <a class="el" href="structsnicholls_1_1stochastic_1_1linear__gaussian__step.html#aec6ed28449e88e68edfaa4afb04f0aee" title="The transition coefficient.">f</a> x + <a class="el" href="structsnicholls_1_1stochastic_1_1linear__gaussian__step.html#afdbe09aac58cba29ea459d63a3510ea0" title="The constant added.">offset</a> + N(0, q)</span>.  <a href="structsnicholls_1_1stochastic_1_1linear__gaussian__step.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Astochastic_3A_3Aornstein_5Fuhlenbeck_3C_20T_20_3E" id="r_snicholls_3A_3Astochastic_3A_3Aornstein_5Fuhlenbeck_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html">snicholls::stochastic::ornstein_uhlenbeck&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Ornstein-Uhlenbeck process dX = κ(θ - X)dt + σ dW: a level reverting to <span class="tt">θ</span> at rate <span class="tt">κ</span>.  <a href="structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Astochastic_3A_3Afixed_5Fsnell_3C_20States_2C_20Horizon_20_3E" id="r_snicholls_3A_3Astochastic_3A_3Afixed_5Fsnell_3C_20States_2C_20Horizon_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1stochastic_1_1fixed__snell.html">snicholls::stochastic::fixed_snell&lt; States, Horizon &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Snell envelope of a fixed-size chain: the value, and what continuing is worth, at every time and state.  <a href="structsnicholls_1_1stochastic_1_1fixed__snell.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Astochastic_3A_3Asnell" id="r_snicholls_3A_3Astochastic_3A_3Asnell"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1stochastic_1_1snell.html">snicholls::stochastic::snell</a></td></tr>
@@ -3410,10 +3430,14 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A mixture component: a weight and a Gaussian.  <a href="structsnicholls_1_1tracking_1_1weighted__gaussian.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Atracking_3A_3Amixture_5Freduction_3C_20T_20_3E" id="r_snicholls_3A_3Atracking_3A_3Amixture_5Freduction_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1tracking_1_1mixture__reduction.html">snicholls::tracking::mixture_reduction&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The settings of <span class="tt"><a class="el" href="#ga5f9f2aae6c21f27ce985c6e1edfa291d" title="Prunes, merges and truncates a mixture in place, as Stone Soup&#39;s GaussianMixtureReducer does.">reduce_mixture</a></span>, Stone Soup's <span class="tt">GaussianMixtureReducer</span> defaults.  <a href="structsnicholls_1_1tracking_1_1mixture__reduction.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atracking_3A_3Agamma_5Fintensity_3C_20T_20_3E" id="r_snicholls_3A_3Atracking_3A_3Agamma_5Fintensity_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1tracking_1_1gamma__intensity.html">snicholls::tracking::gamma_intensity&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Gamma(shape α, rate β) belief about an intensity λ.  <a href="structsnicholls_1_1tracking_1_1gamma__intensity.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Atracking_3A_3Aconstant_5Fnth_5Fderivative_3C_20T_2C_20N_20_3E" id="r_snicholls_3A_3Atracking_3A_3Aconstant_5Fnth_5Fderivative_3C_20T_2C_20N_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1tracking_1_1constant__nth__derivative.html">snicholls::tracking::constant_nth_derivative&lt; T, N &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A value and its first <span class="tt">N</span> derivatives, the <span class="tt">N</span>-th constant but for white noise of diffusion <span class="tt"><a class="el" href="structsnicholls_1_1tracking_1_1constant__nth__derivative.html#a280f2617d31eb62513526f39e16f031e" title="The noise diffusion coefficient (Stone Soup&#39;s noise_diff_coeff).">q</a></span>.  <a href="structsnicholls_1_1tracking_1_1constant__nth__derivative.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Atracking_3A_3Anth_5Fderivative_5Fdecay_3C_20T_2C_20N_20_3E" id="r_snicholls_3A_3Atracking_3A_3Anth_5Fderivative_5Fdecay_3C_20T_2C_20N_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1tracking_1_1nth__derivative__decay.html">snicholls::tracking::nth_derivative_decay&lt; T, N &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A value and its first <span class="tt">N</span> derivatives, the <span class="tt">N</span>-th decaying at rate <span class="tt"><a class="el" href="structsnicholls_1_1tracking_1_1nth__derivative__decay.html#a41a6f60081ad3effe61de2d0b5b75159" title="The damping coefficient (Singer&#39;s 1 / decorrelation time), above zero.">k</a></span> and driven by white noise of diffusion <span class="tt"><a class="el" href="structsnicholls_1_1tracking_1_1nth__derivative__decay.html#ad920ccf271efe16224642d1692140cc1" title="The noise diffusion coefficient.">q</a></span> (Stone Soup's <span class="tt">NthDerivativeDecay</span>).  <a href="structsnicholls_1_1tracking_1_1nth__derivative__decay.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atracking_3A_3Amean_5Freverting_3C_20T_20_3E" id="r_snicholls_3A_3Atracking_3A_3Amean_5Freverting_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1tracking_1_1mean__reverting.html">snicholls::tracking::mean_reverting&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A level reverting to <span class="tt">θ</span>, <span class="tt">dX = κ(θ - X)dt + σ dW</span> (<span class="tt"><a class="el" href="structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html" title="The Ornstein-Uhlenbeck process dX = κ(θ - X)dt + σ dW: a level reverting to θ at rate κ.">stochastic::ornstein_uhlenbeck</a></span> as a one-state model): a basis, a spread, the logarithm of an intensity. Not Stone Soup's <span class="tt">OrnsteinUhlenbeck</span>, whose velocity decays to zero; Stone Soup has no mean-reverting level.  <a href="structsnicholls_1_1tracking_1_1mean__reverting.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Atracking_3A_3Asinger_5Fapproximate_3C_20T_20_3E" id="r_snicholls_3A_3Atracking_3A_3Asinger_5Fapproximate_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1tracking_1_1singer__approximate.html">snicholls::tracking::singer_approximate&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Singer's transition with constant acceleration's process noise (Stone Soup's <span class="tt">SingerApproximate</span>).  <a href="structsnicholls_1_1tracking_1_1singer__approximate.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Atracking_3A_3Aknown_5Fturn_5Frate_3C_20T_20_3E" id="r_snicholls_3A_3Atracking_3A_3Aknown_5Fturn_5Frate_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1tracking_1_1known__turn__rate.html">snicholls::tracking::known_turn_rate&lt; T &gt;</a></td></tr>
@@ -3527,7 +3551,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:gaa1583aa0ec8823339a420408e653e40a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Portable <span class="tt">?</span> as a statement, discarding the value: returns the error of <span class="tt">expr</span> if there is one.  <br /></td></tr>
 <tr class="memitem:ga4402bc98a6b5059cc7188522bf2c869a" id="r_ga4402bc98a6b5059cc7188522bf2c869a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4402bc98a6b5059cc7188522bf2c869a">SNICHOLLS_CORE_VERSION_MAJOR</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga4402bc98a6b5059cc7188522bf2c869a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Major version of snicholls-core.  <br /></td></tr>
-<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;46</td></tr>
+<tr class="memitem:gadf931df5254614d71dc7949035714742" id="r_gadf931df5254614d71dc7949035714742"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf931df5254614d71dc7949035714742">SNICHOLLS_CORE_VERSION_MINOR</a>&#160;&#160;&#160;47</td></tr>
 <tr class="memdesc:gadf931df5254614d71dc7949035714742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minor version of snicholls-core.  <br /></td></tr>
 <tr class="memitem:ga1c04de6f815f1793a0d304d63ec0ea57" id="r_ga1c04de6f815f1793a0d304d63ec0ea57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1c04de6f815f1793a0d304d63ec0ea57">SNICHOLLS_CORE_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga1c04de6f815f1793a0d304d63ec0ea57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patch version of snicholls-core.  <br /></td></tr>
@@ -8428,6 +8452,15 @@ requires (<a class="el" href="#gac378adc832f95a657fe4dadce886e286">default_alpha
 <tr class="memitem:ga2d0ddbcfa95cd97a02100d7818c45148" id="r_ga2d0ddbcfa95cd97a02100d7818c45148"><td class="memTemplParams" colspan="2">template&lt;std::ranges::input_range Rows&gt; </td></tr>
 <tr class="memitem:ga2d0ddbcfa95cd97a02100d7818c45148 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structsnicholls_1_1stats_1_1covariance__matrix.html">covariance_matrix</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2d0ddbcfa95cd97a02100d7818c45148">snicholls::stats::ledoit_wolf</a> (const Rows &amp;rows)</td></tr>
 <tr class="memdesc:ga2d0ddbcfa95cd97a02100d7818c45148"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ledoit and Wolf's shrunk covariance: <span class="tt">(1 - s) S + s mu I</span>, with <span class="tt">s</span> estimated from the data.  <br /></td></tr>
+<tr class="memitem:ga9d55a5f253f2d32141447ad85bbcc3d9" id="r_ga9d55a5f253f2d32141447ad85bbcc3d9"><td class="memTemplParams" colspan="2">template&lt;full_range_generator G&gt; </td></tr>
+<tr class="memitem:ga9d55a5f253f2d32141447ad85bbcc3d9 template"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga9d55a5f253f2d32141447ad85bbcc3d9">snicholls::stats::exponential</a> (G &amp;g, double <a class="el" href="classsnicholls_1_1rate.html">rate</a>=1.0) noexcept(noexcept(g()))</td></tr>
+<tr class="memdesc:ga9d55a5f253f2d32141447ad85bbcc3d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">An exponential draw, <span class="tt">-log(u) / <a class="el" href="classsnicholls_1_1rate.html" title="The price of one whole unit of from in whole units of to, as an exact ratio.">rate</a></span> for one uniform <span class="tt">u</span> in <span class="tt">(0, 1]</span>.  <br /></td></tr>
+<tr class="memitem:ga9962a1f31d3c9413aaff3783340cf236" id="r_ga9962a1f31d3c9413aaff3783340cf236"><td class="memTemplParams" colspan="2">template&lt;full_range_generator G&gt; </td></tr>
+<tr class="memitem:ga9962a1f31d3c9413aaff3783340cf236 template"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga9962a1f31d3c9413aaff3783340cf236">snicholls::stats::gamma</a> (G &amp;g, double shape, double <a class="el" href="structsnicholls_1_1scale.html">scale</a>=1.0) noexcept(noexcept(g()))</td></tr>
+<tr class="memdesc:ga9962a1f31d3c9413aaff3783340cf236"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Gamma(shape, scale) draw: Marsaglia and Tsang's method, boosted below shape 1.  <br /></td></tr>
+<tr class="memitem:gac308109ec20506a0a6938a66de6b56a9" id="r_gac308109ec20506a0a6938a66de6b56a9"><td class="memTemplParams" colspan="2">template&lt;full_range_generator G&gt; </td></tr>
+<tr class="memitem:gac308109ec20506a0a6938a66de6b56a9 template"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gac308109ec20506a0a6938a66de6b56a9">snicholls::stats::beta</a> (G &amp;g, double a, double b) noexcept(noexcept(g()))</td></tr>
+<tr class="memdesc:gac308109ec20506a0a6938a66de6b56a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Beta(a, b) draw: <span class="tt">X / (X + Y)</span> for Gamma draws <span class="tt">X</span> and <span class="tt">Y</span>, in logarithms when a shape is below 1.  <br /></td></tr>
 <tr class="memitem:gae52cf54be1a13351ab24468bcbd1cc56" id="r_gae52cf54be1a13351ab24468bcbd1cc56"><td class="memTemplParams" colspan="2">template&lt;point_range P, point_range C&gt; <br />
 requires std::same_as&lt;std::ranges::range_value_t&lt;P&gt;, std::remove_cv_t&lt;std::ranges::range_value_t&lt;C&gt;&gt;&gt;</td></tr>
 <tr class="memitem:gae52cf54be1a13351ab24468bcbd1cc56 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae52cf54be1a13351ab24468bcbd1cc56">snicholls::stats::assign</a> (const P &amp;points, const C &amp;centroids, std::span&lt; std::size_t &gt; labels) noexcept</td></tr>
@@ -8891,6 +8924,41 @@ requires (generic_measurement_model&lt;Model&gt; || generic_transition_model&lt;
 <tr class="memitem:ga5f9f2aae6c21f27ce985c6e1edfa291d" id="r_ga5f9f2aae6c21f27ce985c6e1edfa291d"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T, std::size_t N&gt; </td></tr>
 <tr class="memitem:ga5f9f2aae6c21f27ce985c6e1edfa291d template"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5f9f2aae6c21f27ce985c6e1edfa291d">snicholls::tracking::reduce_mixture</a> (std::span&lt; <a class="el" href="structsnicholls_1_1tracking_1_1weighted__gaussian.html">weighted_gaussian</a>&lt; T, N &gt; &gt; components, const <a class="el" href="structsnicholls_1_1tracking_1_1mixture__reduction.html">mixture_reduction</a>&lt; T &gt; &amp;options={}) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
 <tr class="memdesc:ga5f9f2aae6c21f27ce985c6e1edfa291d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prunes, merges and truncates a mixture in place, as Stone Soup's <span class="tt">GaussianMixtureReducer</span> does.  <br /></td></tr>
+<tr class="memitem:gada60d490ecdd8494691db57053b6aa27" id="r_gada60d490ecdd8494691db57053b6aa27"><td class="memTemplParams" colspan="2">template&lt;transition_model M, typename S, stats::full_range_generator G&gt; <br />
+requires stats::normal_sampler&lt;std::remove_reference_t&lt;S&gt;, G&gt;</td></tr>
+<tr class="memitem:gada60d490ecdd8494691db57053b6aa27 template"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gada60d490ecdd8494691db57053b6aa27">snicholls::tracking::particle_predict_factored</a> (std::span&lt; <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; typename M::value_type, M::dim &gt; &gt; particles, const M &amp;model, typename M::value_type dt, const <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; typename M::value_type, M::dim, M::dim &gt; &amp;l, S &amp;&amp;sampler, G &amp;g) noexcept(noexcept(sampler(g)) &amp;&amp;linalg::detail::nothrow_scalar&lt; typename M::value_type &gt;)</td></tr>
+<tr class="memdesc:gada60d490ecdd8494691db57053b6aa27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves every particle by the model and adds process noise <span class="tt">L z</span>, <span class="tt">L Lᵀ = Q(dt)</span> already formed.  <br /></td></tr>
+<tr class="memitem:ga63d08f76aa27e0a21290c0e1c53a8362" id="r_ga63d08f76aa27e0a21290c0e1c53a8362"><td class="memTemplParams" colspan="2">template&lt;transition_model M, typename S, stats::full_range_generator G&gt; <br />
+requires stats::normal_sampler&lt;std::remove_reference_t&lt;S&gt;, G&gt;</td></tr>
+<tr class="memitem:ga63d08f76aa27e0a21290c0e1c53a8362 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; void, <a class="el" href="#ga5022bc05054efff84b4729afa44d90a0">linalg::error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga63d08f76aa27e0a21290c0e1c53a8362">snicholls::tracking::particle_predict</a> (std::span&lt; <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; typename M::value_type, M::dim &gt; &gt; particles, const M &amp;model, typename M::value_type dt, S &amp;&amp;sampler, G &amp;g) noexcept(noexcept(sampler(g)) &amp;&amp;linalg::detail::nothrow_scalar&lt; typename M::value_type &gt;)</td></tr>
+<tr class="memdesc:ga63d08f76aa27e0a21290c0e1c53a8362"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves every particle by the model and adds process noise drawn from <span class="tt">N(0, Q(dt))</span> (Stone Soup's <span class="tt">ParticlePredictor</span>).  <br /></td></tr>
+<tr class="memitem:gabb728be289df6132bbac69821e61aaac" id="r_gabb728be289df6132bbac69821e61aaac"><td class="memTemplParams" colspan="2">template&lt;typename X, typename T, typename F&gt; </td></tr>
+<tr class="memitem:gabb728be289df6132bbac69821e61aaac template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gabb728be289df6132bbac69821e61aaac">snicholls::tracking::particle_update</a> (std::span&lt; const X &gt; particles, std::span&lt; T &gt; log_weights, F &amp;&amp;<a class="el" href="#gac4815ff1a2a151ed6039ac4535e33997">log_likelihood</a>) noexcept(noexcept(T(<a class="el" href="#gac4815ff1a2a151ed6039ac4535e33997">log_likelihood</a>(particles[0]))) &amp;&amp;linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:gabb728be289df6132bbac69821e61aaac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reweights the particles by any likelihood and normalises: <span class="tt">log wᵢ += <a class="el" href="#gac4815ff1a2a151ed6039ac4535e33997" title="log N(r; 0, S) = -(rᵀ S⁻¹ r + log det S + m log 2π) / 2.">log_likelihood</a>(xᵢ)</span>.  <br /></td></tr>
+<tr class="memitem:gabfe02472246b06ea8caa35873fd05da5" id="r_gabfe02472246b06ea8caa35873fd05da5"><td class="memTemplParams" colspan="2">template&lt;measurement_model S&gt; </td></tr>
+<tr class="memitem:gabfe02472246b06ea8caa35873fd05da5 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; typename S::value_type, <a class="el" href="#ga5022bc05054efff84b4729afa44d90a0">linalg::error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gabfe02472246b06ea8caa35873fd05da5">snicholls::tracking::particle_update</a> (std::span&lt; const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; typename S::value_type, S::state_dim &gt; &gt; particles, std::span&lt; typename S::value_type &gt; log_weights, const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; typename S::value_type, S::measurement_dim &gt; &amp;z, const S &amp;sensor) noexcept(linalg::detail::nothrow_scalar&lt; typename S::value_type &gt;)</td></tr>
+<tr class="memdesc:gabfe02472246b06ea8caa35873fd05da5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reweights the particles by a sensor's Gaussian likelihood and normalises (Stone Soup's <span class="tt">ParticleUpdater</span>): <span class="tt">log wᵢ += log N(z ⊖ h(xᵢ); 0, R)</span>.  <br /></td></tr>
+<tr class="memitem:gacf86692d17794d98ce5b2564090c00ff" id="r_gacf86692d17794d98ce5b2564090c00ff"><td class="memTemplParams" colspan="2">template&lt;linalg::scalar T, std::size_t N&gt; </td></tr>
+<tr class="memitem:gacf86692d17794d98ce5b2564090c00ff template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1tracking_1_1gaussian.html">gaussian</a>&lt; T, N &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gacf86692d17794d98ce5b2564090c00ff">snicholls::tracking::particle_estimate</a> (std::span&lt; const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &gt; particles, std::span&lt; const T &gt; log_weights) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:gacf86692d17794d98ce5b2564090c00ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">The particles' weighted mean and covariance (Stone Soup's <span class="tt">ParticleState.mean</span> and <span class="tt">covar</span>).  <br /></td></tr>
+<tr class="memitem:ga3d1d3b7946e278b2c37d0f71836a4323" id="r_ga3d1d3b7946e278b2c37d0f71836a4323"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga3d1d3b7946e278b2c37d0f71836a4323 template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga3d1d3b7946e278b2c37d0f71836a4323">snicholls::tracking::particle_effective_sample_size</a> (std::span&lt; const T &gt; log_weights) noexcept(linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga3d1d3b7946e278b2c37d0f71836a4323"><td class="mdescLeft">&#160;</td><td class="mdescRight">The effective sample size of log weights, <span class="tt">(Σ w)² / Σ w²</span>.  <br /></td></tr>
+<tr class="memitem:ga482a60ee6bf1d2ed671ab647677b9c7d" id="r_ga482a60ee6bf1d2ed671ab647677b9c7d"><td class="memTemplParams" colspan="2">template&lt;typename X, typename T, stats::full_range_generator G&gt; </td></tr>
+<tr class="memitem:ga482a60ee6bf1d2ed671ab647677b9c7d template"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga482a60ee6bf1d2ed671ab647677b9c7d">snicholls::tracking::particle_resample</a> (std::span&lt; X &gt; particles, std::span&lt; T &gt; log_weights, std::span&lt; std::size_t &gt; indices, std::span&lt; X &gt; scratch, G &amp;g) noexcept(noexcept(g()) &amp;&amp;std::is_nothrow_copy_assignable_v&lt; X &gt; &amp;&amp;linalg::detail::nothrow_scalar&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga482a60ee6bf1d2ed671ab647677b9c7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Systematic resampling of the particles by their weights; the log weights reset to <span class="tt">-log N</span>.  <br /></td></tr>
+<tr class="memitem:ga837b83635a3876deb34f4355e0557e52" id="r_ga837b83635a3876deb34f4355e0557e52"><td class="memTemplParams" colspan="2">template&lt;math::math_number T&gt; </td></tr>
+<tr class="memitem:ga837b83635a3876deb34f4355e0557e52 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1tracking_1_1gamma__intensity.html">gamma_intensity</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga837b83635a3876deb34f4355e0557e52">snicholls::tracking::intensity_predict</a> (const <a class="el" href="structsnicholls_1_1tracking_1_1gamma__intensity.html">gamma_intensity</a>&lt; T &gt; &amp;s, std::type_identity_t&lt; T &gt; discount) noexcept(detail::poisson_gamma::nothrow&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga837b83635a3876deb34f4355e0557e52"><td class="mdescLeft">&#160;</td><td class="mdescRight">The discounted prediction: <span class="tt">α ← ω α</span>, <span class="tt">β ← ω β</span>; the mean is kept, the variance divided by <span class="tt">ω</span>.  <br /></td></tr>
+<tr class="memitem:gaf358f24cfb67806e24722c9f7196a676" id="r_gaf358f24cfb67806e24722c9f7196a676"><td class="memTemplParams" colspan="2">template&lt;math::math_number T&gt; </td></tr>
+<tr class="memitem:gaf358f24cfb67806e24722c9f7196a676 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1tracking_1_1gamma__intensity.html">gamma_intensity</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf358f24cfb67806e24722c9f7196a676">snicholls::tracking::intensity_update</a> (const <a class="el" href="structsnicholls_1_1tracking_1_1gamma__intensity.html">gamma_intensity</a>&lt; T &gt; &amp;s, std::uint64_t count, std::type_identity_t&lt; T &gt; exposure) noexcept(detail::poisson_gamma::nothrow&lt; T &gt;)</td></tr>
+<tr class="memdesc:gaf358f24cfb67806e24722c9f7196a676"><td class="mdescLeft">&#160;</td><td class="mdescRight">The conjugate update with <span class="tt">k</span> events over exposure <span class="tt">e</span>: <span class="tt">α ← α + k</span>, <span class="tt">β ← β + e</span>.  <br /></td></tr>
+<tr class="memitem:ga77f96df5508d2603867ad92a3a865432" id="r_ga77f96df5508d2603867ad92a3a865432"><td class="memTemplParams" colspan="2">template&lt;math::math_number T&gt; </td></tr>
+<tr class="memitem:ga77f96df5508d2603867ad92a3a865432 template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga77f96df5508d2603867ad92a3a865432">snicholls::tracking::intensity_log_predictive</a> (const <a class="el" href="structsnicholls_1_1tracking_1_1gamma__intensity.html">gamma_intensity</a>&lt; T &gt; &amp;s, std::uint64_t count, std::type_identity_t&lt; T &gt; exposure) noexcept(detail::poisson_gamma::nothrow&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga77f96df5508d2603867ad92a3a865432"><td class="mdescLeft">&#160;</td><td class="mdescRight">The log-probability of <span class="tt">k</span> events over exposure <span class="tt">e</span> under the belief: the negative binomial.  <br /></td></tr>
+<tr class="memitem:gae0843bb2d99d8f666e7f0424452f28b7" id="r_gae0843bb2d99d8f666e7f0424452f28b7"><td class="memTemplParams" colspan="2">template&lt;math::math_number T&gt; </td></tr>
+<tr class="memitem:gae0843bb2d99d8f666e7f0424452f28b7 template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae0843bb2d99d8f666e7f0424452f28b7">snicholls::tracking::intensity_predictive</a> (const <a class="el" href="structsnicholls_1_1tracking_1_1gamma__intensity.html">gamma_intensity</a>&lt; T &gt; &amp;s, std::uint64_t count, std::type_identity_t&lt; T &gt; exposure) noexcept(detail::poisson_gamma::nothrow&lt; T &gt;)</td></tr>
+<tr class="memdesc:gae0843bb2d99d8f666e7f0424452f28b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The probability of <span class="tt">k</span> events over exposure <span class="tt">e</span> under the belief: the negative binomial.  <br /></td></tr>
 <tr class="memitem:gadf3c412fe458ac65b949d015fd871651" id="r_gadf3c412fe458ac65b949d015fd871651"><td class="memTemplParams" colspan="2">template&lt;transition_model M, transition_model... Ms&gt; </td></tr>
 <tr class="memitem:gadf3c412fe458ac65b949d015fd871651 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structsnicholls_1_1tracking_1_1combined.html">combined</a>&lt; M, Ms... &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf3c412fe458ac65b949d015fd871651">snicholls::tracking::combine</a> (const M &amp;m, const Ms &amp;... ms) noexcept(linalg::detail::nothrow_scalar&lt; typename M::value_type &gt;)</td></tr>
 <tr class="memdesc:gadf3c412fe458ac65b949d015fd871651"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a <span class="tt"><a class="el" href="structsnicholls_1_1tracking_1_1combined.html" title="Several models side by side, each over its own block of the state: block-diagonal F and Q (Stone Soup...">combined</a></span> from model values.  <br /></td></tr>
@@ -9858,7 +9926,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;46</td>
+          <td class="memname">#define SNICHOLLS_CORE_VERSION_MINOR&#160;&#160;&#160;47</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -10609,7 +10677,7 @@ template&lt;linalg::scalar T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00272">272</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00274">274</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 
 </div>
 </div>
@@ -10635,7 +10703,7 @@ template&lt;linalg::scalar T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00268">268</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00270">270</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 
 </div>
 </div>
@@ -11691,7 +11759,7 @@ template&lt;linalg::scalar T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00351">351</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00353">353</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 
 </div>
 </div>
@@ -12061,7 +12129,7 @@ template&lt;linalg::scalar T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00264">264</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00266">266</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 
 </div>
 </div>
@@ -12566,7 +12634,7 @@ template&lt;linalg::scalar T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00355">355</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00357">357</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 
 </div>
 </div>
@@ -22169,6 +22237,61 @@ template&lt;game_value T&gt; </div>
 
 </div>
 </div>
+<a id="gac308109ec20506a0a6938a66de6b56a9" name="gac308109ec20506a0a6938a66de6b56a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac308109ec20506a0a6938a66de6b56a9">&#9670;&#160;</a></span>beta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;full_range_generator G&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double snicholls::stats::beta </td>
+          <td>(</td>
+          <td class="paramtype">G &amp;</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A Beta(a, b) draw: <span class="tt">X / (X + Y)</span> for Gamma draws <span class="tt">X</span> and <span class="tt">Y</span>, in logarithms when a shape is below 1. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">G</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1full__range__generator.html" title="A generator of 32 or 64 full bits: [0, 2^32) or [0, 2^64).">full_range_generator</a></span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>The generator: the draws of <span class="tt">X</span>, then those of <span class="tt">Y</span>. </td></tr>
+    <tr><td class="paramname">a</td><td>The first shape, above zero. </td></tr>
+    <tr><td class="paramname">b</td><td>The second shape, above zero: the mean is <span class="tt">a / (a + b)</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The draw, in <span class="tt">[0, 1]</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="gamma_8hpp_source.html#l00158">158</a> of file <a class="el" href="gamma_8hpp_source.html">gamma.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ga6f206f754bbb7b07ba0ee9f44fbc4e6d" name="ga6f206f754bbb7b07ba0ee9f44fbc4e6d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga6f206f754bbb7b07ba0ee9f44fbc4e6d">&#9670;&#160;</a></span>binomial() <span class="overload">[1/4]</span></h2>
 
@@ -26867,7 +26990,7 @@ template&lt;transition_model M, transition_model... Ms&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The combination. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00577">577</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transition_8hpp_source.html#l00631">631</a> of file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 
 </div>
 </div>
@@ -31558,6 +31681,55 @@ template&lt;std::size_t K, std::floating_point T&gt; </div>
 
 </div>
 </div>
+<a id="ga9d55a5f253f2d32141447ad85bbcc3d9" name="ga9d55a5f253f2d32141447ad85bbcc3d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9d55a5f253f2d32141447ad85bbcc3d9">&#9670;&#160;</a></span>exponential()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;full_range_generator G&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double snicholls::stats::exponential </td>
+          <td>(</td>
+          <td class="paramtype">G &amp;</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>rate</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>An exponential draw, <span class="tt">-log(u) / <a class="el" href="classsnicholls_1_1rate.html" title="The price of one whole unit of from in whole units of to, as an exact ratio.">rate</a></span> for one uniform <span class="tt">u</span> in <span class="tt">(0, 1]</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">G</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1full__range__generator.html" title="A generator of 32 or 64 full bits: [0, 2^32) or [0, 2^64).">full_range_generator</a></span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>The generator: one call. </td></tr>
+    <tr><td class="paramname">rate</td><td>The rate, above zero (the mean is <span class="tt">1 / <a class="el" href="classsnicholls_1_1rate.html" title="The price of one whole unit of from in whole units of to, as an exact ratio.">rate</a></span>). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The draw, at least zero and finite. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="gamma_8hpp_source.html#l00126">126</a> of file <a class="el" href="gamma_8hpp_source.html">gamma.hpp</a>.</p>
+
+</div>
+</div>
 <a id="gaa38982b8f52540438d337e19510b753d" name="gaa38982b8f52540438d337e19510b753d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaa38982b8f52540438d337e19510b753d">&#9670;&#160;</a></span>extent()</h2>
 
@@ -35542,6 +35714,61 @@ template&lt;typename S, typename Dd, typename Df&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The forward. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="swap_8hpp_source.html#l00187">187</a> of file <a class="el" href="swap_8hpp_source.html">swap.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga9962a1f31d3c9413aaff3783340cf236" name="ga9962a1f31d3c9413aaff3783340cf236"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9962a1f31d3c9413aaff3783340cf236">&#9670;&#160;</a></span>gamma()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;full_range_generator G&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double snicholls::stats::gamma </td>
+          <td>(</td>
+          <td class="paramtype">G &amp;</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>shape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>scale</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A Gamma(shape, scale) draw: Marsaglia and Tsang's method, boosted below shape 1. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">G</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1stats_1_1full__range__generator.html" title="A generator of 32 or 64 full bits: [0, 2^32) or [0, 2^64).">full_range_generator</a></span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>The generator: per attempt a normal then a uniform; below shape 1, one more uniform after. </td></tr>
+    <tr><td class="paramname">shape</td><td>The shape <span class="tt">k</span>, above zero. </td></tr>
+    <tr><td class="paramname">scale</td><td>The scale <span class="tt">θ</span>, above zero: the mean is <span class="tt">k θ</span>, the variance <span class="tt">k θ²</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The draw. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="gamma_8hpp_source.html#l00140">140</a> of file <a class="el" href="gamma_8hpp_source.html">gamma.hpp</a>.</p>
 
 </div>
 </div>
@@ -39793,6 +40020,220 @@ template&lt;linalg::scalar T&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The new attitude, unit to rounding. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l00328">328</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga77f96df5508d2603867ad92a3a865432" name="ga77f96df5508d2603867ad92a3a865432"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga77f96df5508d2603867ad92a3a865432">&#9670;&#160;</a></span>intensity_log_predictive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;math::math_number T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::tracking::intensity_log_predictive </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1tracking_1_1gamma__intensity.html">gamma_intensity</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::type_identity_t&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>exposure</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The log-probability of <span class="tt">k</span> events over exposure <span class="tt">e</span> under the belief: the negative binomial. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The number type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>The predicted belief. </td></tr>
+    <tr><td class="paramname">count</td><td><span class="tt">k</span>. </td></tr>
+    <tr><td class="paramname">exposure</td><td><span class="tt">e</span>, at least zero. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">log Γ(α + k) - log Γ(α) - log k! - α log(1 + e/β) + k log(e / (β + e))</span>; at <span class="tt">e = 0</span>, 0 for <span class="tt">k = 0</span> and minus infinity otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="poisson__gamma_8hpp_source.html#l00130">130</a> of file <a class="el" href="poisson__gamma_8hpp_source.html">poisson_gamma.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga837b83635a3876deb34f4355e0557e52" name="ga837b83635a3876deb34f4355e0557e52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga837b83635a3876deb34f4355e0557e52">&#9670;&#160;</a></span>intensity_predict()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;math::math_number T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1tracking_1_1gamma__intensity.html">gamma_intensity</a>&lt; T &gt; snicholls::tracking::intensity_predict </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1tracking_1_1gamma__intensity.html">gamma_intensity</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::type_identity_t&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>discount</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The discounted prediction: <span class="tt">α ← ω α</span>, <span class="tt">β ← ω β</span>; the mean is kept, the variance divided by <span class="tt">ω</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The number type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>The belief now. </td></tr>
+    <tr><td class="paramname">discount</td><td><span class="tt">ω</span>, in <span class="tt">(0, 1]</span>; 1 keeps the belief. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The belief one step on. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="poisson__gamma_8hpp_source.html#l00101">101</a> of file <a class="el" href="poisson__gamma_8hpp_source.html">poisson_gamma.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gae0843bb2d99d8f666e7f0424452f28b7" name="gae0843bb2d99d8f666e7f0424452f28b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae0843bb2d99d8f666e7f0424452f28b7">&#9670;&#160;</a></span>intensity_predictive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;math::math_number T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::tracking::intensity_predictive </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1tracking_1_1gamma__intensity.html">gamma_intensity</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::type_identity_t&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>exposure</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The probability of <span class="tt">k</span> events over exposure <span class="tt">e</span> under the belief: the negative binomial. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The number type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>The predicted belief.</td></tr>
+    <tr><td class="paramname">count</td><td><span class="tt">k</span>.</td></tr>
+    <tr><td class="paramname">exposure</td><td><span class="tt">e</span>, at least zero. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">exp(intensity_log_predictive(s, k, e))</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="poisson__gamma_8hpp_source.html#l00149">149</a> of file <a class="el" href="poisson__gamma_8hpp_source.html">poisson_gamma.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gaf358f24cfb67806e24722c9f7196a676" name="gaf358f24cfb67806e24722c9f7196a676"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf358f24cfb67806e24722c9f7196a676">&#9670;&#160;</a></span>intensity_update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;math::math_number T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1tracking_1_1gamma__intensity.html">gamma_intensity</a>&lt; T &gt; snicholls::tracking::intensity_update </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1tracking_1_1gamma__intensity.html">gamma_intensity</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::type_identity_t&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>exposure</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The conjugate update with <span class="tt">k</span> events over exposure <span class="tt">e</span>: <span class="tt">α ← α + k</span>, <span class="tt">β ← β + e</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The number type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>The predicted belief. </td></tr>
+    <tr><td class="paramname">count</td><td><span class="tt">k</span>, the events seen. </td></tr>
+    <tr><td class="paramname">exposure</td><td><span class="tt">e</span>, at least zero: the time (or time times size) they were seen over. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The posterior belief. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="poisson__gamma_8hpp_source.html#l00115">115</a> of file <a class="el" href="poisson__gamma_8hpp_source.html">poisson_gamma.hpp</a>.</p>
 
 </div>
 </div>
@@ -56091,6 +56532,432 @@ template&lt;detail::uuid_char_string S&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>the whole string as a UUID (see from_chars); std::nullopt if it is not one or anything follows it. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="uuid_8hpp_source.html#l00527">527</a> of file <a class="el" href="uuid_8hpp_source.html">uuid.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga3d1d3b7946e278b2c37d0f71836a4323" name="ga3d1d3b7946e278b2c37d0f71836a4323"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3d1d3b7946e278b2c37d0f71836a4323">&#9670;&#160;</a></span>particle_effective_sample_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::tracking::particle_effective_sample_size </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const T &gt;</td>          <td class="paramname"><span class="paramname"><em>log_weights</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The effective sample size of log weights, <span class="tt">(Σ w)² / Σ w²</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The number type. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">log_weights</td><td>The log weights, not necessarily normalised. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Between 1 and the particle count; 0 when every log weight is minus infinity. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="particle_8hpp_source.html#l00256">256</a> of file <a class="el" href="particle_8hpp_source.html">particle.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gacf86692d17794d98ce5b2564090c00ff" name="gacf86692d17794d98ce5b2564090c00ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacf86692d17794d98ce5b2564090c00ff">&#9670;&#160;</a></span>particle_estimate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;linalg::scalar T, std::size_t N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structsnicholls_1_1tracking_1_1gaussian.html">gaussian</a>&lt; T, N &gt; snicholls::tracking::particle_estimate </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; T, N &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>particles</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const T &gt;</td>          <td class="paramname"><span class="paramname"><em>log_weights</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The particles' weighted mean and covariance (Stone Soup's <span class="tt">ParticleState.mean</span> and <span class="tt">covar</span>). </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>The number type. </td></tr>
+    <tr><td class="paramname">N</td><td>The state dimension. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">particles</td><td>The particles, at least one. </td></tr>
+    <tr><td class="paramname">log_weights</td><td>Their log weights, not necessarily normalised, not all minus infinity. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">{Σ wᵢ xᵢ, Σ wᵢ (xᵢ - x̄)(xᵢ - x̄)ᵀ}</span> with the weights normalised (the biased covariance, <span class="tt">ddof = 0</span>). </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="particle_8hpp_source.html#l00227">227</a> of file <a class="el" href="particle_8hpp_source.html">particle.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga63d08f76aa27e0a21290c0e1c53a8362" name="ga63d08f76aa27e0a21290c0e1c53a8362"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga63d08f76aa27e0a21290c0e1c53a8362">&#9670;&#160;</a></span>particle_predict()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;transition_model M, typename S, stats::full_range_generator G&gt; <br />
+requires stats::normal_sampler&lt;std::remove_reference_t&lt;S&gt;, G&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; void, <a class="el" href="#ga5022bc05054efff84b4729afa44d90a0">linalg::error</a> &gt; snicholls::tracking::particle_predict </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; typename M::value_type, M::dim &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>particles</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const M &amp;</td>          <td class="paramname"><span class="paramname"><em>model</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">typename M::value_type</td>          <td class="paramname"><span class="paramname"><em>dt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">S &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>sampler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">G &amp;</td>          <td class="paramname"><span class="paramname"><em>g</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Moves every particle by the model and adds process noise drawn from <span class="tt">N(0, Q(dt))</span> (Stone Soup's <span class="tt">ParticlePredictor</span>). </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">M</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1tracking_1_1transition__model.html" title="A motion model: dim, apply(x, dt), jacobian(x, dt) and covariance(dt).">transition_model</a></span>. </td></tr>
+    <tr><td class="paramname">S</td><td>A <span class="tt">normal_sampler</span>. </td></tr>
+    <tr><td class="paramname">G</td><td>A <span class="tt">full_range_generator</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">particles</td><td>The particles, changed in place. </td></tr>
+    <tr><td class="paramname">model</td><td>The motion model. </td></tr>
+    <tr><td class="paramname">dt</td><td>The time step. </td></tr>
+    <tr><td class="paramname">sampler</td><td>The normal method. </td></tr>
+    <tr><td class="paramname">g</td><td>The generator: <span class="tt">dim</span> normals per particle, particle 0 first; none when <span class="tt">Q(dt)</span> is zero. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Nothing, or <span class="tt"><a class="el" href="#gga5022bc05054efff84b4729afa44d90a0a06b1e69e5f998b50580bad7ca8723964" title="Cholesky met a diagonal at or below the tolerance: the matrix is not (numerically) positive definite.">linalg::error::not_positive_definite</a></span> (the particles unchanged) when <span class="tt">Q(dt)</span> is nonzero and not positive definite. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="particle_8hpp_source.html#l00150">150</a> of file <a class="el" href="particle_8hpp_source.html">particle.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gada60d490ecdd8494691db57053b6aa27" name="gada60d490ecdd8494691db57053b6aa27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gada60d490ecdd8494691db57053b6aa27">&#9670;&#160;</a></span>particle_predict_factored()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;transition_model M, typename S, stats::full_range_generator G&gt; <br />
+requires stats::normal_sampler&lt;std::remove_reference_t&lt;S&gt;, G&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void snicholls::tracking::particle_predict_factored </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; typename M::value_type, M::dim &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>particles</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const M &amp;</td>          <td class="paramname"><span class="paramname"><em>model</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">typename M::value_type</td>          <td class="paramname"><span class="paramname"><em>dt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structsnicholls_1_1linalg_1_1fixed__matrix.html">linalg::fixed_matrix</a>&lt; typename M::value_type, M::dim, M::dim &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">S &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>sampler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">G &amp;</td>          <td class="paramname"><span class="paramname"><em>g</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Moves every particle by the model and adds process noise <span class="tt">L z</span>, <span class="tt">L Lᵀ = Q(dt)</span> already formed. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">M</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1tracking_1_1transition__model.html" title="A motion model: dim, apply(x, dt), jacobian(x, dt) and covariance(dt).">transition_model</a></span>. </td></tr>
+    <tr><td class="paramname">S</td><td>A <span class="tt">normal_sampler</span>. </td></tr>
+    <tr><td class="paramname">G</td><td>A <span class="tt">full_range_generator</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">particles</td><td>The particles, changed in place. </td></tr>
+    <tr><td class="paramname">model</td><td>The motion model. </td></tr>
+    <tr><td class="paramname">dt</td><td>The time step. </td></tr>
+    <tr><td class="paramname">l</td><td>A lower-triangular square root of the process noise; only the lower triangle is read. </td></tr>
+    <tr><td class="paramname">sampler</td><td>The normal method (by reference: Box-Muller keeps its spare). </td></tr>
+    <tr><td class="paramname">g</td><td>The generator: <span class="tt">dim</span> normals per particle, particle 0 first. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="particle_8hpp_source.html#l00127">127</a> of file <a class="el" href="particle_8hpp_source.html">particle.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ga482a60ee6bf1d2ed671ab647677b9c7d" name="ga482a60ee6bf1d2ed671ab647677b9c7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga482a60ee6bf1d2ed671ab647677b9c7d">&#9670;&#160;</a></span>particle_resample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename X, typename T, stats::full_range_generator G&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool snicholls::tracking::particle_resample </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; X &gt;</td>          <td class="paramname"><span class="paramname"><em>particles</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>log_weights</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::size_t &gt;</td>          <td class="paramname"><span class="paramname"><em>indices</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; X &gt;</td>          <td class="paramname"><span class="paramname"><em>scratch</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">G &amp;</td>          <td class="paramname"><span class="paramname"><em>g</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Systematic resampling of the particles by their weights; the log weights reset to <span class="tt">-log N</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">X</td><td>The particle type. </td></tr>
+    <tr><td class="paramname">T</td><td>The number type of the weights. </td></tr>
+    <tr><td class="paramname">G</td><td>A <span class="tt">full_range_generator</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">particles</td><td>The particles, replaced by the resampled ones. </td></tr>
+    <tr><td class="paramname">log_weights</td><td>Their log weights, reset. </td></tr>
+    <tr><td class="paramname">indices</td><td>Scratch for the drawn indices, one per particle; left holding them. </td></tr>
+    <tr><td class="paramname">scratch</td><td>Scratch for the gathered particles, one per particle. </td></tr>
+    <tr><td class="paramname">g</td><td>The generator: one uniform. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Whether the weights allowed a draw; nothing changes when they did not. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="particle_8hpp_source.html#l00282">282</a> of file <a class="el" href="particle_8hpp_source.html">particle.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gabfe02472246b06ea8caa35873fd05da5" name="gabfe02472246b06ea8caa35873fd05da5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabfe02472246b06ea8caa35873fd05da5">&#9670;&#160;</a></span>particle_update() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;measurement_model S&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classsnicholls_1_1result__terminates_1_1result.html">result</a>&lt; typename S::value_type, <a class="el" href="#ga5022bc05054efff84b4729afa44d90a0">linalg::error</a> &gt; snicholls::tracking::particle_update </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; typename S::value_type, S::state_dim &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>particles</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; typename S::value_type &gt;</td>          <td class="paramname"><span class="paramname"><em>log_weights</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ga97ac816b3c130c658daa96ef4cf5d5a5">linalg::fixed_vector</a>&lt; typename S::value_type, S::measurement_dim &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const S &amp;</td>          <td class="paramname"><span class="paramname"><em>sensor</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reweights the particles by a sensor's Gaussian likelihood and normalises (Stone Soup's <span class="tt">ParticleUpdater</span>): <span class="tt">log wᵢ += log N(z ⊖ h(xᵢ); 0, R)</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">S</td><td>A <span class="tt"><a class="el" href="conceptsnicholls_1_1tracking_1_1measurement__model.html" title="A sensor model: state_dim, measurement_dim, kinds, measure(x), jacobian(x), covariance().">measurement_model</a></span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">particles</td><td>The predicted particles. </td></tr>
+    <tr><td class="paramname">log_weights</td><td>Their log weights, normalised; changed to the posterior's. </td></tr>
+    <tr><td class="paramname">z</td><td>The measurement. </td></tr>
+    <tr><td class="paramname">sensor</td><td>The sensor model. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The log marginal likelihood of <span class="tt">z</span>, or <span class="tt"><a class="el" href="#gga5022bc05054efff84b4729afa44d90a0a06b1e69e5f998b50580bad7ca8723964" title="Cholesky met a diagonal at or below the tolerance: the matrix is not (numerically) positive definite.">linalg::error::not_positive_definite</a></span> (nothing changed) when <span class="tt">R</span> is not positive definite. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="particle_8hpp_source.html#l00202">202</a> of file <a class="el" href="particle_8hpp_source.html">particle.hpp</a>.</p>
+
+</div>
+</div>
+<a id="gabb728be289df6132bbac69821e61aaac" name="gabb728be289df6132bbac69821e61aaac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabb728be289df6132bbac69821e61aaac">&#9670;&#160;</a></span>particle_update() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename X, typename T, typename F&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T snicholls::tracking::particle_update </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const X &gt;</td>          <td class="paramname"><span class="paramname"><em>particles</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>log_weights</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>log_likelihood</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reweights the particles by any likelihood and normalises: <span class="tt">log wᵢ += <a class="el" href="#gac4815ff1a2a151ed6039ac4535e33997" title="log N(r; 0, S) = -(rᵀ S⁻¹ r + log det S + m log 2π) / 2.">log_likelihood</a>(xᵢ)</span>. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">X</td><td>The particle type. </td></tr>
+    <tr><td class="paramname">T</td><td>The number type of the weights. </td></tr>
+    <tr><td class="paramname">F</td><td>A callable <span class="tt">T(const X&amp;)</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">particles</td><td>The predicted particles. </td></tr>
+    <tr><td class="paramname">log_weights</td><td>Their log weights, normalised; changed to the posterior's. </td></tr>
+    <tr><td class="paramname">log_likelihood</td><td><span class="tt">log p(z | x)</span> for the measurement in hand. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The log marginal likelihood <span class="tt">log Σ wᵢ p(z | xᵢ)</span>; minus infinity when no particle explains <span class="tt">z</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="particle_8hpp_source.html#l00182">182</a> of file <a class="el" href="particle_8hpp_source.html">particle.hpp</a>.</p>
 
 </div>
 </div>

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.46.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.47.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -98,6 +98,7 @@ $(function(){initNavTree('transition_8hpp.html','',''); });
 <div class="textblock"><code>#include &lt;<a class="el" href="fixed_8hpp_source.html">snicholls/core/linalg/fixed.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="constexpr__math_8hpp_source.html">snicholls/core/math/constexpr_math.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="scalar_8hpp_source.html">snicholls/core/math/scalar.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="ornstein__uhlenbeck_8hpp_source.html">snicholls/core/stochastic/ornstein_uhlenbeck.hpp</a>&gt;</code><br />
 <code>#include &lt;array&gt;</code><br />
 <code>#include &lt;concepts&gt;</code><br />
 <code>#include &lt;cstddef&gt;</code><br />
@@ -113,6 +114,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A value and its first <span class="tt">N</span> derivatives, the <span class="tt">N</span>-th constant but for white noise of diffusion <span class="tt"><a class="el" href="structsnicholls_1_1tracking_1_1constant__nth__derivative.html#a280f2617d31eb62513526f39e16f031e" title="The noise diffusion coefficient (Stone Soup&#39;s noise_diff_coeff).">q</a></span>.  <a href="structsnicholls_1_1tracking_1_1constant__nth__derivative.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Atracking_3A_3Anth_5Fderivative_5Fdecay_3C_20T_2C_20N_20_3E" id="r_snicholls_3A_3Atracking_3A_3Anth_5Fderivative_5Fdecay_3C_20T_2C_20N_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1tracking_1_1nth__derivative__decay.html">snicholls::tracking::nth_derivative_decay&lt; T, N &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A value and its first <span class="tt">N</span> derivatives, the <span class="tt">N</span>-th decaying at rate <span class="tt"><a class="el" href="structsnicholls_1_1tracking_1_1nth__derivative__decay.html#a41a6f60081ad3effe61de2d0b5b75159" title="The damping coefficient (Singer&#39;s 1 / decorrelation time), above zero.">k</a></span> and driven by white noise of diffusion <span class="tt"><a class="el" href="structsnicholls_1_1tracking_1_1nth__derivative__decay.html#ad920ccf271efe16224642d1692140cc1" title="The noise diffusion coefficient.">q</a></span> (Stone Soup's <span class="tt">NthDerivativeDecay</span>).  <a href="structsnicholls_1_1tracking_1_1nth__derivative__decay.html#details">More...</a><br /></td></tr>
+<tr class="memitem:snicholls_3A_3Atracking_3A_3Amean_5Freverting_3C_20T_20_3E" id="r_snicholls_3A_3Atracking_3A_3Amean_5Freverting_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1tracking_1_1mean__reverting.html">snicholls::tracking::mean_reverting&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A level reverting to <span class="tt">θ</span>, <span class="tt">dX = κ(θ - X)dt + σ dW</span> (<span class="tt"><a class="el" href="structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html" title="The Ornstein-Uhlenbeck process dX = κ(θ - X)dt + σ dW: a level reverting to θ at rate κ.">stochastic::ornstein_uhlenbeck</a></span> as a one-state model): a basis, a spread, the logarithm of an intensity. Not Stone Soup's <span class="tt">OrnsteinUhlenbeck</span>, whose velocity decays to zero; Stone Soup has no mean-reverting level.  <a href="structsnicholls_1_1tracking_1_1mean__reverting.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Atracking_3A_3Asinger_5Fapproximate_3C_20T_20_3E" id="r_snicholls_3A_3Atracking_3A_3Asinger_5Fapproximate_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1tracking_1_1singer__approximate.html">snicholls::tracking::singer_approximate&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Singer's transition with constant acceleration's process noise (Stone Soup's <span class="tt">SingerApproximate</span>).  <a href="structsnicholls_1_1tracking_1_1singer__approximate.html#details">More...</a><br /></td></tr>
 <tr class="memitem:snicholls_3A_3Atracking_3A_3Aknown_5Fturn_5Frate_3C_20T_20_3E" id="r_snicholls_3A_3Atracking_3A_3Aknown_5Fturn_5Frate_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsnicholls_1_1tracking_1_1known__turn__rate.html">snicholls::tracking::known_turn_rate&lt; T &gt;</a></td></tr>
@@ -181,12 +184,14 @@ Functions</h2></td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">ornstein_uhlenbeck</span> (N = 1), <span class="tt">singer</span> (N = 2)  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"></td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">mean_reverting&lt;T&gt;{κ, θ, σ}</span>  </td><td class="markdownTableBodyNone">a level reverting to <span class="tt">θ</span> (<span class="tt">stochastic::ornstein_uhlenbeck</span>), affine  </td><td class="markdownTableBodyNone">exact  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">singer_approximate&lt;T&gt;{q, k}</span>  </td><td class="markdownTableBodyNone">Singer's matrix, constant acceleration's noise  </td><td class="markdownTableBodyNone">closed form  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">known_turn_rate&lt;T&gt;{q₁, q₂, ω}</span>  </td><td class="markdownTableBodyNone"><span class="tt">(x, ẋ, y, ẏ)</span> turning at a known rate  </td><td class="markdownTableBodyNone">per axis, as constant velocity  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">constant_turn&lt;T&gt;{q_x, q_y, q_ω}</span>  </td><td class="markdownTableBodyNone"><span class="tt">(x, ẋ, y, ẏ, ω)</span>, nonlinear  </td><td class="markdownTableBodyNone">analytic Jacobian  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">known_turn_rate&lt;T&gt;{q₁, q₂, ω}</span>  </td><td class="markdownTableBodyNone"><span class="tt">(x, ẋ, y, ẏ)</span> turning at a known rate  </td><td class="markdownTableBodyNone">per axis, as constant velocity  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">constant_turn&lt;T&gt;{q_x, q_y, q_ω}</span>  </td><td class="markdownTableBodyNone"><span class="tt">(x, ẋ, y, ẏ, ω)</span>, nonlinear  </td><td class="markdownTableBodyNone">analytic Jacobian  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">combined&lt;Ms...&gt;</span>  </td><td class="markdownTableBodyNone">the models side by side  </td><td class="markdownTableBodyNone">block diagonal  </td></tr>
 </table>
 <p>Formulas, state order and noise are Stone Soup's (<span class="tt">models/transition/linear.py</span>, <span class="tt">nonlinear.py</span>), so the matrices compare with it element for element. The process noise uses <span class="tt">|dt|</span>, so a negative step (retrodiction) has the same noise as the positive one.</p>
@@ -210,9 +215,9 @@ Functions</h2></td></tr>
 <p><b>Errors.</b> None: parameters are the caller's to choose (a decay rate <span class="tt">k &gt; 0</span>).</p>
 <p><b>Performance.</b> Not benchmarked on their own. Form <span class="tt">matrix(dt)</span> and <span class="tt">covariance(dt)</span> once for many targets stepped over the same <span class="tt">dt</span>, and use <span class="tt">predict(prior, F, Q)</span> (<span class="tt"><a class="el" href="kalman_8hpp.html" title="snicholls::tracking::predict, update, predict_measurement and friends: the Kalman and extended Kalman...">tracking/kalman.hpp</a></span>, whose benchmark does so).</p>
 <p><b>Tests and demos.</b> <span class="tt">tests/tracking/transition_test.cpp</span>, <span class="tt">demos/tracking/transition_demo.cpp</span>.</p>
-<p><b>Dependencies.</b> <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;concepts&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;tuple&gt;</span>, <span class="tt">&lt;type_traits&gt;</span>, <span class="tt">&lt;utility&gt;</span>, <span class="tt"><a class="el" href="fixed_8hpp.html" title="snicholls::linalg::fixed_matrix&lt;T, R, C&gt;: a matrix whose size is part of its type,...">linalg/fixed.hpp</a></span>, <span class="tt"><a class="el" href="constexpr__math_8hpp.html" title="snicholls::math: exp, log, log10, expm1, log1p, sqrt, pow, the trigonometric and hyperbolic functions...">math/constexpr_math.hpp</a></span>, <span class="tt"><a class="el" href="scalar_8hpp.html" title="math::scalar and math::op: one formula, written once, for double, float, long double,...">math/scalar.hpp</a></span>.</p>
+<p><b>Dependencies.</b> <span class="tt">&lt;array&gt;</span>, <span class="tt">&lt;concepts&gt;</span>, <span class="tt">&lt;cstddef&gt;</span>, <span class="tt">&lt;tuple&gt;</span>, <span class="tt">&lt;type_traits&gt;</span>, <span class="tt">&lt;utility&gt;</span>, <span class="tt"><a class="el" href="fixed_8hpp.html" title="snicholls::linalg::fixed_matrix&lt;T, R, C&gt;: a matrix whose size is part of its type,...">linalg/fixed.hpp</a></span>, <span class="tt"><a class="el" href="constexpr__math_8hpp.html" title="snicholls::math: exp, log, log10, expm1, log1p, sqrt, pow, the trigonometric and hyperbolic functions...">math/constexpr_math.hpp</a></span>, <span class="tt"><a class="el" href="scalar_8hpp.html" title="math::scalar and math::op: one formula, written once, for double, float, long double,...">math/scalar.hpp</a></span>, <span class="tt"><a class="el" href="ornstein__uhlenbeck_8hpp.html" title="snicholls::stochastic::ornstein_uhlenbeck: the scalar mean-reverting process dX = κ(θ - X)dt + σ dW,...">stochastic/ornstein_uhlenbeck.hpp</a></span>.</p>
 <p><b>Known issues.</b> Stone Soup integrates <span class="tt">nth_derivative_decay</span>'s noise with QUADPACK; the two agree to about 1e-12 relative.</p>
-<p><b>Status.</b> Experimental, new in 0.19.0; the generic <span class="tt">f</span> in 0.29.0. </p>
+<p><b>Status.</b> Experimental, new in 0.19.0; the generic <span class="tt">f</span> in 0.29.0; <span class="tt">mean_reverting</span> in 0.47.0. </p>
 
 <p class="definition">Definition in file <a class="el" href="transition_8hpp_source.html">transition.hpp</a>.</p>
 </div></div><!-- contents -->

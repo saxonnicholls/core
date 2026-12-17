@@ -1,7 +1,7 @@
 var searchData=
 [
   ['gae_5frows_0',['gae_rows',['../rl_8hpp.html#ade9f78d605cf9ff15bdfb8d747cb0b76',1,'snicholls::ml']]],
-  ['gamma_1',['gamma',['../classsnicholls_1_1optim_1_1lbfgs__history.html#a859e51df0d78b59ca9165761d878007f',1,'snicholls::optim::lbfgs_history']]],
+  ['gamma_1',['gamma',['../classsnicholls_1_1optim_1_1lbfgs__history.html#a859e51df0d78b59ca9165761d878007f',1,'snicholls::optim::lbfgs_history::gamma()'],['../group__core.html#ga9962a1f31d3c9413aaff3783340cf236',1,'snicholls::stats::gamma()']]],
   ['gamma_5fp_2',['gamma_p',['../constexpr__math_8hpp.html#a621220d1ccf89f40177f820ddf68ddc1',1,'snicholls::math']]],
   ['gate_5fthreshold_3',['gate_threshold',['../group__core.html#gaf127b5a27708c6e5ca8d809ee847e4f7',1,'snicholls::tracking']]],
   ['gate_5fvolume_4',['gate_volume',['../group__core.html#gae6fd6c263c13579d8d4649ff68646054',1,'snicholls::tracking']]],

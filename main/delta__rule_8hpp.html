@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.46.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.47.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -173,8 +173,8 @@ e^{G_j[n] - G_i[n]}) Δ_i)</span> and the state passed on is <span class="tt">e^
 <div class="line">    std::array&lt;double, n * 2&gt; k{3, 4, 3, 4, 0, 0, 0, 0};</div>
 <div class="line">    ml::l2_normalise_rows(backend, std::span&lt;const double&gt;(k), std::span&lt;double&gt;(k), 2, 1e-12);</div>
 <div class="line">    <span class="keyword">const</span> std::array&lt;double, n * 2&gt; q{0.6, 0.8, 0.6, 0.8, 0.6, 0.8, 0.6, 0.8}, v{1, 0, 0, 1, 0, 0, 0, 0};</div>
-<div class="line">    <span class="keyword">const</span> std::array&lt;double, n&gt; g{0, 0, 0, std::log(0.5)}, beta{1, 1, 0, 0};   <span class="comment">// token 3 halves the memory</span></div>
-<div class="line">    <span class="keyword">const</span> ml::delta_rule_inputs&lt;double&gt; in{q, k, v, g, beta};</div>
+<div class="line">    <span class="keyword">const</span> std::array&lt;double, n&gt; g{0, 0, 0, std::log(0.5)}, <a class="code hl_function" href="group__core.html#gac308109ec20506a0a6938a66de6b56a9">beta</a>{1, 1, 0, 0};   <span class="comment">// token 3 halves the memory</span></div>
+<div class="line">    <span class="keyword">const</span> ml::delta_rule_inputs&lt;double&gt; in{q, k, v, g, <a class="code hl_function" href="group__core.html#gac308109ec20506a0a6938a66de6b56a9">beta</a>};</div>
 <div class="line">    std::array&lt;double, n * 2&gt; o{}, o_chunked{};</div>
 <div class="line">    std::array&lt;double, S&gt; s{}, s_chunked{};</div>
 <div class="line">    std::array&lt;double, ml::delta_rule_chunk_work(C)&gt; work{};</div>

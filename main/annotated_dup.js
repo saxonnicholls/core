@@ -1344,9 +1344,14 @@ var annotated_dup =
         [ "uniform_int", "classsnicholls_1_1stats_1_1uniform__int.html", "classsnicholls_1_1stats_1_1uniform__int" ]
       ] ],
       [ "stochastic", null, [
+        [ "beta_shapes", "structsnicholls_1_1stochastic_1_1beta__shapes.html", "structsnicholls_1_1stochastic_1_1beta__shapes" ],
+        [ "jacobi_boundaries", "structsnicholls_1_1stochastic_1_1jacobi__boundaries.html", "structsnicholls_1_1stochastic_1_1jacobi__boundaries" ],
+        [ "jacobi", "structsnicholls_1_1stochastic_1_1jacobi.html", "structsnicholls_1_1stochastic_1_1jacobi" ],
         [ "doob_parts", "structsnicholls_1_1stochastic_1_1doob__parts.html", "structsnicholls_1_1stochastic_1_1doob__parts" ],
         [ "markov_chain", "classsnicholls_1_1stochastic_1_1markov__chain.html", "classsnicholls_1_1stochastic_1_1markov__chain" ],
         [ "test_result", "structsnicholls_1_1stochastic_1_1test__result.html", "structsnicholls_1_1stochastic_1_1test__result" ],
+        [ "linear_gaussian_step", "structsnicholls_1_1stochastic_1_1linear__gaussian__step.html", "structsnicholls_1_1stochastic_1_1linear__gaussian__step" ],
+        [ "ornstein_uhlenbeck", "structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html", "structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck" ],
         [ "fixed_snell", "structsnicholls_1_1stochastic_1_1fixed__snell.html", "structsnicholls_1_1stochastic_1_1fixed__snell" ],
         [ "snell", "structsnicholls_1_1stochastic_1_1snell.html", "structsnicholls_1_1stochastic_1_1snell" ],
         [ "lattice_snell", "structsnicholls_1_1stochastic_1_1lattice__snell.html", "structsnicholls_1_1stochastic_1_1lattice__snell" ]
@@ -1391,8 +1396,10 @@ var annotated_dup =
         [ "elevation_bearing_range_rate", "structsnicholls_1_1tracking_1_1elevation__bearing__range__rate.html", "structsnicholls_1_1tracking_1_1elevation__bearing__range__rate" ],
         [ "weighted_gaussian", "structsnicholls_1_1tracking_1_1weighted__gaussian.html", "structsnicholls_1_1tracking_1_1weighted__gaussian" ],
         [ "mixture_reduction", "structsnicholls_1_1tracking_1_1mixture__reduction.html", "structsnicholls_1_1tracking_1_1mixture__reduction" ],
+        [ "gamma_intensity", "structsnicholls_1_1tracking_1_1gamma__intensity.html", "structsnicholls_1_1tracking_1_1gamma__intensity" ],
         [ "constant_nth_derivative", "structsnicholls_1_1tracking_1_1constant__nth__derivative.html", "structsnicholls_1_1tracking_1_1constant__nth__derivative" ],
         [ "nth_derivative_decay", "structsnicholls_1_1tracking_1_1nth__derivative__decay.html", "structsnicholls_1_1tracking_1_1nth__derivative__decay" ],
+        [ "mean_reverting", "structsnicholls_1_1tracking_1_1mean__reverting.html", "structsnicholls_1_1tracking_1_1mean__reverting" ],
         [ "singer_approximate", "structsnicholls_1_1tracking_1_1singer__approximate.html", "structsnicholls_1_1tracking_1_1singer__approximate" ],
         [ "known_turn_rate", "structsnicholls_1_1tracking_1_1known__turn__rate.html", "structsnicholls_1_1tracking_1_1known__turn__rate" ],
         [ "constant_turn", "structsnicholls_1_1tracking_1_1constant__turn.html", "structsnicholls_1_1tracking_1_1constant__turn" ],

@@ -11,7 +11,7 @@ var searchData=
   ['kaiser_8',['kaiser',['../structsnicholls_1_1signal_1_1kaiser.html',1,'snicholls::signal']]],
   ['kalman_2ehpp_9',['kalman.hpp',['../kalman_8hpp.html',1,'']]],
   ['kalman_5fupdate_10',['kalman_update',['../structsnicholls_1_1tracking_1_1kalman__update.html',1,'snicholls::tracking']]],
-  ['kappa_11',['kappa',['../structsnicholls_1_1tracking_1_1unscented__parameters.html#a196b5095d0d5fd897fac1de79fbca83c',1,'snicholls::tracking::unscented_parameters']]],
+  ['kappa_11',['kappa',['../structsnicholls_1_1stochastic_1_1jacobi.html#acfcb1a2ad74167ef879729ea7c9dbd98',1,'snicholls::stochastic::jacobi::kappa'],['../structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html#aa6c6586aef13a441ec2f94b7586fb44b',1,'snicholls::stochastic::ornstein_uhlenbeck::kappa'],['../structsnicholls_1_1tracking_1_1mean__reverting.html#a72814c25864ad1ca84096fccb85781c1',1,'snicholls::tracking::mean_reverting::kappa'],['../structsnicholls_1_1tracking_1_1unscented__parameters.html#a196b5095d0d5fd897fac1de79fbca83c',1,'snicholls::tracking::unscented_parameters::kappa']]],
   ['kary_5findex_12',['kary_index',['../structsnicholls_1_1bits_1_1kary__index.html',1,'snicholls::bits']]],
   ['kary_5flevel_5ffirst_13',['kary_level_first',['../group__core.html#gac1d58c95ed6dbd199c7fc1e1d38e5be9',1,'snicholls::bits']]],
   ['kasai_14',['kasai',['../group__core.html#ga119589033a4bd0d80264553075d9b6f5',1,'snicholls::sequence']]],

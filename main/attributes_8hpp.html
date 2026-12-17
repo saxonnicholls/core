@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.46.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.47.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -143,7 +143,7 @@ Variables</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><span class="tt">attribute_set</span>, <span class="tt">attrs</span> and <span class="tt">attributes_of</span>: compile-time attributes declared beside a type, any number, keyed by type. </p>
 <p><b>Overview.</b> A currency's colour, a P&amp;L's format, an index's tooltip should be written once, beside the type, and every printer (acout, a pivot table, imgui, a React front end) should read the same values. A type declares its attributes with a <span class="tt">constexpr</span> function <span class="tt">attributes</span> in its own namespace, found by argument-dependent lookup; it returns an <span class="tt">attribute_set</span> built with <span class="tt">attrs(...)</span>, one value per attribute type, as many as wanted. An attribute is any literal type: core's display attributes (<span class="tt"><a class="el" href="display_8hpp.html" title="Display attributes: colour, sign_colours (P&amp;L green and red), label, number_format,...">display.hpp</a></span>) or the caller's own (a font, a column width). An enumeration gives each enumerator its own set with <span class="tt">per_enumerator</span>, a table the compiler builds once and checks covers every enumerator.</p>
-<div class="fragment"><div class="line"><span class="keyword">enum class</span> greek : std::uint8_t { delta, gamma, vega, vanna, volga, theta, rho };</div>
+<div class="fragment"><div class="line"><span class="keyword">enum class</span> greek : std::uint8_t { delta, <a class="code hl_function" href="group__core.html#ga9962a1f31d3c9413aaff3783340cf236">gamma</a>, vega, vanna, volga, theta, rho };</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">struct </span>column_width {   <span class="comment">// an attribute of the caller&#39;s own: any literal type</span></div>
 <div class="line">    <span class="keywordtype">int</span> characters;</div>

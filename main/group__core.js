@@ -439,6 +439,7 @@ var group__core =
     [ "accumulators.hpp", "accumulators_8hpp.html", null ],
     [ "bootstrap.hpp", "bootstrap_8hpp.html", null ],
     [ "covariance.hpp", "covariance_8hpp.html", null ],
+    [ "gamma.hpp", "gamma_8hpp.html", null ],
     [ "kmeans.hpp", "kmeans_8hpp.html", null ],
     [ "low_discrepancy.hpp", "low__discrepancy_8hpp.html", null ],
     [ "multivariate_normal.hpp", "multivariate__normal_8hpp.html", null ],
@@ -449,7 +450,9 @@ var group__core =
     [ "ransac.hpp", "ransac_8hpp.html", null ],
     [ "resample.hpp", "stats_2resample_8hpp.html", null ],
     [ "uniform_int.hpp", "uniform__int_8hpp.html", null ],
+    [ "jacobi.hpp", "jacobi_8hpp.html", null ],
     [ "martingale.hpp", "martingale_8hpp.html", null ],
+    [ "ornstein_uhlenbeck.hpp", "ornstein__uhlenbeck_8hpp.html", null ],
     [ "snell.hpp", "snell_8hpp.html", null ],
     [ "ascii.hpp", "ascii_8hpp.html", null ],
     [ "case.hpp", "case_8hpp.html", null ],
@@ -482,6 +485,8 @@ var group__core =
     [ "kalman.hpp", "kalman_8hpp.html", null ],
     [ "measurement.hpp", "measurement_8hpp.html", null ],
     [ "mixture.hpp", "mixture_8hpp.html", null ],
+    [ "particle.hpp", "particle_8hpp.html", null ],
+    [ "poisson_gamma.hpp", "poisson__gamma_8hpp.html", null ],
     [ "transition.hpp", "transition_8hpp.html", null ],
     [ "unscented.hpp", "unscented_8hpp.html", null ],
     [ "twin_bindings.hpp", "twin__bindings_8hpp.html", null ],
@@ -7316,6 +7321,30 @@ var group__core =
       [ "reset", "classsnicholls_1_1stats_1_1uniform__int.html#aec04df5dd90f678ad70c82679da7dce3", null ],
       [ "operator==", "classsnicholls_1_1stats_1_1uniform__int.html#aeafa064b92fc1c7b47764bbdf7354a09", null ]
     ] ],
+    [ "snicholls::stochastic::beta_shapes&lt; T &gt;", "structsnicholls_1_1stochastic_1_1beta__shapes.html", [
+      [ "alpha", "structsnicholls_1_1stochastic_1_1beta__shapes.html#a677a2897759ccd452011b7a8c98d1df9", null ],
+      [ "beta", "structsnicholls_1_1stochastic_1_1beta__shapes.html#ac53a0cfb8262ceffb9b411f23b825080", null ]
+    ] ],
+    [ "snicholls::stochastic::jacobi_boundaries", "structsnicholls_1_1stochastic_1_1jacobi__boundaries.html", [
+      [ "operator==", "structsnicholls_1_1stochastic_1_1jacobi__boundaries.html#a80b725fda8c6fc8f5b9b58ca43159e83", null ],
+      [ "lower_unattainable", "structsnicholls_1_1stochastic_1_1jacobi__boundaries.html#a834e7fd9872676a15bdce849dd7eacee", null ],
+      [ "upper_unattainable", "structsnicholls_1_1stochastic_1_1jacobi__boundaries.html#ac93470a147a7e9adc26bf492e0a78c21", null ]
+    ] ],
+    [ "snicholls::stochastic::jacobi&lt; T &gt;", "structsnicholls_1_1stochastic_1_1jacobi.html", [
+      [ "beta_step", "structsnicholls_1_1stochastic_1_1jacobi.html#ace117ebde3a28ac47313f82702a947fb", null ],
+      [ "boundaries", "structsnicholls_1_1stochastic_1_1jacobi.html#ab6197d4279b5d49f1d3efca4a40f3cd4", null ],
+      [ "euler_step", "structsnicholls_1_1stochastic_1_1jacobi.html#aa1951e85b59c8a49d42292c4ca36f08d", null ],
+      [ "mean", "structsnicholls_1_1stochastic_1_1jacobi.html#a63e25399b8968a7cddd06d96d2827223", null ],
+      [ "stationary_beta", "structsnicholls_1_1stochastic_1_1jacobi.html#a2942cea79f56aea4cbe2319cd3db7657", null ],
+      [ "stationary_mean", "structsnicholls_1_1stochastic_1_1jacobi.html#adb98537301fc8f3dbb121b9545116065", null ],
+      [ "stationary_variance", "structsnicholls_1_1stochastic_1_1jacobi.html#a12dbd784616eabe7b8e6be16ffed0741", null ],
+      [ "variance", "structsnicholls_1_1stochastic_1_1jacobi.html#a5f2d53ae58d7c8d1e53e9bc17c2c3d14", null ],
+      [ "kappa", "structsnicholls_1_1stochastic_1_1jacobi.html#acfcb1a2ad74167ef879729ea7c9dbd98", null ],
+      [ "lower", "structsnicholls_1_1stochastic_1_1jacobi.html#ab76fa01e85bda49750fbdba5f19ab9e3", null ],
+      [ "sigma", "structsnicholls_1_1stochastic_1_1jacobi.html#a30fce255c7fbd54c96c5c1a4ca4c7c77", null ],
+      [ "theta", "structsnicholls_1_1stochastic_1_1jacobi.html#a4d490b098a350ade53604122f62e291e", null ],
+      [ "upper", "structsnicholls_1_1stochastic_1_1jacobi.html#a2b36741440e25237905e1d53628595c9", null ]
+    ] ],
     [ "snicholls::stochastic::doob_parts", "structsnicholls_1_1stochastic_1_1doob__parts.html", [
       [ "compensator", "structsnicholls_1_1stochastic_1_1doob__parts.html#a15dcb341522862a6689e5954a157b52a", null ],
       [ "martingale", "structsnicholls_1_1stochastic_1_1doob__parts.html#ac18f91c4fd653bf354ea7a25d92c8b6d", null ]
@@ -7330,6 +7359,24 @@ var group__core =
     [ "snicholls::stochastic::test_result", "structsnicholls_1_1stochastic_1_1test__result.html", [
       [ "p_value", "structsnicholls_1_1stochastic_1_1test__result.html#a603591f6bcb2cfb293e81e82686219fd", null ],
       [ "statistic", "structsnicholls_1_1stochastic_1_1test__result.html#adaed3fad62b2859d46c40d84d54f65d2", null ]
+    ] ],
+    [ "snicholls::stochastic::linear_gaussian_step&lt; T &gt;", "structsnicholls_1_1stochastic_1_1linear__gaussian__step.html", [
+      [ "mean", "structsnicholls_1_1stochastic_1_1linear__gaussian__step.html#a242fb36e1fb9cf6ecfa3fbc45363ad24", null ],
+      [ "f", "structsnicholls_1_1stochastic_1_1linear__gaussian__step.html#aec6ed28449e88e68edfaa4afb04f0aee", null ],
+      [ "offset", "structsnicholls_1_1stochastic_1_1linear__gaussian__step.html#afdbe09aac58cba29ea459d63a3510ea0", null ],
+      [ "q", "structsnicholls_1_1stochastic_1_1linear__gaussian__step.html#a3d9d48a60a240e3b68b7a53d07166fd5", null ]
+    ] ],
+    [ "snicholls::stochastic::ornstein_uhlenbeck&lt; T &gt;", "structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html", [
+      [ "half_life", "structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html#ae3c6753193f7e724be10b754f78e1163", null ],
+      [ "mean", "structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html#a10b48f0628884d686aacda16333563ca", null ],
+      [ "stationary_mean", "structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html#a7cd47a9c0e50cdbcb8d3578e400000af", null ],
+      [ "stationary_variance", "structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html#af9cec535dbf66bfe4e1e78372513a29a", null ],
+      [ "step", "structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html#ae6c4dc932ab2865936538900ff4945aa", null ],
+      [ "transition", "structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html#af259fcd50de6ae5cb2c02ceee9ce019c", null ],
+      [ "variance", "structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html#a93746da8485959d4c0650a0c2e0f5e8c", null ],
+      [ "kappa", "structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html#aa6c6586aef13a441ec2f94b7586fb44b", null ],
+      [ "sigma", "structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html#af27dc5f11f4ee8033100c9bda8cdb3a1", null ],
+      [ "theta", "structsnicholls_1_1stochastic_1_1ornstein__uhlenbeck.html#ad8095b0608c51e60ab9fdd059ea2ee1d", null ]
     ] ],
     [ "snicholls::stochastic::fixed_snell&lt; States, Horizon &gt;", "structsnicholls_1_1stochastic_1_1fixed__snell.html", [
       [ "compensator_increment", "structsnicholls_1_1stochastic_1_1fixed__snell.html#a039a33743cefe1318e88ad397329fd9b", null ],
@@ -7689,6 +7736,13 @@ var group__core =
       [ "merge_threshold", "structsnicholls_1_1tracking_1_1mixture__reduction.html#a5025b1c19fdd904fcab2baef20b8b640", null ],
       [ "prune_threshold", "structsnicholls_1_1tracking_1_1mixture__reduction.html#a36b3d218e84f96b9a70ff1b298e5b117", null ]
     ] ],
+    [ "snicholls::tracking::gamma_intensity&lt; T &gt;", "structsnicholls_1_1tracking_1_1gamma__intensity.html", [
+      [ "mean", "structsnicholls_1_1tracking_1_1gamma__intensity.html#ac85569ad08545cd8594f23f2c5609bd3", null ],
+      [ "variance", "structsnicholls_1_1tracking_1_1gamma__intensity.html#a03ed08e98115faace154677e9cd658fa", null ],
+      [ "operator==", "structsnicholls_1_1tracking_1_1gamma__intensity.html#a449a823456bd7bf8f6ffdb8c2c3073e1", null ],
+      [ "alpha", "structsnicholls_1_1tracking_1_1gamma__intensity.html#a0cf4beeeb77831c4b21614e85beabdc7", null ],
+      [ "beta", "structsnicholls_1_1tracking_1_1gamma__intensity.html#af3225517370a52f697641b266eba0a6a", null ]
+    ] ],
     [ "snicholls::tracking::constant_nth_derivative&lt; T, N &gt;", "structsnicholls_1_1tracking_1_1constant__nth__derivative.html", [
       [ "value_type", "structsnicholls_1_1tracking_1_1constant__nth__derivative.html#ae13dde9eb28f1fb208723b3bad86905f", null ],
       [ "apply", "structsnicholls_1_1tracking_1_1constant__nth__derivative.html#aa009f175fe7fdc6c38be76bc44eb5f60", null ],
@@ -7707,6 +7761,17 @@ var group__core =
       [ "matrix", "structsnicholls_1_1tracking_1_1nth__derivative__decay.html#a54dda145321d58070a79605415a0bb31", null ],
       [ "k", "structsnicholls_1_1tracking_1_1nth__derivative__decay.html#a41a6f60081ad3effe61de2d0b5b75159", null ],
       [ "q", "structsnicholls_1_1tracking_1_1nth__derivative__decay.html#ad920ccf271efe16224642d1692140cc1", null ]
+    ] ],
+    [ "snicholls::tracking::mean_reverting&lt; T &gt;", "structsnicholls_1_1tracking_1_1mean__reverting.html", [
+      [ "value_type", "structsnicholls_1_1tracking_1_1mean__reverting.html#ad542bd7bb8c722b2f3b8fb166b7c99e1", null ],
+      [ "apply", "structsnicholls_1_1tracking_1_1mean__reverting.html#a53d3a8a3a05238b93fdeafeff06e9174", null ],
+      [ "covariance", "structsnicholls_1_1tracking_1_1mean__reverting.html#a5eb4ac7b6492b3a8730a29ee78cc9417", null ],
+      [ "f", "structsnicholls_1_1tracking_1_1mean__reverting.html#a8c573be7ba572ae8cfa65e793aa3aec8", null ],
+      [ "jacobian", "structsnicholls_1_1tracking_1_1mean__reverting.html#a255ccbc1e3d5aa35c765be9aaf62de09", null ],
+      [ "process", "structsnicholls_1_1tracking_1_1mean__reverting.html#a48a3147cf1c75b68edf27c02fab11b6b", null ],
+      [ "kappa", "structsnicholls_1_1tracking_1_1mean__reverting.html#a72814c25864ad1ca84096fccb85781c1", null ],
+      [ "sigma", "structsnicholls_1_1tracking_1_1mean__reverting.html#af1c82a0c4fb3d2a0d06deab1654d969c", null ],
+      [ "theta", "structsnicholls_1_1tracking_1_1mean__reverting.html#a805b97f6676357128fc2f483eea13fcf", null ]
     ] ],
     [ "snicholls::tracking::singer_approximate&lt; T &gt;", "structsnicholls_1_1tracking_1_1singer__approximate.html", [
       [ "value_type", "structsnicholls_1_1tracking_1_1singer__approximate.html#a6c3b9df01488d710855898650bbc3332", null ],
@@ -9326,6 +9391,7 @@ var group__core =
     [ "snicholls::balances", "group__core.html#gaf6582d862887588f1c6b755cab5c7b70", null ],
     [ "snicholls::game::banzhaf", "group__core.html#gaec989b86979afc1da6bbce5cc3274073", null ],
     [ "snicholls::game::banzhaf_from_dividends", "group__core.html#gaebd197bed6c894b78275aa4e277843d9", null ],
+    [ "snicholls::stats::beta", "group__core.html#gac308109ec20506a0a6938a66de6b56a9", null ],
     [ "snicholls::finance::binomial", "group__core.html#ga6f206f754bbb7b07ba0ee9f44fbc4e6d", null ],
     [ "snicholls::finance::binomial", "group__core.html#ga923b1ea45293b0c7185eccd5dc18843b", null ],
     [ "snicholls::finance::binomial", "group__core.html#ga9ebe084a118809e6a5cc7a62d9547a91", null ],
@@ -9520,6 +9586,7 @@ var group__core =
     [ "snicholls::metric::expand", "group__core.html#ga5819a4d500798d80f31885f2b9704eb4", null ],
     [ "snicholls::finance::explain", "group__core.html#gaac8f181eb3fffe8fadeeb3a113bf2a87", null ],
     [ "snicholls::finance::explain", "group__core.html#ga11277882bc1ab6ad99bab45c08ed4f82", null ],
+    [ "snicholls::stats::exponential", "group__core.html#ga9d55a5f253f2d32141447ad85bbcc3d9", null ],
     [ "snicholls::geometry::extent", "group__core.html#gaa38982b8f52540438d337e19510b753d", null ],
     [ "snicholls::fail", "group__core.html#gae7a96680635c6f39f92f52e7f2634565", null ],
     [ "snicholls::fail", "group__core.html#ga8ef0bd6d53078be287d1c3d76a0592a2", null ],
@@ -9599,6 +9666,7 @@ var group__core =
     [ "snicholls::geometry::from_xywh", "group__core.html#ga68d35c77a575ff04637a97cb3b530066", null ],
     [ "snicholls::geometry::from_xyxy", "group__core.html#ga2b960eef41b03d3e8548570c87ca4c3b", null ],
     [ "snicholls::finance::fx_forward", "group__core.html#ga73ee27469a3389bdcbc21a64368363f5", null ],
+    [ "snicholls::stats::gamma", "group__core.html#ga9962a1f31d3c9413aaff3783340cf236", null ],
     [ "snicholls::tracking::gate_threshold", "group__core.html#gaf127b5a27708c6e5ca8d809ee847e4f7", null ],
     [ "snicholls::tracking::gate_volume", "group__core.html#gae6fd6c263c13579d8d4649ff68646054", null ],
     [ "snicholls::sequence::gather_l", "group__core.html#ga2e6d111500a340638ccb8dcc928ac567", null ],
@@ -9686,6 +9754,10 @@ var group__core =
     [ "snicholls::bits::inorder_leaf", "group__core.html#gaae27a8a6dbdb98ce14156ecabf1e7fc8", null ],
     [ "snicholls::bits::inorder_root", "group__core.html#ga291d45fdaaf9e3f7a3fd4c49b6adbde9", null ],
     [ "snicholls::geometry::integrate", "group__core.html#ga12c65003c79e796de6242851ad4bcc30", null ],
+    [ "snicholls::tracking::intensity_log_predictive", "group__core.html#ga77f96df5508d2603867ad92a3a865432", null ],
+    [ "snicholls::tracking::intensity_predict", "group__core.html#ga837b83635a3876deb34f4355e0557e52", null ],
+    [ "snicholls::tracking::intensity_predictive", "group__core.html#gae0843bb2d99d8f666e7f0424452f28b7", null ],
+    [ "snicholls::tracking::intensity_update", "group__core.html#gaf358f24cfb67806e24722c9f7196a676", null ],
     [ "snicholls::bits::interleave", "group__core.html#gae85658ab9f57f60d93ed5764000317e1", null ],
     [ "snicholls::geometry::intersection", "group__core.html#ga9c800b94822667683197698bc4c46785", null ],
     [ "snicholls::geometry::intersects", "group__core.html#gacc50673b1be1ca2d0a8c80212f4116f2", null ],
@@ -10043,6 +10115,13 @@ var group__core =
     [ "snicholls::parse_unix", "group__core.html#ga778dc191ace7552e3507ede432fcffd5", null ],
     [ "snicholls::parse_utc", "group__core.html#gaeff645ac56469d875d61894ef61f6c6c", null ],
     [ "snicholls::parse_uuid", "group__core.html#ga0134c30fee080aebbf47a0cc967d59f7", null ],
+    [ "snicholls::tracking::particle_effective_sample_size", "group__core.html#ga3d1d3b7946e278b2c37d0f71836a4323", null ],
+    [ "snicholls::tracking::particle_estimate", "group__core.html#gacf86692d17794d98ce5b2564090c00ff", null ],
+    [ "snicholls::tracking::particle_predict", "group__core.html#ga63d08f76aa27e0a21290c0e1c53a8362", null ],
+    [ "snicholls::tracking::particle_predict_factored", "group__core.html#gada60d490ecdd8494691db57053b6aa27", null ],
+    [ "snicholls::tracking::particle_resample", "group__core.html#ga482a60ee6bf1d2ed671ab647677b9c7d", null ],
+    [ "snicholls::tracking::particle_update", "group__core.html#gabfe02472246b06ea8caa35873fd05da5", null ],
+    [ "snicholls::tracking::particle_update", "group__core.html#gabb728be289df6132bbac69821e61aaac", null ],
     [ "snicholls::partition", "group__core.html#ga5d2e253f46e63bb3a8138598b45c2da8", null ],
     [ "snicholls::partition_count", "group__core.html#ga052fdb369fbdcc3f4fc6364a1b70d791", null ],
     [ "snicholls::partition_cyclic", "group__core.html#ga2371498db5fbf0102a324a5383fb572c", null ],
