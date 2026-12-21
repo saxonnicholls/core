@@ -88,6 +88,7 @@ add_executable(snicholls_core_tests
     concepts/sql_connection_test.cpp
     concepts/sql_dialect_test.cpp
     concepts/task_pool_test.cpp
+    concepts/text_generator_test.cpp
     concepts/time_zone_test.cpp
     concepts/token_test.cpp
     concepts/token_verifier_test.cpp
@@ -302,6 +303,9 @@ add_executable(snicholls_core_tests
     interfaces/task_pool_conformance_test.cpp
     interfaces/task_pool_reference_test.cpp
     interfaces/task_pool_test.cpp
+    interfaces/text_generator_conformance_test.cpp
+    interfaces/text_generator_reference_test.cpp
+    interfaces/text_generator_test.cpp
     interfaces/time_zone_conformance_test.cpp
     interfaces/time_zone_reference_test.cpp
     interfaces/time_zone_test.cpp

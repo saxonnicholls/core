@@ -3,6 +3,21 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.49.0 - 2026-12-21
+
+A language model behind a route: the `text_generator` contract, so a model's engine (snicholls-ml) and a server's
+routes (servers) meet at a concept and its virtual twin, and neither depends on the other.
+
+### Added
+
+- **`text_generator`, a language model behind a route** (`concepts/text_generator.hpp`, `interfaces/text_generator.hpp`,
+  with `scripted_text_generator` and `run_text_generator_conformance`): `info()`, `count_tokens(request)` and
+  `generate(request, sink)`, streaming non-empty UTF-8 pieces into a `function_ref` that cancels by returning `false`.
+  The request is chat turns or a prompt, `max_tokens`, sampling (temperature, top-p, top-k, min-p, seed) and up to
+  four stop strings, checked by `validate`. `text_stream_filter` holds back an unfinished UTF-8 sequence and any text
+  that could start a stop string, so an engine writes that once. The kit's nine checks are properties, none knowing
+  the reply, so a real model is checked by the same kit as the reference.
+
 ## 0.48.0 - 2026-12-18
 
 The rest of phase 2 of the compile-time Jacobians plan: the geodetic Jacobians, the debiased polar conversion and the

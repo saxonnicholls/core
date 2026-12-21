@@ -114,6 +114,7 @@
 #include <snicholls/core/concepts/sql_connection.hpp>
 #include <snicholls/core/concepts/sql_dialect.hpp>
 #include <snicholls/core/concepts/task_pool.hpp>
+#include <snicholls/core/concepts/text_generator.hpp>
 #include <snicholls/core/concepts/time_zone.hpp>
 #include <snicholls/core/concepts/token.hpp>
 #include <snicholls/core/concepts/token_verifier.hpp>
@@ -300,6 +301,9 @@
 #include <snicholls/core/interfaces/task_pool.hpp>
 #include <snicholls/core/interfaces/task_pool_conformance.hpp>
 #include <snicholls/core/interfaces/task_pool_reference.hpp>
+#include <snicholls/core/interfaces/text_generator.hpp>
+#include <snicholls/core/interfaces/text_generator_conformance.hpp>
+#include <snicholls/core/interfaces/text_generator_reference.hpp>
 #include <snicholls/core/interfaces/time_zone.hpp>
 #include <snicholls/core/interfaces/time_zone_conformance.hpp>
 #include <snicholls/core/interfaces/time_zone_reference.hpp>

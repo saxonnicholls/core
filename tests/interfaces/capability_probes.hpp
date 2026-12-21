@@ -25,6 +25,7 @@
 #include <snicholls/core/interfaces/signature_verifier_conformance.hpp>
 #include <snicholls/core/interfaces/signature_verifier_reference.hpp>
 #include <snicholls/core/interfaces/signer_reference.hpp>
+#include <snicholls/core/interfaces/text_generator_reference.hpp>
 #include <snicholls/core/interfaces/token_verifier_reference.hpp>
 #include <snicholls/core/interfaces/wallet_verifier_reference.hpp>
 #include <snicholls/core/money/asset.hpp>
@@ -84,6 +85,13 @@ namespace snicholls::test {
         forms<memory_message_sender, message_sender_interface, message_sender_adapter, message_sender_ref, F> f{memory_message_sender{}};
         auto& sender() { return f.get(); }
         void provider_fails(capability_errc c, std::string_view r) { f.impl.fail_next(c, r); }
+    };
+
+    template <form F, bool Chat = true>
+    struct text_generator_probe {
+        forms<scripted_text_generator, text_generator_interface, text_generator_adapter, text_generator_ref, F> f{
+            scripted_text_generator{"scripted", 256, "Café € 😀, jumps over the lazy dog.", Chat}};
+        auto& generator() { return f.get(); }
     };
 
     template <form F>
