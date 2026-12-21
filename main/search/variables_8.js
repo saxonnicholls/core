@@ -37,9 +37,10 @@ var searchData=
   ['hop_34',['hop',['../structsnicholls_1_1signal_1_1stft__options.html#ab85129b4e83f8468a159aa35647aa292',1,'snicholls::signal::stft_options']]],
   ['horizon_35',['horizon',['../structsnicholls_1_1stochastic_1_1snell.html#a0d0c579b05b17beacf2b601ae71acf02',1,'snicholls::stochastic::snell']]],
   ['host_36',['host',['../structsnicholls_1_1https__url.html#ae25ed3b9103535be771abbc2ea8edeb2',1,'snicholls::https_url']]],
-  ['html_37',['html',['../structsnicholls_1_1message.html#aa2e9a7afbf5fca21d090467dd4177112',1,'snicholls::message::html'],['../structsnicholls_1_1memory__message__sender_1_1kept__message.html#a4d15712f9c524eb6fc67a29612da4f5c',1,'snicholls::memory_message_sender::kept_message::html']]],
-  ['hybrid_5fattention_5foffset_38',['hybrid_attention_offset',['../structsnicholls_1_1ml_1_1transformer__config.html#abb892fa1b542aa5106bc27e8c9447322',1,'snicholls::ml::transformer_config']]],
-  ['hybrid_5fperiod_39',['hybrid_period',['../structsnicholls_1_1ml_1_1transformer__config.html#aaa55f88bc86dfdd09cabb75e0eba602e',1,'snicholls::ml::transformer_config']]],
-  ['hylo_40',['hylo',['../group__core.html#ga17138787ebca0860d5e718ad6b202a86',1,'snicholls::fn']]],
-  ['hypot_41',['hypot',['../namespacesnicholls_1_1math_1_1op.html#a968c5c86a4151574d4a1ff57f09f5ef8',1,'snicholls::math::op']]]
+  ['host_5fdevice_37',['host_device',['../layer__placement_8hpp.html#aad73ad8c56ab3b6e626c334d312007f6',1,'snicholls::ml']]],
+  ['html_38',['html',['../structsnicholls_1_1message.html#aa2e9a7afbf5fca21d090467dd4177112',1,'snicholls::message::html'],['../structsnicholls_1_1memory__message__sender_1_1kept__message.html#a4d15712f9c524eb6fc67a29612da4f5c',1,'snicholls::memory_message_sender::kept_message::html']]],
+  ['hybrid_5fattention_5foffset_39',['hybrid_attention_offset',['../structsnicholls_1_1ml_1_1transformer__config.html#abb892fa1b542aa5106bc27e8c9447322',1,'snicholls::ml::transformer_config']]],
+  ['hybrid_5fperiod_40',['hybrid_period',['../structsnicholls_1_1ml_1_1transformer__config.html#aaa55f88bc86dfdd09cabb75e0eba602e',1,'snicholls::ml::transformer_config']]],
+  ['hylo_41',['hylo',['../group__core.html#ga17138787ebca0860d5e718ad6b202a86',1,'snicholls::fn']]],
+  ['hypot_42',['hypot',['../namespacesnicholls_1_1math_1_1op.html#a968c5c86a4151574d4a1ff57f09f5ef8',1,'snicholls::math::op']]]
 ];

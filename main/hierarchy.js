@@ -494,6 +494,7 @@ var hierarchy =
     [ "snicholls::digest_hex&lt; Bytes &gt;", "structsnicholls_1_1digest__hex.html", null ],
     [ "snicholls::ml::digits_pattern&lt; Max &gt;", "structsnicholls_1_1ml_1_1digits__pattern.html", null ],
     [ "snicholls::ml::diloco_config", "structsnicholls_1_1ml_1_1diloco__config.html", null ],
+    [ "snicholls::ml::directional_steering_view&lt; T &gt;", "structsnicholls_1_1ml_1_1directional__steering__view.html", null ],
     [ "snicholls::fsm::dispatch&lt; D &gt;", "structsnicholls_1_1fsm_1_1dispatch.html", null ],
     [ "snicholls::ml::dist_sampler", "structsnicholls_1_1ml_1_1dist__sampler.html", null ],
     [ "snicholls::country::DJ", "structsnicholls_1_1country_1_1DJ.html", null ],
@@ -1135,6 +1136,7 @@ var hierarchy =
     [ "snicholls::stochastic::markov_chain", "classsnicholls_1_1stochastic_1_1markov__chain.html", null ],
     [ "snicholls::bits::mask&lt; T &gt;", "structsnicholls_1_1bits_1_1mask.html", null ],
     [ "snicholls::ml::mask_counts", "structsnicholls_1_1ml_1_1mask__counts.html", null ],
+    [ "snicholls::containers::radix_tree&lt; Key, Value &gt;::match_result", "structsnicholls_1_1containers_1_1radix__tree_1_1match__result.html", null ],
     [ "snicholls::ml::precompiled_charsmap::match_result", "structsnicholls_1_1ml_1_1precompiled__charsmap_1_1match__result.html", null ],
     [ "snicholls::math::math_limits&lt; T &gt;", "structsnicholls_1_1math_1_1math__limits.html", null ],
     [ "snicholls::math::math_limits&lt; double &gt;", "structsnicholls_1_1math_1_1math__limits_3_01double_01_4.html", null ],
@@ -1432,6 +1434,7 @@ var hierarchy =
     [ "snicholls::game::quotient_game&lt; V &gt;", "classsnicholls_1_1game_1_1quotient__game.html", null ],
     [ "snicholls::ml::qwen35_pattern", "structsnicholls_1_1ml_1_1qwen35__pattern.html", null ],
     [ "snicholls::linalg::rademacher_sketch", "structsnicholls_1_1linalg_1_1rademacher__sketch.html", null ],
+    [ "snicholls::containers::radix_tree&lt; Key, Value &gt;", "classsnicholls_1_1containers_1_1radix__tree.html", null ],
     [ "snicholls::random_source_interface", "classsnicholls_1_1random__source__interface.html", [
       [ "snicholls::random_source_adapter< Impl >", "classsnicholls_1_1random__source__adapter.html", null ]
     ] ],

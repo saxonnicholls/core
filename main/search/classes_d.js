@@ -13,7 +13,7 @@ var searchData=
   ['markov_5fchain_10',['markov_chain',['../classsnicholls_1_1stochastic_1_1markov__chain.html',1,'snicholls::stochastic']]],
   ['mask_11',['mask',['../structsnicholls_1_1bits_1_1mask.html',1,'snicholls::bits']]],
   ['mask_5fcounts_12',['mask_counts',['../structsnicholls_1_1ml_1_1mask__counts.html',1,'snicholls::ml']]],
-  ['match_5fresult_13',['match_result',['../structsnicholls_1_1ml_1_1precompiled__charsmap_1_1match__result.html',1,'snicholls::ml::precompiled_charsmap']]],
+  ['match_5fresult_13',['match_result',['../structsnicholls_1_1containers_1_1radix__tree_1_1match__result.html',1,'snicholls::containers::radix_tree&lt; Key, Value &gt;::match_result'],['../structsnicholls_1_1ml_1_1precompiled__charsmap_1_1match__result.html',1,'snicholls::ml::precompiled_charsmap::match_result']]],
   ['math_5flimits_14',['math_limits',['../structsnicholls_1_1math_1_1math__limits.html',1,'snicholls::math']]],
   ['math_5flimits_3c_20compute_5ft_3c_20t_20_3e_20_3e_15',['math_limits&lt; compute_t&lt; T &gt; &gt;',['../structsnicholls_1_1math_1_1math__limits.html',1,'snicholls::math']]],
   ['math_5flimits_3c_20double_20_3e_16',['math_limits&lt; double &gt;',['../structsnicholls_1_1math_1_1math__limits_3_01double_01_4.html',1,'snicholls::math']]],

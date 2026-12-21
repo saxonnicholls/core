@@ -82,6 +82,7 @@ var group__core =
     [ "object_pool.hpp", "object__pool_8hpp.html", null ],
     [ "offset_ptr.hpp", "offset__ptr_8hpp.html", null ],
     [ "perfect_map.hpp", "perfect__map_8hpp.html", null ],
+    [ "radix_tree.hpp", "radix__tree_8hpp.html", null ],
     [ "static_map.hpp", "static__map_8hpp.html", null ],
     [ "type_vectors.hpp", "type__vectors_8hpp.html", null ],
     [ "core.hpp", "core_8hpp.html", null ],
@@ -333,6 +334,7 @@ var group__core =
     [ "conv.hpp", "conv_8hpp.html", null ],
     [ "delta_rule.hpp", "delta__rule_8hpp.html", null ],
     [ "diloco.hpp", "diloco_8hpp.html", null ],
+    [ "directional_steering.hpp", "directional__steering_8hpp.html", null ],
     [ "distill.hpp", "distill_8hpp.html", null ],
     [ "embedding.hpp", "embedding_8hpp.html", null ],
     [ "expert_parallel.hpp", "expert__parallel_8hpp.html", null ],
@@ -348,6 +350,7 @@ var group__core =
     [ "kv_cells.hpp", "kv__cells_8hpp.html", null ],
     [ "latent_attention.hpp", "latent__attention_8hpp.html", null ],
     [ "latent_block.hpp", "latent__block_8hpp.html", null ],
+    [ "layer_placement.hpp", "layer__placement_8hpp.html", null ],
     [ "linear.hpp", "linear_8hpp.html", null ],
     [ "lm_head.hpp", "lm__head_8hpp.html", null ],
     [ "logprobs.hpp", "logprobs_8hpp.html", null ],
@@ -2102,6 +2105,24 @@ var group__core =
       [ "perfect_map", "classsnicholls_1_1containers_1_1perfect__map.html#a8c9c9ec103029dceb9d74bb7a0bad605", null ],
       [ "contains", "classsnicholls_1_1containers_1_1perfect__map.html#a19a54eb674b292a908ec9a315bb9acb8", null ],
       [ "find", "classsnicholls_1_1containers_1_1perfect__map.html#ae36ede2181e7598a04974ad41e0d2d42", null ]
+    ] ],
+    [ "snicholls::containers::radix_tree&lt; Key, Value &gt;", "classsnicholls_1_1containers_1_1radix__tree.html", [
+      [ "match_result", "structsnicholls_1_1containers_1_1radix__tree_1_1match__result.html", [
+        [ "length", "structsnicholls_1_1containers_1_1radix__tree_1_1match__result.html#a977d820573bb515d6105876f9f0464b5", null ],
+        [ "node", "structsnicholls_1_1containers_1_1radix__tree_1_1match__result.html#a1c95dfb08879308bc4c4c70c0a8852fc", null ]
+      ] ],
+      [ "node_id", "classsnicholls_1_1containers_1_1radix__tree.html#a78200bd1f4db436a049ee3ac8dcb98ba", null ],
+      [ "radix_tree", "classsnicholls_1_1containers_1_1radix__tree.html#a1b2e3f94306d79cd70de92e936591ad3", null ],
+      [ "empty", "classsnicholls_1_1containers_1_1radix__tree.html#a619dfb9d08b236dbfaf6d773a5fb4b3c", null ],
+      [ "evict", "classsnicholls_1_1containers_1_1radix__tree.html#a592ea3e9ccc1c1b034d5034965924a2b", null ],
+      [ "evictable_size", "classsnicholls_1_1containers_1_1radix__tree.html#ac6e329098e11be4d2ed3353fb692b6ac", null ],
+      [ "insert", "classsnicholls_1_1containers_1_1radix__tree.html#acbbbe40c070fed5a40358183911b044e", null ],
+      [ "lock", "classsnicholls_1_1containers_1_1radix__tree.html#a748edf66e3227a31d32c5698cc2094ad", null ],
+      [ "lock_count", "classsnicholls_1_1containers_1_1radix__tree.html#a88f6718ba24ecd0580c9e5eb04d87fff", null ],
+      [ "match", "classsnicholls_1_1containers_1_1radix__tree.html#ab6273dd29a6689087e050f43b11764bd", null ],
+      [ "node_count", "classsnicholls_1_1containers_1_1radix__tree.html#a60de3e9b670ce2cfe74961b97d74b2f9", null ],
+      [ "size", "classsnicholls_1_1containers_1_1radix__tree.html#aa4a204fcdb67fb75eccf56d5bfdbe010", null ],
+      [ "unlock", "classsnicholls_1_1containers_1_1radix__tree.html#a2fda5394a7a57dd7e65046d7ee5100b7", null ]
     ] ],
     [ "snicholls::containers::static_map&lt; Key, Value, N, Less &gt;", "classsnicholls_1_1containers_1_1static__map.html", [
       [ "const_iterator", "classsnicholls_1_1containers_1_1static__map.html#a52100f02826ab0cdbb18687dd515422a", null ],
@@ -5122,6 +5143,11 @@ var group__core =
       [ "momentum", "structsnicholls_1_1ml_1_1diloco__config.html#a4fc82a597e86e3c7d3fc096d2398973a", null ],
       [ "nesterov", "structsnicholls_1_1ml_1_1diloco__config.html#a43df6fa568d6eb2daf84c01f1cbc6bfc", null ],
       [ "outer_lr", "structsnicholls_1_1ml_1_1diloco__config.html#aeb9e22294d5be7209d066a2676b07c23", null ]
+    ] ],
+    [ "snicholls::ml::directional_steering_view&lt; T &gt;", "structsnicholls_1_1ml_1_1directional__steering__view.html", [
+      [ "direction", "structsnicholls_1_1ml_1_1directional__steering__view.html#ae49a8c8af163faa7ad9d01e516bd19b9", null ],
+      [ "data", "structsnicholls_1_1ml_1_1directional__steering__view.html#a7d0e3b5cafce04493af1a54a98fc23ce", null ],
+      [ "width", "structsnicholls_1_1ml_1_1directional__steering__view.html#ad6061cd734bbcbb43c33d1b154a5180c", null ]
     ] ],
     [ "snicholls::ml::forward_kl", "structsnicholls_1_1ml_1_1forward__kl.html", [
       [ "temperature", "structsnicholls_1_1ml_1_1forward__kl.html#a41a423ce507adbb0847c8499b89d14f2", null ]

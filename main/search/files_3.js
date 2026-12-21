@@ -10,8 +10,9 @@ var searchData=
   ['diagram_2ehpp_7',['diagram.hpp',['../diagram_8hpp.html',1,'']]],
   ['digest_2ehpp_8',['digest.hpp',['../digest_8hpp.html',1,'']]],
   ['diloco_2ehpp_9',['diloco.hpp',['../diloco_8hpp.html',1,'']]],
-  ['discrete_2ehpp_10',['discrete.hpp',['../discrete_8hpp.html',1,'']]],
-  ['display_2ehpp_11',['display.hpp',['../display_8hpp.html',1,'']]],
-  ['distill_2ehpp_12',['distill.hpp',['../distill_8hpp.html',1,'']]],
-  ['dual_2ehpp_13',['dual.hpp',['../dual_8hpp.html',1,'']]]
+  ['directional_5fsteering_2ehpp_10',['directional_steering.hpp',['../directional__steering_8hpp.html',1,'']]],
+  ['discrete_2ehpp_11',['discrete.hpp',['../discrete_8hpp.html',1,'']]],
+  ['display_2ehpp_12',['display.hpp',['../display_8hpp.html',1,'']]],
+  ['distill_2ehpp_13',['distill.hpp',['../distill_8hpp.html',1,'']]],
+  ['dual_2ehpp_14',['dual.hpp',['../dual_8hpp.html',1,'']]]
 ];
