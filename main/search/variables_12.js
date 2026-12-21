@@ -72,7 +72,7 @@ var searchData=
   ['right_69',['right',['../structsnicholls_1_1containers_1_1ann__node.html#a0daec89be72239e337f1ebbfe228bd44',1,'snicholls::containers::ann_node::right'],['../structsnicholls_1_1containers_1_1avl__hook.html#af4115760a3fe13c9b264aba9f350548f',1,'snicholls::containers::avl_hook::right']]],
   ['rmap_70',['rmap',['../group__core.html#ga6e6677c6d38d45e17d778d2da147b75b',1,'snicholls::fn']]],
   ['rng_71',['rng',['../structsnicholls_1_1stats_1_1bootstrapped.html#ace6a171ec7461630e3cb4fa75e01d7ca',1,'snicholls::stats::bootstrapped']]],
-  ['role_72',['role',['../structsnicholls_1_1role__grant.html#ac348d8e4562280e8c15f53261f0b4e1d',1,'snicholls::role_grant']]],
+  ['role_72',['role',['../structsnicholls_1_1role__grant.html#ac348d8e4562280e8c15f53261f0b4e1d',1,'snicholls::role_grant::role'],['../structsnicholls_1_1chat__turn.html#ab24322322e23e0af82539d8c04c6527b',1,'snicholls::chat_turn::role']]],
   ['roles_73',['roles',['../structsnicholls_1_1token__claims.html#a029277a3620635ef15d9e7a03cd3ba95',1,'snicholls::token_claims']]],
   ['root_74',['root',['../structsnicholls_1_1ml_1_1grammar__view.html#a1e7613bb340f825a585c9f4c6ee52388',1,'snicholls::ml::grammar_view::root'],['../structsnicholls_1_1ml_1_1grammar.html#ada72661388986b6d8b1c81f4b2a351f3',1,'snicholls::ml::grammar::root'],['../structsnicholls_1_1ml_1_1fixed__grammar.html#a9cdd5bc62fe473eb6213d8f84b9ef05c',1,'snicholls::ml::fixed_grammar::root']]],
   ['root_5fkind_5fcount_75',['root_kind_count',['../structsnicholls_1_1meta_1_1tree__shape_3_01tree__schema_3_01child__of_3_01Kinds_00_01Parents_01_4_8_8_8_01_4_01_4.html#ac54cb374abd3712e975f5606efcf5726',1,'snicholls::meta::tree_shape&lt; tree_schema&lt; child_of&lt; Kinds, Parents &gt;... &gt; &gt;']]],

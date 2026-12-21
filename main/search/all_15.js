@@ -146,7 +146,7 @@ var searchData=
   ['usdt_143',['USDT',['../structsnicholls_1_1token_1_1avalanche_1_1USDT.html',1,'snicholls::token::avalanche::USDT'],['../structsnicholls_1_1token_1_1base_1_1USDT.html',1,'snicholls::token::base::USDT'],['../structsnicholls_1_1token_1_1bsc_1_1USDT.html',1,'snicholls::token::bsc::USDT'],['../structsnicholls_1_1token_1_1ethereum_1_1USDT.html',1,'snicholls::token::ethereum::USDT'],['../structsnicholls_1_1token_1_1optimism_1_1USDT.html',1,'snicholls::token::optimism::USDT'],['../structsnicholls_1_1token_1_1tron_1_1USDT.html',1,'snicholls::token::tron::USDT']]],
   ['usdt0_144',['USDT0',['../structsnicholls_1_1token_1_1arbitrum_1_1USDT0.html',1,'snicholls::token::arbitrum::USDT0'],['../structsnicholls_1_1token_1_1polygon_1_1USDT0.html',1,'snicholls::token::polygon::USDT0']]],
   ['used_145',['used',['../classsnicholls_1_1ml_1_1kv__cells.html#a8a9ff7c8697a16a5c24dd54269985bce',1,'snicholls::ml::kv_cells']]],
-  ['user_146',['user',['../structsnicholls_1_1containers_1_1mapped__header.html#ac54e2cd11b48c6b4500f471b67b9f107',1,'snicholls::containers::mapped_header']]],
+  ['user_146',['user',['../structsnicholls_1_1containers_1_1mapped__header.html#ac54e2cd11b48c6b4500f471b67b9f107',1,'snicholls::containers::mapped_header::user'],['../group__core.html#ggaf27bb80de5786da1cc4bb5ff36553751aee11cbb19052e40b07aac0ca060c23ee',1,'snicholls::user']]],
   ['user_5fdefined_147',['user_defined',['../group__core.html#ggabecc5bf55e610adea310edf529547519aacf0d09710ee2f2dd6c1124d35d8d842',1,'snicholls::ml']]],
   ['uses_5fbluestein_148',['uses_bluestein',['../classsnicholls_1_1signal_1_1fft__plan.html#a4d39efabbf0316bbd159776a6d613fc3',1,'snicholls::signal::fft_plan']]],
   ['using_20it_149',['Using it',['../index.html#autotoc_md11',1,'']]],

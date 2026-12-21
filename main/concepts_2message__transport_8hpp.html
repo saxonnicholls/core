@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.48.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.49.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -225,7 +225,7 @@ Variables</h2></td></tr>
 <div class="line"><span class="keyword">template</span> &lt;transport_end End&gt;</div>
 <div class="line">std::string health(<span class="keyword">const</span> End&amp; end)</div>
 <div class="line">{</div>
-<div class="line">    <span class="keyword">const</span> <a class="code hl_struct" href="structsnicholls_1_1transport__statistics.html">transport_statistics</a> s = <a class="code hl_enumvalue" href="group__core.html#ggaaa3a7ee305c1e7219fb9191d683f3516a7f021a1415b86f2d013b2618fb31ae53">end</a>.statistics();</div>
+<div class="line">    <span class="keyword">const</span> <a class="code hl_struct" href="structsnicholls_1_1transport__statistics.html">transport_statistics</a> s = <a class="code hl_enumvalue" href="group__core.html#gga14f2467f123030a64098fb8a02d8736ca7f021a1415b86f2d013b2618fb31ae53">end</a>.statistics();</div>
 <div class="line">    <span class="keywordflow">return</span> std::to_string(s.<a class="code hl_variable" href="structsnicholls_1_1transport__statistics.html#ab529396cdfbf61d9dcefe91c81742b90">connections</a>) + <span class="stringliteral">&quot; peers, &quot;</span> + std::to_string(s.<a class="code hl_variable" href="structsnicholls_1_1transport__statistics.html#a0e93d0dde71eaf7ff525bfcf74b705c2">messages</a>) + <span class="stringliteral">&quot; messages, &quot;</span> +</div>
 <div class="line">           std::to_string(s.<a class="code hl_variable" href="structsnicholls_1_1transport__statistics.html#a0190171d54d4f0385260679e85c538a9">pings</a>) + <span class="stringliteral">&quot; pings&quot;</span>;</div>
 <div class="line">}</div>

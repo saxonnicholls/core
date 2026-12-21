@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.48.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.49.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -232,7 +232,7 @@ Functions</h2></td></tr>
 </ul>
 <p>Two need the coupon period as well, and so do not model the two-date concept: <span class="tt">act_act_icma</span> (ICMA Rule 251, "ACT/ACT ICMA", "Bond") takes the reference (coupon) period, or the coupon dates of the whole schedule, and <span class="tt">act_365_canadian</span> (Canadian bond convention) the reference period, from which it reads the coupon frequency. BUS/252 needs a calendar: <span class="tt">business_252&lt;C&gt;</span> in <span class="tt"><a class="el" href="business__252_8hpp.html" title="BUS/252 (QuantLib Business252): the business days of a holiday calendar / 252, Brazil&#39;s day count.">finance/business_252.hpp</a></span>.</p>
 <p><span class="tt">day_count(start, end)</span> is the days the convention counts, <span class="tt">year_fraction(start, end)</span> the exact <span class="tt">finance::year_fraction</span>. A convention is chosen at compile time by naming its type, or at run time through <span class="tt">day_count_interface</span> (<span class="tt"><a class="el" href="interfaces_2day__count_8hpp.html" title="snicholls::day_count_interface: the pure virtual twin of the day_count_convention concept,...">interfaces/day_count.hpp</a></span>). Data that names a convention (a repo's terms in a <span class="tt">security_fact</span>, a bond's) holds a <span class="tt">day_count_basis</span>, one stable enumerator per type (<span class="tt">is_day_count_basis</span> checks a value read from outside): <span class="tt">accrual_fraction(basis, start, end)</span> gives a two-date convention's fraction, and <span class="tt">accrual_fraction(basis, start, end, ref_start, ref_end)</span> every convention's but BUS/252, ICMA and Canadian included.</p>
-<div class="fragment"><div class="line">    <span class="keyword">const</span> sys_days start = sys_days{2023y / December / 31d}, <a class="code hl_enumvalue" href="group__core.html#ggaaa3a7ee305c1e7219fb9191d683f3516a7f021a1415b86f2d013b2618fb31ae53">end</a> = sys_days{2024y / March / 31d};</div>
+<div class="fragment"><div class="line">    <span class="keyword">const</span> sys_days start = sys_days{2023y / December / 31d}, <a class="code hl_enumvalue" href="group__core.html#gga14f2467f123030a64098fb8a02d8736ca7f021a1415b86f2d013b2618fb31ae53">end</a> = sys_days{2024y / March / 31d};</div>
 <div class="line">    <span class="keyword">constexpr</span> <a class="code hl_typedef" href="group__core.html#ga4c54eec2f7c21b32c53840942b432ce4">year_fraction</a> money_market = <a class="code hl_function" href="structsnicholls_1_1finance_1_1act__360.html#a875498a8621ed79bb28668f34b715f8c">act_360::year_fraction</a>(sys_days{2024y / January / 2d}, sys_days{2024y / April / 2d});</div>
 <div class="line">    <span class="keyword">static_assert</span>(money_market == <a class="code hl_typedef" href="group__core.html#ga4c54eec2f7c21b32c53840942b432ce4">year_fraction</a>{91, 360});</div>
 <div class="line"> </div>

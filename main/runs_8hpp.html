@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.48.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.49.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -133,7 +133,7 @@ Functions</h2></td></tr>
 <div class="line">    <span class="keyword">const</span> std::uint64_t <a class="code hl_enumvalue" href="group__core.html#ggad3b4684d99ddf23675d64b35fd49071fad14a8022b085f9ef19d479cbdd581127">types</a> = bits::inherit_through_runs(less, equal, <span class="keyword">false</span>);   <span class="comment">// the last suffix is L</span></div>
 <div class="line">    <span class="comment">// LMS: an S whose predecessor (the bit above) is L. Written as positions from the end, lowest bit first</span></div>
 <div class="line">    std::array&lt;std::uint32_t, 8&gt; from_end{};</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#ggaaa3a7ee305c1e7219fb9191d683f3516a7f021a1415b86f2d013b2618fb31ae53">end</a> = bits::write_positions(types &amp; ~(types &gt;&gt; 1), std::uint32_t{0}, from_end.begin());</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group__core.html#gga14f2467f123030a64098fb8a02d8736ca7f021a1415b86f2d013b2618fb31ae53">end</a> = bits::write_positions(types &amp; ~(types &gt;&gt; 1), std::uint32_t{0}, from_end.begin());</div>
 </div><!-- fragment --><p><b>Relationships.</b> <span class="tt"><a class="el" href="lanes_8hpp.html" title="A word as lanes of L bits, tested all at once: bits::zero_lanes, lanes_equal, count_lanes_equal,...">bits/lanes.hpp</a></span> and <span class="tt"><a class="el" href="swar_8hpp.html" title="The bytes of a word tested all at once: bits::zero_bytes, bytes_equal, bytes_less,...">bits/swar.hpp</a></span> (<span class="tt">lane_flags_to_mask</span> of <span class="tt">bytes_greater</span> and <span class="tt">bytes_equal</span> gives <span class="tt">decided</span> and <span class="tt">equal</span> for eight symbols a word), <span class="tt"><a class="el" href="marks_8hpp.html" title="A flag kept in the top bit of an index: bits::mark_v, is_marked, with_mark, without_mark,...">bits/marks.hpp</a></span>, <span class="tt"><a class="el" href="permute_8hpp.html" title="Words as sets and as combinations: bits::set_bits, subsets, gray_subsets, combinations,...">bits/permute.hpp</a></span> (<span class="tt">set_bits</span>, the same positions as a range). Group: <a class="el" href="group__core.html">snicholls-core</a>.</p>
 <p><b>Guarantees.</b> <span class="tt">constexpr</span>, <span class="tt">noexcept</span>. <span class="tt">inherit_through_runs</span>: O(1), no branch, one addition. <span class="tt">write_positions</span>: one step per set bit; <span class="tt">noexcept</span> when writing through <span class="tt">out</span> is.</p>
 <p><b>Errors.</b> None.</p>

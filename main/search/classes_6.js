@@ -62,13 +62,14 @@ var searchData=
   ['function_5fref_3c_20bool_28const_20kv_5frevision_20_26_29_3e_59',['function_ref&lt; bool(const kv_revision &amp;)&gt;',['../classsnicholls_1_1function__ref.html',1,'snicholls']]],
   ['function_5fref_3c_20bool_28const_20sql_5frow_20_26_29_3e_60',['function_ref&lt; bool(const sql_row &amp;)&gt;',['../classsnicholls_1_1function__ref.html',1,'snicholls']]],
   ['function_5fref_3c_20bool_28kv_5fbytes_2c_20kv_5fbytes_29_3e_61',['function_ref&lt; bool(kv_bytes, kv_bytes)&gt;',['../classsnicholls_1_1function__ref.html',1,'snicholls']]],
-  ['function_5fref_3c_20capability_5fresult_3c_20void_20_3e_28std_3a_3aspan_3c_20const_20std_3a_3abyte_20_3e_29_3e_62',['function_ref&lt; capability_result&lt; void &gt;(std::span&lt; const std::byte &gt;)&gt;',['../classsnicholls_1_1function__ref.html',1,'snicholls']]],
-  ['function_5fref_3c_20r_28args_2e_2e_2e_29_3e_63',['function_ref&lt; R(Args...)&gt;',['../classsnicholls_1_1function__ref_3_01R_07Args_8_8_8_08_4.html',1,'snicholls']]],
-  ['function_5fref_3c_20void_28kv_5fbytes_29_3e_64',['function_ref&lt; void(kv_bytes)&gt;',['../classsnicholls_1_1function__ref.html',1,'snicholls']]],
-  ['function_5fref_3c_20void_28std_3a_3asize_5ft_2c_20std_3a_3aspan_3c_20sql_5fparam_20_3e_29_3e_65',['function_ref&lt; void(std::size_t, std::span&lt; sql_param &gt;)&gt;',['../classsnicholls_1_1function__ref.html',1,'snicholls']]],
-  ['functor_5finstance_66',['functor_instance',['../structsnicholls_1_1fn_1_1functor__instance.html',1,'snicholls::fn']]],
-  ['fund_67',['fund',['../structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1fund.html',1,'snicholls::finance::instruments::kinds']]],
-  ['future_68',['future',['../structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1future.html',1,'snicholls::finance::instruments::kinds']]],
-  ['fx_5fpair_69',['fx_pair',['../structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1fx__pair.html',1,'snicholls::finance::instruments::kinds']]],
-  ['fx_5fquote_70',['fx_quote',['../structsnicholls_1_1fx__quote.html',1,'snicholls']]]
+  ['function_5fref_3c_20bool_28std_3a_3astring_5fview_29_3e_62',['function_ref&lt; bool(std::string_view)&gt;',['../classsnicholls_1_1function__ref.html',1,'snicholls']]],
+  ['function_5fref_3c_20capability_5fresult_3c_20void_20_3e_28std_3a_3aspan_3c_20const_20std_3a_3abyte_20_3e_29_3e_63',['function_ref&lt; capability_result&lt; void &gt;(std::span&lt; const std::byte &gt;)&gt;',['../classsnicholls_1_1function__ref.html',1,'snicholls']]],
+  ['function_5fref_3c_20r_28args_2e_2e_2e_29_3e_64',['function_ref&lt; R(Args...)&gt;',['../classsnicholls_1_1function__ref_3_01R_07Args_8_8_8_08_4.html',1,'snicholls']]],
+  ['function_5fref_3c_20void_28kv_5fbytes_29_3e_65',['function_ref&lt; void(kv_bytes)&gt;',['../classsnicholls_1_1function__ref.html',1,'snicholls']]],
+  ['function_5fref_3c_20void_28std_3a_3asize_5ft_2c_20std_3a_3aspan_3c_20sql_5fparam_20_3e_29_3e_66',['function_ref&lt; void(std::size_t, std::span&lt; sql_param &gt;)&gt;',['../classsnicholls_1_1function__ref.html',1,'snicholls']]],
+  ['functor_5finstance_67',['functor_instance',['../structsnicholls_1_1fn_1_1functor__instance.html',1,'snicholls::fn']]],
+  ['fund_68',['fund',['../structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1fund.html',1,'snicholls::finance::instruments::kinds']]],
+  ['future_69',['future',['../structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1future.html',1,'snicholls::finance::instruments::kinds']]],
+  ['fx_5fpair_70',['fx_pair',['../structsnicholls_1_1finance_1_1instruments_1_1kinds_1_1fx__pair.html',1,'snicholls::finance::instruments::kinds']]],
+  ['fx_5fquote_71',['fx_quote',['../structsnicholls_1_1fx__quote.html',1,'snicholls']]]
 ];

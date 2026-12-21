@@ -36,12 +36,13 @@ var searchData=
   ['_7esql_5fdialect_5finterface_33',['~sql_dialect_interface',['../classsnicholls_1_1sql__dialect__interface.html#a85f93bce6ede9b7b5098a6650d54025f',1,'snicholls::sql_dialect_interface']]],
   ['_7esql_5ftransaction_34',['~sql_transaction',['../classsnicholls_1_1sql__transaction.html#a8ed44f970acfc28ceb5ee99bd7b2eb2e',1,'snicholls::sql_transaction']]],
   ['_7etask_5fpool_5finterface_35',['~task_pool_interface',['../structsnicholls_1_1task__pool__interface.html#ac399ca4d8b0b60baa5bb27a412b3074a',1,'snicholls::task_pool_interface']]],
-  ['_7etime_5fzone_5finterface_36',['~time_zone_interface',['../classsnicholls_1_1time__zone__interface.html#af9bb3b5e894a9f810a875cdace4b27ff',1,'snicholls::time_zone_interface']]],
-  ['_7etoken_5fverifier_5finterface_37',['~token_verifier_interface',['../classsnicholls_1_1token__verifier__interface.html#a80873dac8041dac984520955e346761b',1,'snicholls::token_verifier_interface']]],
-  ['_7etraced_38',['~traced',['../classsnicholls_1_1traced.html#ae727d518d2376153ed9526dfe6d49fcf',1,'snicholls::traced']]],
-  ['_7etransport_5freceiver_39',['~transport_receiver',['../classsnicholls_1_1transport__receiver.html#a0dc814be8c036cb538fb06debc11cabb',1,'snicholls::transport_receiver']]],
-  ['_7etransport_5fsender_40',['~transport_sender',['../classsnicholls_1_1transport__sender.html#a4c3bfeeacfb17960c858b0c0ee80af87',1,'snicholls::transport_sender']]],
-  ['_7euuid_5fgenerator_5finterface_41',['~uuid_generator_interface',['../classsnicholls_1_1uuid__generator__interface.html#a198a11bac2b65143cb47a6e000ae24b6',1,'snicholls::uuid_generator_interface']]],
-  ['_7evalue_5fcodec_5finterface_42',['~value_codec_interface',['../classsnicholls_1_1value__codec__interface.html#a27e9ed5ee88e94831e42593e34133241',1,'snicholls::value_codec_interface']]],
-  ['_7ewallet_5fverifier_5finterface_43',['~wallet_verifier_interface',['../classsnicholls_1_1wallet__verifier__interface.html#a8e84c50545a33640ab0e64b1fa46518c',1,'snicholls::wallet_verifier_interface']]]
+  ['_7etext_5fgenerator_5finterface_36',['~text_generator_interface',['../classsnicholls_1_1text__generator__interface.html#a21a714e45bc4a25ee1807075b02a0ed7',1,'snicholls::text_generator_interface']]],
+  ['_7etime_5fzone_5finterface_37',['~time_zone_interface',['../classsnicholls_1_1time__zone__interface.html#af9bb3b5e894a9f810a875cdace4b27ff',1,'snicholls::time_zone_interface']]],
+  ['_7etoken_5fverifier_5finterface_38',['~token_verifier_interface',['../classsnicholls_1_1token__verifier__interface.html#a80873dac8041dac984520955e346761b',1,'snicholls::token_verifier_interface']]],
+  ['_7etraced_39',['~traced',['../classsnicholls_1_1traced.html#ae727d518d2376153ed9526dfe6d49fcf',1,'snicholls::traced']]],
+  ['_7etransport_5freceiver_40',['~transport_receiver',['../classsnicholls_1_1transport__receiver.html#a0dc814be8c036cb538fb06debc11cabb',1,'snicholls::transport_receiver']]],
+  ['_7etransport_5fsender_41',['~transport_sender',['../classsnicholls_1_1transport__sender.html#a4c3bfeeacfb17960c858b0c0ee80af87',1,'snicholls::transport_sender']]],
+  ['_7euuid_5fgenerator_5finterface_42',['~uuid_generator_interface',['../classsnicholls_1_1uuid__generator__interface.html#a198a11bac2b65143cb47a6e000ae24b6',1,'snicholls::uuid_generator_interface']]],
+  ['_7evalue_5fcodec_5finterface_43',['~value_codec_interface',['../classsnicholls_1_1value__codec__interface.html#a27e9ed5ee88e94831e42593e34133241',1,'snicholls::value_codec_interface']]],
+  ['_7ewallet_5fverifier_5finterface_44',['~wallet_verifier_interface',['../classsnicholls_1_1wallet__verifier__interface.html#a8e84c50545a33640ab0e64b1fa46518c',1,'snicholls::wallet_verifier_interface']]]
 ];

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.48.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.49.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -166,7 +166,7 @@ Friends</h2></td></tr>
 <div class="line">    <span class="keyword">constexpr</span> <a class="code hl_struct" href="structsnicholls_1_1uuid.html">uuid</a> a = <span class="stringliteral">&quot;F81D4FAE-7DEC-11D0-A765-00A0C91E6BF6&quot;</span>_uuid;   <span class="comment">// checked at compile time</span></div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;  &quot;</span> &lt;&lt; a &lt;&lt; <span class="stringliteral">&quot;  version &quot;</span> &lt;&lt; a.<a class="code hl_function" href="#a179480d67bbeb9dbcbbe58226990655f">version</a>() &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">    <span class="keywordtype">char</span> buf[36];</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> [<a class="code hl_enumvalue" href="group__core.html#ggaaa3a7ee305c1e7219fb9191d683f3516a7f021a1415b86f2d013b2618fb31ae53">end</a>, ec] = <a class="code hl_function" href="namespacesnicholls.html#ab78b2f7545ec9cc1cde39f3ef783c5a8">snicholls::to_chars</a>(buf, buf + 36, a);</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> [<a class="code hl_enumvalue" href="group__core.html#gga14f2467f123030a64098fb8a02d8736ca7f021a1415b86f2d013b2618fb31ae53">end</a>, ec] = <a class="code hl_function" href="namespacesnicholls.html#ab78b2f7545ec9cc1cde39f3ef783c5a8">snicholls::to_chars</a>(buf, buf + 36, a);</div>
 <div class="line">    check(ec == std::errc{} &amp;&amp; std::string_view(buf, end - buf) == <span class="stringliteral">&quot;f81d4fae-7dec-11d0-a765-00a0c91e6bf6&quot;</span>, <span class="stringliteral">&quot;to_chars&quot;</span>);</div>
 <div class="line">    <span class="keywordtype">char</span> small[10];</div>
 <div class="line">    check(<a class="code hl_function" href="namespacesnicholls.html#ab78b2f7545ec9cc1cde39f3ef783c5a8">snicholls::to_chars</a>(small, small + 10, a).ec == std::errc::value_too_large, <span class="stringliteral">&quot;to_chars: buffer too small&quot;</span>);</div>

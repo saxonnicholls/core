@@ -32,6 +32,7 @@ var dir_b2855fe623a5df24d7ef1ef1e97484ee =
     [ "sql_connection.hpp", "concepts_2sql__connection_8hpp.html", "concepts_2sql__connection_8hpp" ],
     [ "sql_dialect.hpp", "concepts_2sql__dialect_8hpp.html", "concepts_2sql__dialect_8hpp" ],
     [ "task_pool.hpp", "concepts_2task__pool_8hpp.html", "concepts_2task__pool_8hpp" ],
+    [ "text_generator.hpp", "concepts_2text__generator_8hpp.html", "concepts_2text__generator_8hpp" ],
     [ "time_zone.hpp", "concepts_2time__zone_8hpp.html", "concepts_2time__zone_8hpp" ],
     [ "token.hpp", "concepts_2token_8hpp.html", "concepts_2token_8hpp" ],
     [ "token_verifier.hpp", "concepts_2token__verifier_8hpp.html", "concepts_2token__verifier_8hpp" ],

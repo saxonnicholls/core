@@ -159,6 +159,7 @@ var concepts =
       [ "signer", "conceptsnicholls_1_1signer.html", null ],
       [ "sql_connection", "conceptsnicholls_1_1sql__connection.html", null ],
       [ "sql_dialect", "conceptsnicholls_1_1sql__dialect.html", null ],
+      [ "text_generator", "conceptsnicholls_1_1text__generator.html", null ],
       [ "time_zone", "conceptsnicholls_1_1time__zone.html", null ],
       [ "token_like", "conceptsnicholls_1_1token__like.html", null ],
       [ "token_verifier", "conceptsnicholls_1_1token__verifier.html", null ],

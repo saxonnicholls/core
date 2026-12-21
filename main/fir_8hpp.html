@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.48.0</span>
+   <div id="projectname">snicholls-core<span id="projectnumber">&#160;0.49.0</span>
    </div>
    <div id="projectbrief">Vocabulary types and compile-time reflection shared by the snicholls libraries</div>
   </td>
@@ -153,7 +153,7 @@ make_fir&lt;float, 63&gt;(fir_band::lowpass, 0.25);</span> is computed by the co
 <div class="line">        x[i] = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(m::sin(2 * m::pi * 0.05 * <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(i)) + m::sin(2 * m::pi * 0.4 * <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(i)));</div>
 <div class="line">    s::fir_filter&lt;float&gt;(lowpass, x, y);</div>
 <div class="line">    <span class="comment">// The other bands, at run time into a span, with a Kaiser window.</span></div>
-<div class="line">    std::vector&lt;double&gt; band(101), stop(101), <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a8d966b2253a917086c8604959e152243">high</a>(101);</div>
+<div class="line">    std::vector&lt;double&gt; band(101), <a class="code hl_enumvalue" href="group__core.html#gga14f2467f123030a64098fb8a02d8736caef399b2d446bb37b7c32ad2cc1b6045b">stop</a>(101), <a class="code hl_enumvalue" href="group__core.html#gga1fdf596daff072090f8b2b74a77e97e0a8d966b2253a917086c8604959e152243">high</a>(101);</div>
 <div class="line">    s::fir_design(std::span&lt;double&gt;(band), s::fir_band::bandpass, 0.2, 0.4, s::kaiser{8.0});</div>
 <div class="line">    s::fir_design(std::span&lt;double&gt;(stop), s::fir_band::bandstop, 0.2, 0.4, s::kaiser{8.0});</div>
 <div class="line">    s::fir_design(std::span&lt;double&gt;(high), s::fir_band::highpass, 0.5);</div>

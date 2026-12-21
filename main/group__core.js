@@ -57,6 +57,7 @@ var group__core =
     [ "sql_connection.hpp", "concepts_2sql__connection_8hpp.html", null ],
     [ "sql_dialect.hpp", "concepts_2sql__dialect_8hpp.html", null ],
     [ "task_pool.hpp", "concepts_2task__pool_8hpp.html", null ],
+    [ "text_generator.hpp", "concepts_2text__generator_8hpp.html", null ],
     [ "time_zone.hpp", "concepts_2time__zone_8hpp.html", null ],
     [ "token.hpp", "concepts_2token_8hpp.html", null ],
     [ "token_verifier.hpp", "concepts_2token__verifier_8hpp.html", null ],
@@ -258,6 +259,9 @@ var group__core =
     [ "task_pool.hpp", "interfaces_2task__pool_8hpp.html", null ],
     [ "task_pool_conformance.hpp", "task__pool__conformance_8hpp.html", null ],
     [ "task_pool_reference.hpp", "task__pool__reference_8hpp.html", null ],
+    [ "text_generator.hpp", "interfaces_2text__generator_8hpp.html", null ],
+    [ "text_generator_conformance.hpp", "text__generator__conformance_8hpp.html", null ],
+    [ "text_generator_reference.hpp", "text__generator__reference_8hpp.html", null ],
     [ "time_zone.hpp", "interfaces_2time__zone_8hpp.html", null ],
     [ "time_zone_conformance.hpp", "time__zone__conformance_8hpp.html", null ],
     [ "time_zone_reference.hpp", "time__zone__reference_8hpp.html", null ],
@@ -555,6 +559,7 @@ var group__core =
     [ "snicholls::signer", "conceptsnicholls_1_1signer.html", null ],
     [ "snicholls::sql_connection", "conceptsnicholls_1_1sql__connection.html", null ],
     [ "snicholls::sql_dialect", "conceptsnicholls_1_1sql__dialect.html", null ],
+    [ "snicholls::text_generator", "conceptsnicholls_1_1text__generator.html", null ],
     [ "snicholls::time_zone", "conceptsnicholls_1_1time__zone.html", null ],
     [ "snicholls::token_verifier", "conceptsnicholls_1_1token__verifier.html", null ],
     [ "snicholls::uuid_generator", "conceptsnicholls_1_1uuid__generator.html", null ],
@@ -1591,6 +1596,44 @@ var group__core =
       [ "limit", "structsnicholls_1_1sql__select.html#a840596deaf4a28fb332d4b41dc491e6c", null ],
       [ "order_by", "structsnicholls_1_1sql__select.html#a651ac6e5abb16ab356856e086f191852", null ],
       [ "range_column", "structsnicholls_1_1sql__select.html#ac0745c92d0dbfb1aa692d3318d63be98", null ]
+    ] ],
+    [ "snicholls::chat_turn", "structsnicholls_1_1chat__turn.html", [
+      [ "operator==", "structsnicholls_1_1chat__turn.html#a8cc8daf811b05b3e0c085dfdd00f8fb8", null ],
+      [ "content", "structsnicholls_1_1chat__turn.html#a101b5e208e9719c3c9f0d3db5ea86aa4", null ],
+      [ "role", "structsnicholls_1_1chat__turn.html#ab24322322e23e0af82539d8c04c6527b", null ]
+    ] ],
+    [ "snicholls::sampling_settings", "structsnicholls_1_1sampling__settings.html", [
+      [ "operator==", "structsnicholls_1_1sampling__settings.html#afb5a9eb82e6fd7cb4e287d821ef90e59", null ],
+      [ "min_p", "structsnicholls_1_1sampling__settings.html#af2b74c5076e99a3d063d8ee901feb6c3", null ],
+      [ "seed", "structsnicholls_1_1sampling__settings.html#a05a34ea4fd17b5c9abf73a8f3fab66b2", null ],
+      [ "temperature", "structsnicholls_1_1sampling__settings.html#ae49de75496ab11de24c38210f5863065", null ],
+      [ "top_k", "structsnicholls_1_1sampling__settings.html#afc673f99c7a0ba960708e11d4b8bfe60", null ],
+      [ "top_p", "structsnicholls_1_1sampling__settings.html#aecb6775a1cbe6fbc93aaff2215bf7268", null ]
+    ] ],
+    [ "snicholls::generation_request", "structsnicholls_1_1generation__request.html", [
+      [ "max_tokens", "structsnicholls_1_1generation__request.html#ae777e79b9b3fe1b4019bebec21ac7b3b", null ],
+      [ "prompt", "structsnicholls_1_1generation__request.html#a4cff6d0079477c0f948aac927a2c38e4", null ],
+      [ "sampling", "structsnicholls_1_1generation__request.html#aa1686edc885d5248b13ef74286c270cf", null ],
+      [ "stop", "structsnicholls_1_1generation__request.html#a7be519764d73c1f484b6c196b0b2587e", null ],
+      [ "turns", "structsnicholls_1_1generation__request.html#ad8f426cc6a1d698941f5d6d901ac139f", null ]
+    ] ],
+    [ "snicholls::generation_summary", "structsnicholls_1_1generation__summary.html", [
+      [ "operator==", "structsnicholls_1_1generation__summary.html#a46410327f5e2a5b03ca55355f03b9a3b", null ],
+      [ "completion_tokens", "structsnicholls_1_1generation__summary.html#afef81663a3ed90a2373ca0f5d02b27f4", null ],
+      [ "finish", "structsnicholls_1_1generation__summary.html#af547e614c70aa19e240c572f14cf5cca", null ],
+      [ "prompt_tokens", "structsnicholls_1_1generation__summary.html#a724e986cfd540d205af3193a00cbbb4e", null ]
+    ] ],
+    [ "snicholls::generator_info", "structsnicholls_1_1generator__info.html", [
+      [ "operator==", "structsnicholls_1_1generator__info.html#aa10688aeda81db5a0f3e61c727c282b6", null ],
+      [ "chat", "structsnicholls_1_1generator__info.html#af8c95295b6d4fe80a64d306bc82c9154", null ],
+      [ "context_length", "structsnicholls_1_1generator__info.html#af678b04b0a5cdaf4821097e9f701d8c4", null ],
+      [ "model", "structsnicholls_1_1generator__info.html#a8852a7695988299293fbcbe8169b95dd", null ]
+    ] ],
+    [ "snicholls::text_stream_filter", "classsnicholls_1_1text__stream__filter.html", [
+      [ "text_stream_filter", "classsnicholls_1_1text__stream__filter.html#add549a32772b7b8b12ab354e3dbb42d5", null ],
+      [ "finish", "classsnicholls_1_1text__stream__filter.html#a5fccb4b071d895eaaf8e6c5255b1d15c", null ],
+      [ "push", "classsnicholls_1_1text__stream__filter.html#a478a384e03c4e1f733f09ff5b435dacd", null ],
+      [ "stopped", "classsnicholls_1_1text__stream__filter.html#aac2583a7e460e23c26fbe150eb389f49", null ]
     ] ],
     [ "snicholls::zone_info", "structsnicholls_1_1zone__info.html", [
       [ "is_dst", "structsnicholls_1_1zone__info.html#ac08e35e46f932472955819c6f57097dc", null ],
@@ -4245,6 +4288,36 @@ var group__core =
       [ "submit", "classsnicholls_1_1deferred__task__pool.html#a67673a88dd4cb59e665b2cecaf5e1e33", null ],
       [ "wait_idle", "classsnicholls_1_1deferred__task__pool.html#af053083bcff189115892150c445ee27c", null ],
       [ "worker_count", "classsnicholls_1_1deferred__task__pool.html#abfdd2316c1413ff361f635b0c53ca246", null ]
+    ] ],
+    [ "snicholls::text_generator_interface", "classsnicholls_1_1text__generator__interface.html", [
+      [ "~text_generator_interface", "classsnicholls_1_1text__generator__interface.html#a21a714e45bc4a25ee1807075b02a0ed7", null ],
+      [ "text_generator_interface", "classsnicholls_1_1text__generator__interface.html#a7300e1534a454ac184e86a14354b42d2", null ],
+      [ "text_generator_interface", "classsnicholls_1_1text__generator__interface.html#a51be12d7623c3a2db1db43d0fe286994", null ],
+      [ "count_tokens", "classsnicholls_1_1text__generator__interface.html#ad615475e928432d8d0f1b032a545c71f", null ],
+      [ "generate", "classsnicholls_1_1text__generator__interface.html#a2a7ac4d915518ed15ae26eec30b8b54e", null ],
+      [ "info", "classsnicholls_1_1text__generator__interface.html#ac86993142da14d0463896e4b3b886b2a", null ],
+      [ "operator=", "classsnicholls_1_1text__generator__interface.html#a12764110d8eac741d7095d7df1c78ade", null ]
+    ] ],
+    [ "snicholls::text_generator_adapter&lt; G &gt;", "classsnicholls_1_1text__generator__adapter.html", [
+      [ "text_generator_adapter", "classsnicholls_1_1text__generator__adapter.html#a0d59222aec00d5e2d3707978bda5b0f6", null ],
+      [ "count_tokens", "classsnicholls_1_1text__generator__adapter.html#afae7fd75d2945fc18afdbbde71d9b2d0", null ],
+      [ "generate", "classsnicholls_1_1text__generator__adapter.html#a9a409fed0e01b32098abbaf2d01aa573", null ],
+      [ "get", "classsnicholls_1_1text__generator__adapter.html#ac13ec8f994b2c3efaf12c6ec3013737c", null ],
+      [ "info", "classsnicholls_1_1text__generator__adapter.html#a091cc845fe2e341bef415efebd78935c", null ]
+    ] ],
+    [ "snicholls::text_generator_ref", "classsnicholls_1_1text__generator__ref.html", [
+      [ "text_generator_ref", "classsnicholls_1_1text__generator__ref.html#afe95fbfebd93637831f68b365f53b4a1", null ],
+      [ "count_tokens", "classsnicholls_1_1text__generator__ref.html#a2932e0685c53442a47f5f22e5e90487a", null ],
+      [ "generate", "classsnicholls_1_1text__generator__ref.html#a0ed5af710d3addb618c500cedb9b4253", null ],
+      [ "info", "classsnicholls_1_1text__generator__ref.html#a0a1d216b5dbeb5a990916b3dd6371e63", null ]
+    ] ],
+    [ "snicholls::scripted_text_generator", "classsnicholls_1_1scripted__text__generator.html", [
+      [ "scripted_text_generator", "classsnicholls_1_1scripted__text__generator.html#a7e43697cbdf96a9b5498cb5425c86a20", null ],
+      [ "calls", "classsnicholls_1_1scripted__text__generator.html#abe589f825b922f996b06c786d1ca4d0e", null ],
+      [ "count_tokens", "classsnicholls_1_1scripted__text__generator.html#adcefbd4e0886c530352354da7a6e55d3", null ],
+      [ "fail_next", "classsnicholls_1_1scripted__text__generator.html#a83ddde617a5e6a790823709dfaa7b213", null ],
+      [ "generate", "classsnicholls_1_1scripted__text__generator.html#a971050a9e5883ac3c5a326200a15733b", null ],
+      [ "info", "classsnicholls_1_1scripted__text__generator.html#a7ecd7276edaad6f37d6bc8e3daf5b5ec", null ]
     ] ],
     [ "snicholls::time_zone_interface", "classsnicholls_1_1time__zone__interface.html", [
       [ "~time_zone_interface", "classsnicholls_1_1time__zone__interface.html#af9bb3b5e894a9f810a875cdace4b27ff", null ],
@@ -8158,6 +8231,7 @@ var group__core =
     [ "snicholls::meta::fold_right_t", "group__core.html#gade00ebcf13fc3a53a000bda15c4bba91", null ],
     [ "snicholls::game::game_scalar_t", "group__core.html#ga226f19a5a242e45143dc1b914f799fdc", null ],
     [ "snicholls::game::game_value_t", "group__core.html#gabd6664222ea7bc155428b52198d5c389", null ],
+    [ "snicholls::generation_sink", "group__core.html#gacf68ca1d05f241dab42f81ba15c344dc", null ],
     [ "snicholls::meta::group_adjacent_by_key_t", "group__core.html#gab8f25f827bab11fac7ca49a7fb86ba97", null ],
     [ "snicholls::meta::group_adjacent_t", "group__core.html#ga01807110d9d3ddfd07452dc1a75a623b", null ],
     [ "snicholls::meta::group_by_t", "group__core.html#gafa5de34163b79772cba907529d0536ce", null ],
@@ -8362,6 +8436,11 @@ var group__core =
       [ "snicholls::channel::email", "group__core.html#gga7abe1f8229a39c9ada5daef347c4f6aaa0c83f57c786a0b4a39efab23731c7ebc", null ],
       [ "snicholls::channel::sms", "group__core.html#gga7abe1f8229a39c9ada5daef347c4f6aaa18b43c6a536a8fe1362f7a3887936be6", null ]
     ] ],
+    [ "snicholls::chat_role", "group__core.html#gaf27bb80de5786da1cc4bb5ff36553751", [
+      [ "snicholls::chat_role::system", "group__core.html#ggaf27bb80de5786da1cc4bb5ff36553751a54b53072540eeeb8f8e9343e71f28176", null ],
+      [ "snicholls::chat_role::user", "group__core.html#ggaf27bb80de5786da1cc4bb5ff36553751aee11cbb19052e40b07aac0ca060c23ee", null ],
+      [ "snicholls::chat_role::assistant", "group__core.html#ggaf27bb80de5786da1cc4bb5ff36553751af549cd73f694aa6f5541b4ae30894eea", null ]
+    ] ],
     [ "snicholls::tracking::ci_criterion", "group__core.html#gaa8491777be1a32342edf0842eb626bd9", [
       [ "snicholls::tracking::ci_criterion::trace", "group__core.html#ggaa8491777be1a32342edf0842eb626bd9a04a75036e9d520bb983c5ed03b8d0182", null ],
       [ "snicholls::tracking::ci_criterion::determinant", "group__core.html#ggaa8491777be1a32342edf0842eb626bd9ab97ef64ba4c276b535566cb84ab13199", null ]
@@ -8517,6 +8596,12 @@ var group__core =
       [ "snicholls::signal::fft_norm::forward", "group__core.html#ggaa73f6883ceef7d1e7fa5cb6b54dc8198a965dbaac085fc891bfbbd4f9d145bbc8", null ],
       [ "snicholls::signal::fft_norm::ortho", "group__core.html#ggaa73f6883ceef7d1e7fa5cb6b54dc8198ad06aefbb6165aa7fd908b9e942b2e18b", null ],
       [ "snicholls::signal::fft_norm::none", "group__core.html#ggaa73f6883ceef7d1e7fa5cb6b54dc8198a334c4a4c42fdb79d7ebc3e73b517e6f8", null ]
+    ] ],
+    [ "snicholls::finish_reason", "group__core.html#ga14f2467f123030a64098fb8a02d8736c", [
+      [ "snicholls::finish_reason::end", "group__core.html#gga14f2467f123030a64098fb8a02d8736ca7f021a1415b86f2d013b2618fb31ae53", null ],
+      [ "snicholls::finish_reason::stop", "group__core.html#gga14f2467f123030a64098fb8a02d8736caef399b2d446bb37b7c32ad2cc1b6045b", null ],
+      [ "snicholls::finish_reason::length", "group__core.html#gga14f2467f123030a64098fb8a02d8736ca2fa47f7c65fec19cc163b195725e3844", null ],
+      [ "snicholls::finish_reason::cancelled", "group__core.html#gga14f2467f123030a64098fb8a02d8736ca38881e0a24039dc2621e1d6f86cb71f7", null ]
     ] ],
     [ "snicholls::signal::fir_band", "group__core.html#gaeec9f2fc5069da39eb878c0a1a093dea", [
       [ "snicholls::signal::fir_band::lowpass", "group__core.html#ggaeec9f2fc5069da39eb878c0a1a093deaaf4264a824899ff8f0fc5962ff60b9cef", null ],
@@ -10307,6 +10392,7 @@ var group__core =
     [ "snicholls::run_signer_conformance", "group__core.html#ga178f74e9622649037ce3c2ee4f169680", null ],
     [ "snicholls::run_sql_connection_conformance", "group__core.html#gaf27738efae822eef73b15500187ccc35", null ],
     [ "snicholls::run_sql_dialect_conformance", "group__core.html#ga2cef502b8acdbf7c7c34c08a23cfbad7", null ],
+    [ "snicholls::run_text_generator_conformance", "group__core.html#gadb651d19852150544dd6a9fbdb9d80c6", null ],
     [ "snicholls::run_time_zone_conformance", "group__core.html#gaff40afa734b9f18014eab70029bc640a", null ],
     [ "snicholls::run_token_verifier_conformance", "group__core.html#gac0458a048abe4d0e0a3673c336428086", null ],
     [ "snicholls::run_uuid_generator_conformance", "group__core.html#ga1a62a5bf896a05f33dd821cea037a83d", null ],
@@ -10457,6 +10543,7 @@ var group__core =
     [ "snicholls::bits::test", "group__core.html#gac1dcc7c85a885ac75929a75e11525a38", null ],
     [ "snicholls::bits::test_all", "group__core.html#ga83e1dbfb75d5d41226f61b517fe08119", null ],
     [ "snicholls::bits::test_any", "group__core.html#ga516985c11469b082fb2996e2e1c6c82c", null ],
+    [ "snicholls::text_generator_adapter", "group__core.html#ga7ddd31eaa5413f3877343b6cfc10c3b0", null ],
     [ "snicholls::thread_apply", "group__core.html#ga968ca0f4473bef80d4a8db236c9a6673", null ],
     [ "snicholls::throw_error", "group__core.html#gaec1214c77a17b911a13797c9fb0cfbb9", null ],
     [ "snicholls::tie", "group__core.html#gacb18d330a80f99a42e228bbfd9073bbe", null ],
@@ -10464,6 +10551,7 @@ var group__core =
     [ "snicholls::finance::time_weighted_return", "group__core.html#ga51436e66dcecb16c875ad317717ce95e", null ],
     [ "snicholls::finance::time_weighted_return", "group__core.html#gab97bb65373db398d0ff71b88a49518d6", null ],
     [ "snicholls::time_zone_adapter", "group__core.html#ga11209fc73dddfe5411eee8c8ad108139", null ],
+    [ "snicholls::to_api_string", "group__core.html#gac58fbd13f579801c4f1197858bd75715", null ],
     [ "snicholls::to_chars", "group__core.html#ga839f8f7cc9e5b7e6430dd61efea2b2b2", null ],
     [ "snicholls::to_chars", "group__core.html#ga5eeb8544cb211f9b20841c93bdb8bfe7", null ],
     [ "snicholls::to_chars", "group__core.html#ga8e655d52a199b1fbe2aa4e12e3872fca", null ],
@@ -10497,6 +10585,7 @@ var group__core =
     [ "snicholls::to_sql", "group__core.html#gafec9926020bb2011b0ac9fccb4933642", null ],
     [ "snicholls::to_sql", "group__core.html#ga2b04576896f3ffbebbdb8ebf47d778d5", null ],
     [ "snicholls::linalg::to_status", "group__core.html#ga6b0f6b1926f86138e053d45c09e56c67", null ],
+    [ "snicholls::to_string", "group__core.html#ga7f6ffbd3b7275a618afd108db5c460b0", null ],
     [ "snicholls::to_string", "group__core.html#gaae89c32a0d103625412ed901d931ff25", null ],
     [ "snicholls::to_string", "group__core.html#gac7d6811ca6d1a3e41080b84400864228", null ],
     [ "snicholls::to_string", "group__core.html#gacc27c22653e826ed72a03ec964afbf49", null ],
@@ -10568,6 +10657,7 @@ var group__core =
     [ "snicholls::uuid_from_sql", "group__core.html#gad312266f71509f18d8a28ded3bd4f0f7", null ],
     [ "snicholls::uuid_generator_adapter", "group__core.html#gaaa2c7e3792165f5d2ac47375ef88bb46", null ],
     [ "snicholls::validate", "group__core.html#ga5ea95560ac45ae5711708620c7fb8389", null ],
+    [ "snicholls::validate", "group__core.html#ga2d28c551f164d03d1065c106e148ac47", null ],
     [ "snicholls::validate", "group__core.html#gaeed51e6ecd2f88dc9087277f04a82e34", null ],
     [ "snicholls::validate", "group__core.html#ga3d8d04b1f3ea569f322dc25ead160102", null ],
     [ "snicholls::validate", "group__core.html#ga3433e2c2a1d8413eade9678a9bf84464", null ],
@@ -10826,6 +10916,8 @@ var group__core =
     [ "snicholls::max_key_id_length", "group__core.html#ga77430598fc932bef109f05e4bc6c419e", null ],
     [ "snicholls::max_remote_name_length", "group__core.html#ga750752cbf1b42e58d4749fbde048948d", null ],
     [ "snicholls::max_sms_length", "group__core.html#gafc38b7a3377b491c6c04943f111eaa3d", null ],
+    [ "snicholls::max_stop_length", "group__core.html#gaae281398cfbef799864ccae7716681e3", null ],
+    [ "snicholls::max_stop_strings", "group__core.html#ga02016d3d489552414a6b54b95ac292ae", null ],
     [ "snicholls::max_subject_length", "group__core.html#ga5c9da02e88471bc695756ced8ff34b1b", null ],
     [ "snicholls::game::max_table_players", "group__core.html#ga8837217b25a936fad1128e459e55d8a8", null ],
     [ "snicholls::sequence::max_text_v", "group__core.html#ga2099cce6ed7582777c4212656999b9da", null ],
