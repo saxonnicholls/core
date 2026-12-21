@@ -3,6 +3,41 @@
 All notable changes to snicholls-core. The format follows Keep a Changelog; versions follow Semantic Versioning.
 A version is released when its tag is on a commit where every blocking CI leg is green.
 
+## 0.50.0 - 2026-12-21
+
+Three ideas from ds4 (antirez/ds4, dd23541): the prefix cache of an inference server, layers placed on devices by
+memory, and steering by removing a direction.
+
+### Added
+
+- **`containers::radix_tree<Key, Value>`**: sequences of keys as a compressed trie with a value per key, the prefix
+  cache of SGLang's RadixAttention. `match` returns the longest stored prefix and the values of its keys (the KV slots
+  a new request reuses), splitting an edge where the match ends inside it; `insert` keeps the values of a prefix
+  already stored and says how long it was; `lock` / `unlock` pin the paths requests are reading; `evict(n, on_free)`
+  frees unlocked leaves least recently used first. `constexpr`. Checked against a brute-force model over random
+  inserts, matches and evictions; `match` is about 7.8 times faster than a node per token with a `std::map` of
+  children on the same conversations.
+- **`ml::place_layers`**: a model's entries (embedding, blocks, head), in forward order, placed on devices by
+  budget, consecutive entries together, as ds4's `ds4_compute_layer_placement`: an exact fit stays, an entry too
+  large moves to the next device that can hold it, and once none can it and every later entry stay on the host.
+  `constexpr`, `noexcept`, no allocation.
+- **`ml/directional_steering.hpp`**: `y -= s · d (d · y)` for every residual row (ds4's `--dir-steering-ffn`; the
+  refusal-direction ablation of Arditi et al., 2024), with the per-layer view of ds4's file, its backward pass
+  (checked against central differences), ds4's fade over a reply's first tokens (`steering_fade`), and the
+  mean-difference direction with the control mean projected out (`mean_difference_direction`, as ds4's
+  `build_direction.py`). Beside `ml/control_vector.hpp`, which adds a direction.
+
+### Checks not run
+
+- **ASan on macOS:** on this macOS 26 host every AddressSanitizer binary, an empty `main` included, stops with
+  SIGILL before `main`. ASan evidence is from Linux (`make ubuntu`, GCC 13, GCC 15 and Clang 18) and CI; UBSan ran on
+  the Mac.
+- **The local gates ran on the changed paths only** (`SNICHOLLS_CORE_ONLY`): the new headers' tests, demos, header
+  checks and benchmark. CI runs everything.
+- **MSVC:** CI's Windows leg only, which reports and does not block.
+- **The radix tree's benchmark** ran once, three repetitions, on a loaded machine; the ratio is the result, not the
+  absolute rates.
+
 ## 0.49.0 - 2026-12-21
 
 A language model behind a route: the `text_generator` contract, so a model's engine (snicholls-ml) and a server's

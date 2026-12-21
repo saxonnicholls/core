@@ -111,6 +111,7 @@ add_executable(snicholls_core_tests
     containers/object_pool_test.cpp
     containers/offset_ptr_test.cpp
     containers/perfect_map_test.cpp
+    containers/radix_tree_test.cpp
     containers/static_map_test.cpp
     containers/type_vectors_test.cpp
     detail/e164_country_codes_test.cpp
@@ -376,6 +377,7 @@ add_executable(snicholls_core_tests
     ml/conv_test.cpp
     ml/delta_rule_test.cpp
     ml/diloco_test.cpp
+    ml/directional_steering_test.cpp
     ml/distill_test.cpp
     ml/embedding_test.cpp
     ml/expert_parallel_test.cpp
@@ -391,6 +393,7 @@ add_executable(snicholls_core_tests
     ml/kv_cells_test.cpp
     ml/latent_attention_test.cpp
     ml/latent_block_test.cpp
+    ml/layer_placement_test.cpp
     ml/linear_test.cpp
     ml/lm_head_test.cpp
     ml/logprobs_test.cpp
@@ -565,6 +568,7 @@ include(GoogleTest)
 add_executable(snicholls_core_allocation_tests
     containers/dense_id_map_allocation_test.cpp
     containers/object_pool_allocation_test.cpp
+    containers/radix_tree_allocation_test.cpp
     support/failing_new.cpp)
 target_link_libraries(snicholls_core_allocation_tests PRIVATE snicholls::core GTest::gtest_main)
 snicholls_core_test_options(snicholls_core_allocation_tests)

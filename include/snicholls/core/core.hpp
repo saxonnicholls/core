@@ -137,6 +137,7 @@
 #include <snicholls/core/containers/object_pool.hpp>
 #include <snicholls/core/containers/offset_ptr.hpp>
 #include <snicholls/core/containers/perfect_map.hpp>
+#include <snicholls/core/containers/radix_tree.hpp>
 #include <snicholls/core/containers/static_map.hpp>
 #include <snicholls/core/containers/type_vectors.hpp>
 #include <snicholls/core/detail/forward_like.hpp>   // internals with no public header: here so the single include holds them
@@ -373,6 +374,7 @@
 #include <snicholls/core/ml/conv.hpp>
 #include <snicholls/core/ml/delta_rule.hpp>
 #include <snicholls/core/ml/diloco.hpp>
+#include <snicholls/core/ml/directional_steering.hpp>
 #include <snicholls/core/ml/distill.hpp>
 #include <snicholls/core/ml/embedding.hpp>
 #include <snicholls/core/ml/expert_parallel.hpp>
@@ -388,6 +390,7 @@
 #include <snicholls/core/ml/kv_cells.hpp>
 #include <snicholls/core/ml/latent_attention.hpp>
 #include <snicholls/core/ml/latent_block.hpp>
+#include <snicholls/core/ml/layer_placement.hpp>
 #include <snicholls/core/ml/linear.hpp>
 #include <snicholls/core/ml/lm_head.hpp>
 #include <snicholls/core/ml/logprobs.hpp>
