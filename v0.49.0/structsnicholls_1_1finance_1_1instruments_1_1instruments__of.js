@@ -1,0 +1,25 @@
+var structsnicholls_1_1finance_1_1instruments_1_1instruments__of =
+[
+    [ "bond", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#ae170ea9ec44da9790169b5a487e0fc45", null ],
+    [ "cash", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a9f5f699aa27781d5f23b5b634567e8e0", null ],
+    [ "cfd", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#ab5c31d28370cc78f0c41ac01bdb40df8", null ],
+    [ "commodity", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a1881ae36938476fc05ea063481b8acbe", null ],
+    [ "credit", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a1e4327b817f86aa14a1a4cd12659ba87", null ],
+    [ "crypto", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#ace2c06721e25f1f0d0b00afbf9565ab3", null ],
+    [ "currency", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a7e7ee972c6515bcaaa8f1b7ed8b91b92", null ],
+    [ "currency_subtree", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#aaf45d0257664653b972e7cf6996b7ed1", null ],
+    [ "derivative", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a2b4eb8a41827addef2649ffee3b5304d", null ],
+    [ "equity", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a19f0c2a91132b01820a5d0e8917b82ac", null ],
+    [ "forward_on", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#af287ffa741a9d5a05cc617f66ecd2482", null ],
+    [ "fund", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a6717df7eaf5da4889d666597443d34e8", null ],
+    [ "future", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a7bbbac0bce410112cb6de544481bf04b", null ],
+    [ "fx_pair", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#acb8c2c7e8668e312f17b1c6943ce3313", null ],
+    [ "holding", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a69177390c020a16265d5c76372b89981", null ],
+    [ "market_index", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a8f3018b1b8f3ccf4c7ed7e56d782b3bb", null ],
+    [ "option", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#ac7f9bacfb0833ffc76d648b847adca95", null ],
+    [ "perpetual", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a94164e0565ad49b3602678ded8b6b040", null ],
+    [ "portfolio", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a161bb0601ccb78398e1fa4cc6df0d74e", null ],
+    [ "reference_rate", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a6f9c7916090c091f356627a1a4161070", null ],
+    [ "swap_on", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a872118e478a003111672fd7edf390652", null ],
+    [ "warrant", "structsnicholls_1_1finance_1_1instruments_1_1instruments__of.html#a17629316f639dce8309004f1d5ef47de", null ]
+];
