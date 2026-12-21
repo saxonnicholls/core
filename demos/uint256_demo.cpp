@@ -119,11 +119,11 @@ int main()
         //! [bitmap]
         // A v3 tick bitmap word: bit i set when tick (word_start + i) * spacing is initialised. Searching upward
         // from position 70 is BitMath.leastSignificantBit of the word masked to bits 70 and up.
-        const uint256 word = (uint256{1} << 3) | (uint256{1} << 71) | (uint256{1} << 200);
-        const uint256 at_or_above_70 = word & ~((uint256{1} << 70) - 1);
+        const uint256 bitmap = (uint256{1} << 3) | (uint256{1} << 71) | (uint256{1} << 200);
+        const uint256 at_or_above_70 = bitmap & ~((uint256{1} << 70) - 1);
         const int next = at_or_above_70.countr_zero();          // 71
-        const int highest = 255 - word.countl_zero();           // 200: BitMath.mostSignificantBit
-        const int initialised = word.popcount();                // 3
+        const int highest = 255 - bitmap.countl_zero();         // 200: BitMath.mostSignificantBit
+        const int initialised = bitmap.popcount();              // 3
 
         // SafeCast and UnsafeMath: a sqrt price must fit a uint160, an amount in rounds up.
         const bool is_uint160 = ((uint256{1} << 160) - 1).fits_bits(160);
